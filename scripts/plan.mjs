@@ -1,0 +1,23 @@
+// Validates an episode and prints its plan; with --matrix prints the GitHub Actions matrix of chapters (JSON).
+import { validateEpisode } from '../lib/episode.js';
+import { compile } from '../lib/timeline.js';
+import { buildMetadata } from '../lib/metadata.js';
+import { loadEpisode, parseArgs } from './_args.mjs';
+
+const args = parseArgs(process.argv.slice(2));
+const episode = await loadEpisode(args.episode);
+const result = validateEpisode(episode);
+
+if (!result.ok) {
+  console.error(result.errors.map((e) => `- ${e}`).join('\n'));
+  process.exit(1);
+}
+
+const timeline = compile(episode);
+
+if (args.matrix) {
+  console.log(JSON.stringify({ include: timeline.chapters.map((c, index) => ({ index, id: c.id })) }));
+} else {
+  console.log(`${episode.title}: ${timeline.totalSeconds}s, ${timeline.totalFrames} frames, ${timeline.chapters.length} chapters`);
+  console.log(buildMetadata(episode).description);
+}

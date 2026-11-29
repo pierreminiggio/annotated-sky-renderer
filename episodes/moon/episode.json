@@ -1,0 +1,389 @@
+{
+  "schema": 1,
+  "slug": "moon",
+  "title": "Approaching the Moon",
+  "description": {
+    "intro": "A slow, quiet approach to the Moon: from 380,000 km away down to low lunar orbit, with sourced facts typed out on an observation log and a synthesized ambient soundtrack.",
+    "keywordsParagraph": "Journey to the Moon, Moon facts, space journey, Moon documentary, lunar surface, the far side of the Moon, South Pole-Aitken basin, Tycho crater, water ice at the lunar poles, built from NASA Lunar Reconnaissance Orbiter data, with ambient space music.",
+    "hashtags": [
+      "#moon",
+      "#space",
+      "#astronomy"
+    ],
+    "tags": [
+      "Moon",
+      "journey to the Moon",
+      "Moon facts",
+      "space journey",
+      "lunar surface",
+      "far side of the Moon",
+      "South Pole-Aitken basin",
+      "Tycho crater",
+      "NASA LRO",
+      "ambient space music",
+      "space documentary"
+    ]
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "body": {
+    "name": "Moon",
+    "radiusKm": 1737.4
+  },
+  "thumbnailAtSeconds": 150,
+  "assets": {
+    "color": {
+      "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_16bit_srgb_4k.tif",
+      "license": "NASA, public domain (credit requested)",
+      "credit": "Moon colour map: NASA's Scientific Visualization Studio, CGI Moon Kit; LROC WAC colour mosaic, NASA/GSFC/Arizona State University.",
+      "sha256": "",
+      "file": "moon-color.jpg",
+      "convert": {
+        "width": 4096,
+        "height": 2048
+      }
+    },
+    "elevation": {
+      "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16_uint.tif",
+      "license": "NASA, public domain (credit requested)",
+      "credit": "Moon elevation map: NASA's Scientific Visualization Studio, CGI Moon Kit; LRO LOLA data, NASA/GSFC.",
+      "sha256": "",
+      "file": "moon-bump.png",
+      "convert": {
+        "width": 4096,
+        "height": 2048,
+        "gray": true
+      }
+    }
+  },
+  "chapters": [
+    {
+      "id": "departure",
+      "title": "Leaving Earth",
+      "duration": 60,
+      "mood": "calm",
+      "camera": {
+        "from": {
+          "altitudeKm": 380000,
+          "lonDeg": 0,
+          "latDeg": 0
+        },
+        "to": {
+          "altitudeKm": 60000,
+          "lonDeg": 15,
+          "latDeg": 5
+        },
+        "ease": "inOutSine"
+      },
+      "lines": [
+        {
+          "at": 3.0,
+          "text": "> APPROACH SEQUENCE INITIATED",
+          "kind": "title"
+        },
+        {
+          "at": 19.4,
+          "text": "> TARGET: THE MOON",
+          "kind": "status"
+        },
+        {
+          "at": 35.5,
+          "text": "> MEAN DISTANCE FROM EARTH: 384,400 KM",
+          "kind": "fact",
+          "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+        },
+        {
+          "at": 52.1,
+          "text": "> MASS: ABOUT 1.2% OF EARTH'S",
+          "kind": "fact",
+          "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "title": "Measuring the Moon",
+      "duration": 55,
+      "mood": "wonder",
+      "camera": {
+        "from": {
+          "altitudeKm": 60000,
+          "lonDeg": 15,
+          "latDeg": 5
+        },
+        "to": {
+          "altitudeKm": 15000,
+          "lonDeg": 30,
+          "latDeg": 10
+        },
+        "ease": "inOutSine"
+      },
+      "lines": [
+        {
+          "at": 3.0,
+          "text": "> MEAN RADIUS: 1,737.4 KM",
+          "kind": "fact",
+          "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+        },
+        {
+          "at": 25.1,
+          "text": "> DIAMETER: 3,474.8 KM",
+          "kind": "fact",
+          "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+        },
+        {
+          "at": 47.2,
+          "text": "> SURFACE GRAVITY: 1.62 M/S2",
+          "kind": "fact",
+          "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+        }
+      ]
+    },
+    {
+      "id": "near-side",
+      "title": "The face we know",
+      "duration": 60,
+      "mood": "calm",
+      "camera": {
+        "from": {
+          "altitudeKm": 15000,
+          "lonDeg": 30,
+          "latDeg": 10
+        },
+        "to": {
+          "altitudeKm": 3000,
+          "lonDeg": 10,
+          "latDeg": 5
+        },
+        "ease": "inOutSine"
+      },
+      "lines": [
+        {
+          "at": 3.0,
+          "text": "> THE SAME HEMISPHERE ALWAYS FACES EARTH",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/moon/facts/"
+        },
+        {
+          "at": 19.1,
+          "text": "> ONE ROTATION AND ONE ORBIT: 27.3 DAYS EACH",
+          "kind": "fact",
+          "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+        },
+        {
+          "at": 35.3,
+          "text": "> THE DARK PLAINS ARE LAVA-FILLED IMPACT BASINS",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/moon/facts/"
+        },
+        {
+          "at": 51.6,
+          "text": "> THE LAVA FLOWED 4.2 TO 1.2 BILLION YEARS AGO",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/moon/facts/"
+        }
+      ]
+    },
+    {
+      "id": "craters",
+      "title": "A surface of impacts",
+      "duration": 60,
+      "mood": "deep",
+      "camera": {
+        "from": {
+          "altitudeKm": 3000,
+          "lonDeg": 10,
+          "latDeg": 5
+        },
+        "to": {
+          "altitudeKm": 400,
+          "lonDeg": -11,
+          "latDeg": -43
+        },
+        "ease": "inOutSine"
+      },
+      "lines": [
+        {
+          "at": 3.0,
+          "text": "> A STEADY RAIN OF ASTEROIDS AND COMETS",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/moon/facts/"
+        },
+        {
+          "at": 27.6,
+          "text": "> LEAVES NUMEROUS CRATERS BEHIND",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/moon/facts/"
+        },
+        {
+          "at": 51.9,
+          "text": "> TYCHO CRATER: MORE THAN 85 KM WIDE",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/moon/facts/"
+        }
+      ]
+    },
+    {
+      "id": "temperature",
+      "title": "Between night and day",
+      "duration": 45,
+      "mood": "wonder",
+      "camera": {
+        "from": {
+          "altitudeKm": 400,
+          "lonDeg": -11,
+          "latDeg": -43
+        },
+        "to": {
+          "altitudeKm": 400,
+          "lonDeg": 80,
+          "latDeg": 0
+        },
+        "ease": "linear"
+      },
+      "lines": [
+        {
+          "at": 3.0,
+          "text": "> EQUATOR SURFACE: 95 K TO 390 K",
+          "kind": "fact",
+          "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+        },
+        {
+          "at": 20.0,
+          "text": "> THAT IS ABOUT -178 C TO +117 C",
+          "kind": "status"
+        },
+        {
+          "at": 37.0,
+          "text": "> A THIN EXOSPHERE, NOT BREATHABLE",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/moon/facts/"
+        }
+      ]
+    },
+    {
+      "id": "far-side",
+      "title": "The side we never see",
+      "duration": 70,
+      "mood": "deep",
+      "camera": {
+        "from": {
+          "altitudeKm": 400,
+          "lonDeg": 80,
+          "latDeg": 0
+        },
+        "to": {
+          "altitudeKm": 1500,
+          "lonDeg": 190,
+          "latDeg": -53
+        },
+        "ease": "inOutSine"
+      },
+      "lines": [
+        {
+          "at": 3.0,
+          "text": "> FAR SIDE FIRST SEEN IN 1959, BY A SOVIET PROBE",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/moon/facts/"
+        },
+        {
+          "at": 22.6,
+          "text": "> CRUST: ABOUT 40 KM NEAR, UP TO 60 KM FAR",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/moon/facts/"
+        },
+        {
+          "at": 42.1,
+          "text": "> SOUTH POLE-AITKEN BASIN: OVER 2,500 KM WIDE",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/moon/lunar-craters/what-is-the-south-pole-aitken-basin/"
+        },
+        {
+          "at": 61.7,
+          "text": "> ABOUT 10 KM DEEP, ABOUT 4 BILLION YEARS OLD",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/moon/lunar-craters/what-is-the-south-pole-aitken-basin/"
+        }
+      ]
+    },
+    {
+      "id": "poles",
+      "title": "Ice in the dark",
+      "duration": 55,
+      "mood": "calm",
+      "camera": {
+        "from": {
+          "altitudeKm": 1500,
+          "lonDeg": 190,
+          "latDeg": -53
+        },
+        "to": {
+          "altitudeKm": 600,
+          "lonDeg": 200,
+          "latDeg": -84
+        },
+        "ease": "inOutSine"
+      },
+      "lines": [
+        {
+          "at": 3.0,
+          "text": "> POLAR SHADOWS HOLD HIGH CONCENTRATIONS OF WATER ICE",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/moon/facts/"
+        },
+        {
+          "at": 25.0,
+          "text": "> FIRST DETECTED IN 2008 BY CHANDRAYAAN-1",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/moon/facts/"
+        },
+        {
+          "at": 46.6,
+          "text": "> SOFIA THEN CONFIRMED WATER IN CLAVIUS CRATER",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/moon/facts/"
+        }
+      ]
+    },
+    {
+      "id": "drifting-away",
+      "title": "Still drifting away",
+      "duration": 50,
+      "mood": "wonder",
+      "camera": {
+        "from": {
+          "altitudeKm": 600,
+          "lonDeg": 200,
+          "latDeg": -84
+        },
+        "to": {
+          "altitudeKm": 8000,
+          "lonDeg": 330,
+          "latDeg": -20
+        },
+        "ease": "outCubic"
+      },
+      "lines": [
+        {
+          "at": 3.0,
+          "text": "> THE MOON RECEDES FROM EARTH BY 3.8 CM A YEAR",
+          "kind": "fact",
+          "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+        },
+        {
+          "at": 23.1,
+          "text": "> END OF TRANSMISSION",
+          "kind": "status"
+        },
+        {
+          "at": 42.6,
+          "text": "> ANNOTATED SKY",
+          "kind": "title"
+        }
+      ]
+    }
+  ]
+}

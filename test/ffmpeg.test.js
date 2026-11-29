@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { assembleArgs, concatList, textureArgs, thumbnailArgs } from '../lib/ffmpeg.js';
+
+test('the concat list quotes the files', () => {
+  assert.equal(concatList(['/a/one.mp4', "/a/it's.mp4"]), "file '/a/one.mp4'\nfile '/a/it'\\''s.mp4'\n");
+});
+
+test('the episode is assembled without re-encoding the video, with the soundtrack normalised', () => {
+  const args = assembleArgs({ listFile: 'list.txt', audio: 'sound.wav', output: 'episode.mp4' });
+
+  assert.deepEqual(args.slice(0, 7), ['-y', '-f', 'concat', '-safe', '0', '-i', 'list.txt']);
+  assert.ok(args.join(' ').includes('-c:v copy'));
+  assert.ok(args.join(' ').includes('loudnorm=I=-16'));
+  assert.ok(args.join(' ').includes('-movflags +faststart'));
+  assert.equal(args[args.length - 1], 'episode.mp4');
+});
+
+test('thumbnail and texture commands', () => {
+  assert.deepEqual(thumbnailArgs({ video: 'v.mp4', atSeconds: 12.5, output: 't.jpg' }), ['-y', '-ss', '12.5', '-i', 'v.mp4', '-frames:v', '1', '-q:v', '2', 't.jpg']);
+  assert.ok(textureArgs({ input: 'a.tif', output: 'a.jpg', width: 4096, height: 2048 }).join(' ').includes('scale=4096:2048'));
+  assert.ok(textureArgs({ input: 'a.tif', output: 'a.png', width: 8, height: 4, gray: true }).join(' ').includes('format=gray'));
+  assert.ok(!textureArgs({ input: 'a.tif', output: 'a.png', width: 8, height: 4 }).includes('-q:v'));
+});

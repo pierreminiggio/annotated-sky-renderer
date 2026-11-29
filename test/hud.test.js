@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { clock, cursorOn, formatDistance, typedLength, typingSeconds, visibleLines } from '../lib/hud.js';
+
+test('text is typed at 34 characters a second from its start', () => {
+  assert.equal(typedLength('HELLO', 0.5, 1), 0);
+  assert.equal(typedLength('HELLO', 1, 1), 1);
+  assert.equal(typedLength('HELLO', 1.1, 1), 4);
+  assert.equal(typedLength('HELLO', 5, 1), 5);
+  assert.ok(Math.abs(typingSeconds('x'.repeat(34)) - 1) < 1e-9);
+});
+
+test('distances are readable', () => {
+  assert.equal(formatDistance(384400), '384,400');
+  assert.equal(formatDistance(1737.4), '1,737');
+  assert.equal(formatDistance(250.2), '250');
+  assert.equal(formatDistance(8.43), '8.4');
+});
+
+test('only the last lines that have started are shown, the newest still typing', () => {
+  const chapter = { lines: [{ at: 0, text: 'AAAA' }, { at: 2, text: 'BBBB', kind: 'fact', source: 'https://x.test' }, { at: 4, text: 'CCCC' }] };
+
+  assert.deepEqual(visibleLines(chapter, 3, { maxLines: 2 }).map((l) => l.text), ['AAAA', 'BBBB']);
+  const typing = visibleLines(chapter, 4.02, { maxLines: 2 });
+  assert.deepEqual(typing.map((l) => [l.text, l.complete]), [['BBBB', true], ['C', false]]);
+  assert.equal(typing[0].kind, 'fact');
+  assert.equal(typing[0].source, 'https://x.test');
+  assert.deepEqual(visibleLines(chapter, -1), []);
+  assert.deepEqual(visibleLines({}, 5), []);
+});
+
+test('the cursor blinks twice a second and the clock counts minutes', () => {
+  assert.equal(cursorOn(0.1), true);
+  assert.equal(cursorOn(0.6), false);
+  assert.equal(cursorOn(1.1), true);
+  assert.equal(clock(7.9), '00:07');
+  assert.equal(clock(125), '02:05');
+});

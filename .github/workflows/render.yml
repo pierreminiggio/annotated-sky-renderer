@@ -1,0 +1,98 @@
+name: Render episode
+
+# Started by annotated-sky-content-manager (workflow_dispatch). One job per chapter in parallel, then an assembly job.
+# The only artifact left at the end is `episode-<slug>` (episode.mp4, thumbnail.jpg, metadata.json): the chapter
+# artifacts are deleted once assembled, because the caller downloads every artifact of the run.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: Episode slug (folder of episodes/)
+        required: true
+        default: moon
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: plan
+        run: |
+          node scripts/plan.mjs --episode "${{ inputs.episode }}"
+          echo "matrix=$(node scripts/plan.mjs --episode "${{ inputs.episode }}" --matrix)" >> "$GITHUB_OUTPUT"
+
+  chapter:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: System libraries for headless Chrome, ffmpeg, mono font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libgbm1 libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libcups2
+      - run: npm install --no-audit --no-fund
+      - uses: actions/cache@v4
+        with:
+          path: .cache/assets
+          key: assets-${{ inputs.episode }}-${{ hashFiles(format('episodes/{0}/episode.json', inputs.episode)) }}
+      - run: node scripts/fetch-assets.mjs --episode "${{ inputs.episode }}"
+      - run: node scripts/render-chapter.mjs --episode "${{ inputs.episode }}" --chapter ${{ matrix.index }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter-${{ matrix.index }}
+          path: out/chapters/*.mp4
+          retention-days: 1
+          compression-level: 0
+
+  assemble:
+    needs: chapter
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chapter-*
+          path: chapters-download
+      - name: Gather the chapter videos in one folder
+        run: |
+          mkdir -p out/chapters
+          find chapters-download -name '*.mp4' -exec cp {} out/chapters/ \;
+          ls out/chapters
+      - run: node scripts/audio.mjs --episode "${{ inputs.episode }}"
+      - run: node scripts/assemble.mjs --episode "${{ inputs.episode }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: episode-${{ inputs.episode }}
+          path: out/final/*
+          retention-days: 3
+          compression-level: 0
+      - name: Delete the chapter artifacts (only the episode must remain)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --paginate --jq '.artifacts[] | select(.name | startswith("chapter-")) | .id' \
+            | while read -r id; do gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id"; done

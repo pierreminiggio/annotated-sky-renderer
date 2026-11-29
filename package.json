@@ -1,0 +1,22 @@
+{
+  "name": "annotated-sky-renderer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Renders the long-format Annotated Sky episodes (Remotion + three.js) in GitHub Actions",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "validate": "node scripts/plan.mjs --episode moon",
+    "studio": "remotion studio remotion/index.js"
+  },
+  "dependencies": {
+    "@react-three/fiber": "8.17.10",
+    "@remotion/cli": "4.0.250",
+    "@remotion/three": "4.0.250",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.250",
+    "three": "0.170.0"
+  }
+}

@@ -1,0 +1,107 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import { fetchAsset, sha256File, verifyAsset } from '../lib/assets.js';
+
+const sha = (text) => crypto.createHash('sha256').update(text).digest('hex');
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'assets-'));
+
+async function server(handler) {
+  const instance = http.createServer(handler);
+  await new Promise((resolve) => instance.listen(0, '127.0.0.1', resolve));
+
+  return { url: `http://127.0.0.1:${instance.address().port}`, close: () => new Promise((resolve) => instance.close(resolve)) };
+}
+
+test('the checksum of a file', async () => {
+  const file = path.join(tmp(), 'a.txt');
+  fs.writeFileSync(file, 'hello');
+
+  assert.equal(await sha256File(file), sha('hello'));
+  assert.deepEqual(await verifyAsset(file, sha('hello')), { ok: true, pinned: true, actual: sha('hello') });
+  assert.deepEqual(await verifyAsset(file, sha('other')), { ok: false, pinned: true, actual: sha('hello') });
+  assert.deepEqual(await verifyAsset(file, ''), { ok: true, pinned: false, actual: sha('hello') });
+});
+
+test('an asset is downloaded, checked and put in place', async () => {
+  const s = await server((req, res) => res.end('moon data'));
+  const dest = path.join(tmp(), 'sub', 'moon.bin');
+
+  try {
+    const result = await fetchAsset({ url: s.url + '/moon', sha256: sha('moon data') }, dest);
+
+    assert.equal(fs.readFileSync(dest, 'utf8'), 'moon data');
+    assert.equal(result.sha256, sha('moon data'));
+    assert.equal(result.pinned, true);
+    assert.equal(fs.existsSync(dest + '.part'), false);
+  } finally {
+    await s.close();
+  }
+});
+
+test('an unpinned asset is accepted and its checksum reported so it can be pinned', async () => {
+  const s = await server((req, res) => res.end('abc'));
+
+  try {
+    const result = await fetchAsset({ url: s.url }, path.join(tmp(), 'x'));
+
+    assert.deepEqual([result.pinned, result.sha256], [false, sha('abc')]);
+  } finally {
+    await s.close();
+  }
+});
+
+test('a valid cached file is not downloaded again, a corrupted one is replaced', async () => {
+  let hits = 0;
+  const s = await server((req, res) => { hits++; res.end('good'); });
+  const dest = path.join(tmp(), 'f');
+
+  try {
+    fs.writeFileSync(dest, 'good');
+    await fetchAsset({ url: s.url, sha256: sha('good') }, dest);
+    assert.equal(hits, 0);
+
+    fs.writeFileSync(dest, 'rotten');
+    await fetchAsset({ url: s.url, sha256: sha('good') }, dest);
+    assert.equal(hits, 1);
+    assert.equal(fs.readFileSync(dest, 'utf8'), 'good');
+  } finally {
+    await s.close();
+  }
+});
+
+test('a wrong checksum is refused at once and leaves nothing behind', async () => {
+  let hits = 0;
+  const s = await server((req, res) => { hits++; res.end('tampered'); });
+  const dest = path.join(tmp(), 'f');
+
+  try {
+    await assert.rejects(fetchAsset({ url: s.url, sha256: sha('expected') }, dest), /checksum mismatch/);
+    assert.equal(hits, 1, 'no retry on a checksum mismatch');
+    assert.equal(fs.existsSync(dest), false);
+    assert.equal(fs.existsSync(dest + '.part'), false);
+  } finally {
+    await s.close();
+  }
+});
+
+test('a failing server is retried, then reported', async () => {
+  let hits = 0;
+  const s = await server((req, res) => { hits++; res.statusCode = hits < 3 ? 503 : 200; res.end('ok now'); });
+
+  try {
+    const dest = path.join(tmp(), 'f');
+    await fetchAsset({ url: s.url }, dest);
+    assert.equal(hits, 3);
+    assert.equal(fs.readFileSync(dest, 'utf8'), 'ok now');
+
+    hits = -10;
+    await assert.rejects(fetchAsset({ url: s.url }, path.join(tmp(), 'g'), { retries: 2 }), /Could not fetch .* HTTP 503/);
+  } finally {
+    await s.close();
+  }
+});
