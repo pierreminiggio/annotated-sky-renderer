@@ -34,14 +34,14 @@ function proceduralTexture(seed, gray) {
   return texture;
 }
 
-function useTexture(url, seed, gray, colorSpace) {
+function useTexture(url, seed, gray, colorSpace, anisotropy) {
   const [handle] = useState(() => delayRender(`texture ${seed}`));
   const [texture, setTexture] = useState(null);
 
   useEffect(() => {
     const done = (t) => {
       t.colorSpace = colorSpace;
-      t.anisotropy = 8;
+      t.anisotropy = anisotropy;
       setTexture(t);
       continueRender(handle);
     };
@@ -52,15 +52,15 @@ function useTexture(url, seed, gray, colorSpace) {
     }
 
     new THREE.TextureLoader().load(staticFile(url), done, undefined, () => cancelRender(new Error(`Cannot load texture ${url}`)));
-  }, [url]);
+  }, [url, anisotropy]);
 
   return texture;
 }
 
-function MoonMesh({ textures, bumpScale }) {
-  const color = useTexture(textures.color, 'moon-color', false, THREE.SRGBColorSpace);
-  const bump = useTexture(textures.bump, 'moon-bump', true, THREE.NoColorSpace);
-  const sphere = useMemo(() => new THREE.SphereGeometry(1, 256, 128), []);
+function MoonMesh({ textures, quality, bumpScale }) {
+  const color = useTexture(textures.color, 'moon-color', false, THREE.SRGBColorSpace, quality.anisotropy);
+  const bump = useTexture(quality.bump ? textures.bump : null, 'moon-bump', true, THREE.NoColorSpace, quality.anisotropy);
+  const sphere = useMemo(() => new THREE.SphereGeometry(1, quality.sphere[0], quality.sphere[1]), [quality.sphere[0], quality.sphere[1]]);
 
   if (!color || !bump) {
     return null;
@@ -68,7 +68,11 @@ function MoonMesh({ textures, bumpScale }) {
 
   return (
     <mesh geometry={sphere}>
-      <meshStandardMaterial map={color} bumpMap={bump} bumpScale={bumpScale} roughness={1} metalness={0} />
+      {quality.bump ? (
+        <meshStandardMaterial map={color} bumpMap={bump} bumpScale={bumpScale} roughness={1} metalness={0} />
+      ) : (
+        <meshStandardMaterial map={color} roughness={1} metalness={0} />
+      )}
     </mesh>
   );
 }
@@ -87,7 +91,7 @@ function Rig({ position, lookAt, near }) {
 }
 
 /** The Moon and its Sun. Radius 1; the camera is placed by the parent. */
-export const Moon = ({ textures, cameraPosition, lookAt, near }) => {
+export const Moon = ({ textures, quality, cameraPosition, lookAt, near }) => {
   const { width, height } = useVideoConfig();
 
   return (
@@ -95,13 +99,13 @@ export const Moon = ({ textures, cameraPosition, lookAt, near }) => {
       width={width}
       height={height}
       camera={{ position: cameraPosition, fov: 50, near, far: 100 }}
-      gl={{ antialias: true }}
+      gl={{ antialias: quality.antialias }}
     >
       <Rig position={cameraPosition} lookAt={lookAt} near={near} />
       <color attach="background" args={['#000000']} />
       <ambientLight intensity={0.12} />
       <directionalLight position={[6, 1.5, 4]} intensity={3.2} />
-      <MoonMesh textures={textures} bumpScale={0.012} />
+      <MoonMesh textures={textures} quality={quality} bumpScale={0.012} />
     </ThreeCanvas>
   );
 };

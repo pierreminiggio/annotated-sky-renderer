@@ -1,0 +1,75 @@
+// Runs Remotion for a frame range of one chapter and writes an mp4. Shared by the segment renderer, the benchmark and the smoke test.
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { progressFilter } from '../lib/progress.js';
+import { qualityFor } from '../lib/quality.js';
+
+export function texturesFor(episode, procedural) {
+  const textures = { color: null, bump: null };
+
+  if (procedural) {
+    return textures;
+  }
+
+  for (const [name, key] of [['color', 'color'], ['elevation', 'bump']]) {
+    const file = episode.assets[name].file;
+
+    if (!fs.existsSync(path.join('public', file))) {
+      throw new Error(`Missing public/${file}: run scripts/fetch-assets.mjs first (or pass --procedural).`);
+    }
+
+    textures[key] = file;
+  }
+
+  return textures;
+}
+
+/** @returns {Promise<number>} seconds spent */
+export function renderFrames({ episode, chapterIndex, from, to, output, textures, qualityName, scale = 1, concurrency = 2, quiet = false }) {
+  fs.mkdirSync(path.dirname(output), { recursive: true });
+  const propsFile = path.join('out', `props-${path.basename(output, '.mp4')}-${process.pid}.json`);
+  fs.writeFileSync(propsFile, JSON.stringify({ episode, chapterIndex, textures, quality: qualityFor(qualityName) }));
+  const cli = ['remotion', 'render', 'remotion/index.js', 'Chapter', output,
+    `--props=${propsFile}`, '--gl=swangle', '--codec=h264', '--crf=18', '--pixel-format=yuv420p',
+    `--concurrency=${concurrency}`, '--timeout=300000', `--frames=${from}-${to}`];
+
+  if (scale !== 1) {
+    cli.push(`--scale=${scale}`);
+  }
+
+  const started = Date.now();
+
+  return new Promise((resolve, reject) => {
+    const child = spawn('npx', cli, { stdio: ['ignore', 'pipe', 'pipe'] });
+    const keep = progressFilter(50);
+    const tail = [];
+    let pending = '';
+    const onData = (chunk) => {
+      const lines = (pending + chunk.toString()).split(/\r?\n|\r/);
+      pending = lines.pop();
+
+      for (const line of lines) {
+        tail.push(line);
+        tail.splice(0, Math.max(0, tail.length - 40));
+
+        if (!quiet && keep(line)) {
+          console.log(line);
+        }
+      }
+    };
+
+    child.stdout.on('data', onData);
+    child.stderr.on('data', onData);
+    child.on('close', (status) => {
+      fs.rmSync(propsFile, { force: true });
+
+      if (status !== 0) {
+        console.error(tail.join('\n'));
+        reject(new Error(`remotion exited with ${status}`));
+      } else {
+        resolve((Date.now() - started) / 1000);
+      }
+    });
+  });
+}

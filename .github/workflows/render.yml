@@ -1,7 +1,7 @@
 name: Render episode
 
-# Started by annotated-sky-content-manager (workflow_dispatch). One job per chapter in parallel, then an assembly job.
-# The only artifact left at the end is `episode-<slug>` (episode.mp4, thumbnail.jpg, metadata.json): the chapter
+# Started by annotated-sky-content-manager (workflow_dispatch). One job per segment (a slice of a chapter) in parallel, then an assembly job.
+# The only artifact left at the end is `episode-<slug>` (episode.mp4, thumbnail.jpg, metadata.json): the segment
 # artifacts are deleted once assembled, because the caller downloads every artifact of the run.
 on:
   workflow_dispatch:
@@ -10,6 +10,18 @@ on:
         description: Episode slug (folder of episodes/)
         required: true
         default: moon
+      quality:
+        description: Rendering quality preset (see lib/quality.js)
+        required: false
+        default: fast
+      scale:
+        description: Output scale (1 = 1920x1080, 0.667 = 1280x720)
+        required: false
+        default: '1'
+      segment_frames:
+        description: Longest segment, in frames
+        required: false
+        default: '450'
 
 permissions:
   contents: read
@@ -29,15 +41,15 @@ jobs:
       - id: plan
         run: |
           node scripts/plan.mjs --episode "${{ inputs.episode }}"
-          echo "matrix=$(node scripts/plan.mjs --episode "${{ inputs.episode }}" --matrix)" >> "$GITHUB_OUTPUT"
+          echo "matrix=$(node scripts/plan.mjs --episode "${{ inputs.episode }}" --matrix --segment-frames "${{ inputs.segment_frames }}")" >> "$GITHUB_OUTPUT"
 
-  chapter:
+  segment:
     needs: plan
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 45
     strategy:
       fail-fast: true
-      max-parallel: 8
+      max-parallel: 20
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
@@ -54,16 +66,16 @@ jobs:
           path: .cache/assets
           key: assets-${{ inputs.episode }}-${{ hashFiles(format('episodes/{0}/episode.json', inputs.episode)) }}
       - run: node scripts/fetch-assets.mjs --episode "${{ inputs.episode }}"
-      - run: node scripts/render-chapter.mjs --episode "${{ inputs.episode }}" --chapter ${{ matrix.index }}
+      - run: node scripts/render-segment.mjs --episode "${{ inputs.episode }}" --segment ${{ matrix.index }} --segment-frames "${{ inputs.segment_frames }}" --quality "${{ inputs.quality }}" --scale "${{ inputs.scale }}"
       - uses: actions/upload-artifact@v4
         with:
-          name: chapter-${{ matrix.index }}
-          path: out/chapters/*.mp4
+          name: segment-${{ matrix.index }}
+          path: out/segments/*.mp4
           retention-days: 1
           compression-level: 0
 
   assemble:
-    needs: chapter
+    needs: segment
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -74,25 +86,25 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - uses: actions/download-artifact@v4
         with:
-          pattern: chapter-*
-          path: chapters-download
-      - name: Gather the chapter videos in one folder
+          pattern: segment-*
+          path: segments-download
+      - name: Gather the segment videos in one folder
         run: |
-          mkdir -p out/chapters
-          find chapters-download -name '*.mp4' -exec cp {} out/chapters/ \;
-          ls out/chapters
+          mkdir -p out/segments
+          find segments-download -name '*.mp4' -exec cp {} out/segments/ \;
+          ls out/segments
       - run: node scripts/audio.mjs --episode "${{ inputs.episode }}"
-      - run: node scripts/assemble.mjs --episode "${{ inputs.episode }}"
+      - run: node scripts/assemble.mjs --episode "${{ inputs.episode }}" --segment-frames "${{ inputs.segment_frames }}"
       - uses: actions/upload-artifact@v4
         with:
           name: episode-${{ inputs.episode }}
           path: out/final/*
           retention-days: 3
           compression-level: 0
-      - name: Delete the chapter artifacts (only the episode must remain)
+      - name: Delete the segment artifacts (only the episode must remain)
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --paginate --jq '.artifacts[] | select(.name | startswith("chapter-")) | .id' \
+          gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --paginate --jq '.artifacts[] | select(.name | startswith("segment-")) | .id' \
             | while read -r id; do gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id"; done

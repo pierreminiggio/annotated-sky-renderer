@@ -5,7 +5,7 @@ import { Moon } from './Moon.jsx';
 import { cameraInChapter, scenePosition } from '../lib/camera.js';
 import { compile } from '../lib/timeline.js';
 
-export const ChapterVideo = ({ episode, chapterIndex, textures }) => {
+export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const timeline = compile(episode);
@@ -19,7 +19,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures }) => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
-      <Moon textures={textures} cameraPosition={scenePosition(state, radius)} lookAt={[0, 0, 0]} near={near} />
+      <Moon textures={textures} quality={quality} cameraPosition={scenePosition(state, radius)} lookAt={[0, 0, 0]} near={near} />
       <Hud
         chapter={chapter}
         chapterTitle={chapter.title}

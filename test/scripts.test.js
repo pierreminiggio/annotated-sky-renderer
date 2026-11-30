@@ -8,12 +8,14 @@ test('arguments are parsed as options and flags', () => {
   assert.deepEqual(parseArgs(['--episode', 'moon', '--matrix', '--chapter', '3']), { episode: 'moon', matrix: true, chapter: '3' });
 });
 
-test('plan --matrix lists one entry per chapter', () => {
+test('plan --matrix lists one entry per segment, in order, covering the whole episode', () => {
   const run = spawnSync('node', ['scripts/plan.mjs', '--episode', 'moon', '--matrix'], { encoding: 'utf8' });
   assert.equal(run.status, 0, run.stderr);
   const matrix = JSON.parse(run.stdout);
-  assert.equal(matrix.include.length, 8);
-  assert.deepEqual(matrix.include[2], { index: 2, id: 'near-side' });
+  assert.ok(matrix.include.length >= 8 && matrix.include.length <= 40);
+  assert.deepEqual(matrix.include.map((s) => s.index), matrix.include.map((_, i) => i));
+  assert.equal(matrix.include.reduce((sum, s) => sum + s.frames, 0), 13650);
+  assert.ok(matrix.include.every((s) => s.frames <= 450));
 });
 
 test('plan fails on an unknown episode', () => {
@@ -31,14 +33,30 @@ test('every script run by a workflow exists', () => {
   }
 });
 
+test('render-segment refuses an unknown segment', () => {
+  const run = spawnSync('node', ['scripts/render-segment.mjs', '--episode', 'moon', '--segment', '999', '--procedural'], { encoding: 'utf8' });
+  assert.equal(run.status, 1);
+  assert.match(run.stderr, /No segment 999/);
+});
+
+test('no job of a workflow can run for hours', () => {
+  for (const workflow of fs.readdirSync('.github/workflows')) {
+    const text = fs.readFileSync(`.github/workflows/${workflow}`, 'utf8');
+
+    for (const [, minutes] of text.matchAll(/timeout-minutes: (\d+)/g)) {
+      assert.ok(Number(minutes) <= 60, `${workflow}: ${minutes} minutes`);
+    }
+  }
+});
+
 test('the render workflow leaves only the episode artifact', () => {
   const text = fs.readFileSync('.github/workflows/render.yml', 'utf8');
-  assert.match(text, /startswith\("chapter-"\)/);
+  assert.match(text, /startswith\("segment-"\)/);
   assert.match(text, /name: episode-\$\{\{ inputs\.episode \}\}/);
 });
 
-test('render-chapter explains a missing texture instead of rendering a black Moon', () => {
-  const run = spawnSync('node', ['scripts/render-chapter.mjs', '--episode', 'moon', '--chapter', '0'], { encoding: 'utf8' });
+test('render-segment explains a missing texture instead of rendering a black Moon', () => {
+  const run = spawnSync('node', ['scripts/render-segment.mjs', '--episode', 'moon', '--segment', '0'], { encoding: 'utf8' });
   assert.equal(run.status, 1);
   assert.match(run.stderr, /fetch-assets/);
 });
