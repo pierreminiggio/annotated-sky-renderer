@@ -75,3 +75,38 @@ export function renderFrames({ episode, chapterIndex, from, to, output, textures
     });
   });
 }
+
+/** One PNG of one frame of a chapter. */
+export function renderStill({ episode, chapterIndex, frame, output, textures, qualityName, scale = 1 }) {
+  outputSize(episode.video, scale);
+  fs.mkdirSync(path.dirname(output), { recursive: true });
+  const propsFile = path.join('out', `props-still-${path.basename(output, '.png')}-${process.pid}.json`);
+  fs.writeFileSync(propsFile, JSON.stringify({ episode, chapterIndex, textures, quality: qualityFor(qualityName) }));
+  const cli = ['remotion', 'still', 'remotion/index.js', 'Chapter', output, `--props=${propsFile}`, '--gl=swangle', `--frame=${frame}`, '--timeout=300000'];
+
+  if (scale !== 1) {
+    cli.push(`--scale=${scale}`);
+  }
+
+  return new Promise((resolve, reject) => {
+    const child = spawn('npx', cli, { stdio: ['ignore', 'pipe', 'pipe'] });
+    const tail = [];
+    const onData = (chunk) => {
+      tail.push(...chunk.toString().split(/\r?\n|\r/).filter((l) => l.trim() !== ''));
+      tail.splice(0, Math.max(0, tail.length - 30));
+    };
+
+    child.stdout.on('data', onData);
+    child.stderr.on('data', onData);
+    child.on('close', (status) => {
+      fs.rmSync(propsFile, { force: true });
+
+      if (status !== 0) {
+        console.error(tail.join('\n'));
+        reject(new Error(`remotion still exited with ${status}`));
+      } else {
+        resolve();
+      }
+    });
+  });
+}

@@ -10,6 +10,7 @@ workflow, polls it, downloads the final artifact and deletes the run.
 - `remotion/`: the picture (Remotion + three.js, one composition = one chapter).
 - `scripts/`: what the workflows run (`plan`, `fetch-assets`, `render-segment`, `bench`, `audio`, `assemble`, `smoke`).
 - `.github/workflows/ci.yml`: runs the tests (unit tests, then a 30-frame real render). Its only purpose.
+- `.github/workflows/preview.yml`: manual; renders still images of key moments (`previews` in episode.json) with the real textures, in minutes. Download the `stills-<episode>` artifact to judge the look before a full render.
 - `.github/workflows/benchmark.yml`: manual; measures seconds per close-up frame for several quality presets (see the BENCH lines in each job).
 - `.github/workflows/render.yml`: `workflow_dispatch` with input `episode` (and optional `quality`, `scale`, `segment_frames`); chapters are cut into segments rendered in parallel, then assembled. Final artifact: `episode-<slug>` containing `episode.mp4`, `thumbnail.jpg`, `metadata.json`. Segment artifacts are deleted at the end.
 
@@ -24,3 +25,8 @@ paste the hashes into `episode.json` to pin them.
 
 ## Adding an episode
 Create `episodes/<slug>/episode.json` (copy the Moon one). `npm test` fails if it is invalid or if a camera jumps between chapters.
+
+## What an episode can show (see `docs/episode-format.md`)
+Typed log lines with sources, a camera path per chapter, **targets** (corner brackets on a spot of the surface, several at once),
+a **time lens** (a square window in the middle of the HUD showing a past state: `lava`, `archive`, `molten`) and an
+**infrared imager** (lights up and tints the night side).

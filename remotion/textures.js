@@ -1,0 +1,108 @@
+import { useEffect, useState } from 'react';
+import { cancelRender, continueRender, delayRender, staticFile } from 'remotion';
+import * as THREE from 'three';
+import { hashSeed, mulberry32 } from '../lib/prng.js';
+
+// Textures are loaded once per browser page and shared by the main Moon and the time lens.
+const cache = new Map();
+const remember = (key, make) => {
+  if (!cache.has(key)) {
+    cache.set(key, make());
+  }
+
+  return cache.get(key);
+};
+
+// A cratered grey texture drawn procedurally: used when the real maps are not there (smoke test, local studio).
+function procedural(seed, gray) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+  const random = mulberry32(hashSeed(seed));
+  ctx.fillStyle = gray ? '#808080' : '#8a8a86';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  for (let i = 0; i < 900; i++) {
+    const x = random() * canvas.width;
+    const y = random() * canvas.height;
+    const r = 2 + random() * random() * 40;
+    const light = 90 + Math.floor(random() * 110);
+    ctx.fillStyle = `rgba(${light},${light},${light - 4},0.35)`;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  return canvas;
+}
+
+function finish(texture, colorSpace, anisotropy) {
+  texture.colorSpace = colorSpace;
+  texture.anisotropy = anisotropy;
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.needsUpdate = true;
+
+  return texture;
+}
+
+function load(url, seed, gray, colorSpace, anisotropy) {
+  if (!url) {
+    return Promise.resolve(finish(new THREE.CanvasTexture(procedural(seed, gray)), colorSpace, anisotropy));
+  }
+
+  return new Promise((resolve, reject) => {
+    new THREE.TextureLoader().load(staticFile(url), (t) => resolve(finish(t, colorSpace, anisotropy)), undefined, () => reject(new Error(`Cannot load texture ${url}`)));
+  });
+}
+
+export const loadColor = (url, anisotropy) => remember(`color:${url}:${anisotropy}`, () => load(url, 'moon-color', false, THREE.SRGBColorSpace, anisotropy));
+export const loadBump = (url, anisotropy) => remember(`bump:${url}:${anisotropy}`, () => load(url, 'moon-bump', true, THREE.NoColorSpace, anisotropy));
+
+/** The dark plains (maria) as a bright mask: the colour map turned into a high-contrast negative, at a small size. */
+export const loadMask = (url, anisotropy) =>
+  remember(`mask:${url}:${anisotropy}`, async () => {
+    const color = await loadColor(url, anisotropy);
+    const canvas = document.createElement('canvas');
+    canvas.width = 1024;
+    canvas.height = 512;
+    const ctx = canvas.getContext('2d');
+    ctx.filter = 'grayscale(1) invert(1) brightness(0.9) contrast(3)';
+    ctx.drawImage(color.image, 0, 0, canvas.width, canvas.height);
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.wrapS = THREE.RepeatWrapping;
+
+    return texture;
+  });
+
+/**
+ * @returns {{color: THREE.Texture, bump: THREE.Texture|null, mask: THREE.Texture|null}|null} null until everything is loaded
+ */
+export function useMoonTextures(textures, anisotropy, { bump = true, mask = false } = {}) {
+  const [handle] = useState(() => delayRender('moon textures'));
+  const [ready, setReady] = useState(null);
+
+  useEffect(() => {
+    let alive = true;
+
+    Promise.all([
+      loadColor(textures.color, anisotropy),
+      bump ? loadBump(textures.bump, anisotropy) : Promise.resolve(null),
+      mask ? loadMask(textures.color, anisotropy) : Promise.resolve(null),
+    ])
+      .then(([color, bumpTexture, maskTexture]) => {
+        if (alive) {
+          setReady({ color, bump: bumpTexture, mask: maskTexture });
+          continueRender(handle);
+        }
+      })
+      .catch((error) => cancelRender(error));
+
+    return () => {
+      alive = false;
+    };
+  }, [textures.color, textures.bump, anisotropy, bump, mask]);
+
+  return ready;
+}

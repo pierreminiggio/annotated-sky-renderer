@@ -1,0 +1,83 @@
+import React from 'react';
+import { LensMoon } from './LensMoon.jsx';
+
+const GREEN = '#9fffd0';
+const font = '"DejaVu Sans Mono", "Liberation Mono", monospace';
+const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+
+/** Four corner brackets around each target (several at once are fine); they close in when the target is locked. */
+export const Targets = ({ targets, width, height, localSeconds }) => (
+  <svg width={width} height={height} style={{ position: 'absolute', inset: 0 }}>
+    {targets.map((t, i) => {
+      const half = clamp(t.radiusPx * 1.15, 30, 260) * (1 + (1 - t.appear) * 1.1);
+      const arm = Math.max(12, half * 0.38);
+      const opacity = t.alpha * (0.78 + 0.22 * Math.sin(localSeconds * 7 + i));
+      const corner = (sx, sy) => `M ${t.x + sx * half} ${t.y + sy * (half - arm)} L ${t.x + sx * half} ${t.y + sy * half} L ${t.x + sx * (half - arm)} ${t.y + sy * half}`;
+
+      return (
+        <g key={i} opacity={opacity} stroke={GREEN} strokeWidth="3" fill="none" style={{ filter: 'drop-shadow(0 0 4px rgba(0,0,0,0.9))' }}>
+          <path d={corner(-1, -1)} />
+          <path d={corner(1, -1)} />
+          <path d={corner(-1, 1)} />
+          <path d={corner(1, 1)} />
+          <path d={`M ${t.x - 7} ${t.y} L ${t.x + 7} ${t.y} M ${t.x} ${t.y - 7} L ${t.x} ${t.y + 7}`} strokeWidth="2" />
+        </g>
+      );
+    })}
+  </svg>
+);
+
+const LOOK = {
+  lava: { frame: '#ff8a4a', filter: 'none' },
+  archive: { frame: '#d8d8d0', filter: 'grayscale(1) contrast(1.45) brightness(0.9) blur(0.7px)' },
+  molten: { frame: '#ff8a4a', filter: 'none' },
+};
+
+/** The time lens: a square window in the middle of the HUD showing a past state of the Moon. */
+export const TimeLens = ({ lens, textures, anisotropy, width, height, frame }) => {
+  const size = Math.round(height * 0.4);
+  const look = LOOK[lens.epoch];
+  const left = Math.round((width - size) / 2);
+  const top = Math.round(height * 0.4 - size / 2);
+  const sweep = ((lens.local * 0.55) % 1) * size;
+  const corner = (extra) => ({ position: 'absolute', width: 34, height: 34, border: `4px solid ${look.frame}`, ...extra });
+
+  return (
+    <div style={{ position: 'absolute', left, top, width: size, height: size, opacity: lens.open, transform: `scale(${0.92 + 0.08 * lens.open})`, fontFamily: font }}>
+      <div style={{ position: 'absolute', left: 0, right: 0, top: -64, textAlign: 'center', color: look.frame, textShadow: '0 0 10px #000' }}>
+        <div style={{ fontSize: 20, letterSpacing: 6, opacity: 0.75 }}>TIME LENS</div>
+        <div style={{ fontSize: 28, letterSpacing: 3 }}>{lens.label}</div>
+      </div>
+      <div style={{ position: 'absolute', inset: 0, border: `2px solid ${look.frame}`, background: '#020403', overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', inset: 0, filter: look.filter }}>
+          <LensMoon textures={textures} anisotropy={anisotropy} epoch={lens.epoch} lonDeg={lens.lonDeg} latDeg={lens.latDeg} local={lens.local} size={size} />
+        </div>
+        {lens.epoch === 'archive' && (
+          <svg width={size} height={size} style={{ position: 'absolute', inset: 0, mixBlendMode: 'overlay', opacity: 0.5 }}>
+            <filter id="grain">
+              <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed={frame % 40} />
+              <feColorMatrix type="saturate" values="0" />
+            </filter>
+            <rect width="100%" height="100%" filter="url(#grain)" />
+          </svg>
+        )}
+        <div style={{ position: 'absolute', left: 0, right: 0, top: sweep, height: 3, background: look.frame, opacity: 0.35 }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px, transparent 1px, transparent 3px)' }} />
+      </div>
+      <div style={corner({ left: -8, top: -8, borderRight: 0, borderBottom: 0 })} />
+      <div style={corner({ right: -8, top: -8, borderLeft: 0, borderBottom: 0 })} />
+      <div style={corner({ left: -8, bottom: -8, borderRight: 0, borderTop: 0 })} />
+      <div style={corner({ right: -8, bottom: -8, borderLeft: 0, borderTop: 0 })} />
+    </div>
+  );
+};
+
+/** What the infrared imager adds to the HUD: its badge and faint scanlines. */
+export const InfraredHud = ({ level, width, localSeconds }) => (
+  <>
+    <div style={{ position: 'absolute', inset: 0, opacity: level * 0.18, background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.6) 0px, rgba(0,0,0,0.6) 1px, transparent 1px, transparent 4px)' }} />
+    <div style={{ position: 'absolute', left: 0, width, top: 46, textAlign: 'center', fontFamily: font, fontSize: 26, letterSpacing: 6, color: GREEN, opacity: level, textShadow: '0 0 10px #000' }}>
+      <span style={{ opacity: Math.floor(localSeconds * 2) % 2 === 0 ? 1 : 0.35 }}>●</span> IR IMAGER ON
+    </div>
+  </>
+);

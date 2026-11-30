@@ -138,3 +138,88 @@ test('the soundtrack of an episode covers its whole length, deterministically, w
   const plain = [...soundtrackBlocks({ ...e, chapters: e.chapters.map((c) => ({ ...c, lines: [] })) }, timeline)];
   assert.notDeepEqual(blocks[1], plain[1], 'the typed line of the first seconds is audible');
 });
+
+test('extra instruments are off by default and leave the music before their entry untouched', () => {
+  const spec = { seed: 'layers', duration: 60, moods: [{ fromSec: 0, mood: 'calm' }] };
+  const plain = all(new Ambient(spec));
+  const layered = all(new Ambient({ ...spec, layers: { bass: 0.5, pads: 0.75 } }));
+  assert.equal(plain.length, layered.length);
+
+  const bassStart = 30 * SAMPLE_RATE;
+
+  for (let i = 0; i < bassStart; i += 997) {
+    assert.equal(layered[i], plain[i]);
+  }
+
+  let differs = false;
+
+  for (let i = bassStart + 20 * SAMPLE_RATE; i < bassStart + 25 * SAMPLE_RATE; i += 101) {
+    differs ||= layered[i] !== plain[i];
+  }
+
+  assert.ok(differs, 'the bass is heard after its entry');
+});
+
+test('the extra instruments stay far below the pad and never clip or click', () => {
+  const spec = { seed: 'layers', duration: 100, moods: [{ fromSec: 0, mood: 'wonder' }] };
+  const plain = all(new Ambient(spec));
+  const layered = all(new Ambient({ ...spec, layers: { bass: 0.5, pads: 0.75 } }));
+  let base = 0;
+  let added = 0;
+  let peak = 0;
+  let step = 0;
+
+  for (let i = 80 * SAMPLE_RATE; i < 100 * SAMPLE_RATE; i++) {
+    base += plain[i] ** 2;
+    added += (layered[i] - plain[i]) ** 2;
+    peak = Math.max(peak, Math.abs(layered[i]));
+    step = Math.max(step, Math.abs(layered[i] - layered[i - 1]));
+  }
+
+  assert.ok(Math.sqrt(added / base) < 0.5, 'added instruments at least 6 dB under the pad');
+  assert.ok(peak < 0.7);
+  assert.ok(step < 0.05);
+});
+
+test('typing sounds fall exactly on the video frame where their character appears', () => {
+  const e = episode();
+  const timeline = compile(e);
+  const events = sfxEvents(timeline, e);
+
+  for (const event of events) {
+    const frame = event.t * timeline.fps;
+    assert.ok(Math.abs(frame - Math.round(frame)) < 1e-6, `${event.t} is on the frame grid`);
+  }
+
+  // 'A' of the first line of chapter one is typed from 1 s: the first tick is on frame 30 (not before the text).
+  const firstTick = events.find((event) => event.kind === 'tick');
+  assert.equal(Math.round(firstTick.t * timeline.fps), 30);
+});
+
+test('a character is never heard before it is seen', async () => {
+  const { typedLength } = await import('../lib/hud.js');
+  const e = episode();
+  const timeline = compile(e);
+  const line = e.chapters[0].lines[1];
+  const ticks = sfxEvents(timeline, e).filter((event) => event.kind === 'tick' && event.t >= line.at && event.t < line.at + 1);
+  let index = 0;
+
+  [...line.text].forEach((char, i) => {
+    if (char === ' ') {
+      return;
+    }
+
+    const heard = ticks[index++].t;
+    // the first frame on which the text shows this character
+    const seen = Math.ceil((line.at + i / 34) * 30 - 1e-6) / 30;
+    assert.ok(typedLength(line.text, heard + 1e-9, line.at) >= i + 1, `character ${i} is visible when its tick plays`);
+    assert.ok(heard >= seen - 1e-9, 'not before the frame that shows it');
+    assert.ok(heard - (line.at + i / 34) < 1 / 30 + 1e-9, 'and not a frame late either');
+  });
+});
+
+test('the soundtrack brings the bass in at one third and the second pad at two thirds', async () => {
+  const { LAYERS } = await import('../lib/audio/soundtrack.js');
+  assert.equal(LAYERS.bass, 1 / 3);
+  assert.equal(LAYERS.pads, 2 / 3);
+});

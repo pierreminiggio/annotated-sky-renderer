@@ -41,6 +41,13 @@ jobs:
         run: node scripts/smoke.mjs
       - name: The output is a video
         run: ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames -of default=nw=1 out/segments/000.mp4
+      - name: Targets, time lenses and the infrared imager render (procedural Moon)
+        run: node scripts/stills.mjs --episode moon --procedural --scale 0.5
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stills-ci
+          path: out/stills/*.png
+          retention-days: 2
       - name: Soundtrack and assembly work end to end on the smoke render
         run: |
           node scripts/audio.mjs --episode moon

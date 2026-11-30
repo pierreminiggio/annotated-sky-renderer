@@ -22,3 +22,7 @@ test('thumbnail and texture commands', () => {
   assert.ok(textureArgs({ input: 'a.tif', output: 'a.png', width: 8, height: 4, gray: true }).join(' ').includes('format=gray'));
   assert.ok(!textureArgs({ input: 'a.tif', output: 'a.png', width: 8, height: 4 }).includes('-q:v'));
 });
+
+test('segments can be laid end to end with their exact length', () => {
+  assert.equal(concatList(['/a/0.mp4', '/a/1.mp4'], [15, 14.966667]), "file '/a/0.mp4'\nduration 15.000000\nfile '/a/1.mp4'\nduration 14.966667\n");
+});

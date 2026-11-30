@@ -114,3 +114,42 @@ test('an episode longer than an hour is refused', () => {
 
   assert.match(errorsOf(e), /more than one hour/);
 });
+
+const withOverlays = (patch) => {
+  const e = episode();
+  Object.assign(e.chapters[0], patch);
+
+  return validateEpisode(e);
+};
+
+test('targets, a time lens and the infrared imager are accepted when well formed', () => {
+  const result = withOverlays({
+    targets: [{ at: 5, lonDeg: -11, latDeg: -43, radiusKm: 42 }, { at: 5, lonDeg: 10, latDeg: 20, radiusKm: 100, duration: 4 }],
+    lens: [{ at: 8, duration: 6, epoch: 'lava', label: '4.2 - 1.2 BILLION YEARS AGO', lonDeg: 0, latDeg: 0 }],
+    sensors: [{ mode: 'infrared', from: 12 }],
+  });
+  assert.deepEqual(result.errors, []);
+});
+
+test('bad targets are explained', () => {
+  assert.match(withOverlays({ targets: [{ at: 5, lonDeg: 0, latDeg: 95, radiusKm: 10 }] }).errors.join('\n'), /targets\[0\].*latDeg/);
+  assert.match(withOverlays({ targets: [{ at: 25, lonDeg: 0, latDeg: 0, radiusKm: 10 }] }).errors.join('\n'), /targets\[0\].*inside the chapter/);
+  assert.match(withOverlays({ targets: [{ at: 5, lonDeg: 0, latDeg: 0 }] }).errors.join('\n'), /radiusKm/);
+  const crowd = Array.from({ length: 7 }, (_, i) => ({ at: 5, lonDeg: i, latDeg: 0, radiusKm: 10 }));
+  assert.match(withOverlays({ targets: crowd }).errors.join('\n'), /more than 6 targets/);
+});
+
+test('bad lenses are explained', () => {
+  const lens = { at: 8, epoch: 'lava', label: 'LABEL', lonDeg: 0, latDeg: 0 };
+  assert.match(withOverlays({ lens: [{ ...lens, epoch: 'jurassic' }] }).errors.join('\n'), /epoch must be one of lava, archive, molten/);
+  assert.match(withOverlays({ lens: [{ ...lens, label: '' }] }).errors.join('\n'), /label is required/);
+  assert.match(withOverlays({ lens: [{ ...lens, label: 'X'.repeat(45) }] }).errors.join('\n'), /at most 44/);
+  assert.match(withOverlays({ lens: [{ ...lens, at: 15 }] }).errors.join('\n'), /still open when the chapter ends/);
+  assert.match(withOverlays({ lens: [lens, { ...lens, at: 12 }] }).errors.join('\n'), /one lens at a time/);
+});
+
+test('bad sensors are explained', () => {
+  assert.match(withOverlays({ sensors: [{ mode: 'xray', from: 1 }] }).errors.join('\n'), /mode must be one of infrared/);
+  assert.match(withOverlays({ sensors: [{ mode: 'infrared', from: 30 }] }).errors.join('\n'), /from must be inside/);
+  assert.match(withOverlays({ sensors: [{ mode: 'infrared', from: 5, to: 3 }] }).errors.join('\n'), /to must be after from/);
+});

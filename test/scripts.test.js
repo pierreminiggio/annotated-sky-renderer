@@ -14,7 +14,8 @@ test('plan --matrix lists one entry per segment, in order, covering the whole ep
   const matrix = JSON.parse(run.stdout);
   assert.ok(matrix.include.length >= 8 && matrix.include.length <= 40);
   assert.deepEqual(matrix.include.map((s) => s.index), matrix.include.map((_, i) => i));
-  assert.equal(matrix.include.reduce((sum, s) => sum + s.frames, 0), 13650);
+  const episode = JSON.parse(fs.readFileSync('episodes/moon/episode.json', 'utf8'));
+  assert.equal(matrix.include.reduce((sum, s) => sum + s.frames, 0), episode.chapters.reduce((sum, c) => sum + Math.round(c.duration * episode.video.fps), 0));
   assert.ok(matrix.include.every((s) => s.frames <= 450));
 });
 
