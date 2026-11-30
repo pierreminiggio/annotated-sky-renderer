@@ -1,5 +1,5 @@
 // Renders one segment (a frame range of a chapter) to out/segments/NNN.mp4.
-import { qualityFor } from '../lib/quality.js';
+import { DEFAULT_CONCURRENCY, qualityFor } from '../lib/quality.js';
 import { segmentFile, splitSegments } from '../lib/segments.js';
 import { compile } from '../lib/timeline.js';
 import { renderFrames, texturesFor } from './_render.mjs';
@@ -20,7 +20,7 @@ try {
   const seconds = await renderFrames({
     episode, chapterIndex: segment.chapterIndex, from: segment.from, to: segment.to,
     output: `out/segments/${segmentFile(segment.index)}`, textures,
-    qualityName: qualityFor(args.quality).name, scale: Number(args.scale ?? 1), concurrency: Number(args.concurrency ?? 2),
+    qualityName: qualityFor(args.quality).name, scale: Number(args.scale ?? 1), concurrency: Number(args.concurrency ?? DEFAULT_CONCURRENCY),
   });
   console.log(`segment ${segment.index} (chapter ${segment.chapterIndex}, frames ${segment.from}-${segment.to}): ${seconds.toFixed(0)}s`);
 } catch (error) {

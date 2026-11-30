@@ -1,6 +1,6 @@
 // Measures the cost of one frame of a close-up (the end of the "craters" chapter) for a quality / scale / concurrency.
 // Two renders (2 frames, then 14) so that the start-up of Chrome and the texture loading cancel out.
-import { qualityFor } from '../lib/quality.js';
+import { DEFAULT_CONCURRENCY, qualityFor } from '../lib/quality.js';
 import { renderFrames, texturesFor } from './_render.mjs';
 import { loadEpisode, parseArgs } from './_args.mjs';
 
@@ -9,7 +9,7 @@ const episode = await loadEpisode(args.episode ?? 'moon');
 const chapterIndex = episode.chapters.findIndex((c) => c.id === 'craters');
 const last = Math.round(episode.chapters[chapterIndex].duration * episode.video.fps) - 1;
 const textures = texturesFor(episode, false);
-const options = { episode, chapterIndex, textures, qualityName: qualityFor(args.quality).name, scale: Number(args.scale ?? 1), concurrency: Number(args.concurrency ?? 2), quiet: true };
+const options = { episode, chapterIndex, textures, qualityName: qualityFor(args.quality).name, scale: Number(args.scale ?? 1), concurrency: Number(args.concurrency ?? DEFAULT_CONCURRENCY), quiet: true };
 
 const short = await renderFrames({ ...options, from: last - 1, to: last, output: 'out/bench/a.mp4' });
 const long = await renderFrames({ ...options, from: last - 13, to: last, output: 'out/bench/b.mp4' });

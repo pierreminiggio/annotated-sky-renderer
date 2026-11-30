@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DEFAULT_QUALITY, QUALITIES, qualityFor } from '../lib/quality.js';
+import { DEFAULT_CONCURRENCY, DEFAULT_QUALITY, QUALITIES, qualityFor } from '../lib/quality.js';
 import { progressFilter } from '../lib/progress.js';
 import { segmentFile, splitSegments } from '../lib/segments.js';
 
@@ -65,4 +65,8 @@ test('the progress filter shows non-progress lines and one progress line in fift
   assert.equal(keep('Rendered 50/1800, time remaining: 1h'), false);
   assert.equal(keep('Rendered 51/1800, time remaining: 1h'), false);
   assert.equal(keep('Rendered 1800/1800, time remaining: 0s'), true);
+});
+
+test('the default concurrency is the measured one and the 4 vCPUs of a runner', () => {
+  assert.equal(DEFAULT_CONCURRENCY, 4);
 });
