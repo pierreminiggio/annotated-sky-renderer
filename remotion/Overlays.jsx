@@ -9,7 +9,7 @@ const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 export const Targets = ({ targets, width, height, localSeconds }) => (
   <svg width={width} height={height} style={{ position: 'absolute', inset: 0 }}>
     {targets.map((t, i) => {
-      const half = clamp(t.radiusPx * 1.15, 30, 260) * (1 + (1 - t.appear) * 1.1);
+      const half = clamp(t.radiusPx * 1.05, 30, 230) * (1 + (1 - t.appear) * 1.1);
       const arm = Math.max(12, half * 0.38);
       const opacity = t.alpha * (0.78 + 0.22 * Math.sin(localSeconds * 7 + i));
       const corner = (sx, sy) => `M ${t.x + sx * half} ${t.y + sy * (half - arm)} L ${t.x + sx * half} ${t.y + sy * half} L ${t.x + sx * (half - arm)} ${t.y + sy * half}`;
@@ -44,7 +44,7 @@ export const TimeLens = ({ lens, textures, anisotropy, width, height, frame }) =
 
   return (
     <div style={{ position: 'absolute', left, top, width: size, height: size, opacity: lens.open, transform: `scale(${0.92 + 0.08 * lens.open})`, fontFamily: font }}>
-      <div style={{ position: 'absolute', left: 0, right: 0, top: -64, textAlign: 'center', color: look.frame, textShadow: '0 0 10px #000' }}>
+      <div style={{ position: 'absolute', left: -400, width: size + 800, top: -64, textAlign: 'center', whiteSpace: 'nowrap', color: look.frame, textShadow: '0 0 10px #000' }}>
         <div style={{ fontSize: 20, letterSpacing: 6, opacity: 0.75 }}>TIME LENS</div>
         <div style={{ fontSize: 28, letterSpacing: 3 }}>{lens.label}</div>
       </div>

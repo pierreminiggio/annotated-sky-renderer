@@ -36,14 +36,14 @@
   "thumbnailAtSeconds": 40,
   "assets": {
     "color": {
-      "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_16bit_srgb_4k.tif",
+      "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_16bit_srgb_8k.tif",
       "license": "NASA, public domain (credit requested)",
       "credit": "Moon colour map: NASA's Scientific Visualization Studio, CGI Moon Kit; LROC WAC colour mosaic, NASA/GSFC/Arizona State University.",
       "sha256": "",
       "file": "moon-color.jpg",
       "convert": {
-        "width": 4096,
-        "height": 2048
+        "width": 8192,
+        "height": 4096
       }
     },
     "elevation": {
@@ -67,12 +67,12 @@
       "mood": "calm",
       "camera": {
         "from": {
-          "altitudeKm": 14000,
+          "altitudeKm": 7500,
           "lonDeg": 0,
           "latDeg": 0
         },
         "to": {
-          "altitudeKm": 5000,
+          "altitudeKm": 4500,
           "lonDeg": 15,
           "latDeg": 5
         },
@@ -110,7 +110,7 @@
       "mood": "wonder",
       "camera": {
         "from": {
-          "altitudeKm": 5000,
+          "altitudeKm": 4500,
           "lonDeg": 15,
           "latDeg": 5
         },
@@ -217,9 +217,9 @@
         },
         {
           "at": 16.5,
-          "lonDeg": -57,
-          "latDeg": 18,
-          "radiusKm": 650,
+          "lonDeg": 51,
+          "latDeg": -4.6,
+          "radiusKm": 455,
           "duration": 10
         }
       ],
@@ -237,7 +237,7 @@
     {
       "id": "craters",
       "title": "A surface of impacts",
-      "duration": 50,
+      "duration": 45,
       "mood": "deep",
       "camera": {
         "from": {
@@ -260,13 +260,13 @@
           "source": "https://science.nasa.gov/moon/facts/"
         },
         {
-          "at": 9,
+          "at": 11,
           "text": "> LEAVES NUMEROUS CRATERS BEHIND",
           "kind": "fact",
           "source": "https://science.nasa.gov/moon/facts/"
         },
         {
-          "at": 24,
+          "at": 36,
           "text": "> TYCHO CRATER: MORE THAN 85 KM WIDE",
           "kind": "fact",
           "source": "https://science.nasa.gov/moon/facts/"
@@ -274,39 +274,39 @@
       ],
       "targets": [
         {
-          "at": 9.5,
-          "lonDeg": -20.1,
-          "latDeg": 9.6,
-          "radiusKm": 48,
-          "duration": 9
+          "at": 12,
+          "lonDeg": 4.8,
+          "latDeg": -5.5,
+          "radiusKm": 75,
+          "duration": 7
         },
         {
-          "at": 9.5,
-          "lonDeg": -38,
-          "latDeg": 8.1,
-          "radiusKm": 30,
-          "duration": 9
+          "at": 12,
+          "lonDeg": 4.1,
+          "latDeg": -11.7,
+          "radiusKm": 68,
+          "duration": 7
         },
         {
-          "at": 9.5,
-          "lonDeg": -47.5,
-          "latDeg": 23.7,
-          "radiusKm": 40,
-          "duration": 9
+          "at": 12,
+          "lonDeg": -1.8,
+          "latDeg": -9.3,
+          "radiusKm": 77,
+          "duration": 7
         },
         {
-          "at": 9.5,
-          "lonDeg": -9.3,
-          "latDeg": 51.6,
-          "radiusKm": 50,
-          "duration": 9
+          "at": 12,
+          "lonDeg": -3.2,
+          "latDeg": -13.4,
+          "radiusKm": 59,
+          "duration": 7
         },
         {
-          "at": 24.5,
+          "at": 36.5,
           "lonDeg": -11.4,
           "latDeg": -43.3,
           "radiusKm": 42,
-          "duration": 14
+          "duration": 8
         }
       ]
     },
@@ -385,13 +385,13 @@
           "kind": "status"
         },
         {
-          "at": 29,
+          "at": 35,
           "text": "> SOUTH POLE-AITKEN BASIN: OVER 2,500 KM WIDE",
           "kind": "fact",
           "source": "https://science.nasa.gov/moon/lunar-craters/what-is-the-south-pole-aitken-basin/"
         },
         {
-          "at": 37,
+          "at": 45,
           "text": "> ABOUT 10 KM DEEP, ABOUT 4 BILLION YEARS OLD",
           "kind": "fact",
           "source": "https://science.nasa.gov/moon/lunar-craters/what-is-the-south-pole-aitken-basin/"
@@ -399,11 +399,11 @@
       ],
       "targets": [
         {
-          "at": 29.5,
+          "at": 36,
           "lonDeg": 191,
           "latDeg": -53,
           "radiusKm": 1250,
-          "duration": 12
+          "duration": 8
         }
       ],
       "lens": [
@@ -416,7 +416,7 @@
           "latDeg": 0
         },
         {
-          "at": 37.5,
+          "at": 45.5,
           "duration": 9,
           "epoch": "molten",
           "label": "RECONSTRUCTION - ~4 BILLION YEARS AGO",
@@ -434,7 +434,7 @@
     {
       "id": "poles",
       "title": "Ice in the dark",
-      "duration": 35,
+      "duration": 28,
       "mood": "calm",
       "camera": {
         "from": {
@@ -443,46 +443,38 @@
           "latDeg": -53
         },
         "to": {
-          "altitudeKm": 600,
+          "altitudeKm": 1100,
           "lonDeg": 200,
-          "latDeg": -84
+          "latDeg": -86
         },
-        "ease": "inOutSine"
+        "ease": "outCubic"
       },
       "lines": [
         {
           "at": 2,
+          "text": "> SCANNING THE SOUTH POLAR REGION",
+          "kind": "status"
+        },
+        {
+          "at": 8,
           "text": "> POLAR SHADOWS HOLD HIGH CONCENTRATIONS OF WATER ICE",
           "kind": "fact",
           "source": "https://science.nasa.gov/moon/facts/"
         },
         {
-          "at": 12,
+          "at": 17,
           "text": "> FIRST DETECTED IN 2008 BY CHANDRAYAAN-1",
-          "kind": "fact",
-          "source": "https://science.nasa.gov/moon/facts/"
-        },
-        {
-          "at": 21,
-          "text": "> SOFIA THEN CONFIRMED WATER IN CLAVIUS CRATER",
           "kind": "fact",
           "source": "https://science.nasa.gov/moon/facts/"
         }
       ],
       "targets": [
         {
-          "at": 2.5,
+          "at": 8.5,
           "lonDeg": 0,
           "latDeg": -89.5,
-          "radiusKm": 120,
-          "duration": 8
-        },
-        {
-          "at": 21.5,
-          "lonDeg": -14.4,
-          "latDeg": -58.8,
-          "radiusKm": 115,
-          "duration": 10
+          "radiusKm": 300,
+          "duration": 9
         }
       ],
       "sensors": [
@@ -499,9 +491,9 @@
       "mood": "wonder",
       "camera": {
         "from": {
-          "altitudeKm": 600,
+          "altitudeKm": 1100,
           "lonDeg": 200,
-          "latDeg": -84
+          "latDeg": -86
         },
         "to": {
           "altitudeKm": 8000,
@@ -556,17 +548,17 @@
     {
       "name": "lens-lava",
       "chapter": "near-side",
-      "at": 32
+      "at": 33
     },
     {
       "name": "targets-craters",
       "chapter": "craters",
-      "at": 12
+      "at": 15
     },
     {
       "name": "target-tycho",
       "chapter": "craters",
-      "at": 30
+      "at": 40
     },
     {
       "name": "lens-archive",
@@ -579,14 +571,19 @@
       "at": 25
     },
     {
-      "name": "infrared-basin",
+      "name": "target-basin",
       "chapter": "far-side",
-      "at": 42
+      "at": 40
+    },
+    {
+      "name": "lens-molten",
+      "chapter": "far-side",
+      "at": 50
     },
     {
       "name": "infrared-poles",
       "chapter": "poles",
-      "at": 24
+      "at": 13
     },
     {
       "name": "infrared-off",
