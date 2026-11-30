@@ -20,8 +20,8 @@ jobs:
           - { quality: fast, scale: '1', concurrency: '2' }
           - { quality: fast, scale: '1', concurrency: '4' }
           - { quality: lean, scale: '1', concurrency: '2' }
-          - { quality: fast, scale: '0.667', concurrency: '2' }
-          - { quality: lean, scale: '0.667', concurrency: '4' }
+          - { quality: fast, scale: '0.75', concurrency: '2' }
+          - { quality: lean, scale: '0.75', concurrency: '4' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

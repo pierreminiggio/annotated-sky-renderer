@@ -60,3 +60,12 @@ test('render-segment explains a missing texture instead of rendering a black Moo
   assert.equal(run.status, 1);
   assert.match(run.stderr, /fetch-assets/);
 });
+
+test('every scale of the benchmark matrix gives an encodable size', async () => {
+  const { outputSize } = await import('../lib/scale.js');
+  const text = fs.readFileSync('.github/workflows/benchmark.yml', 'utf8');
+
+  for (const [, scale] of text.matchAll(/scale: '([\d.]+)'/g)) {
+    assert.doesNotThrow(() => outputSize({ width: 1920, height: 1080 }, Number(scale)), `scale ${scale}`);
+  }
+});

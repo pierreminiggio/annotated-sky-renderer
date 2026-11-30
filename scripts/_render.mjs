@@ -4,6 +4,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { progressFilter } from '../lib/progress.js';
 import { qualityFor } from '../lib/quality.js';
+import { outputSize } from '../lib/scale.js';
 
 export function texturesFor(episode, procedural) {
   const textures = { color: null, bump: null };
@@ -27,6 +28,7 @@ export function texturesFor(episode, procedural) {
 
 /** @returns {Promise<number>} seconds spent */
 export function renderFrames({ episode, chapterIndex, from, to, output, textures, qualityName, scale = 1, concurrency = 2, quiet = false }) {
+  outputSize(episode.video, scale); // refuses a scale that H.264 cannot encode, before Chrome starts
   fs.mkdirSync(path.dirname(output), { recursive: true });
   const propsFile = path.join('out', `props-${path.basename(output, '.mp4')}-${process.pid}.json`);
   fs.writeFileSync(propsFile, JSON.stringify({ episode, chapterIndex, textures, quality: qualityFor(qualityName) }));

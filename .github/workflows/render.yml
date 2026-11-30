@@ -15,7 +15,7 @@ on:
         required: false
         default: fast
       scale:
-        description: Output scale (1 = 1920x1080, 0.667 = 1280x720)
+        description: Output scale (1 = 1920x1080, 0.75 = 1440x810, 0.5 = 960x540)
         required: false
         default: '1'
       segment_frames:
