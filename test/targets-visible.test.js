@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { cameraInChapter } from '../lib/camera.js';
 import { visibleLines } from '../lib/hud.js';
 import { LENS_SECONDS, TARGET_SECONDS, bracketHalf } from '../lib/overlays.js';
+import { hudLayout, intersects } from '../lib/layout.js';
 import { projectSurfacePoint } from '../lib/projection.js';
 
 const moon = JSON.parse(fs.readFileSync('episodes/moon/episode.json', 'utf8'));
@@ -22,16 +23,17 @@ test('every target of the Moon episode is on screen during (nearly) its whole ti
         const p = projectSurfacePoint(target, cameraInChapter(chapter, t), view);
         const half = bracketHalf(p.radiusPx);
         const lines = visibleLines(chapter, t, { maxLines: 4 }).length;
-        const logTop = view.height - 92 - 44 * lines - 16; // the typed log, at the bottom left (about 1130 px wide)
-        const onScreen = p.visible && p.x > 150 && p.x < view.width - 150 && p.y - half > (p.x > 480 && p.x < 1340 ? 70 : 130) && p.y + half < view.height - 150;
-        const overLog = p.x - half < 1130 && p.y + half > logTop;
+        const layout = hudLayout(view.width, view.height, lines);
+        const box = { x: p.x - half - 8, y: p.y - half - 8, w: 2 * half + 16, h: 2 * half + 16 };
+        const onScreen = p.visible && box.x > 150 && box.x + box.w < view.width - 150 && box.y > 130 && box.y + box.h < view.height - 150;
+        const overLog = [layout.log, layout.gps, layout.altitude, layout.rec, layout.title].some((panel) => intersects(box, panel)); // the HUD panels
 
         if (onScreen && !overLog) {
           seen++;
         }
       }
 
-      assert.ok(seen / samples >= 0.8, `${chapter.id}: target (${target.lonDeg}, ${target.latDeg}) at ${target.at}s is clear of the screen edges and of the typed log in only ${Math.round((100 * seen) / samples)}% of its window`);
+      assert.ok(seen / samples >= 0.8, `${chapter.id}: target (${target.lonDeg}, ${target.latDeg}) at ${target.at}s is clear of the screen edges and of the HUD panels (log, GPS, altitude) in only ${Math.round((100 * seen) / samples)}% of its window`);
     }
   }
 });

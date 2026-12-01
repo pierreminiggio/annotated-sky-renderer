@@ -1,8 +1,9 @@
 import React from 'react';
 import { bracketHalf } from '../lib/overlays.js';
+import { FONT, PALETTE } from '../lib/layout.js';
 import { LensMoon } from './LensMoon.jsx';
 
-const GREEN = '#9fffd0';
+const GREEN = PALETTE.text.primary;
 const font = '"DejaVu Sans Mono", "Liberation Mono", monospace';
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 
@@ -16,7 +17,7 @@ export const Targets = ({ targets, width, height, localSeconds }) => (
       const corner = (sx, sy) => `M ${t.x + sx * half} ${t.y + sy * (half - arm)} L ${t.x + sx * half} ${t.y + sy * half} L ${t.x + sx * (half - arm)} ${t.y + sy * half}`;
 
       return (
-        <g key={i} opacity={opacity} stroke={GREEN} strokeWidth="3" fill="none" style={{ filter: 'drop-shadow(0 0 4px rgba(0,0,0,0.9))' }}>
+        <g key={i} opacity={opacity} stroke={GREEN} strokeWidth="4" fill="none" style={{ filter: 'drop-shadow(0 0 4px rgba(0,0,0,0.9))' }}>
           <path d={corner(-1, -1)} />
           <path d={corner(1, -1)} />
           <path d={corner(-1, 1)} />
@@ -29,9 +30,9 @@ export const Targets = ({ targets, width, height, localSeconds }) => (
 );
 
 const LOOK = {
-  lava: { frame: '#ff8a4a', filter: 'none' },
-  archive: { frame: '#d8d8d0', filter: 'grayscale(1) contrast(1.45) brightness(0.9) blur(0.7px)' },
-  molten: { frame: '#ff8a4a', filter: 'none' },
+  lava: { frame: PALETTE.text.lens, filter: 'none' },
+  archive: { frame: '#e8e8e0', filter: 'grayscale(1) contrast(1.45) brightness(0.9) blur(0.7px)' },
+  molten: { frame: PALETTE.text.lens, filter: 'none' },
 };
 
 /** The time lens: a square window in the middle of the HUD showing a past state of the Moon. */
@@ -45,9 +46,9 @@ export const TimeLens = ({ lens, textures, anisotropy, width, height, frame }) =
 
   return (
     <div style={{ position: 'absolute', left, top, width: size, height: size, opacity: lens.open, transform: `scale(${0.92 + 0.08 * lens.open})`, fontFamily: font }}>
-      <div style={{ position: 'absolute', left: -400, width: size + 800, top: -64, textAlign: 'center', whiteSpace: 'nowrap', color: look.frame, textShadow: '0 0 10px #000' }}>
-        <div style={{ fontSize: 20, letterSpacing: 6, opacity: 0.75 }}>TIME LENS</div>
-        <div style={{ fontSize: 28, letterSpacing: 3 }}>{lens.label}</div>
+      <div style={{ position: 'absolute', left: '50%', top: -80, transform: 'translateX(-50%)', padding: '6px 18px', background: `rgba(2,16,10,${PALETTE.panelAlpha})`, borderRadius: 6, textAlign: 'center', whiteSpace: 'nowrap', color: look.frame, textShadow: '0 0 6px #000' }}>
+        <div style={{ fontSize: FONT.lensKicker, letterSpacing: 6, lineHeight: 1.2 }}>TIME LENS</div>
+        <div style={{ fontSize: FONT.lensLabel, letterSpacing: 2, lineHeight: 1.2 }}>{lens.label}</div>
       </div>
       <div style={{ position: 'absolute', inset: 0, border: `2px solid ${look.frame}`, background: '#020403', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0, filter: look.filter }}>
@@ -77,7 +78,7 @@ export const TimeLens = ({ lens, textures, anisotropy, width, height, frame }) =
 export const InfraredHud = ({ level, width, localSeconds }) => (
   <>
     <div style={{ position: 'absolute', inset: 0, opacity: level * 0.18, background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.6) 0px, rgba(0,0,0,0.6) 1px, transparent 1px, transparent 4px)' }} />
-    <div style={{ position: 'absolute', left: 0, width, top: 46, textAlign: 'center', fontFamily: font, fontSize: 26, letterSpacing: 6, color: GREEN, opacity: level, textShadow: '0 0 10px #000' }}>
+    <div style={{ position: 'absolute', left: 0, width, top: 46, textAlign: 'center', fontFamily: font, fontSize: FONT.badge, letterSpacing: 6, color: GREEN, opacity: level, textShadow: '0 0 6px #000' }}>
       <span style={{ opacity: Math.floor(localSeconds * 2) % 2 === 0 ? 1 : 0.35 }}>●</span> IR IMAGER ON
     </div>
   </>

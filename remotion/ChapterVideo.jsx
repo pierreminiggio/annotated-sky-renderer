@@ -1,9 +1,11 @@
 import React from 'react';
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
+import { Gps } from './Gps.jsx';
 import { Hud } from './Hud.jsx';
 import { Moon } from './Moon.jsx';
 import { InfraredHud, TimeLens, Targets } from './Overlays.jsx';
 import { cameraInChapter, scenePosition } from '../lib/camera.js';
+import { hudLayout } from '../lib/layout.js';
 import { activeLens, activeTargets, sensorLevel } from '../lib/overlays.js';
 import { projectSurfacePoint } from '../lib/projection.js';
 import { compile } from '../lib/timeline.js';
@@ -36,6 +38,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
       {ir > 0 && <InfraredHud level={ir} width={width} localSeconds={local} />}
       <Targets targets={targets} width={width} height={height} localSeconds={local} />
       {lens && <TimeLens lens={lens} textures={textures} anisotropy={quality.anisotropy} width={width} height={height} frame={frame} />}
+      <Gps rect={hudLayout(width, height, 4).gps} state={state} radiusKm={radius} texture={textures.color} />
       <Hud
         chapter={chapter}
         chapterTitle={chapter.title}

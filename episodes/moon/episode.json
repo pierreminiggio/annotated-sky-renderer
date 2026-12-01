@@ -162,19 +162,19 @@
       },
       "lines": [
         {
-          "at": 2,
+          "at": 1.5,
           "text": "> THE SAME HEMISPHERE ALWAYS FACES EARTH",
           "kind": "fact",
           "source": "https://science.nasa.gov/moon/facts/"
         },
         {
-          "at": 6,
+          "at": 3.6,
           "text": "> ONE ROTATION AND ONE ORBIT: 27.3 DAYS EACH",
           "kind": "fact",
           "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
         },
         {
-          "at": 11,
+          "at": 6,
           "text": "> THE DARK PLAINS ARE LAVA-FILLED IMPACT BASINS",
           "kind": "fact",
           "source": "https://science.nasa.gov/moon/facts/"
@@ -188,28 +188,21 @@
       ],
       "targets": [
         {
-          "at": 11.5,
+          "at": 6.5,
           "lonDeg": 31.4,
           "latDeg": 8.5,
           "radiusKm": 440,
           "duration": 8
         },
         {
-          "at": 11.5,
+          "at": 6.5,
           "lonDeg": 59,
           "latDeg": 17,
           "radiusKm": 270,
           "duration": 8
         },
         {
-          "at": 11.5,
-          "lonDeg": 51,
-          "latDeg": -7.8,
-          "radiusKm": 455,
-          "duration": 8
-        },
-        {
-          "at": 11.5,
+          "at": 6.5,
           "lonDeg": 17.5,
           "latDeg": 28,
           "radiusKm": 350,
@@ -385,7 +378,7 @@
       ],
       "targets": [
         {
-          "at": 36,
+          "at": 37.5,
           "lonDeg": 185,
           "latDeg": -38,
           "radiusKm": 500,
@@ -529,7 +522,7 @@
     {
       "name": "targets-plains",
       "chapter": "near-side",
-      "at": 15
+      "at": 10
     },
     {
       "name": "lens-lava",
@@ -559,7 +552,7 @@
     {
       "name": "target-basin",
       "chapter": "far-side",
-      "at": 40
+      "at": 41
     },
     {
       "name": "lens-molten",
@@ -575,6 +568,16 @@
       "name": "infrared-off",
       "chapter": "drifting-away",
       "at": 5
+    },
+    {
+      "name": "gps-route",
+      "chapter": "departure",
+      "at": 6
+    },
+    {
+      "name": "gps-moon",
+      "chapter": "near-side",
+      "at": 20
     }
   ]
 }
