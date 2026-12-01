@@ -168,19 +168,19 @@
           "source": "https://science.nasa.gov/moon/facts/"
         },
         {
-          "at": 8,
+          "at": 6,
           "text": "> ONE ROTATION AND ONE ORBIT: 27.3 DAYS EACH",
           "kind": "fact",
           "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
         },
         {
-          "at": 16,
+          "at": 11,
           "text": "> THE DARK PLAINS ARE LAVA-FILLED IMPACT BASINS",
           "kind": "fact",
           "source": "https://science.nasa.gov/moon/facts/"
         },
         {
-          "at": 28,
+          "at": 24,
           "text": "> THE LAVA FLOWED 4.2 TO 1.2 BILLION YEARS AGO",
           "kind": "fact",
           "source": "https://science.nasa.gov/moon/facts/"
@@ -188,44 +188,37 @@
       ],
       "targets": [
         {
-          "at": 16.5,
-          "lonDeg": -15.6,
-          "latDeg": 32.8,
-          "radiusKm": 580,
-          "duration": 10
-        },
-        {
-          "at": 16.5,
-          "lonDeg": 17.5,
-          "latDeg": 28,
-          "radiusKm": 350,
-          "duration": 10
-        },
-        {
-          "at": 16.5,
+          "at": 11.5,
           "lonDeg": 31.4,
           "latDeg": 8.5,
           "radiusKm": 440,
-          "duration": 10
+          "duration": 8
         },
         {
-          "at": 16.5,
+          "at": 11.5,
           "lonDeg": 59,
           "latDeg": 17,
           "radiusKm": 270,
-          "duration": 10
+          "duration": 8
         },
         {
-          "at": 16.5,
+          "at": 11.5,
           "lonDeg": 51,
-          "latDeg": -4.6,
+          "latDeg": -7.8,
           "radiusKm": 455,
-          "duration": 10
+          "duration": 8
+        },
+        {
+          "at": 11.5,
+          "lonDeg": 17.5,
+          "latDeg": 28,
+          "radiusKm": 350,
+          "duration": 8
         }
       ],
       "lens": [
         {
-          "at": 28,
+          "at": 24,
           "duration": 11,
           "epoch": "lava",
           "label": "4.2 - 1.2 BILLION YEARS AGO",
@@ -248,7 +241,7 @@
         "to": {
           "altitudeKm": 300,
           "lonDeg": -11,
-          "latDeg": -43
+          "latDeg": -47
         },
         "ease": "inOutSine"
       },
@@ -260,13 +253,13 @@
           "source": "https://science.nasa.gov/moon/facts/"
         },
         {
-          "at": 11,
+          "at": 11.5,
           "text": "> LEAVES NUMEROUS CRATERS BEHIND",
           "kind": "fact",
           "source": "https://science.nasa.gov/moon/facts/"
         },
         {
-          "at": 36,
+          "at": 34.5,
           "text": "> TYCHO CRATER: MORE THAN 85 KM WIDE",
           "kind": "fact",
           "source": "https://science.nasa.gov/moon/facts/"
@@ -274,35 +267,28 @@
       ],
       "targets": [
         {
-          "at": 12,
+          "at": 12.3,
           "lonDeg": 4.8,
           "latDeg": -5.5,
           "radiusKm": 75,
-          "duration": 7
+          "duration": 6
         },
         {
-          "at": 12,
+          "at": 12.3,
           "lonDeg": 4.1,
           "latDeg": -11.7,
           "radiusKm": 68,
-          "duration": 7
+          "duration": 6
         },
         {
-          "at": 12,
+          "at": 12.3,
           "lonDeg": -1.8,
           "latDeg": -9.3,
           "radiusKm": 77,
-          "duration": 7
+          "duration": 6
         },
         {
-          "at": 12,
-          "lonDeg": -3.2,
-          "latDeg": -13.4,
-          "radiusKm": 59,
-          "duration": 7
-        },
-        {
-          "at": 36.5,
+          "at": 35,
           "lonDeg": -11.4,
           "latDeg": -43.3,
           "radiusKm": 42,
@@ -319,7 +305,7 @@
         "from": {
           "altitudeKm": 300,
           "lonDeg": -11,
-          "latDeg": -43
+          "latDeg": -47
         },
         "to": {
           "altitudeKm": 300,
@@ -385,7 +371,7 @@
           "kind": "status"
         },
         {
-          "at": 35,
+          "at": 35.5,
           "text": "> SOUTH POLE-AITKEN BASIN: OVER 2,500 KM WIDE",
           "kind": "fact",
           "source": "https://science.nasa.gov/moon/lunar-craters/what-is-the-south-pole-aitken-basin/"
@@ -400,9 +386,9 @@
       "targets": [
         {
           "at": 36,
-          "lonDeg": 191,
-          "latDeg": -53,
-          "radiusKm": 1250,
+          "lonDeg": 185,
+          "latDeg": -38,
+          "radiusKm": 500,
           "duration": 8
         }
       ],
@@ -445,7 +431,7 @@
         "to": {
           "altitudeKm": 1100,
           "lonDeg": 200,
-          "latDeg": -86
+          "latDeg": -88
         },
         "ease": "outCubic"
       },
@@ -456,13 +442,13 @@
           "kind": "status"
         },
         {
-          "at": 8,
+          "at": 12,
           "text": "> POLAR SHADOWS HOLD HIGH CONCENTRATIONS OF WATER ICE",
           "kind": "fact",
           "source": "https://science.nasa.gov/moon/facts/"
         },
         {
-          "at": 17,
+          "at": 21,
           "text": "> FIRST DETECTED IN 2008 BY CHANDRAYAAN-1",
           "kind": "fact",
           "source": "https://science.nasa.gov/moon/facts/"
@@ -470,7 +456,7 @@
       ],
       "targets": [
         {
-          "at": 8.5,
+          "at": 12.5,
           "lonDeg": 0,
           "latDeg": -89.5,
           "radiusKm": 300,
@@ -493,7 +479,7 @@
         "from": {
           "altitudeKm": 1100,
           "lonDeg": 200,
-          "latDeg": -86
+          "latDeg": -88
         },
         "to": {
           "altitudeKm": 8000,
@@ -543,12 +529,12 @@
     {
       "name": "targets-plains",
       "chapter": "near-side",
-      "at": 20
+      "at": 15
     },
     {
       "name": "lens-lava",
       "chapter": "near-side",
-      "at": 33
+      "at": 29
     },
     {
       "name": "targets-craters",
@@ -558,7 +544,7 @@
     {
       "name": "target-tycho",
       "chapter": "craters",
-      "at": 40
+      "at": 39
     },
     {
       "name": "lens-archive",
@@ -583,7 +569,7 @@
     {
       "name": "infrared-poles",
       "chapter": "poles",
-      "at": 13
+      "at": 17
     },
     {
       "name": "infrared-off",

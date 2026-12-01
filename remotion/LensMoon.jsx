@@ -12,7 +12,7 @@ const EPOCH_LOOK = {
   lava: { ambient: 0.4, tint: '#8a8a8a', emissive: '#ff5a10', intensity: 2.4, useMask: true },
   archive: { ambient: 1.1, tint: '#ffffff', emissive: null, intensity: 0, useMask: false },
   // A hot, glowing surface: the plains the hottest, the highlands a cooler red.
-  molten: { ambient: 0.25, tint: '#4a2a1a', emissive: '#ff9a30', intensity: 2.8, useMask: true },
+  molten: { ambient: 0.4, tint: '#4a2a1a', emissive: '#ff8a20', intensity: 2.2, useMask: false, useHeat: true },
 };
 
 const SunlessSky = () => <color attach="background" args={['#020403']} />;
@@ -20,7 +20,7 @@ const SunlessSky = () => <color attach="background" args={['#020403']} />;
 /** A small, separate view of the Moon for the time lens (it does not have to match the main picture: it is a past state). */
 export const LensMoon = ({ textures, anisotropy, epoch, lonDeg, latDeg, local, size }) => {
   const look = EPOCH_LOOK[epoch];
-  const maps = useMoonTextures(textures, anisotropy, { bump: false, mask: look.useMask });
+  const maps = useMoonTextures(textures, anisotropy, { bump: false, mask: look.useMask, heat: look.useHeat === true });
   const sphere = useMemo(() => new THREE.SphereGeometry(1, 96, 48), []);
   const pulse = 1 + 0.25 * Math.sin(local * 3);
 
@@ -28,7 +28,7 @@ export const LensMoon = ({ textures, anisotropy, epoch, lonDeg, latDeg, local, s
     return null;
   }
 
-  const emissiveMap = look.useMask ? maps.mask : null;
+  const emissiveMap = look.useMask ? maps.mask : look.useHeat ? maps.heat : null;
 
   return (
     <ThreeCanvas width={size} height={size} camera={{ position: toCartesian(3.7, lonDeg + 4 * local, latDeg), fov: 36, near: 0.1, far: 50 }}>

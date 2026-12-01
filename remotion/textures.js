@@ -77,9 +77,9 @@ export const loadMask = (url, anisotropy) =>
   });
 
 /**
- * @returns {{color: THREE.Texture, bump: THREE.Texture|null, mask: THREE.Texture|null}|null} null until everything is loaded
+ * @returns {{color: THREE.Texture, bump: THREE.Texture|null, mask: THREE.Texture|null, heat: THREE.Texture|null}|null} null until everything is loaded
  */
-export function useMoonTextures(textures, anisotropy, { bump = true, mask = false } = {}) {
+export function useMoonTextures(textures, anisotropy, { bump = true, mask = false, heat = false } = {}) {
   const [handle] = useState(() => delayRender('moon textures'));
   const [ready, setReady] = useState(null);
 
@@ -90,10 +90,11 @@ export function useMoonTextures(textures, anisotropy, { bump = true, mask = fals
       loadColor(textures.color, anisotropy),
       bump ? loadBump(textures.bump, anisotropy) : Promise.resolve(null),
       mask ? loadMask(textures.color, anisotropy) : Promise.resolve(null),
+      heat ? loadHeat(textures.color, anisotropy) : Promise.resolve(null),
     ])
-      .then(([color, bumpTexture, maskTexture]) => {
+      .then(([color, bumpTexture, maskTexture, heatTexture]) => {
         if (alive) {
-          setReady({ color, bump: bumpTexture, mask: maskTexture });
+          setReady({ color, bump: bumpTexture, mask: maskTexture, heat: heatTexture });
           continueRender(handle);
         }
       })
@@ -102,7 +103,27 @@ export function useMoonTextures(textures, anisotropy, { bump = true, mask = fals
     return () => {
       alive = false;
     };
-  }, [textures.color, textures.bump, anisotropy, bump, mask]);
+  }, [textures.color, textures.bump, anisotropy, bump, mask, heat]);
 
   return ready;
 }
+
+/** A glow for the whole surface (a third of the maximum) with the dark plains the hottest: the "molten" look of the time lens. */
+export const loadHeat = (url, anisotropy) =>
+  remember(`heat:${url}:${anisotropy}`, async () => {
+    const color = await loadColor(url, anisotropy);
+    const canvas = document.createElement('canvas');
+    canvas.width = 1024;
+    canvas.height = 512;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#555555';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.filter = 'grayscale(1) invert(1) brightness(0.9) contrast(3)';
+    ctx.drawImage(color.image, 0, 0, canvas.width, canvas.height);
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.wrapS = THREE.RepeatWrapping;
+
+    return texture;
+  });

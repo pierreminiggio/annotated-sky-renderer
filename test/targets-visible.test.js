@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
 import { cameraInChapter } from '../lib/camera.js';
-import { LENS_SECONDS, TARGET_SECONDS } from '../lib/overlays.js';
+import { visibleLines } from '../lib/hud.js';
+import { LENS_SECONDS, TARGET_SECONDS, bracketHalf } from '../lib/overlays.js';
 import { projectSurfacePoint } from '../lib/projection.js';
 
 const moon = JSON.parse(fs.readFileSync('episodes/moon/episode.json', 'utf8'));
@@ -19,14 +20,18 @@ test('every target of the Moon episode is on screen during (nearly) its whole ti
       for (let i = 0; i < samples; i++) {
         const t = target.at + 0.7 + ((duration - 1.4) * i) / (samples - 1); // the middle of the window, after it closed in
         const p = projectSurfacePoint(target, cameraInChapter(chapter, t), view);
-        const margin = 80;
+        const half = bracketHalf(p.radiusPx);
+        const lines = visibleLines(chapter, t, { maxLines: 4 }).length;
+        const logTop = view.height - 92 - 44 * lines - 16; // the typed log, at the bottom left (about 1130 px wide)
+        const onScreen = p.visible && p.x > 150 && p.x < view.width - 150 && p.y - half > (p.x > 480 && p.x < 1340 ? 70 : 130) && p.y + half < view.height - 150;
+        const overLog = p.x - half < 1130 && p.y + half > logTop;
 
-        if (p.visible && p.x > margin && p.x < view.width - margin && p.y > margin && p.y < view.height - margin) {
+        if (onScreen && !overLog) {
           seen++;
         }
       }
 
-      assert.ok(seen / samples >= 0.8, `${chapter.id}: target (${target.lonDeg}, ${target.latDeg}) at ${target.at}s is on screen in only ${Math.round((100 * seen) / samples)}% of its window`);
+      assert.ok(seen / samples >= 0.8, `${chapter.id}: target (${target.lonDeg}, ${target.latDeg}) at ${target.at}s is clear of the screen edges and of the typed log in only ${Math.round((100 * seen) / samples)}% of its window`);
     }
   }
 });

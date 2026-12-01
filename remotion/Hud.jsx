@@ -10,7 +10,7 @@ const Bracket = ({ style }) => <div style={{ position: 'absolute', width: 90, he
 /** Corner brackets, REC clock, altitude counter and the typed observation log. */
 export const Hud = ({ chapter, localSeconds, globalSeconds, altitudeKm, chapterTitle, width, height }) => {
   const m = Math.round(width * 0.035);
-  const lines = visibleLines(chapter, localSeconds, { maxLines: 6 });
+  const lines = visibleLines(chapter, localSeconds, { maxLines: 4 });
   const last = lines.length - 1;
   const blink = cursorOn(localSeconds);
 
