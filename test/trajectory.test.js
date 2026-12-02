@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { cameraInChapter } from '../lib/camera.js';
 import { mapPoint } from '../lib/gps.js';
 import { compile } from '../lib/timeline.js';
-import { trajectoryPaths, trajectorySamples } from '../lib/trajectory.js';
+import { journeyPhase, trajectoryPaths, trajectorySamples } from '../lib/trajectory.js';
 import { episode } from './fixtures.js';
 
 // The trajectory on the Moon map is the planned camera path of the whole episode: dark grey where the ship has been,
@@ -115,4 +115,36 @@ test('the Moon episode has a smooth trajectory: the ship never jumps more than 4
 
   const { remaining } = trajectoryPaths(samples, 0, samples[0], W, H);
   assert.ok(remaining.length >= 2, 'the real path goes round the far side: it crosses the 180th meridian');
+});
+
+test('the samples carry the altitude of the camera too', () => {
+  const e = episode();
+  const timeline = compile(e);
+  const samples = trajectorySamples(e, 1);
+  const at = timeline.chapters[1].startSec + 3;
+  const sample = samples.find((x) => Math.abs(x.t - at) < 1e-9);
+  assert.ok(Math.abs(sample.altitudeKm - cameraInChapter(e.chapters[1], 3).altitudeKm) < 1e-9);
+});
+
+test('the ship is arriving until its closest approach to the Moon is over, and leaving after it', () => {
+  const alt = [7000, 2000, 300, 300, 5000, 8000];
+  const samples = alt.map((altitudeKm, i) => ({ t: i * 10, lonDeg: 0, latDeg: 0, altitudeKm }));
+  assert.equal(journeyPhase(samples, 0), 'arriving');
+  assert.equal(journeyPhase(samples, 15), 'arriving');
+  assert.equal(journeyPhase(samples, 25), 'arriving', 'still on the closest stretch');
+  assert.equal(journeyPhase(samples, 30), 'arriving', 'the last sample of the closest stretch');
+  assert.equal(journeyPhase(samples, 31), 'departing');
+  assert.equal(journeyPhase(samples, 50), 'departing');
+  assert.equal(journeyPhase([], 12), 'arriving');
+});
+
+test('in the Moon episode the ship arrives at the start and leaves in the last chapter', () => {
+  const moon = JSON.parse(fs.readFileSync('episodes/moon/episode.json', 'utf8'));
+  const timeline = compile(moon);
+  const samples = trajectorySamples(moon, 1);
+  const last = timeline.chapters.at(-1);
+  assert.equal(journeyPhase(samples, 5), 'arriving');
+  assert.equal(journeyPhase(samples, timeline.chapters[1].startSec + 10), 'arriving', 'coming down to the Moon');
+  assert.equal(journeyPhase(samples, last.startSec + 5), 'departing');
+  assert.equal(journeyPhase(samples, timeline.totalSeconds), 'departing');
 });

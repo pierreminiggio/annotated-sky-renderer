@@ -38,6 +38,11 @@ separate altitude panel).
   (the end of the episode) is the same zoom backwards. The one ship glides from its place on the route to its place on the trajectory.
   It is all one function of the altitude (`zoomPhases` in `lib/gps.js`), so both directions always match.
 
+- **Leaving the Moon:** once the closest approach is over (the end of the lowest stretch of the camera path, found automatically by
+  `journeyPhase` in `lib/trajectory.js`; nothing to write in the episode), the ship has no destination any more. The far view then has **no
+  Earth and no route line**: only the Moon at the left and the ship in space to its right, pointing away from it and drawn further away
+  the higher it goes (log scale, `departureLayout` in `lib/gps.js`). The zoom between the map and this view is the same one, run backwards.
+
 - **Corner icon** (top left of the visual area, no row of its own): on the route, the **Sun direction**: a sun with an arrow on a ring
   around it, where we are and pointing at the Sun. Its direction is the one lighting the 3D Earth and Moon (`SUN_LIGHT`), so the two always
   agree. On the Moon map it crossfades to a **compass** (north up: the map is fixed). Both are static in this episode, since the real

@@ -1,8 +1,8 @@
 import React from 'react';
-import { footprintRects, formatCoords, gpsView, SUN_ANGLE, compassNeedle, routeBlink, routeProgress, routeStripLayout, scaleAbout, shipBetween, side, sunMarker, zoomPhases } from '../lib/gps.js';
+import { departureLayout, footprintRects, formatCoords, gpsView, SUN_ANGLE, compassNeedle, routeBlink, routeProgress, routeStripLayout, scaleAbout, shipBetween, side, sunMarker, zoomPhases } from '../lib/gps.js';
 import { formatDistance } from '../lib/hud.js';
 import { FONT, PALETTE, gpsLayout } from '../lib/layout.js';
-import { trajectoryPaths } from '../lib/trajectory.js';
+import { journeyPhase, trajectoryPaths } from '../lib/trajectory.js';
 import { staticFile } from 'remotion';
 import { RouteGlobes } from './RouteGlobes.jsx';
 
@@ -69,7 +69,8 @@ const toPoints = (piece) => piece.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)
 
 /**
  * Far away: the tiny 3D Earth and Moon with the route between them (dark grey = covered, light grey = what is left,
- * logarithmic axis). The ship is drawn by the GPS, over this and over the map.
+ * logarithmic axis). When the ship is leaving there is no destination: `strip` has no Earth and no line, only the Moon.
+ * The ship is drawn by the GPS, over this and over the map.
  */
 const Route = ({ w, h, strip, seconds, textures, quality, lineOpacity, captionOpacity }) => {
   const { covered, remaining } = strip;
@@ -80,11 +81,17 @@ const Route = ({ w, h, strip, seconds, textures, quality, lineOpacity, captionOp
     <div style={{ position: 'absolute', left: 0, top: 0, width: w, height: h }}>
       <RouteGlobes width={w} height={h} strip={strip} seconds={seconds} textures={textures} quality={quality} />
       <svg width={w} height={h} style={{ position: 'absolute', left: 0, top: 0 }}>
-        {lineOpacity > 0 && <Line points={seg(remaining)} colour={remainingColor} blink={blink} />}
-        {lineOpacity > 0 && <Line points={seg(covered)} colour={coveredColor} blink={blink} />}
+        {covered && lineOpacity > 0 && <Line points={seg(remaining)} colour={remainingColor} blink={blink} />}
+        {covered && lineOpacity > 0 && <Line points={seg(covered)} colour={coveredColor} blink={blink} />}
         <g fontSize={FONT.gps} fontFamily={font} fill={dim} opacity={captionOpacity}>
-          <text x={4} y={h * 0.42 + 24 + 22} textAnchor="start">EARTH</text>
-          <text x={w - 4} y={h * 0.42 + 24 + 22} textAnchor="end">MOON</text>
+          {strip.earth ? (
+            <>
+              <text x={4} y={h * 0.42 + 24 + 22} textAnchor="start">EARTH</text>
+              <text x={w - 4} y={h * 0.42 + 24 + 22} textAnchor="end">MOON</text>
+            </>
+          ) : (
+            <text x={4} y={h * 0.42 + 24 + 22} textAnchor="start">MOON</text>
+          )}
         </g>
       </svg>
     </div>
@@ -115,6 +122,7 @@ const MoonMap = ({ w, h, state, radiusKm, texture, paths, seconds }) => {
  * The ship's GPS, compact: the visual area (with the Sun direction on the route, a compass on the map, in its top left corner), then one row (coordinates left, altitude right). The visual area
  * goes from the Earth-Moon route to the Moon map as a zoom (see zoomPhases): the view zooms onto the Moon, the map comes in
  * over it; going back is the same zoom out. One ship glides between its place on the route and on the trajectory.
+ * Once the closest approach is over the ship is leaving: the far view is then only the Moon and the ship moving away from it.
  * `path` is trajectorySamples(episode); `seconds` the global time.
  */
 export const Gps = ({ rect, state, radiusKm, texture, textures, quality, seconds, path }) => {
@@ -122,10 +130,13 @@ export const Gps = ({ rect, state, radiusKm, texture, textures, quality, seconds
   const phase = zoomPhases(view.moon);
   const g = gpsLayout(rect.w);
   const { w, h } = g.visual;
-  const strip = routeStripLayout(w, h, routeProgress(state.altitudeKm, radiusKm), phase.zoom);
+  const departing = journeyPhase(path, seconds) === 'departing'; // leaving the Moon: no destination, so no route
+  const progress = routeProgress(state.altitudeKm, radiusKm);
+  const strip = departing ? departureLayout(w, h, state.altitudeKm, radiusKm, phase.zoom) : routeStripLayout(w, h, progress, phase.zoom);
   const paths = trajectoryPaths(path, seconds, state, w, h);
   const onMap = { ...scaleAbout(paths.ship, { x: w / 2, y: h / 2 }, phase.mapScale), size: 11 }; // stays on the line of the enlarged map
-  const ship = shipBetween(routeStripLayout(w, h, routeProgress(state.altitudeKm, radiusKm)).ship, onMap, phase.shipT);
+  const farShip = departing ? departureLayout(w, h, state.altitudeKm, radiusKm).ship : routeStripLayout(w, h, progress).ship;
+  const ship = shipBetween(farShip, onMap, phase.shipT);
 
   return (
     <div style={{ position: 'absolute', left: rect.x, top: rect.y, width: rect.w, height: rect.h, fontFamily: font, color: primary }}>

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { BLINK_PERIOD_S, EARTH_MOON_KM, NEAR_SIDE_TURN, earthSpin, footprintRects, formatCoords, gpsView, mapPoint, routeBlink, routeProgress, routeStripLayout, scaleAbout, shipBetween, side, wrapLon, zoomPhases, moonTurn, SUN_LIGHT, SUN_ANGLE, compassNeedle, sunMarker } from '../lib/gps.js';
+import { BLINK_PERIOD_S, EARTH_MOON_KM, NEAR_SIDE_TURN, earthSpin, footprintRects, formatCoords, gpsView, mapPoint, routeBlink, routeProgress, routeStripLayout, scaleAbout, shipBetween, side, wrapLon, zoomPhases, moonTurn, SUN_LIGHT, SUN_ANGLE, compassNeedle, sunMarker, DEPARTURE_RANGE_KM, departureLayout, departureProgress } from '../lib/gps.js';
 import { mapDirection } from '../lib/orientation.js';
 
 const R = 1737.4;
@@ -232,4 +232,63 @@ test('the compass needle stays up (the map is fixed); with a heading-up view it 
   assert.equal(compassNeedle(0), 0);
   assert.ok(Math.abs(compassNeedle(Math.PI / 2) + 90) < 1e-9, 'a view whose top is a quarter turn clockwise of north (east up): north is a quarter turn anticlockwise (degrees)');
   assert.ok(Math.abs(compassNeedle(-Math.PI / 4) - 45) < 1e-9);
+});
+
+// --- leaving the Moon: no destination, so no Earth and no line; only the Moon and the ship moving away from it ---
+
+const MOON_R = 1737;
+
+test('on departure the ship is shown further from the Moon the higher it is, on a log scale, and clamped', () => {
+  assert.equal(departureProgress(0, MOON_R), 0);
+  assert.equal(departureProgress(DEPARTURE_RANGE_KM, MOON_R), 1);
+  assert.equal(departureProgress(5 * DEPARTURE_RANGE_KM, MOON_R), 1);
+  assert.equal(departureProgress(-5, MOON_R), 0);
+  let previous = -1;
+
+  for (let km = 0; km <= DEPARTURE_RANGE_KM; km += 250) {
+    const p = departureProgress(km, MOON_R);
+    assert.ok(p > previous, 'it moves away as the altitude grows');
+    previous = p;
+  }
+
+  assert.ok(departureProgress(300, MOON_R) - departureProgress(0, MOON_R) > departureProgress(10000, MOON_R) - departureProgress(9700, MOON_R), 'log: more room for the first kilometres');
+});
+
+test('the departure scene is the Moon at the left and the ship in space to its right, pointing away: nothing else', () => {
+  const d = departureLayout(364, 182, 6000, MOON_R);
+  assert.equal(d.earth, undefined, 'no Earth');
+  assert.equal(d.line, undefined, 'no planned route');
+  assert.equal(d.covered, undefined);
+  assert.equal(d.remaining, undefined);
+  assert.ok(d.moon.x < 364 / 4, 'the Moon is on the left');
+  assert.equal(d.moon.r, routeStripLayout(364, 182, 0.5).moon.r, 'the Moon has the size it has on the route, so the zoom is the same');
+  assert.equal(d.ship.y, d.moon.y);
+  assert.equal(d.ship.angle, 0, 'away from the Moon');
+  assert.ok(d.ship.x - d.ship.size > d.moon.x + d.moon.r, 'clear of the Moon');
+  assert.ok(d.ship.x + d.ship.size <= 364, 'inside the area');
+  assert.ok(d.ship.size >= 14);
+});
+
+test('the departing ship moves away from the Moon as the altitude grows, up to the end of its track, never over the Moon', () => {
+  let previous = -Infinity;
+
+  for (let km = 0; km <= 12000; km += 500) {
+    const d = departureLayout(364, 182, km, MOON_R);
+    assert.ok(d.ship.x >= previous);
+    assert.ok(d.ship.x - d.ship.size >= d.moon.x + d.moon.r - 1e-9 && d.ship.x + d.ship.size <= 364 + 1e-9);
+    previous = d.ship.x;
+  }
+
+  assert.ok(departureLayout(364, 182, 8000, MOON_R).ship.x - departureLayout(364, 182, 4000, MOON_R).ship.x > 25, 'the 4,000 to 8,000 km of the last chapter are a visible move');
+});
+
+test('the departure scene zooms like the route does: zoom 0 is plain, zoom 1 the Moon filling the area, the ship does not zoom', () => {
+  const plain = departureLayout(364, 182, 6000, MOON_R);
+  assert.deepEqual(departureLayout(364, 182, 6000, MOON_R, 0), plain);
+  const zoomed = departureLayout(364, 182, 6000, MOON_R, 1);
+  assert.ok(Math.abs(zoomed.moon.x - 182) < 1e-6 && Math.abs(zoomed.moon.y - 91) < 1e-6);
+  assert.ok(zoomed.moon.r >= Math.hypot(182, 91));
+  assert.deepEqual(zoomed.ship, plain.ship);
+  const [a, b, c] = [0, 0.5, 1].map((z) => departureLayout(364, 182, 6000, MOON_R, z).moon);
+  assert.ok(Math.abs(b.r / a.r - c.r / b.r) < 1e-9, 'steady growth');
 });

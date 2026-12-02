@@ -10,7 +10,7 @@ import { earthTexture, useMoonTextures } from './textures.js';
 const toScene = (x, y, w, h) => [x - w / 2, h / 2 - y, 0];
 
 /**
- * The 3D Earth (turning slowly) and Moon (near side towards the Earth) at the two ends of the route: tiny on the route, and
+ * The 3D Earth (turning slowly, absent when the ship is leaving) and Moon (near side towards the Earth) at the two ends of the route: tiny on the route, and
  * growing as the view zooms onto the Moon (the layout gives their sizes), which turns to face the viewer.
  */
 export const RouteGlobes = ({ width, height, strip, seconds, textures, quality }) => {
@@ -26,9 +26,11 @@ export const RouteGlobes = ({ width, height, strip, seconds, textures, quality }
     <ThreeCanvas orthographic width={width} height={height} camera={{ position: [0, 0, 300], zoom: 1, near: 1, far: 1000 }} gl={{ antialias: true, alpha: true }}>
       <ambientLight intensity={0.55} />
       <directionalLight position={SUN_LIGHT} intensity={2.8} />
-      <mesh geometry={sphere} position={toScene(strip.earth.x, strip.earth.y, width, height)} scale={strip.earth.r} rotation={[0.35, earthSpin(seconds), 0]}>
-        <meshStandardMaterial map={earth} roughness={0.9} metalness={0} />
-      </mesh>
+      {strip.earth && (
+        <mesh geometry={sphere} position={toScene(strip.earth.x, strip.earth.y, width, height)} scale={strip.earth.r} rotation={[0.35, earthSpin(seconds), 0]}>
+          <meshStandardMaterial map={earth} roughness={0.9} metalness={0} />
+        </mesh>
+      )}
       <mesh geometry={sphere} position={toScene(strip.moon.x, strip.moon.y, width, height)} scale={strip.moon.r} rotation={[0, MESH_ROTATION_Y + moonTurn(strip.zoom), 0]}>
         <meshStandardMaterial map={maps.color} roughness={1} metalness={0} />
       </mesh>
