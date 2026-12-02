@@ -102,7 +102,7 @@ test('there is nothing after the end', () => {
 test('the sound effects: a tick per typed character, a ping per fact, a whoosh per chapter', () => {
   const e = episode();
   const events = sfxEvents(compile(e), e);
-  const count = (kind) => events.filter((event) => event.kind === kind).length;
+  const count = (kind) => events.filter((event) => (kind === 'tick' ? event.kind.startsWith('tick') : event.kind === kind)).length;
 
   assert.equal(count('whoosh'), 3);
   assert.equal(count('ping'), 1);
@@ -192,7 +192,7 @@ test('typing sounds fall exactly on the video frame where their character appear
   }
 
   // 'A' of the first line of chapter one is typed from 1 s: the first tick is on frame 30 (not before the text).
-  const firstTick = events.find((event) => event.kind === 'tick');
+  const firstTick = events.find((event) => event.kind.startsWith('tick'));
   assert.equal(Math.round(firstTick.t * timeline.fps), 30);
 });
 
@@ -201,7 +201,7 @@ test('a character is never heard before it is seen', async () => {
   const e = episode();
   const timeline = compile(e);
   const line = e.chapters[0].lines[1];
-  const ticks = sfxEvents(timeline, e).filter((event) => event.kind === 'tick' && event.t >= line.at && event.t < line.at + 1);
+  const ticks = sfxEvents(timeline, e).filter((event) => event.kind.startsWith('tick') && event.t >= line.at && event.t < line.at + 1);
   let index = 0;
 
   [...line.text].forEach((char, i) => {

@@ -13,7 +13,11 @@ The end of a chapter's camera must be the start of the next one.
 - **previews** (episode level): `{ name, chapter, at }`: stills the Preview workflow renders.
 
 ## Sound
-The soundtrack is synthesised from the chapter moods. A bass joins at one third of the episode and a second, higher pad at two thirds (`lib/audio/soundtrack.js`, both very quiet). Typing sounds are put on the exact video frame where each character appears.
+The soundtrack is synthesised from the chapter moods. A bass joins at one third of the episode and a second, higher pad at two thirds (`lib/audio/soundtrack.js`, both very quiet). Typing sounds are put on the exact video frame where each character appears: the first letter of a line or sentence has a tick an octave
+higher and louder, the following ticks are about 9 dB softer. The music is stereo (every note is three voices: -14 cents panned left, natural in
+the centre, +14 cents panned right), it starts with a short low saw on the root note (2 s decay) and the effects stay centred. Levels are set by
+`scripts/audio.mjs` with two separate controls in `lib/audio/mix.js`: the effects sit `sfxBelowMusicLu` under the music (momentary loudness) and the
+whole is brought to `targetLufs` (integrated), with a peak ceiling.
 
 ## The GPS (automatic)
 
@@ -27,11 +31,8 @@ separate altitude panel).
 - **Close up (below 2,800 km): the Moon map.** A flat map of the Moon with the area the camera sees and the **planned trajectory**:
   the camera path of the whole episode (`lib/trajectory.js`), with the same blinking line, dark grey where the ship has been and
   light grey where it is going, cut where it crosses the 180th meridian. The Earth-Moon line is hidden here. The ship points along its path.
-- **Transition (between 4,000 and 2,800 km): a zoom.** Coming down, the route view zooms onto the Moon: it grows and drifts to the
-  middle while the Earth, the line and the captions sweep off, and it turns to face us. Once it nearly fills the area, the flat map
-  comes in over it, a little enlarged, and settles to its size, as if the zoom were carrying on into the surface. Going back up
-  (the end of the episode) is the same zoom backwards. The one ship glides from its place on the route to its place on the trajectory.
-  It is all one function of the altitude (`zoomPhases` in `lib/gps.js`), so both directions always match.
+- **Transition (between the two altitudes):** the two views crossfade and the one ship glides from the route line to its place on
+  the trajectory, turning the short way round.
 
 Logic is in `lib/gps.js` (`routeStripLayout`, `shipBetween`, `routeBlink`, ...) and `lib/trajectory.js`. Layout, font sizes and the colour
 palette live in `lib/layout.js` (`gpsLayout`); `test/readability.test.js` checks WCAG AA contrast (4.5:1) of text on the brightest Moon behind

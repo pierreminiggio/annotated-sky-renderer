@@ -60,7 +60,7 @@ Rules:
 - **Never trust concat durations.** Segments are joined with exact `duration` lines in the concat list and the assembler checks the frame count of every segment and of the total with ffprobe (`lib/verify.js`). Without it, small gaps accumulate and the sound drifts from the picture.
 - Sound effects are **snapped to the video frame grid** and a character is never heard before it is seen (and not a frame late). Tests enforce both; the typed text and the ticks must use the same `CHARS_PER_SECOND` (34, `lib/hud.js`).
 - `ffmpeg -af ebur128` prints its per-frame readings (M/S/I) only with `framelog=info`; with `framelog=verbose` nothing appears at the default log level and every measurement silently reads "no data".
-- `loudnorm` in the assembly step was a single, blind pass. See "Sound direction" for what we decided to do instead.
+- The assembly step no longer runs `loudnorm`: loudness is set once, in `scripts/audio.mjs` (stems measured, balanced, one gain to the target, a peak ceiling). Stems and mix are **stereo** WAV files (interleaved); the mixer forces `-ac 2`.
 - `--hide_banner -nostats` keep ffmpeg logs short in Actions; large logs make runs hard to read.
 
 ### Moon geometry, textures, camera
@@ -117,13 +117,14 @@ A calm, wordless-feeling **journey seen from a spaceship**: a camera approaches 
 - Corner brackets in the four corners of the frame, "REC" clock top left, chapter title top right, typed log bottom left, GPS bottom right, lens centre. Keep these places stable between episodes: they are the viewer's cockpit.
 - Camera is always looking at the body centre; motion is slow and eased. No shake, no cuts inside a chapter, chapter changes are camera-continuous (the validator rejects jumps).
 
-### Sound direction (agreed with the owner and a sound designer; status: partly implemented)
+### Sound direction (agreed with the owner and a sound designer; implemented in `lib/audio/*` and `scripts/audio.mjs`)
 Feedback on the first soundtrack: the chords are fine, the **sound design** was "repetitive, too loud and not pleasing". Direction agreed:
 - **Balance by loudness, not peaks.** Measure the music stem and the effects stem in **LUFS-M (momentary)**, because effects are short, and put the effects a fixed number of LU under the music (starting point 3.5 LU, i.e. his 2:3, to be judged by ear). Then measure the **mix** and bring it to a target integrated loudness (start at -16 LUFS; -14 is what YouTube plays at). **Two separate controls** (balance, loudness) so that finding the right mix never needs many renders: three measurements and a gain, no trial and error. A peak ceiling of about -1.5 dB.
 - **Balance the effects for the ear** (equal-loudness contours, Fletcher-Munson): analyse the basic spectrum of each effect and turn down what sits in the 2-5 kHz zone where hearing is most sensitive.
 - **Ticks**: one per character is fine, but after the **first letter of each line/sentence** the ticks are much quieter; the **first tick is an octave higher**.
 - **No ducking** of the music under the effects.
-- **No stereo width.** Thicken pads (and bass) with **three voices: the original and two copies detuned by +14 and -14 cents**.
+- **Chapter whoosh**: -3 dB and an extra low-pass around 240 Hz. **Ping** that goes with the first tick of a line: -6 dB. The balance (-3.5 LU) is measured on the effects *without* these trims (the `reference` stem), so turning the whoosh or ping down does not make the typing louder.
+- **Thicken the pads and the bass with three voices**: the original (centre, natural) and two copies detuned by **-14 cents (panned 50% left)** and **+14 cents (panned 50% right)**, constant-power pan. The music is therefore stereo; the effects stay centred. (The first idea was no stereo width; the sound designer then asked for the pan.)
 - **Opening**: a saw wave of the root note in the second octave (C2 for a C chord), through a **third-order low-pass at 90 Hz**, with an amp envelope decaying over **2 seconds**, played at the very beginning of the clip.
 - The earlier "extra instruments as we approach" idea stays: bass in at 1/3 and extra pads at 2/3 of the track, very subtle.
 When you work on the sound, send the owner an **A/B audio extract** (about a minute covering a chapter change and some typing) before changing the rest.
@@ -142,5 +143,5 @@ When you work on the sound, send the owner an **A/B audio extract** (about a min
 - Target brackets are pale on bright terrain: add a thin dark outline.
 - The lens header panel touches the top corners of the lens: move it up ~12 px.
 - The molten lens is a fairly flat orange sphere with a few bright spots.
-- Pole smear (accepted); sha256 of the NASA assets unpinned; the soundtrack loudness rework and sound-design changes above are agreed but not all merged.
+- Pole smear (accepted); sha256 of the NASA assets unpinned.
 - The integration on the content-manager side (start/poll/download/cleanup, YouTube upload) is tracked in that project's `AGENTS.md`.
