@@ -1,5 +1,5 @@
 import React from 'react';
-import { departureLayout, footprintRects, formatCoords, gpsView, SUN_ANGLE, compassNeedle, routeBlink, routeProgress, routeStripLayout, scaleAbout, shipBetween, side, sunMarker, zoomPhases } from '../lib/gps.js';
+import { departureLayout, footprintRects, formatCoords, gpsView, mapTargets, SUN_ANGLE, compassNeedle, routeBlink, routeProgress, routeStripLayout, scaleAbout, shipBetween, side, sunMarker, zoomPhases } from '../lib/gps.js';
 import { formatDistance } from '../lib/hud.js';
 import { FONT, PALETTE, gpsLayout } from '../lib/layout.js';
 import { journeyPhase, trajectoryPaths } from '../lib/trajectory.js';
@@ -99,7 +99,8 @@ const Route = ({ w, h, strip, seconds, textures, quality, lineOpacity, captionOp
 };
 
 /** Close up: a flat map of the Moon, the area the camera sees and the trajectory (dark grey behind the ship, light grey ahead). */
-const MoonMap = ({ w, h, state, radiusKm, texture, paths, seconds }) => {
+const MoonMap = ({ w, h, state, radiusKm, texture, paths, seconds, targets }) => {
+  const marks = mapTargets(targets, w, h, radiusKm);
   const rects = footprintRects(state.lonDeg, state.latDeg, state.altitudeKm, radiusKm, w, h);
   const blink = routeBlink(seconds);
 
@@ -113,6 +114,19 @@ const MoonMap = ({ w, h, state, radiusKm, texture, paths, seconds }) => {
         ))}
         {paths.remaining.map((piece, i) => <Line key={`r${i}`} points={toPoints(piece)} colour={remainingColor} blink={blink} width={4} />)}
         {paths.covered.map((piece, i) => <Line key={`c${i}`} points={toPoints(piece)} colour={coveredColor} blink={blink} width={4} />)}
+        {marks.map((m, i) => {
+          const corner = (sx, sy) => `M ${m.x + sx * m.half} ${m.y + sy * (m.half - m.arm)} L ${m.x + sx * m.half} ${m.y + sy * m.half} L ${m.x + sx * (m.half - m.arm)} ${m.y + sy * m.half}`;
+
+          return (
+            <g key={`t${i}`} opacity={m.opacity} stroke={primary} strokeWidth="2.5" fill="none" style={{ filter: 'drop-shadow(0 0 2px rgba(0,0,0,0.95))' }}>
+              <path d={corner(-1, -1)} />
+              <path d={corner(1, -1)} />
+              <path d={corner(-1, 1)} />
+              <path d={corner(1, 1)} />
+              <circle cx={m.x} cy={m.y} r="1.4" fill={primary} stroke="none" />
+            </g>
+          );
+        })}
       </svg>
     </div>
   );
@@ -123,9 +137,9 @@ const MoonMap = ({ w, h, state, radiusKm, texture, paths, seconds }) => {
  * goes from the Earth-Moon route to the Moon map as a zoom (see zoomPhases): the view zooms onto the Moon, the map comes in
  * over it; going back is the same zoom out. One ship glides between its place on the route and on the trajectory.
  * Once the closest approach is over the ship is leaving: the far view is then only the Moon and the ship moving away from it.
- * `path` is trajectorySamples(episode); `seconds` the global time.
+ * `path` is trajectorySamples(episode); `seconds` the global time; `targets` the targets shown on the Moon right now, which are marked on the map too.
  */
-export const Gps = ({ rect, state, radiusKm, texture, textures, quality, seconds, path }) => {
+export const Gps = ({ rect, state, radiusKm, texture, textures, quality, seconds, path, targets = [] }) => {
   const view = gpsView(state.altitudeKm);
   const phase = zoomPhases(view.moon);
   const g = gpsLayout(rect.w);
@@ -149,7 +163,7 @@ export const Gps = ({ rect, state, radiusKm, texture, textures, quality, seconds
         )}
         {phase.mapOpacity > 0 && (
           <div style={{ position: 'absolute', inset: 0, opacity: phase.mapOpacity, transform: `scale(${phase.mapScale})`, transformOrigin: '50% 50%' }}>
-            <MoonMap w={w} h={h} state={state} radiusKm={radiusKm} texture={texture} paths={paths} seconds={seconds} />
+            <MoonMap w={w} h={h} state={state} radiusKm={radiusKm} texture={texture} paths={paths} seconds={seconds} targets={targets} />
           </div>
         )}
         <svg width={w} height={h} style={{ position: 'absolute', left: 0, top: 0 }}>

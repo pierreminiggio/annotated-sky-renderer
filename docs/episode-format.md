@@ -38,6 +38,10 @@ separate altitude panel).
   (the end of the episode) is the same zoom backwards. The one ship glides from its place on the route to its place on the trajectory.
   It is all one function of the altitude (`zoomPhases` in `lib/gps.js`), so both directions always match.
 
+- **Targets on the map:** every target shown on the Moon (see `targets` above) is also marked on the Moon map, at the same longitude and
+  latitude, for the same time: a small corner bracket with a centre dot that closes in as the target locks on and fades out with it
+  (`mapTargets` in `lib/gps.js`). Its size follows the target's `radiusKm` (6 to 14 px, a marker, not an outline). Nothing to add to the episode.
+
 - **Leaving the Moon:** once the closest approach is over (the end of the lowest stretch of the camera path, found automatically by
   `journeyPhase` in `lib/trajectory.js`; nothing to write in the episode), the ship has no destination any more. The far view then has **no
   Earth and no route line**: only the Moon at the left and the ship in space to its right, pointing away from it and drawn further away

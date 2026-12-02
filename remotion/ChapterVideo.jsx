@@ -40,7 +40,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
       {ir > 0 && <InfraredHud level={ir} width={width} localSeconds={local} />}
       <Targets targets={targets} width={width} height={height} localSeconds={local} />
       {lens && <TimeLens lens={lens} textures={textures} anisotropy={quality.anisotropy} width={width} height={height} frame={frame} />}
-      <Gps rect={hudLayout(width, height, 4).gps} state={state} radiusKm={radius} texture={textures.color} textures={textures} quality={quality} seconds={compiled.startSec + local} path={path} />
+      <Gps rect={hudLayout(width, height, 4).gps} state={state} radiusKm={radius} texture={textures.color} textures={textures} quality={quality} seconds={compiled.startSec + local} path={path} targets={targets} />
       <Hud
         chapter={chapter}
         chapterTitle={chapter.title}

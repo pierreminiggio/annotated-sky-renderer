@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { BLINK_PERIOD_S, EARTH_MOON_KM, NEAR_SIDE_TURN, earthSpin, footprintRects, formatCoords, gpsView, mapPoint, routeBlink, routeProgress, routeStripLayout, scaleAbout, shipBetween, side, wrapLon, zoomPhases, moonTurn, SUN_LIGHT, SUN_ANGLE, compassNeedle, sunMarker, DEPARTURE_RANGE_KM, departureLayout, departureProgress } from '../lib/gps.js';
+import { BLINK_PERIOD_S, EARTH_MOON_KM, NEAR_SIDE_TURN, earthSpin, footprintRects, formatCoords, gpsView, mapPoint, routeBlink, routeProgress, routeStripLayout, scaleAbout, shipBetween, side, wrapLon, zoomPhases, moonTurn, SUN_LIGHT, SUN_ANGLE, compassNeedle, sunMarker, DEPARTURE_RANGE_KM, departureLayout, departureProgress, mapTargets } from '../lib/gps.js';
+import fs from 'node:fs';
+import { activeTargets } from '../lib/overlays.js';
 import { mapDirection } from '../lib/orientation.js';
 
 const R = 1737.4;
@@ -291,4 +293,48 @@ test('the departure scene zooms like the route does: zoom 0 is plain, zoom 1 the
   assert.deepEqual(zoomed.ship, plain.ship);
   const [a, b, c] = [0, 0.5, 1].map((z) => departureLayout(364, 182, 6000, MOON_R, z).moon);
   assert.ok(Math.abs(b.r / a.r - c.r / b.r) < 1e-9, 'steady growth');
+});
+
+// --- the targets shown on the Moon are shown on the Moon map too ---
+
+const target = (extra = {}) => ({ lonDeg: 31.4, latDeg: 8.5, radiusKm: 440, appear: 1, alpha: 1, ...extra });
+
+test('a target is marked on the map at its own longitude and latitude, with its own fade', () => {
+  const [mark] = mapTargets([target({ alpha: 0.4 })], 364, 182, 1737);
+  const at = mapPoint(31.4, 8.5, 364, 182);
+  assert.ok(Math.abs(mark.x - at.x) < 1e-9 && Math.abs(mark.y - at.y) < 1e-9);
+  assert.equal(mark.opacity, 0.4);
+  assert.deepEqual(mapTargets([], 364, 182, 1737), []);
+  const east = mapTargets([target({ lonDeg: 190 })], 364, 182, 1737)[0];
+  const west = mapTargets([target({ lonDeg: -170 })], 364, 182, 1737)[0];
+  assert.ok(Math.abs(east.x - west.x) < 1e-9, 'longitudes wrap like the map does');
+});
+
+test('the marker is a bracket that grows with the target but stays a marker, and closes in as the target is locked', () => {
+  const half = (extra) => mapTargets([target(extra)], 364, 182, 1737)[0].half;
+  assert.equal(half({ radiusKm: 1 }), 6, 'never smaller than 6 px');
+  assert.equal(half({ radiusKm: 100000 }), 14, 'never bigger than 14 px');
+  assert.ok(half({ radiusKm: 300 }) < half({ radiusKm: 600 }) && half({ radiusKm: 300 }) > 6);
+  assert.ok(Math.abs(half({ radiusKm: 440, appear: 0 }) / half({ radiusKm: 440, appear: 1 }) - 2.1) < 1e-9, 'twice as wide when it appears');
+  const mark = mapTargets([target()], 364, 182, 1737)[0];
+  assert.ok(mark.arm > 0 && mark.arm <= mark.half, 'the arms of the corners fit in the bracket');
+});
+
+test('in the Moon episode every target shown on the Moon is on the map, inside it, for its whole time', () => {
+  const moon = JSON.parse(fs.readFileSync('episodes/moon/episode.json', 'utf8'));
+  let seen = 0;
+
+  for (const chapter of moon.chapters) {
+    for (const t of chapter.targets ?? []) {
+      const at = t.at + 1; // well into its window: appeared, not yet fading
+      const active = activeTargets(chapter, at);
+      const marks = mapTargets(active, 364, 182, moon.body.radiusKm);
+      assert.equal(marks.length, active.length, 'one mark per target on the Moon');
+      const here = mapPoint(t.lonDeg, t.latDeg, 364, 182);
+      assert.ok(marks.some((m) => Math.abs(m.x - here.x) < 1e-9 && Math.abs(m.y - here.y) < 1e-9), `no mark for the target at ${t.lonDeg}, ${t.latDeg}`);
+      seen += 1;
+    }
+  }
+
+  assert.ok(seen >= 1, 'the episode has targets to check');
 });
