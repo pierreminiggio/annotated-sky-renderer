@@ -1,5 +1,5 @@
 import React from 'react';
-import { clock, cursorOn, visibleLines } from '../lib/hud.js';
+import { clock, cursorOn, logLine, visibleLines } from '../lib/hud.js';
 import { FONT, PALETTE, hudLayout } from '../lib/layout.js';
 
 const { primary, dim } = PALETTE.text;
@@ -35,12 +35,16 @@ export const Hud = ({ chapter, localSeconds, globalSeconds, chapterTitle, width,
 
       {lines.length > 0 && (
         <div style={{ position: 'absolute', left: layout.log.x, top: layout.log.y, ...panelStyle, padding: `${pad}px`, fontSize: FONT.log, lineHeight: `${lineH}px` }}>
-          {lines.map((line, i) => (
-            <div key={i} style={{ color: line.kind === 'status' ? dim : primary, fontWeight: line.kind === 'title' ? 700 : 400, whiteSpace: 'pre' }}>
-              {line.text}
-              {i === last && (!line.complete || blink) ? '▌' : ''}
-            </div>
-          ))}
+          {lines.map((line, i) => {
+            const shown = logLine(line, i === last, blink);
+
+            return (
+              <div key={i} style={{ color: line.kind === 'status' ? dim : primary, fontWeight: line.kind === 'title' ? 700 : 400, whiteSpace: 'pre' }}>
+                {shown.text}
+                {shown.cursor && <span style={{ visibility: shown.cursorVisible ? 'visible' : 'hidden' }}>{shown.cursor}</span>}
+              </div>
+            );
+          })}
         </div>
       )}
     </div>
