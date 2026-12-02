@@ -27,8 +27,11 @@ separate altitude panel).
 - **Close up (below 2,800 km): the Moon map.** A flat map of the Moon with the area the camera sees and the **planned trajectory**:
   the camera path of the whole episode (`lib/trajectory.js`), with the same blinking line, dark grey where the ship has been and
   light grey where it is going, cut where it crosses the 180th meridian. The Earth-Moon line is hidden here. The ship points along its path.
-- **Transition (between the two altitudes):** the two views crossfade and the one ship glides from the route line to its place on
-  the trajectory, turning the short way round.
+- **Transition (between 4,000 and 2,800 km): a zoom.** Coming down, the route view zooms onto the Moon: it grows and drifts to the
+  middle while the Earth, the line and the captions sweep off, and it turns to face us. Once it nearly fills the area, the flat map
+  comes in over it, a little enlarged, and settles to its size, as if the zoom were carrying on into the surface. Going back up
+  (the end of the episode) is the same zoom backwards. The one ship glides from its place on the route to its place on the trajectory.
+  It is all one function of the altitude (`zoomPhases` in `lib/gps.js`), so both directions always match.
 
 Logic is in `lib/gps.js` (`routeStripLayout`, `shipBetween`, `routeBlink`, ...) and `lib/trajectory.js`. Layout, font sizes and the colour
 palette live in `lib/layout.js` (`gpsLayout`); `test/readability.test.js` checks WCAG AA contrast (4.5:1) of text on the brightest Moon behind

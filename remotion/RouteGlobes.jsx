@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { ThreeCanvas } from '@remotion/three';
 import * as THREE from 'three';
-import { NEAR_SIDE_TURN, earthSpin } from '../lib/gps.js';
+import { earthSpin, moonTurn } from '../lib/gps.js';
 import { MESH_ROTATION_Y } from '../lib/orientation.js';
 import { earthTexture, useMoonTextures } from './textures.js';
 
@@ -9,10 +9,13 @@ import { earthTexture, useMoonTextures } from './textures.js';
 // so the globes line up exactly with the SVG line and ship drawn over them.
 const toScene = (x, y, w, h) => [x - w / 2, h / 2 - y, 0];
 
-/** The tiny 3D Earth (turning slowly) and Moon (near side towards the Earth) at the two ends of the route. */
+/**
+ * The 3D Earth (turning slowly) and Moon (near side towards the Earth) at the two ends of the route: tiny on the route, and
+ * growing as the view zooms onto the Moon (the layout gives their sizes), which turns to face the viewer.
+ */
 export const RouteGlobes = ({ width, height, strip, seconds, textures, quality }) => {
   const maps = useMoonTextures(textures, quality.anisotropy, { bump: false });
-  const sphere = useMemo(() => new THREE.SphereGeometry(1, 48, 24), []);
+  const sphere = useMemo(() => new THREE.SphereGeometry(1, 128, 64), []);
   const earth = useMemo(() => earthTexture(), []);
 
   if (!maps) {
@@ -26,7 +29,7 @@ export const RouteGlobes = ({ width, height, strip, seconds, textures, quality }
       <mesh geometry={sphere} position={toScene(strip.earth.x, strip.earth.y, width, height)} scale={strip.earth.r} rotation={[0.35, earthSpin(seconds), 0]}>
         <meshStandardMaterial map={earth} roughness={0.9} metalness={0} />
       </mesh>
-      <mesh geometry={sphere} position={toScene(strip.moon.x, strip.moon.y, width, height)} scale={strip.moon.r} rotation={[0, MESH_ROTATION_Y + NEAR_SIDE_TURN, 0]}>
+      <mesh geometry={sphere} position={toScene(strip.moon.x, strip.moon.y, width, height)} scale={strip.moon.r} rotation={[0, MESH_ROTATION_Y + moonTurn(strip.zoom), 0]}>
         <meshStandardMaterial map={maps.color} roughness={1} metalness={0} />
       </mesh>
     </ThreeCanvas>

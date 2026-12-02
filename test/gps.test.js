@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { BLINK_PERIOD_S, EARTH_MOON_KM, NEAR_SIDE_TURN, earthSpin, footprintRects, formatCoords, gpsView, mapPoint, routeBlink, routeProgress, routeStripLayout, shipBetween, side, wrapLon } from '../lib/gps.js';
+import { BLINK_PERIOD_S, EARTH_MOON_KM, NEAR_SIDE_TURN, earthSpin, footprintRects, formatCoords, gpsView, mapPoint, routeBlink, routeProgress, routeStripLayout, scaleAbout, shipBetween, side, wrapLon, zoomPhases, moonTurn } from '../lib/gps.js';
 import { mapDirection } from '../lib/orientation.js';
 
 const R = 1737.4;
@@ -136,4 +136,74 @@ test('the little Earth turns steadily, the little Moon shows its near side turne
   const turned = [x * Math.cos(a) + z * Math.sin(a), -x * Math.sin(a) + z * Math.cos(a)];
   assert.ok(turned[0] < -0.5, 'longitude 0 points to the left, where the Earth is');
   assert.ok(turned[1] > 0.3, '...and still faces the viewer');
+});
+
+// --- the zoom between the Earth-Moon route and the Moon map: zooming onto the Moon, which turns into the map; the other way round is the same thing backwards ---
+
+test('the zoom phases start on the route and end on the map, and are clamped', () => {
+  const start = zoomPhases(0);
+  const end = zoomPhases(1);
+  assert.deepEqual([start.zoom, start.mapOpacity, start.lineOpacity, start.shipT], [0, 0, 1, 0]);
+  assert.deepEqual([end.zoom, end.mapOpacity, end.lineOpacity, end.shipT, end.mapScale], [1, 1, 0, 1, 1]);
+  assert.deepEqual(zoomPhases(-4), start);
+  assert.deepEqual(zoomPhases(9), end);
+});
+
+test('the map only appears once the zoom has nearly filled the area with the Moon', () => {
+  for (let t = 0; t <= 1.0001; t += 0.01) {
+    const p = zoomPhases(t);
+
+    if (p.mapOpacity > 0.01) {
+      assert.ok(p.zoom >= 0.8, `the map shows at t=${t} but the zoom is only at ${p.zoom}`);
+    }
+  }
+});
+
+test('everything moves one way only (so going back is the same zoom, reversed): zoom in, map in, line and captions out, map settling', () => {
+  let previous = zoomPhases(0);
+
+  for (let t = 0.01; t <= 1.0001; t += 0.01) {
+    const p = zoomPhases(t);
+    assert.ok(p.zoom >= previous.zoom && p.mapOpacity >= previous.mapOpacity && p.shipT >= previous.shipT);
+    assert.ok(p.lineOpacity <= previous.lineOpacity && p.captionOpacity <= previous.captionOpacity && p.mapScale <= previous.mapScale);
+    assert.ok(p.zoom - previous.zoom < 0.1 && p.mapOpacity - previous.mapOpacity < 0.1, 'smooth: no jump from one percent to the next');
+    previous = p;
+  }
+
+  assert.equal(zoomPhases(0.5).captionOpacity, 0, 'captions are gone long before the Moon fills the area');
+  assert.ok(zoomPhases(0.3).lineOpacity < 0.05, 'the line is gone once the zoom is a quarter of the way');
+  assert.ok(zoomPhases(0.55).mapScale > 1.4, 'the map starts bigger than its frame and settles to its size, like the zoom going on');
+});
+
+test('zoom 0 is the plain route strip; zoom 1 is the Moon filling the whole area, the Earth far off screen', () => {
+  const plain = routeStripLayout(364, 182, 0.7);
+  assert.deepEqual(routeStripLayout(364, 182, 0.7, 0), plain);
+  const zoomed = routeStripLayout(364, 182, 0.7, 1);
+  assert.ok(Math.abs(zoomed.moon.x - 182) < 1e-6 && Math.abs(zoomed.moon.y - 91) < 1e-6, 'the Moon is in the middle');
+  assert.ok(zoomed.moon.r >= Math.hypot(182, 91), 'its disc covers the four corners');
+  assert.ok(zoomed.earth.x + zoomed.earth.r < 0, 'the Earth is gone, to the left');
+  assert.deepEqual(zoomed.ship, plain.ship, 'the ship does not zoom: it is the viewer');
+  assert.equal(zoomed.zoom, 1);
+});
+
+test('the zoom is steady: the Moon grows by the same factor each step and drifts to the middle', () => {
+  const at = (z) => routeStripLayout(364, 182, 0.7, z);
+  const [a, b, c] = [at(0).moon, at(0.5).moon, at(1).moon];
+  assert.ok(Math.abs(b.r / a.r - c.r / b.r) < 1e-9, 'geometric growth');
+  assert.ok(a.x > b.x && b.x > c.x && a.y < b.y && b.y < c.y, 'the Moon moves towards the middle (it starts right of centre, above it)');
+  const gap = (z) => at(z).moon.x - at(z).earth.x;
+  assert.ok(Math.abs(gap(0.5) / gap(0) - b.r / a.r) < 1e-9, 'the Earth-Moon distance grows with the Moon: it is one zoom');
+  const line = at(0.5).line;
+  assert.ok(Math.abs((line.x1 - line.x0) / (at(0).line.x1 - at(0).line.x0) - b.r / a.r) < 0.05 * (b.r / a.r), 'the line is zoomed too');
+});
+
+test('the little Moon turns to show its face to the viewer as the zoom ends', () => {
+  assert.equal(moonTurn(0), NEAR_SIDE_TURN);
+  assert.equal(moonTurn(1), 0);
+  assert.ok(Math.abs(moonTurn(0.5) - NEAR_SIDE_TURN / 2) < 1e-9);
+});
+
+test('scaleAbout enlarges a point away from a centre, so the ship stays on the line of a map that is zoomed', () => {
+  assert.deepEqual(scaleAbout({ x: 10, y: 20, angle: 1 }, { x: 5, y: 5 }, 1), { x: 10, y: 20, angle: 1 });
+  assert.deepEqual(scaleAbout({ x: 10, y: 20, angle: 1 }, { x: 5, y: 5 }, 2), { x: 15, y: 35, angle: 1 });
 });
