@@ -19,6 +19,7 @@ the centre, +14 cents panned right), it starts with a sub hit (a saw on the root
 `scripts/audio.mjs` with two separate controls in `lib/audio/mix.js`: the effects sit `sfxBelowMusicLu` under the music (momentary loudness) and the
 whole is brought to `targetLufs` (integrated), with a peak ceiling.
 
+
 ## The GPS (automatic)
 
 The HUD has a small navigation panel (bottom right, marked by a compass icon) that needs nothing in the episode JSON. It has a
@@ -31,8 +32,17 @@ separate altitude panel).
 - **Close up (below 2,800 km): the Moon map.** A flat map of the Moon with the area the camera sees and the **planned trajectory**:
   the camera path of the whole episode (`lib/trajectory.js`), with the same blinking line, dark grey where the ship has been and
   light grey where it is going, cut where it crosses the 180th meridian. The Earth-Moon line is hidden here. The ship points along its path.
-- **Transition (between the two altitudes):** the two views crossfade and the one ship glides from the route line to its place on
-  the trajectory, turning the short way round.
+- **Transition (between 4,000 and 2,800 km): a zoom.** Coming down, the route view zooms onto the Moon: it grows and drifts to the
+  middle while the Earth, the line and the captions sweep off, and it turns to face us. Once it nearly fills the area, the flat map
+  comes in over it, a little enlarged, and settles to its size, as if the zoom were carrying on into the surface. Going back up
+  (the end of the episode) is the same zoom backwards. The one ship glides from its place on the route to its place on the trajectory.
+  It is all one function of the altitude (`zoomPhases` in `lib/gps.js`), so both directions always match.
+
+- **Corner icon** (top left of the visual area, no row of its own): on the route, the **Sun direction**: a sun with an arrow on a ring
+  around it, where we are and pointing at the Sun. Its direction is the one lighting the 3D Earth and Moon (`SUN_LIGHT`), so the two always
+  agree. On the Moon map it crossfades to a **compass** (north up: the map is fixed). Both are static in this episode, since the real
+  direction barely changes over a few minutes, but both take their angle as a parameter (`sunMarker(sunAngle)`, `compassNeedle(heading)`)
+  for future episodes that travel far or turn the view.
 
 Logic is in `lib/gps.js` (`routeStripLayout`, `shipBetween`, `routeBlink`, ...) and `lib/trajectory.js`. Layout, font sizes and the colour
 palette live in `lib/layout.js` (`gpsLayout`); `test/readability.test.js` checks WCAG AA contrast (4.5:1) of text on the brightest Moon behind

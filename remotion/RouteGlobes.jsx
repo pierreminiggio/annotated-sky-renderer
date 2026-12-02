@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { ThreeCanvas } from '@remotion/three';
 import * as THREE from 'three';
-import { earthSpin, moonTurn } from '../lib/gps.js';
+import { SUN_LIGHT, earthSpin, moonTurn } from '../lib/gps.js';
 import { MESH_ROTATION_Y } from '../lib/orientation.js';
 import { earthTexture, useMoonTextures } from './textures.js';
 
@@ -25,7 +25,7 @@ export const RouteGlobes = ({ width, height, strip, seconds, textures, quality }
   return (
     <ThreeCanvas orthographic width={width} height={height} camera={{ position: [0, 0, 300], zoom: 1, near: 1, far: 1000 }} gl={{ antialias: true, alpha: true }}>
       <ambientLight intensity={0.55} />
-      <directionalLight position={[-150, 120, 250]} intensity={2.8} />
+      <directionalLight position={SUN_LIGHT} intensity={2.8} />
       <mesh geometry={sphere} position={toScene(strip.earth.x, strip.earth.y, width, height)} scale={strip.earth.r} rotation={[0.35, earthSpin(seconds), 0]}>
         <meshStandardMaterial map={earth} roughness={0.9} metalness={0} />
       </mesh>

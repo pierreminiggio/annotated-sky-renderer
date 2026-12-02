@@ -1,5 +1,5 @@
 import React from 'react';
-import { footprintRects, formatCoords, gpsView, routeBlink, routeProgress, routeStripLayout, scaleAbout, shipBetween, side, zoomPhases } from '../lib/gps.js';
+import { footprintRects, formatCoords, gpsView, SUN_ANGLE, compassNeedle, routeBlink, routeProgress, routeStripLayout, scaleAbout, shipBetween, side, sunMarker, zoomPhases } from '../lib/gps.js';
 import { formatDistance } from '../lib/hud.js';
 import { FONT, PALETTE, gpsLayout } from '../lib/layout.js';
 import { trajectoryPaths } from '../lib/trajectory.js';
@@ -9,13 +9,41 @@ import { RouteGlobes } from './RouteGlobes.jsx';
 const font = '"DejaVu Sans Mono", "Liberation Mono", monospace';
 const { primary, dim } = PALETTE.text;
 
-/** A small compass: this panel is the navigation. */
-const NavIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={dim} strokeWidth="2">
-    <circle cx="12" cy="12" r="10.5" />
-    <path d="M12 4.5 L16 17.5 L12 14.8 L8 17.5 Z" fill={primary} stroke="none" />
+const iconBack = <circle cx="15" cy="15" r="14.2" fill={`rgba(2,16,10,${PALETTE.panelAlpha})`} stroke={dim} strokeWidth="1.5" />;
+
+/** A compass for the Moon map: the map is fixed, north is up. `headingRad` turns the needle for a view that is turned (later episodes). */
+const Compass = ({ headingRad = 0 }) => (
+  <svg width="30" height="30" viewBox="0 0 30 30">
+    {iconBack}
+    {[0, 90, 180, 270].map((a) => (
+      <line key={a} x1="15" y1="2.2" x2="15" y2="5" stroke={dim} strokeWidth="1.5" transform={`rotate(${a} 15 15)`} />
+    ))}
+    <g transform={`rotate(${compassNeedle(headingRad)} 15 15)`}>
+      <path d="M 15 5.5 L 19 15 L 11 15 Z" fill={primary} />
+      <path d="M 15 24.5 L 19 15 L 11 15 Z" fill={dim} />
+      <circle cx="15" cy="15" r="1.4" fill="#02100a" />
+    </g>
   </svg>
 );
+
+/** For the Earth-Moon route: the Sun, and on a ring around it an arrow where we are, pointing at it. `sunAngle`: direction of the Sun on screen. */
+const SunDirection = ({ sunAngle = SUN_ANGLE }) => {
+  const marker = sunMarker(sunAngle);
+
+  return (
+    <svg width="30" height="30" viewBox="0 0 30 30">
+      {iconBack}
+      <circle cx="15" cy="15" r="10.5" fill="none" stroke={dim} strokeWidth="1" strokeDasharray="2 2" />
+      {Array.from({ length: 8 }, (_, i) => (
+        <line key={i} x1="15" y1="8.8" x2="15" y2="10.6" stroke={PALETTE.sun} strokeWidth="1.4" strokeLinecap="round" transform={`rotate(${i * 45} 15 15)`} />
+      ))}
+      <circle cx="15" cy="15" r="3.4" fill={PALETTE.sun} />
+      <g transform={`translate(${marker.x} ${marker.y}) rotate(${(marker.pointing * 180) / Math.PI})`} stroke="#000" strokeWidth="1" strokeLinejoin="round" paintOrder="stroke" fill={primary}>
+        <path d="M 3.6 0 L -2.6 -3 L -1.2 0 L -2.6 3 Z" />
+      </g>
+    </svg>
+  );
+};
 
 // The ship, pointing along `angle` (0 = right). Unit size: it is 2 long, `size` scales it to pixels.
 const Ship = ({ x, y, size, angle }) => (
@@ -84,7 +112,7 @@ const MoonMap = ({ w, h, state, radiusKm, texture, paths, seconds }) => {
 };
 
 /**
- * The ship's GPS, compact: a nav icon, the visual area, then one row (coordinates left, altitude right). The visual area
+ * The ship's GPS, compact: the visual area (with the Sun direction on the route, a compass on the map, in its top left corner), then one row (coordinates left, altitude right). The visual area
  * goes from the Earth-Moon route to the Moon map as a zoom (see zoomPhases): the view zooms onto the Moon, the map comes in
  * over it; going back is the same zoom out. One ship glides between its place on the route and on the trajectory.
  * `path` is trajectorySamples(episode); `seconds` the global time.
@@ -102,9 +130,6 @@ export const Gps = ({ rect, state, radiusKm, texture, textures, quality, seconds
   return (
     <div style={{ position: 'absolute', left: rect.x, top: rect.y, width: rect.w, height: rect.h, fontFamily: font, color: primary }}>
       <div style={{ position: 'absolute', inset: 0, background: PALETTE.panel, opacity: PALETTE.panelAlpha, borderRadius: 6 }} />
-      <div style={{ position: 'absolute', left: g.icon.x, top: g.icon.y }}>
-        <NavIcon />
-      </div>
       <div style={{ position: 'absolute', left: g.visual.x, top: g.visual.y, width: w, height: h, overflow: 'hidden' }}>
         {view.moon < 1 && (
           <div style={{ position: 'absolute', inset: 0 }}>
@@ -119,6 +144,10 @@ export const Gps = ({ rect, state, radiusKm, texture, textures, quality, seconds
         <svg width={w} height={h} style={{ position: 'absolute', left: 0, top: 0 }}>
           <Ship x={ship.x} y={ship.y} size={ship.size} angle={ship.angle} />
         </svg>
+        <div style={{ position: 'absolute', left: g.icon.x - g.visual.x, top: g.icon.y - g.visual.y, width: g.icon.w, height: g.icon.h }}>
+          <div style={{ position: 'absolute', inset: 0, opacity: 1 - phase.mapOpacity }}><SunDirection /></div>
+          <div style={{ position: 'absolute', inset: 0, opacity: phase.mapOpacity }}><Compass /></div>
+        </div>
       </div>
       <div style={{ position: 'absolute', left: g.coords.x, top: g.coords.y, width: g.coords.w, fontSize: FONT.gps, lineHeight: 1.25, whiteSpace: 'nowrap', opacity: phase.mapOpacity }}>
         <div>{formatCoords(state.latDeg, state.lonDeg)}</div>

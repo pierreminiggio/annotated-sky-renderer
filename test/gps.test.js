@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { BLINK_PERIOD_S, EARTH_MOON_KM, NEAR_SIDE_TURN, earthSpin, footprintRects, formatCoords, gpsView, mapPoint, routeBlink, routeProgress, routeStripLayout, scaleAbout, shipBetween, side, wrapLon, zoomPhases, moonTurn } from '../lib/gps.js';
+import { BLINK_PERIOD_S, EARTH_MOON_KM, NEAR_SIDE_TURN, earthSpin, footprintRects, formatCoords, gpsView, mapPoint, routeBlink, routeProgress, routeStripLayout, scaleAbout, shipBetween, side, wrapLon, zoomPhases, moonTurn, SUN_LIGHT, SUN_ANGLE, compassNeedle, sunMarker } from '../lib/gps.js';
 import { mapDirection } from '../lib/orientation.js';
 
 const R = 1737.4;
@@ -206,4 +206,30 @@ test('the little Moon turns to show its face to the viewer as the zoom ends', ()
 test('scaleAbout enlarges a point away from a centre, so the ship stays on the line of a map that is zoomed', () => {
   assert.deepEqual(scaleAbout({ x: 10, y: 20, angle: 1 }, { x: 5, y: 5 }, 1), { x: 10, y: 20, angle: 1 });
   assert.deepEqual(scaleAbout({ x: 10, y: 20, angle: 1 }, { x: 5, y: 5 }, 2), { x: 15, y: 35, angle: 1 });
+});
+
+// --- the two corner icons: a compass on the Moon map, the direction of the Sun on the route. Both take an angle, for episodes where it will change. ---
+
+test('the Sun icon points where the light on the Earth and the Moon comes from (one source for both)', () => {
+  const [x, y] = SUN_LIGHT; // x right, y up, z towards the viewer
+  const planar = Math.hypot(x, y);
+  assert.ok(Math.abs(Math.cos(SUN_ANGLE) - x / planar) < 1e-9, 'same direction left-right');
+  assert.ok(Math.abs(Math.sin(SUN_ANGLE) + y / planar) < 1e-9, 'same direction up-down (screen y goes down)');
+  assert.ok(Math.cos(SUN_ANGLE) < 0 && Math.sin(SUN_ANGLE) < 0, 'the Sun is up and to the left, as the globes are lit');
+});
+
+test('the Sun marker sits on the opposite side of its ring (where we are, seen from the Sun) and its arrow points at the Sun', () => {
+  const m = sunMarker(SUN_ANGLE);
+  assert.ok(Math.abs(Math.cos(m.angle) + Math.cos(SUN_ANGLE)) < 1e-9 && Math.abs(Math.sin(m.angle) + Math.sin(SUN_ANGLE)) < 1e-9);
+  assert.ok(m.angle > -Math.PI && m.angle <= Math.PI);
+  assert.ok(Math.abs(m.x - 15 - 10.5 * Math.cos(m.angle)) < 1e-9 && Math.abs(m.y - 15 - 10.5 * Math.sin(m.angle)) < 1e-9, 'on the ring of a 30 px icon');
+  assert.ok(Math.abs(Math.cos(m.pointing) - Math.cos(SUN_ANGLE)) < 1e-9 && Math.abs(Math.sin(m.pointing) - Math.sin(SUN_ANGLE)) < 1e-9);
+  const other = sunMarker(0); // a Sun due east: we are due west of it
+  assert.ok(Math.abs(other.angle - Math.PI) < 1e-9 && other.x < 15, 'it can be turned for another episode');
+});
+
+test('the compass needle stays up (the map is fixed); with a heading-up view it would turn the other way', () => {
+  assert.equal(compassNeedle(0), 0);
+  assert.ok(Math.abs(compassNeedle(Math.PI / 2) + 90) < 1e-9, 'a view whose top is a quarter turn clockwise of north (east up): north is a quarter turn anticlockwise (degrees)');
+  assert.ok(Math.abs(compassNeedle(-Math.PI / 4) - 45) < 1e-9);
 });

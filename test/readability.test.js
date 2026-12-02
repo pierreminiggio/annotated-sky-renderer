@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { test } from 'node:test';
 import { contrastRatio, over } from '../lib/contrast.js';
 import { FONT, PALETTE, gpsLayout, hudLayout, intersects } from '../lib/layout.js';
-import { ROUTE_ABOVE_KM, formatCoords } from '../lib/gps.js';
+import { ROUTE_ABOVE_KM, formatCoords, routeStripLayout } from '../lib/gps.js';
 import { formatDistance } from '../lib/hud.js';
 
 const moon = JSON.parse(fs.readFileSync('episodes/moon/episode.json', 'utf8'));
@@ -64,12 +64,12 @@ test('the altitude lives in the GPS panel now: no separate altitude panel, and t
   assert.equal(l.gps.x + l.gps.w, width - l.inset + l.pad, 'on the right, in line with the title');
 });
 
-test('the GPS is compact: nav icon, one map-sized visual area, one row of text', () => {
+test('the GPS is compact: one map-sized visual area with the icon in its corner, one row of text', () => {
   const l = hudLayout(width, height, 4);
   const g = gpsLayout(l.gps.w);
   assert.equal(l.gps.h, g.height, 'the panel is exactly as tall as its content');
-  assert.ok(g.height <= 300, `${g.height}px tall: it used to be 457`);
-  const blocks = Object.entries({ icon: g.icon, visual: g.visual, coords: g.coords, altitude: g.altitude });
+  assert.ok(g.height <= 275, `${g.height}px tall: it used to be 457, then 296`);
+  const blocks = Object.entries({ visual: g.visual, coords: g.coords, altitude: g.altitude });
 
   for (let i = 0; i < blocks.length; i++) {
     const [name, b] = blocks[i];
@@ -83,6 +83,20 @@ test('the GPS is compact: nav icon, one map-sized visual area, one row of text',
   assert.ok(g.visual.h >= 150, 'the Moon map stays big enough to read');
   assert.equal(g.coords.y, g.altitude.y, 'altitude and coordinates are on the same line');
   assert.equal(g.coords.h, g.altitude.h);
+  assert.ok(g.icon.x >= g.visual.x && g.icon.y >= g.visual.y && g.icon.x + g.icon.w <= g.visual.x + g.visual.w && g.icon.y + g.icon.h <= g.visual.y + g.visual.h, 'the icon is inside the visual area');
+  assert.ok(g.icon.x - g.visual.x <= 8 && g.icon.y - g.visual.y <= 8, 'in its top left corner, taking no row of its own');
+  assert.equal(g.visual.y, g.pad, 'nothing above the visual area');
+});
+
+test('the corner icon never sits on the Earth, its caption or the ship at the start of the route', () => {
+  const l = hudLayout(width, height, 4);
+  const g = gpsLayout(l.gps.w);
+  const icon = { x: g.icon.x - g.visual.x, y: g.icon.y - g.visual.y, w: g.icon.w, h: g.icon.h };
+  const s = routeStripLayout(g.visual.w, g.visual.h, 0);
+  const box = (c, r) => ({ x: c.x - r, y: c.y - r, w: 2 * r, h: 2 * r });
+  assert.ok(!intersects(icon, box(s.earth, s.earth.r)), 'on the Earth');
+  assert.ok(!intersects(icon, box(s.ship, s.ship.size)), 'on the ship');
+  assert.ok(!intersects(icon, { x: 4, y: s.earth.y + s.earth.r + 2, w: 5 * FONT.gps * 0.602, h: FONT.gps * 1.25 }), 'on the EARTH caption');
 });
 
 test('the widest coordinates and the biggest altitude of the Moon map fit side by side on their line', () => {
