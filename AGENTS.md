@@ -31,21 +31,21 @@ Rules:
 - Textures and rendered output are not committed (`public/*.jpg`, `public/*.png`, `out/`, `.cache/`, `node_modules/` are gitignored).
 - Keep `README.md` and `docs/episode-format.md` in sync when behavior or the episode format changes.
 
-## Context: who this is for and how the owner works
+## Context: where this project fits
 
-- The owner (Pierre, solo developer, MiniggioTech OÜ) builds **Annotated Sky**: an automated, zero-cost, zero-maintenance pipeline that turns astronomy sources (NASA APOD, ESA/Hubble/Webb, CC BY 4.0) into Instagram carousels/reels and YouTube Shorts. This repository is the **long-format** side: one episode (~5 minutes) per body, rendered in GitHub Actions.
-- A sibling PHP project (`annotated-sky-content-manager`, PHP 8.0.6 + MySQL on his VPS) starts the `Render episode` workflow with `pierreminiggio/github-action-run-starter-and-artifact-downloader` (async process), polls it, downloads the artifacts, deletes the run and uploads the video to YouTube. The VPS must **never** run a long script. Nothing in this repository may assume a human is watching a render.
-- He reviews by **looking and listening**, and answers with stills, short audio extracts and screenshots. Work in small increments he can judge: preview stills before a full render, an audio extract before touching the whole soundtrack.
-- He never wants secrets in chat or in the repository (GitHub token, YouTube client ID/secret, refresh token live only in the PHP project's `config.php`).
+- **Annotated Sky** is an automated, zero-cost, zero-maintenance pipeline that turns astronomy sources into social media content. This repository is its **long-format** side: one episode (about 5 minutes) per celestial body, rendered in GitHub Actions. Everything short-format (Instagram carousels and reels, YouTube Shorts), the database, scheduling and YouTube publishing live in the sibling project **`annotated-sky-content-manager`**; read its `AGENTS.md` for that side.
+- The two projects talk through one narrow contract: the content manager starts the `Render episode` workflow (`workflow_dispatch`, inputs `episode`, optional `quality`, `scale`, `segment_frames`), polls it, downloads the artifacts, deletes the run, and publishes. This repository must stay a self-contained renderer: it does not know about databases, schedules or YouTube credentials, and holds no secrets (nor should it ever).
+- The renderer must never assume a human is watching a render: a long script must never run on the content manager's server, which is the reason this project exists.
+- Work is judged by **looking and listening**: the owner answers with stills, short audio extracts and screenshots. Work in small increments that can be judged: preview stills before a full render, an audio extract before touching the whole soundtrack.
 - Keep it low-maintenance: no dependency that is not needed, no service to babysit, nothing that needs manual steps per episode beyond editing JSON.
-- The writing language of this project is English (code, docs, episode text, commit messages). He is French; his French wording of a request is not a reason to switch the artefacts to French.
+- The language of this project is English (code, docs, episode text, commit messages).
 
 ## How the pipeline works (read this before changing anything)
 
 1. `episodes/<slug>/episode.json` is the **whole content** of an episode: chapters, typed log lines (with sources), camera paths, targets, time lenses, infrared windows, asset manifest, metadata, preview stills. Code carries the generator; content lives in JSON. `lib/episode.js` validates it (`npm test` and CI fail on an invalid episode or a camera that jumps between chapters).
 2. `render.yml`: `plan` (matrix of **segments**: slices of at most 450 frames of a chapter) → one job per segment, in parallel (`render-segment.mjs`) → `assemble` (ffmpeg concat with `-c:v copy`, soundtrack, thumbnail, `metadata.json`) → the segment artifacts are **deleted** (`gh api` DELETE) so that the only artifact left is `episode-<slug>`.
-   - Why the deletion matters: the PHP caller downloads **every** artifact of the run. Leave the segments and the VPS downloads gigabytes.
-   - The async package encrypts a "ticket" (AES-256-GCM handle: token, owner, repo, run id, `deleteAfterDownloading`). The run is deleted by the package **only on success**; a failed run must be cleaned up by the caller with `GithubActionRunHandle::decode` + `GithubActionRunDeleter->delete(...)`. Do not forget this when writing the PHP side.
+   - Why the deletion matters: the caller downloads **every** artifact of the run. Leave the segments and it downloads gigabytes.
+   - What the caller gets: the artifact `episode-<slug>` with `episode.mp4`, `thumbnail.jpg` and `metadata.json` (title, description with chapters/sources/credits, tags, chapters, thumbnail time; `lib/metadata.js` refuses a description YouTube would reject). How the caller starts, polls and cleans up runs is documented in the content manager's `AGENTS.md`.
 3. `preview.yml` renders PNG stills of the `previews` entries (real textures, a few minutes). `ci.yml` runs the unit tests, then a short real render and procedural stills (`stills-ci`). `benchmark.yml` measures seconds per frame for the quality presets. CI's **only** purpose is running tests.
 
 ## Technical pits (each one cost us a run, a timeout or a wrong picture)
@@ -84,7 +84,7 @@ Rules:
 - `lib/layout.js` is the single source of truth for font sizes, palette and panel rectangles: the renderer and the tests both read it. Never hard-code a panel position in a component.
 - Remember that **typed log lines appear progressively**: the log panel grows while typing (max 4 lines). A target that is clear of a 1-line log may not be clear of a 4-line one.
 
-### The sandbox the assistant works in (and why some things are verified by you)
+### The sandbox the assistant works in (and why some things are verified by the owner)
 - The assistant's sandbox cannot run Remotion/Chrome/three.js (no npm packages, no Chrome), so **no picture is ever verified there**. Pure logic is covered by tests; looks are verified by the owner through `Preview stills` and `Render episode`. Do not claim a visual change "works" without stills.
 - JSX files are only syntax-checked (esbuild) in the sandbox. Keep components thin and put the maths in `lib/`.
 - `node --test test/` does not work as a bare directory in Node 22; use the glob (`npm test` does).
@@ -109,7 +109,7 @@ A calm, wordless-feeling **journey seen from a spaceship**: a camera approaches 
 - **Readable everywhere**: the format stays **landscape 16:9 (1920x1080)**, but the video must read on a phone as well as on a TV. Hence: dark translucent panels behind every block of text, brighter text colours (no semi-transparent greens), larger fonts, thicker lines, and tests that enforce contrast and minimum size. A green HUD over a bright Moon was the original complaint.
 - **Typed text** is part of the identity: monospace, appears character by character (34 chars/s) with a blinking cursor and a tick per character. A tick must never come before the character it belongs to.
 - **Facts must be true and sourced.** Every fact line carries a `source` URL (NASA fact sheets, science.nasa.gov, peer-reviewed or agency articles). Do not add a number from memory. Titles are exact (the first episode is titled exactly "Approaching the Moon"); extra keywords go in the description, not in the title.
-- Credit and licence: data and images used (NASA SVS textures, CC BY 4.0 sources) are listed in `assets` and ending up in `metadata.json`/the YouTube description. Keep the credits when you swap a source.
+- Credit and licence: data and images used (NASA SVS textures, CC BY 4.0 sources) are listed in `assets` and ending up in `metadata.json`/the video description. Keep the credits when you swap a source.
 - The thumbnail frame is chosen in the JSON (`thumbnailAtSeconds`, 40 for the Moon): pick a frame where the body is large and recognisable.
 
 ### Visual vocabulary
@@ -143,5 +143,4 @@ When you work on the sound, send the owner an **A/B audio extract** (about a min
 - The lens header panel touches the top corners of the lens: move it up ~12 px.
 - The molten lens is a fairly flat orange sphere with a few bright spots.
 - Pole smear (accepted); sha256 of the NASA assets unpinned; the soundtrack loudness rework and sound-design changes above are agreed but not all merged.
-- PHP side (not started at the time of writing): a render gateway over the async package, a `render_jobs` migration, a runner script that starts/checks/lists, cleanup of runs on failure, and the YouTube long-form upload (title, chapters, description and thumbnail from `metadata.json`; uploads over 15 minutes and custom thumbnails can require phone verification of the channel).
-- Ideas not started: licensed/opt-in music, a "time travel" hook, ESA/Webb/ESO sources, an X/website channel.
+- The integration on the content-manager side (start/poll/download/cleanup, YouTube upload) is tracked in that project's `AGENTS.md`.

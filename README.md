@@ -1,7 +1,7 @@
 # annotated-sky-renderer
 
 Renders the long-format Annotated Sky episodes (HUD-typed facts, a camera flying around a body, synthesized ambient
-soundtrack) in GitHub Actions, so the VPS never runs a long script. `annotated-sky-content-manager` starts the
+soundtrack) in GitHub Actions, so the server that publishes the content never runs a long script. The sibling project `annotated-sky-content-manager` starts the
 workflow, polls it, downloads the final artifact and deletes the run.
 
 ## Layout
