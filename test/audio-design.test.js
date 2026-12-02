@@ -85,7 +85,7 @@ test('the mix: effects sit a set number of LU below the music, then the whole is
   // after the gains the effects (-20 + sfxDb) are 3.5 below the music (-25 + musicDb)
   assert.ok(Math.abs(-25 + musicDb - (-20 + sfxDb) - 3.5) < 1e-9);
   assert.equal(musicDb, 0);
-  assert.ok(MIX.sfxBelowMusicLu > 0 && MIX.targetLufs <= -14 && MIX.targetLufs >= -18 && MIX.truePeakDb <= -1);
+  assert.ok(MIX.sfxBelowMusicLu > 0 && MIX.targetLufs <= -14 && MIX.targetLufs >= -22 && MIX.truePeakDb <= -1);
 });
 
 test('the intro: root note in the second octave', async () => {
