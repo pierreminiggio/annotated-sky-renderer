@@ -26,14 +26,14 @@ test('every target of the Moon episode is on screen during (nearly) its whole ti
         const layout = hudLayout(view.width, view.height, lines);
         const box = { x: p.x - half - 8, y: p.y - half - 8, w: 2 * half + 16, h: 2 * half + 16 };
         const onScreen = p.visible && box.x > 150 && box.x + box.w < view.width - 150 && box.y > 130 && box.y + box.h < view.height - 150;
-        const overLog = [layout.log, layout.gps, layout.altitude, layout.rec, layout.title].some((panel) => intersects(box, panel)); // the HUD panels
+        const overLog = [layout.log, layout.gps, layout.rec, layout.title].some((panel) => intersects(box, panel)); // the HUD panels
 
         if (onScreen && !overLog) {
           seen++;
         }
       }
 
-      assert.ok(seen / samples >= 0.8, `${chapter.id}: target (${target.lonDeg}, ${target.latDeg}) at ${target.at}s is clear of the screen edges and of the HUD panels (log, GPS, altitude) in only ${Math.round((100 * seen) / samples)}% of its window`);
+      assert.ok(seen / samples >= 0.8, `${chapter.id}: target (${target.lonDeg}, ${target.latDeg}) at ${target.at}s is clear of the screen edges and of the HUD panels (log, GPS) in only ${Math.round((100 * seen) / samples)}% of its window`);
     }
   }
 });

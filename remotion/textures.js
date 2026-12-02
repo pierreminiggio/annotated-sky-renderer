@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { cancelRender, continueRender, delayRender, staticFile } from 'remotion';
 import * as THREE from 'three';
+import { earthFeatures } from '../lib/earth.js';
 import { hashSeed, mulberry32 } from '../lib/prng.js';
 
 // Textures are loaded once per browser page and shared by the main Moon and the time lens.
@@ -127,3 +128,54 @@ export const loadHeat = (url, anisotropy) =>
 
     return texture;
   });
+
+let earth = null;
+
+/** The little Earth of the GPS: oceans, continents, clouds and ice caps painted from `earthFeatures` (no photo map needed). */
+export function earthTexture() {
+  if (earth) {
+    return earth;
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  const sea = ctx.createLinearGradient(0, 0, 0, canvas.height);
+  sea.addColorStop(0, '#2b66b8');
+  sea.addColorStop(0.5, '#1c4f9c');
+  sea.addColorStop(1, '#2b66b8');
+  ctx.fillStyle = sea;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  const blob = (f, fill) => {
+    ctx.fillStyle = fill;
+
+    for (const shift of [-1, 0, 1]) { // a blob crossing the seam is drawn on both sides
+      ctx.beginPath();
+      ctx.ellipse((f.u + shift) * canvas.width, f.v * canvas.height, f.rx * canvas.width, f.ry * canvas.height, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  };
+
+  for (const f of earthFeatures('earth')) {
+    if (f.kind === 'land') {
+      blob(f, `rgb(${Math.round(70 + 60 * f.tone)},${Math.round(125 + 35 * (1 - f.tone))},${Math.round(60 + 20 * f.tone)})`);
+    }
+  }
+
+  ctx.fillStyle = '#f2f6fa';
+  ctx.fillRect(0, 0, canvas.width, canvas.height * 0.07);
+  ctx.fillRect(0, canvas.height * 0.93, canvas.width, canvas.height * 0.07);
+
+  for (const f of earthFeatures('earth')) {
+    if (f.kind === 'cloud') {
+      blob(f, `rgba(255,255,255,${0.35 + 0.3 * f.tone})`);
+    }
+  }
+
+  earth = new THREE.CanvasTexture(canvas);
+  earth.colorSpace = THREE.SRGBColorSpace;
+  earth.wrapS = THREE.RepeatWrapping;
+
+  return earth;
+}

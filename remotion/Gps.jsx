@@ -1,31 +1,54 @@
 import React from 'react';
-import { EARTH_MOON_KM, footprintRects, formatCoords, gpsView, mapPoint, routeProgress, side } from '../lib/gps.js';
+import { EARTH_MOON_KM, footprintRects, formatCoords, gpsView, mapPoint, routeBlink, routeProgress, routeStripLayout, side } from '../lib/gps.js';
 import { formatDistance } from '../lib/hud.js';
-import { FONT, PALETTE } from '../lib/layout.js';
+import { FONT, PALETTE, gpsLayout } from '../lib/layout.js';
 import { staticFile } from 'remotion';
+import { RouteGlobes } from './RouteGlobes.jsx';
 
 const font = '"DejaVu Sans Mono", "Liberation Mono", monospace';
 const { primary, dim } = PALETTE.text;
 
-/** Far away: the Earth-Moon route with the ship on it (logarithmic axis). */
-const Route = ({ w, h, altitudeKm, radiusKm }) => {
-  const p = routeProgress(altitudeKm, radiusKm);
-  const x0 = 34;
-  const x1 = w - 34;
-  const y = h * 0.42;
-  const x = x0 + (x1 - x0) * p;
+// The ship, pointing towards the Moon (to the right). Unit size: it is 2 long, `size` scales it to pixels.
+const Ship = ({ x, y, size }) => (
+  <g transform={`translate(${x} ${y}) scale(${size})`} style={{ paintOrder: 'stroke' }} stroke="#000" strokeWidth={0.22} strokeLinejoin="round" fill={primary}>
+    <path d="M -0.55 -0.12 L -1 0 L -0.55 0.12 Z" fill="#ffb27a" />
+    <path d="M -0.15 -0.3 L -0.8 -0.85 L -0.55 -0.3 Z M -0.15 0.3 L -0.8 0.85 L -0.55 0.3 Z" />
+    <path d="M 1 0 L 0.4 -0.32 L -0.6 -0.32 L -0.6 0.32 L 0.4 0.32 Z" />
+    <circle cx="0.18" cy="0" r="0.14" fill="#02100a" stroke="none" />
+  </g>
+);
+
+/**
+ * The Earth-Moon route: the tiny 3D Earth and Moon, a slowly blinking line between them (dark grey = covered, light grey
+ * = what is left, logarithmic axis) and the ship on it. Big and centred when far, a compact row on top of the Moon map when close.
+ */
+const Route = ({ w, h, strip, seconds, textures, quality }) => {
+  const { earth, moon, line, covered, remaining, ship, labels } = strip;
+  const blink = routeBlink(seconds);
+  const { covered: coveredColor, remaining: remainingColor, outline } = PALETTE.route;
+  const segment = (s, colour) => (
+    <>
+      <line x1={s.x0} y1={s.y} x2={s.x1} y2={s.y} stroke={outline} strokeWidth="9" strokeLinecap="round" opacity={0.55 * blink} />
+      <line x1={s.x0} y1={s.y} x2={s.x1} y2={s.y} stroke={colour} strokeWidth="5" strokeLinecap="round" opacity={blink} />
+    </>
+  );
 
   return (
-    <svg width={w} height={h} style={{ position: 'absolute', left: 0, top: 0 }}>
-      <line x1={x0} y1={y} x2={x1} y2={y} stroke={dim} strokeWidth="2" strokeDasharray="3 9" />
-      <line x1={x0} y1={y} x2={x} y2={y} stroke={primary} strokeWidth="4" />
-      <circle cx={x0} cy={y} r="15" fill="#4a90e2" stroke={primary} strokeWidth="2" />
-      <circle cx={x1} cy={y} r="9" fill="#cfcfc8" stroke={primary} strokeWidth="2" />
-      <path d={`M ${x} ${y - 20} L ${x + 12} ${y + 8} L ${x - 12} ${y + 8} Z`} fill={primary} />
-      <text x={x0} y={y + 44} fill={dim} fontSize={FONT.gps} fontFamily={font} textAnchor="start">EARTH</text>
-      <text x={x1} y={y + 44} fill={dim} fontSize={FONT.gps} fontFamily={font} textAnchor="end">MOON</text>
-      <text x={w / 2} y={y + 44} fill={primary} fontSize={FONT.gps} fontFamily={font} textAnchor="middle">YOU</text>
-    </svg>
+    <div style={{ position: 'absolute', left: 0, top: 0, width: w, height: h }}>
+      <RouteGlobes width={w} height={h} strip={strip} seconds={seconds} textures={textures} quality={quality} />
+      <svg width={w} height={h} style={{ position: 'absolute', left: 0, top: 0 }}>
+        {segment(remaining, remainingColor)}
+        {segment(covered, coveredColor)}
+        <Ship x={ship.x} y={ship.y} size={ship.size} />
+        {labels > 0 && (
+          <g opacity={labels} fontSize={FONT.gps} fontFamily={font}>
+            <text x={4} y={earth.y + earth.r + 22} fill={dim} textAnchor="start">EARTH</text>
+            <text x={w - 4} y={moon.y + earth.r + 22} fill={dim} textAnchor="end">MOON</text>
+            <text x={ship.x} y={ship.y - ship.size - 10} fill={primary} textAnchor="middle">YOU</text>
+          </g>
+        )}
+      </svg>
+    </div>
   );
 };
 
@@ -50,31 +73,29 @@ const MoonMap = ({ w, h, state, radiusKm, texture }) => {
   );
 };
 
-/** The ship's GPS: route to the Moon when far, map of the Moon when close, crossfading in between. */
-export const Gps = ({ rect, state, radiusKm, texture }) => {
+/**
+ * The ship's GPS: the route strip (Earth, Moon, ship) is always there; far away it fills the map area, close up it shrinks
+ * to a row on top of the Moon map, which fades in. Under it the coordinates, then the altitude.
+ */
+export const Gps = ({ rect, state, radiusKm, texture, textures, quality, seconds }) => {
   const view = gpsView(state.altitudeKm);
-  const pad = 14;
-  const innerW = rect.w - 2 * pad;
-  const mapH = Math.round(innerW / 2);
+  const g = gpsLayout(rect.w);
+  const strip = routeStripLayout(g.visual.w, g.visual.h, view.moon, routeProgress(state.altitudeKm, radiusKm));
   const title = view.route >= 0.5 ? 'NAV - EARTH TO MOON' : 'NAV - MOON POSITION';
 
   return (
     <div style={{ position: 'absolute', left: rect.x, top: rect.y, width: rect.w, height: rect.h, fontFamily: font, color: primary }}>
       <div style={{ position: 'absolute', inset: 0, background: PALETTE.panel, opacity: PALETTE.panelAlpha, borderRadius: 6 }} />
-      <div style={{ position: 'absolute', left: pad, top: 10, fontSize: FONT.gps, letterSpacing: 2, color: dim }}>{title}</div>
-      <div style={{ position: 'absolute', left: pad, top: 46, width: innerW, height: mapH }}>
-        {view.route > 0 && (
-          <div style={{ position: 'absolute', inset: 0, opacity: view.route }}>
-            <Route w={innerW} h={mapH} altitudeKm={state.altitudeKm} radiusKm={radiusKm} />
-          </div>
-        )}
+      <div style={{ position: 'absolute', left: g.title.x, top: g.title.y, fontSize: FONT.gps, letterSpacing: 2, color: dim }}>{title}</div>
+      <div style={{ position: 'absolute', left: g.visual.x, top: g.visual.y, width: g.visual.w, height: g.visual.h }}>
         {view.moon > 0 && (
-          <div style={{ position: 'absolute', inset: 0, opacity: view.moon }}>
-            <MoonMap w={innerW} h={mapH} state={state} radiusKm={radiusKm} texture={texture} />
+          <div style={{ position: 'absolute', left: 0, top: g.map.y - g.visual.y, width: g.map.w, height: g.map.h, opacity: view.moon }}>
+            <MoonMap w={g.map.w} h={g.map.h} state={state} radiusKm={radiusKm} texture={texture} />
           </div>
         )}
+        <Route w={g.visual.w} h={g.visual.h} strip={strip} seconds={seconds} textures={textures} quality={quality} />
       </div>
-      <div style={{ position: 'absolute', left: pad, top: 46 + mapH + 8, width: innerW, fontSize: FONT.gps, lineHeight: 1.25 }}>
+      <div style={{ position: 'absolute', left: g.text.x, top: g.text.y, width: g.text.w, fontSize: FONT.gps, lineHeight: 1.25 }}>
         {view.route >= 0.5 ? (
           <>
             <div>{formatDistance(EARTH_MOON_KM)} KM EARTH-MOON</div>
@@ -86,6 +107,10 @@ export const Gps = ({ rect, state, radiusKm, texture }) => {
             <div style={{ color: dim }}>{side(state.lonDeg)}</div>
           </>
         )}
+      </div>
+      <div style={{ position: 'absolute', left: g.altitude.x, top: g.altitude.y, width: g.altitude.w, textAlign: 'right', whiteSpace: 'nowrap', textShadow: '0 0 6px rgba(0,0,0,0.95)' }}>
+        <div style={{ fontSize: FONT.altitudeLabel, letterSpacing: 4, color: dim, lineHeight: 1.2 }}>ALTITUDE</div>
+        <div style={{ fontSize: FONT.altitude, letterSpacing: 2, lineHeight: 1.15 }}>{formatDistance(state.altitudeKm)} KM</div>
       </div>
     </div>
   );

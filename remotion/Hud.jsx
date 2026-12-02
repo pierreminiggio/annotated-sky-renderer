@@ -1,5 +1,5 @@
 import React from 'react';
-import { clock, cursorOn, formatDistance, visibleLines } from '../lib/hud.js';
+import { clock, cursorOn, visibleLines } from '../lib/hud.js';
 import { FONT, PALETTE, hudLayout } from '../lib/layout.js';
 
 const { primary, dim } = PALETTE.text;
@@ -10,8 +10,8 @@ const Bracket = ({ style }) => <div style={{ position: 'absolute', width: 90, he
 // Every block of text sits on a dark panel: readable on the brightest Moon, on a phone as well as on a big screen.
 const panelStyle = { background: `rgba(2,16,10,${PALETTE.panelAlpha})`, borderRadius: 6 };
 
-/** Corner brackets, REC clock, altitude counter and the typed observation log. */
-export const Hud = ({ chapter, localSeconds, globalSeconds, altitudeKm, chapterTitle, width, height }) => {
+/** Corner brackets, REC clock, chapter title and the typed observation log (the altitude is in the GPS panel). */
+export const Hud = ({ chapter, localSeconds, globalSeconds, chapterTitle, width, height }) => {
   const lines = visibleLines(chapter, localSeconds, { maxLines: 4 });
   const layout = hudLayout(width, height, Math.max(1, lines.length));
   const { m, pad, lineH } = layout;
@@ -31,11 +31,6 @@ export const Hud = ({ chapter, localSeconds, globalSeconds, altitudeKm, chapterT
 
       <div style={{ position: 'absolute', right: width - (layout.title.x + layout.title.w), top: layout.title.y, ...panelStyle, padding: `${pad}px`, fontSize: FONT.title, letterSpacing: 3, color: dim, lineHeight: 1.1, whiteSpace: 'nowrap' }}>
         {chapterTitle.toUpperCase()}
-      </div>
-
-      <div style={{ position: 'absolute', right: width - (layout.altitude.x + layout.altitude.w), top: layout.altitude.y, ...panelStyle, padding: `${pad}px`, textAlign: 'right', whiteSpace: 'nowrap' }}>
-        <div style={{ fontSize: FONT.altitudeLabel, letterSpacing: 4, color: dim, lineHeight: 1.2 }}>ALTITUDE</div>
-        <div style={{ fontSize: FONT.altitude, letterSpacing: 2, lineHeight: 1.15 }}>{formatDistance(altitudeKm)} KM</div>
       </div>
 
       {lines.length > 0 && (
