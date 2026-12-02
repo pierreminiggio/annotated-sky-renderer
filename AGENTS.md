@@ -125,7 +125,7 @@ Feedback on the first soundtrack: the chords are fine, the **sound design** was 
 - **No ducking** of the music under the effects.
 - **Chapter whoosh**: -3 dB and an extra low-pass around 240 Hz. **Ping** that goes with the first tick of a line: -6 dB. The balance (-3.5 LU) is measured on the effects *without* these trims (the `reference` stem), so turning the whoosh or ping down does not make the typing louder.
 - **Thicken the pads and the bass with three voices**: the original (centre, natural) and two copies detuned by **-14 cents (panned 50% left)** and **+14 cents (panned 50% right)**, constant-power pan. The music is therefore stereo; the effects stay centred. (The first idea was no stereo width; the sound designer then asked for the pan.)
-- **Opening**: a saw wave of the root note in the second octave (C2 for a C chord), through a **third-order low-pass at 90 Hz**, with an amp envelope decaying over **2 seconds**, played at the very beginning of the clip.
+- **Opening (a sub hit)**: a saw wave of the root note in the second octave (C2 for a C chord) through a **third-order low-pass with a high Q** (a resonant two-pole stage plus a one-pole stage, Q 5) whose cutoff **falls from 300 Hz to 50 Hz in 300 ms on a curve that moves fast first**; the amp envelope decays over **2 seconds**; played at the very beginning of the clip. Its level is one constant (`INTRO_LEVEL` in `lib/audio/ambient.js`).
 - The earlier "extra instruments as we approach" idea stays: bass in at 1/3 and extra pads at 2/3 of the track, very subtle.
 When you work on the sound, send the owner an **A/B audio extract** (about a minute covering a chapter change and some typing) before changing the rest.
 

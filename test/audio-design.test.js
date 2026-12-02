@@ -192,3 +192,45 @@ test('the balance is measured on reference effects (no whoosh filter, no whoosh/
   const total = (key) => stems.reduce((e, s) => e + energy(s[key]), 0);
   assert.ok(total('reference') > total('sfx'), 'the final effects are quieter than the reference (whoosh and ping turned down)');
 });
+
+test('the opening is a sub hit: its low-pass falls from 300 Hz to 50 Hz in 300 ms, fast first', async () => {
+  const { introCutoff, INTRO_SWEEP } = await import('../lib/audio/ambient.js');
+  assert.ok(Math.abs(introCutoff(0) - 300) < 1e-9);
+  assert.ok(Math.abs(introCutoff(0.3) - 50) < 1e-9);
+  assert.ok(Math.abs(introCutoff(5) - 50) < 1e-9, 'it stays at 50 Hz afterwards');
+  const first = introCutoff(0) - introCutoff(0.05);
+  const last = introCutoff(0.25) - introCutoff(0.3);
+  assert.ok(first > 10 * last, 'most of the drop happens first');
+  assert.ok(INTRO_SWEEP.q > Math.SQRT1_2 * 3, 'a higher Q than a plain filter');
+
+  for (let t = 0; t < 0.3; t += 0.01) {
+    assert.ok(introCutoff(t) >= introCutoff(t + 0.01) - 1e-9, 'it never rises');
+  }
+});
+
+test('the sub hit: the sweep is audible (more highs at the start than at 300-600 ms), then it decays for 2 s without blowing up', async () => {
+  const { introCutoff } = await import('../lib/audio/ambient.js');
+  const spec = { seed: 'moon', duration: 60, moods: [{ fromSec: 0, mood: 'calm' }] };
+  const withIntro = new Ambient({ ...spec, intro: true }).next(SAMPLE_RATE * 3);
+  const without = new Ambient({ ...spec, intro: false }).next(SAMPLE_RATE * 3);
+  const hit = withIntro.map((v, i) => v - without[i]);
+  assert.ok(hit.every(Number.isFinite));
+  const rms = (a, from, to) => Math.sqrt(a.slice(Math.round(from * SAMPLE_RATE), Math.round(to * SAMPLE_RATE)).reduce((e, v) => e + v * v, 0) / ((to - from) * SAMPLE_RATE));
+  const peak = hit.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
+  assert.ok(peak < 0.2, `the hit peaks at ${peak.toFixed(3)}`);
+  assert.ok(rms(hit, 0, 0.5) > rms(hit, 1, 1.5) * 2, 'it decays');
+  assert.ok(rms(hit, 1.5, 2) > rms(hit, 2.5, 3) * 5 || rms(hit, 2.5, 3) < 1e-4, 'it is gone by 2.5 s');
+
+  // zero crossings per second ~ twice the dominant frequency: the sound is clearly lower after the sweep
+  const crossings = (a, from, to) => {
+    let n = 0;
+
+    for (let i = Math.round(from * SAMPLE_RATE) + 1; i < Math.round(to * SAMPLE_RATE); i++) {
+      n += Math.sign(a[i]) !== Math.sign(a[i - 1]) ? 1 : 0;
+    }
+
+    return n / (to - from);
+  };
+  assert.ok(crossings(hit, 0.005, 0.06) > crossings(hit, 0.4, 0.9) * 1.1, 'higher in the first 60 ms than later');
+  assert.ok(introCutoff(0.4) < 60);
+});

@@ -15,7 +15,7 @@ The end of a chapter's camera must be the start of the next one.
 ## Sound
 The soundtrack is synthesised from the chapter moods. A bass joins at one third of the episode and a second, higher pad at two thirds (`lib/audio/soundtrack.js`, both very quiet). Typing sounds are put on the exact video frame where each character appears: the first letter of a line or sentence has a tick an octave
 higher and louder, the following ticks are about 9 dB softer. The music is stereo (every note is three voices: -14 cents panned left, natural in
-the centre, +14 cents panned right), it starts with a short low saw on the root note (2 s decay) and the effects stay centred. Levels are set by
+the centre, +14 cents panned right), it starts with a sub hit (a saw on the root note through a resonant low-pass sweeping 300 -> 50 Hz in 300 ms, 2 s decay) and the effects stay centred. Levels are set by
 `scripts/audio.mjs` with two separate controls in `lib/audio/mix.js`: the effects sit `sfxBelowMusicLu` under the music (momentary loudness) and the
 whole is brought to `targetLufs` (integrated), with a peak ceiling.
 
