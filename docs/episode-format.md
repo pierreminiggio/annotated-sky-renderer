@@ -17,18 +17,20 @@ The soundtrack is synthesised from the chapter moods. A bass joins at one third 
 
 ## The GPS (automatic)
 
-The HUD has a navigation panel (bottom right) that needs nothing in the episode JSON. It also shows the **altitude** (there is no
-separate altitude panel any more). From top to bottom: title, the visual area, two lines of text (distance or coordinates), altitude.
+The HUD has a small navigation panel (bottom right, marked by a compass icon) that needs nothing in the episode JSON. It has a
+visual area and, under it, one row: the coordinates and near/far side on the left, the **altitude** on the right (there is no
+separate altitude panel).
 
-- **Route strip** (always there): a tiny 3D Earth (turning slowly, painted from a seed in `lib/earth.js`) and the Moon (near side towards
-  the Earth), joined by a slowly blinking line (3 s period, never fully out) with the ship on it. The line is **dark grey behind the ship
-  (distance covered) and light grey in front of it (what is left)**. The axis is logarithmic (384,400 km between the centres).
-- **Moon map**: below 2,800 km a flat map of the Moon appears with the spot under the camera, the area it can see, its coordinates and
-  whether it is the near or far side. Above 4,000 km only the route is shown; in between the two crossfade.
-- **Transition**: far away the strip is big and centred, with EARTH / YOU / MOON captions; as the map fades in the strip moves up and
-  shrinks into a compact row above it (captions gone by half way).
+- **Far away (above 4,000 km): the Earth-Moon route.** A tiny 3D Earth (turning slowly, painted from a seed in `lib/earth.js`) and
+  Moon (near side towards the Earth), joined by a slowly blinking line (3 s period, never fully out) with the ship on it. The line is
+  **dark grey behind the ship (distance covered) and light grey in front of it (what is left)**; the axis is logarithmic.
+- **Close up (below 2,800 km): the Moon map.** A flat map of the Moon with the area the camera sees and the **planned trajectory**:
+  the camera path of the whole episode (`lib/trajectory.js`), with the same blinking line, dark grey where the ship has been and
+  light grey where it is going, cut where it crosses the 180th meridian. The Earth-Moon line is hidden here. The ship points along its path.
+- **Transition (between the two altitudes):** the two views crossfade and the one ship glides from the route line to its place on
+  the trajectory, turning the short way round.
 
-Logic is in `lib/gps.js` (`routeStripLayout`, `routeBlink`, ...). Layout, font sizes and the colour palette live in `lib/layout.js`
-(`gpsLayout`); `test/readability.test.js` checks WCAG AA contrast (4.5:1) of text on the brightest Moon behind the dark panels, the contrast
-of the two greys, a minimum text size, that the GPS content fits its panel and that no panel overlaps another. Targets must also stay clear
-of every panel (`test/targets-visible.test.js`).
+Logic is in `lib/gps.js` (`routeStripLayout`, `shipBetween`, `routeBlink`, ...) and `lib/trajectory.js`. Layout, font sizes and the colour
+palette live in `lib/layout.js` (`gpsLayout`); `test/readability.test.js` checks WCAG AA contrast (4.5:1) of text on the brightest Moon behind
+the dark panels, the contrast of the two greys, a minimum text size, that the GPS content fits its panel (and the widest coordinates sit
+beside the biggest altitude) and that no panel overlaps another. Targets must also stay clear of every panel (`test/targets-visible.test.js`).

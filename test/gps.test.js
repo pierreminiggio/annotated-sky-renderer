@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { BLINK_PERIOD_S, EARTH_MOON_KM, NEAR_SIDE_TURN, STRIP_ROW_H, earthSpin, footprintRects, formatCoords, gpsView, mapPoint, routeBlink, routeProgress, routeStripLayout, side, wrapLon } from '../lib/gps.js';
+import { BLINK_PERIOD_S, EARTH_MOON_KM, NEAR_SIDE_TURN, earthSpin, footprintRects, formatCoords, gpsView, mapPoint, routeBlink, routeProgress, routeStripLayout, shipBetween, side, wrapLon } from '../lib/gps.js';
 import { mapDirection } from '../lib/orientation.js';
 
 const R = 1737.4;
@@ -40,9 +40,9 @@ test('longitudes wrap to -180..180 and the near side is the one facing Earth', (
 });
 
 test('coordinates are written like a navigation screen', () => {
-  assert.equal(formatCoords(12.34, 45.06), '12.3° N  45.1° E');
-  assert.equal(formatCoords(-47, 300), '47.0° S  60.0° W');
-  assert.equal(formatCoords(0, 0), '0.0° N  0.0° E');
+  assert.equal(formatCoords(12.34, 45.06), '12.3° N 45.1° E');
+  assert.equal(formatCoords(-47, 300), '47.0° S 60.0° W');
+  assert.equal(formatCoords(0, 0), '0.0° N 0.0° E');
 });
 
 test('a longitude/latitude lands on the flat map', () => {
@@ -80,10 +80,11 @@ test('the route line blinks slowly: smooth, periodic, never fully out', () => {
 });
 
 test('the route strip: Earth on the left, Moon on the right, the ship on the line, covered part behind it', () => {
-  const s = routeStripLayout(356, 234, 0, 0.5);
+  const s = routeStripLayout(364, 182, 0.5);
   assert.ok(s.earth.r > s.moon.r, 'the Earth is the bigger one');
   assert.ok(s.earth.x < s.line.x0 && s.line.x0 < s.line.x1 && s.line.x1 < s.moon.x);
   assert.equal(s.ship.y, s.line.y);
+  assert.equal(s.ship.angle, 0, 'the ship points at the Moon');
   assert.ok(s.ship.x > s.line.x0 && s.ship.x < s.line.x1);
   assert.deepEqual(s.covered, { x0: s.line.x0, x1: s.ship.x, y: s.line.y });
   assert.deepEqual(s.remaining, { x0: s.ship.x, x1: s.line.x1, y: s.line.y });
@@ -92,59 +93,38 @@ test('the route strip: Earth on the left, Moon on the right, the ship on the lin
 test('the ship slides along the line with the progress and never overlaps a globe', () => {
   let previous = -Infinity;
 
-  for (const t of [0, 0.5, 1]) {
-    for (let p = 0; p <= 1.0001; p += 0.1) {
-      const s = routeStripLayout(356, 234, t, p);
-      assert.ok(s.ship.x - s.ship.size >= s.line.x0 - 1e-9 && s.ship.x + s.ship.size <= s.line.x1 + 1e-9, `ship sticks out of the line (t=${t}, p=${p})`);
-    }
-  }
-
   for (let p = 0; p <= 1.0001; p += 0.1) {
-    const x = routeStripLayout(356, 234, 0, p).ship.x;
-    assert.ok(x > previous);
-    previous = x;
+    const s = routeStripLayout(364, 182, p);
+    assert.ok(s.ship.x - s.ship.size >= s.line.x0 - 1e-9 && s.ship.x + s.ship.size <= s.line.x1 + 1e-9, `ship sticks out of the line (p=${p})`);
+    assert.ok(s.ship.x > previous);
+    previous = s.ship.x;
   }
 
-  assert.equal(routeStripLayout(356, 234, 0, -3).ship.x, routeStripLayout(356, 234, 0, 0).ship.x, 'progress is clamped');
-  assert.equal(routeStripLayout(356, 234, 0, 7).ship.x, routeStripLayout(356, 234, 0, 1).ship.x);
+  assert.equal(routeStripLayout(364, 182, -3).ship.x, routeStripLayout(364, 182, 0).ship.x, 'progress is clamped');
+  assert.equal(routeStripLayout(364, 182, 7).ship.x, routeStripLayout(364, 182, 1).ship.x);
 });
 
-test('the route strip moves from big and centred (far) to a compact row at the top (near), smoothly', () => {
-  const far = routeStripLayout(356, 234, 0, 0.7);
-  const near = routeStripLayout(356, 234, 1, 0.7);
-  assert.ok(far.line.y > STRIP_ROW_H, 'far: in the middle of the whole area');
-  assert.equal(near.line.y, STRIP_ROW_H / 2, 'near: centred in the top row');
-  assert.ok(near.earth.r < far.earth.r && near.moon.r < far.moon.r && near.ship.size < far.ship.size);
-  assert.equal(far.labels, 1);
-  assert.equal(near.labels, 0, 'EARTH / YOU / MOON captions are gone once the Moon map is there');
-  assert.equal(routeStripLayout(356, 234, 0.5, 0.7).labels, 0, 'captions are gone by half way, before they could sit over the Moon map');
-  assert.ok(far.ship.size >= 14, 'the ship is big enough to see');
-  let previous = routeStripLayout(356, 234, 0, 0.7);
-
-  for (let t = 0.05; t <= 1.0001; t += 0.05) {
-    const s = routeStripLayout(356, 234, t, 0.7);
-    assert.ok(s.line.y <= previous.line.y && s.earth.r <= previous.earth.r && s.labels <= previous.labels, 'monotonic');
-    assert.ok(Math.abs(s.ship.x - previous.ship.x) < 8 && Math.abs(s.line.y - previous.line.y) < 12, 'no jump from one step to the next');
-    previous = s;
-  }
+test('the strip fits its area (globes inside, captions under them, a line long enough to read) and has no YOU caption to make room for', () => {
+  const s = routeStripLayout(364, 182, 1);
+  assert.ok(s.earth.x - s.earth.r >= 0 && s.moon.x + s.moon.r <= 364, 'globes inside the width');
+  assert.ok(s.earth.y - s.earth.r >= 0 && s.earth.y + s.earth.r + 30 <= 182, 'the globe and its caption inside the height');
+  assert.ok(s.earth.x + s.earth.r < s.moon.x - s.moon.r);
+  assert.ok(s.line.x1 - s.line.x0 > 200);
+  assert.ok(s.ship.size >= 14, 'the ship is big enough to see');
+  assert.equal(s.labels, undefined, 'only EARTH and MOON are captioned');
 });
 
-test('in its compact form the strip fits in its row, and in every form inside the width', () => {
-  for (let t = 0; t <= 1.0001; t += 0.25) {
-    const s = routeStripLayout(356, 234, t, 1);
-    assert.ok(s.earth.x - s.earth.r >= 0 && s.moon.x + s.moon.r <= 356, 'globes inside the width');
-    assert.ok(s.earth.x + s.earth.r < s.moon.x - s.moon.r, 'globes do not touch');
-    assert.ok(s.line.x1 - s.line.x0 > 150, 'a line long enough to read');
-  }
-
-  const near = routeStripLayout(356, 234, 1, 1);
-  assert.ok(near.earth.y - near.earth.r >= 0 && near.earth.y + near.earth.r <= STRIP_ROW_H);
-  assert.ok(near.ship.y - near.ship.size >= 0 && near.ship.y + near.ship.size <= STRIP_ROW_H);
-});
-
-test('the strip follows the GPS view: full size at the start of the episode, compact when the map is there', () => {
-  assert.equal(gpsView(7500).moon, 0);
-  assert.equal(gpsView(900).moon, 1);
+test('one ship glides from the route line to its place on the Moon map during the transition', () => {
+  const route = { x: 250, y: 76, size: 16, angle: 0 };
+  const map = { x: 120, y: 90, size: 11, angle: -Math.PI / 2 };
+  assert.deepEqual(shipBetween(route, map, 0), route);
+  assert.deepEqual(shipBetween(route, map, 1), map);
+  const mid = shipBetween(route, map, 0.5);
+  assert.ok(Math.abs(mid.x - 185) < 1e-9 && Math.abs(mid.y - 83) < 1e-9 && Math.abs(mid.size - 13.5) < 1e-9);
+  assert.ok(Math.abs(mid.angle + Math.PI / 4) < 1e-9);
+  const across = shipBetween({ ...route, angle: 3 }, { ...map, angle: -3 }, 0.5); // 3 rad and -3 rad are close: turn through pi, not through 0
+  assert.ok(Math.abs(Math.abs(across.angle) - Math.PI) < 0.01);
+  assert.deepEqual(shipBetween(route, map, 7), map, 'clamped');
 });
 
 test('the little Earth turns steadily, the little Moon shows its near side turned towards the Earth (on its left)', () => {

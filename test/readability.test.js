@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { test } from 'node:test';
 import { contrastRatio, over } from '../lib/contrast.js';
 import { FONT, PALETTE, gpsLayout, hudLayout, intersects } from '../lib/layout.js';
+import { ROUTE_ABOVE_KM, formatCoords } from '../lib/gps.js';
 import { formatDistance } from '../lib/hud.js';
 
 const moon = JSON.parse(fs.readFileSync('episodes/moon/episode.json', 'utf8'));
@@ -28,7 +29,7 @@ test('no text is too small for a phone: at least 2.2% of the picture height, and
     assert.ok(size / height >= 0.022, `${name} is ${size}px (${((100 * size) / height).toFixed(1)}% of the height)`);
   }
 
-  assert.ok(FONT.log >= 34 && FONT.altitude >= 56);
+  assert.ok(FONT.log >= 34, 'the typed log stays the big text; the altitude is small on purpose, to share the GPS');
 });
 
 test('the HUD panels never overlap each other (log, GPS, REC, title)', () => {
@@ -63,11 +64,12 @@ test('the altitude lives in the GPS panel now: no separate altitude panel, and t
   assert.equal(l.gps.x + l.gps.w, width - l.inset + l.pad, 'on the right, in line with the title');
 });
 
-test('the GPS content (title, route strip + map, two lines of text, altitude) fits in its panel without overlapping itself', () => {
+test('the GPS is compact: nav icon, one map-sized visual area, one row of text', () => {
   const l = hudLayout(width, height, 4);
   const g = gpsLayout(l.gps.w);
   assert.equal(l.gps.h, g.height, 'the panel is exactly as tall as its content');
-  const blocks = Object.entries({ title: g.title, visual: g.visual, text: g.text, altitude: g.altitude });
+  assert.ok(g.height <= 300, `${g.height}px tall: it used to be 457`);
+  const blocks = Object.entries({ icon: g.icon, visual: g.visual, coords: g.coords, altitude: g.altitude });
 
   for (let i = 0; i < blocks.length; i++) {
     const [name, b] = blocks[i];
@@ -78,16 +80,29 @@ test('the GPS content (title, route strip + map, two lines of text, altitude) fi
     }
   }
 
-  assert.ok(g.map.y >= g.visual.y && g.map.y + g.map.h <= g.visual.y + g.visual.h, 'the Moon map is inside the visual area, under the strip');
-  assert.ok(g.map.h >= 150, 'the Moon map stays big enough to read');
+  assert.ok(g.visual.h >= 150, 'the Moon map stays big enough to read');
+  assert.equal(g.coords.y, g.altitude.y, 'altitude and coordinates are on the same line');
+  assert.equal(g.coords.h, g.altitude.h);
 });
 
-test('the biggest altitude of the episode, written large, fits the GPS panel', () => {
+test('the widest coordinates and the biggest altitude of the Moon map fit side by side on their line', () => {
+  const l = hudLayout(width, height, 4);
+  const g = gpsLayout(l.gps.w);
+  const char = FONT.gps * 0.602; // monospace
+  const widest = formatCoords(-89.9, -179.9);
+  assert.ok(widest.length * char <= g.coords.w, `"${widest}" is wider than its column`);
+  const altitude = `${formatDistance(ROUTE_ABOVE_KM)} KM`; // the Moon map is shown below this altitude
+  assert.ok(altitude.length * FONT.altitude * 0.602 <= g.altitude.w, `"${altitude}" is wider than its column`);
+  assert.ok(g.altitude.x - (g.coords.x + g.coords.w) >= 6, 'a gap between the two');
+  assert.ok(FONT.altitude < 56 && FONT.altitude >= 24, 'smaller than before, still readable');
+});
+
+test('the biggest altitude of the episode fits the GPS panel when written alone (route view)', () => {
   const l = hudLayout(width, height, 4);
   const g = gpsLayout(l.gps.w);
   const altitudes = moon.chapters.flatMap((c) => [c.camera.from.altitudeKm, c.camera.to.altitudeKm]);
   const longest = Math.max(...altitudes.map((km) => `${formatDistance(km)} KM`.length));
-  assert.ok(longest * (FONT.altitude * 0.602 + 2) <= g.altitude.w, 'a monospace altitude (with its 2px letter spacing) is wider than the panel');
+  assert.ok(longest * FONT.altitude * 0.602 <= g.inner, 'the altitude is wider than the panel');
 });
 
 test('the route line: covered part dark grey, remaining part light grey, both readable', () => {
