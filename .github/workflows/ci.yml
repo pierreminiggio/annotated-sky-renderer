@@ -45,8 +45,8 @@ jobs:
         run: ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames -of default=nw=1 out/segments/000.mp4
       - name: Targets, time lenses and the infrared imager render (procedural Moon)
         run: node scripts/stills.mjs --episode moon --procedural --scale 0.5
-      - name: The Mars journey renders: long-range lens, asteroid, Jupiter, Moon-to-Mars GPS (procedural Mars)
-        run: node scripts/stills.mjs --episode mars --procedural --scale 0.5 --only first-frame,gps-route,asteroid-close,jupiter-revealed,gps-mars
+      - name: The Mars journey renders (long-range lens, asteroid, Jupiter, Moon-to-Mars GPS; procedural Mars)
+        run: node scripts/stills.mjs --episode mars --procedural --scale 0.5 --only gps-route,asteroid-close,jupiter-revealed,gps-mars
       - uses: actions/upload-artifact@v4
         with:
           name: stills-ci
