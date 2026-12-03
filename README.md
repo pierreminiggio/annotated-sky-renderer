@@ -12,7 +12,7 @@ workflow, polls it, downloads the final artifact and deletes the run.
 - `.github/workflows/ci.yml`: runs the tests (unit tests, then a 30-frame real render). Its only purpose.
 - `.github/workflows/preview.yml`: manual; renders still images of key moments (`previews` in episode.json) with the real textures, in minutes. Download the `stills-<episode>` artifact to judge the look before a full render.
 - `.github/workflows/benchmark.yml`: manual; measures seconds per close-up frame for several quality presets (see the BENCH lines in each job).
-- `.github/workflows/render.yml`: `workflow_dispatch` with input `episode` (and optional `quality`, `scale`, `segment_frames`); chapters are cut into segments rendered in parallel, then assembled. Final artifact: `episode-<slug>` containing `episode.mp4`, `thumbnail.jpg`, `metadata.json`. Segment artifacts are deleted at the end.
+- `.github/workflows/render.yml`: `workflow_dispatch` with input `episode` (and optional `quality`, `scale`, `segment_frames`); chapters are cut into segments rendered in parallel, then assembled. Final artifact: `episode-<slug>` containing `episode.mp4`, `thumbnail.jpg`, `thumbnail-a.jpg`... (when the episode designs thumbnails), `metadata.json`. Every other artifact (segments, thumbnails) is deleted at the end.
 
 ## Working on it
 ```
@@ -28,7 +28,7 @@ paste the hashes into `episode.json` to pin them.
 - `episodes/mars`: Journey to Mars (~5 min): the GPS shows the trip from the Moon, an asteroid passes the ship, the camera turns aside to reveal Jupiter, then Tharsis and Valles Marineris. See `docs/episode-format.md`, "A journey".
 
 ## Thumbnails
-`thumbnails` in `episode.json` (up to three, the first is the default; see `docs/episode-format.md`) describes the YouTube thumbnails; `lib/thumbnails.js` validates them (Moon size, text size and place, JPEG under 2 MB).
+`thumbnails` in `episode.json` (up to three, the first is the default; see `docs/episode-format.md`) describes the YouTube thumbnails; `lib/thumbnails.js` validates them (body size, text size and place, JPEG under 2 MB). Draw them with `node scripts/thumbnails.mjs --episode <slug>` (or the `kind` input of the *Preview stills* workflow), judge them by looking, then the render workflow adds them to the episode artifact.
 
 ## Adding an episode
 Create `episodes/<slug>/episode.json` (copy the Moon one). `npm test` fails if it is invalid or if a camera jumps between chapters.

@@ -8,13 +8,10 @@ import { InfraredHud, SkyPoints, TimeLens, Targets } from './Overlays.jsx';
 import { Stars } from './Sky.jsx';
 import { routeFor } from '../lib/gps.js';
 import { hudLayout } from '../lib/layout.js';
-import { activeLens, sensorLevel } from '../lib/overlays.js';
+import { activeLens, ambientFor, infraredFilter, sensorLevel } from '../lib/overlays.js';
 import { sceneAt } from '../lib/scene.js';
 import { compile } from '../lib/timeline.js';
 import { trajectorySamples } from '../lib/trajectory.js';
-
-// The infrared imager: the night side is lit up and the picture goes dark green with bright features, like an image intensifier.
-const infraredFilter = (ir) => (ir > 0 ? `grayscale(${ir}) sepia(${ir}) hue-rotate(${85 * ir}deg) saturate(${1 + 1.4 * ir}) brightness(${1 - 0.25 * ir}) contrast(${1 + 0.3 * ir})` : 'none');
 
 export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
   const frame = useCurrentFrame();
@@ -36,7 +33,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <AbsoluteFill style={{ filter: infraredFilter(ir) }}>
-        <Moon textures={textures} quality={quality} cameraPosition={scene.basis.eye} lookAt={scene.lookAt} near={scene.near} far={scene.far} fovDeg={scene.fovDeg} sun={episode.body.sun} ambient={0.12 + 0.55 * ir}>
+        <Moon textures={textures} quality={quality} cameraPosition={scene.basis.eye} lookAt={scene.lookAt} near={scene.near} far={scene.far} fovDeg={scene.fovDeg} sun={episode.body.sun} ambient={ambientFor(ir)}>
           {episode.sky?.stars > 0 && <Stars seed={episode.slug} count={episode.sky.stars} cameraPosition={scene.basis.eye} near={scene.near} far={scene.far} />}
           {scene.flybys.map((f) => (
             <Asteroid key={f.id} id={f.id} sizeKm={f.flyby.sizeKm} position={f.position} kmToScene={1 / radius} seconds={compiled.startSec + local} />

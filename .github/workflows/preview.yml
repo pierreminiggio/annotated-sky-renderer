@@ -2,6 +2,7 @@ name: Preview stills
 
 # Renders the still images of an episode (key moments listed in "previews" of episode.json) with the real textures,
 # in a few minutes. Download the artifact `stills-<episode>` to judge the look before a full render.
+# `kind` = thumbnails (or both) draws the YouTube thumbnails instead: artifact `thumbnails-<episode>` (the PNGs, the JPEGs, report.txt).
 on:
   workflow_dispatch:
     inputs:
@@ -10,9 +11,18 @@ on:
         required: true
         default: moon
       only:
-        description: Comma separated preview names (empty = all)
+        description: Comma separated preview names (empty = all); it filters the stills, not the thumbnails
         required: false
         default: ''
+      kind:
+        description: What to draw (the thumbnails are the YouTube ones, see "thumbnails" in episode.json)
+        required: false
+        type: choice
+        options:
+          - stills
+          - thumbnails
+          - both
+        default: stills
 
 permissions:
   contents: read
@@ -36,10 +46,20 @@ jobs:
           path: .cache/assets
           key: assets-${{ inputs.episode }}-${{ hashFiles(format('episodes/{0}/episode.json', inputs.episode)) }}
       - run: node scripts/fetch-assets.mjs --episode "${{ inputs.episode }}"
-      - run: node scripts/stills.mjs --episode "${{ inputs.episode }}" ${{ inputs.only != '' && format('--only "{0}"', inputs.only) || '' }}
+      - if: inputs.kind != 'thumbnails'
+        run: node scripts/stills.mjs --episode "${{ inputs.episode }}" ${{ inputs.only != '' && format('--only "{0}"', inputs.only) || '' }}
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && inputs.kind != 'thumbnails'
         with:
           name: stills-${{ inputs.episode }}
           path: out/stills/*.png
+          retention-days: 3
+      - if: inputs.kind != 'stills'
+        run: node scripts/thumbnails.mjs --episode "${{ inputs.episode }}"
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.kind != 'stills'
+        with:
+          name: thumbnails-${{ inputs.episode }}
+          path: out/thumbnails/*
+          if-no-files-found: ignore
           retention-days: 3

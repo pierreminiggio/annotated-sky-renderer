@@ -4,10 +4,13 @@ import { test } from 'node:test';
 import { contrastRatio } from '../lib/contrast.js';
 import { validateEpisode } from '../lib/episode.js';
 import { jpegArgs } from '../lib/ffmpeg.js';
+import { ambientFor, infraredFilter } from '../lib/overlays.js';
+import { projectSurfacePoint } from '../lib/projection.js';
+import { scenePosition } from '../lib/camera.js';
 import { buildMetadata } from '../lib/metadata.js';
 import {
   LIMITS, MAX_CHARS, MAX_THUMBNAILS, MAX_WORDS, QSCALES, STYLE,
-  badgeZone, fitJpeg, moonDisc, textBackdrop, textLayout, thumbnailPlan, thumbnailProblems,
+  badgeZone, fitJpeg, missingThumbnails, bodyDisc, strokeWidth, textBackdrop, textLayout, thumbnailPlan, thumbnailProblems, thumbnailScene,
 } from '../lib/thumbnails.js';
 import { episode } from './fixtures.js';
 
@@ -90,11 +93,11 @@ test('the text is short: at most 3 lines, 5 words and 28 characters, no angle br
 });
 
 test('the Moon on the picture: its size follows the altitude (vertical field of view 50 degrees)', () => {
-  const disc = moonDisc(thumb({ shift: { x: 0, y: 0 } }), size, RADIUS);
+  const disc = bodyDisc(thumb({ shift: { x: 0, y: 0 } }), size, RADIUS);
 
   assert.ok(Math.abs(disc.r - 407) < 2, `radius ${disc.r}`);
   assert.deepEqual([disc.x, disc.y], [960, 540]);
-  assert.deepEqual([moonDisc(thumb(), size, RADIUS).x, moonDisc(thumb(), size, RADIUS).y], [960 - 0.2 * 1920, 540]);
+  assert.deepEqual([bodyDisc(thumb(), size, RADIUS).x, bodyDisc(thumb(), size, RADIUS).y], [960 - 0.2 * 1920, 540]);
 });
 
 test('a thumbnail whose Moon is small is refused', () => {
@@ -128,7 +131,7 @@ test('text that cannot be big enough is refused, and so is text in the corner th
 
 test('text that would cover the Moon is refused', () => {
   const covering = thumb({ shift: { x: 0.1, y: 0 }, text: { lines: ["WHAT'S ON", 'THE FAR SIDE?'], side: 'right', vertical: 'middle' } });
-  assert.match(thumbnailProblems(covering, { ...size, radiusKm: RADIUS }).join('\n'), /covers the Moon/);
+  assert.match(thumbnailProblems(covering, { ...size, radiusKm: RADIUS }).join('\n'), /covers the body/);
   assert.deepEqual(thumbnailProblems(thumb(), { ...size, radiusKm: RADIUS }), []);
 });
 
@@ -168,7 +171,7 @@ test('the Moon episode has three thumbnails: the default with a hook, the same p
     assert.deepEqual(thumbnailProblems(p.thumb, { ...moon.video, radiusKm: moon.body.radiusKm }), [], p.name);
   }
 
-  assert.ok(moonDisc(plan[0].thumb, moon.video, moon.body.radiusKm).r * 2 >= 0.7 * moon.video.height);
+  assert.ok(bodyDisc(plan[0].thumb, moon.video, moon.body.radiusKm).r * 2 >= 0.7 * moon.video.height);
 });
 
 test('no number on a thumbnail: a number needs a sourced fact in the video first (nothing from memory)', () => {
@@ -186,4 +189,80 @@ test('plan.mjs lists the thumbnails of an episode (letter, file, name, text) so 
 
   assert.equal(run.status, 0, run.stderr);
   assert.match(run.stdout, /Thumbnails:\n {2}a \(default\) thumbnail-a\.jpg far-side-question: WHAT'S ON THE FAR SIDE\?\n {2}b thumbnail-b\.jpg far-side-plain: \(no text\)\n {2}c thumbnail-c\.jpg night-side-infrared: SEEN IN INFRARED/);
+});
+
+// ---- increment 2: the picture (what the Remotion still is given), the files, the workflows ----
+
+const moonEpisode = () => JSON.parse(fs.readFileSync(new URL('../episodes/moon/episode.json', import.meta.url), 'utf8'));
+
+test('the scene of a thumbnail: the wide lens, the HUD off, the Moon moved by a view offset of the camera', () => {
+  const e = moonEpisode();
+  const [a, b, c] = thumbnailPlan(e);
+  const scene = thumbnailScene(e, a.thumb);
+
+  assert.equal(scene.fovDeg, 50);
+  assert.deepEqual(scene.lookAt, [0, 0, 0]);
+  assert.ok(scene.near > 0 && scene.far > scene.near);
+  assert.deepEqual(scene.basis.eye, scenePosition(a.thumb.camera, e.body.radiusKm), 'the camera is at the altitude of the thumbnail');
+  assert.equal(scene.ir, 0);
+  assert.equal(thumbnailScene(e, c.thumb).ir, 1);
+  assert.equal(scene.text.rect.x, textLayout(a.thumb, e.video).rect.x);
+  assert.equal(thumbnailScene(e, b.thumb).text, null);
+});
+
+test('the view offset puts the Moon exactly where bodyDisc says (the Moon of the picture and of the tests are the same)', () => {
+  const e = moonEpisode();
+
+  for (const { thumb } of thumbnailPlan(e)) {
+    const scene = thumbnailScene(e, thumb);
+    const disc = bodyDisc(thumb, e.video, e.body.radiusKm);
+    // a camera with a view offset (x, y) shows the centre of the full picture at (width / 2 - x, height / 2 - y)
+    assert.equal(e.video.width / 2 - scene.viewOffset.x, disc.x);
+    assert.equal(e.video.height / 2 - scene.viewOffset.y, disc.y);
+    // and the centre of the Moon is at the centre of the full picture
+    const centre = projectSurfacePoint({ lonDeg: thumb.camera.lonDeg, latDeg: thumb.camera.latDeg }, thumb.camera, { bodyRadiusKm: e.body.radiusKm, width: e.video.width, height: e.video.height });
+    assert.ok(Math.abs(centre.x - e.video.width / 2) < 1e-6 && Math.abs(centre.y - e.video.height / 2) < 1e-6);
+  }
+});
+
+test('the infrared look and the light are the same for the video and for the thumbnail (one function)', () => {
+  assert.equal(infraredFilter(0), 'none');
+  assert.equal(infraredFilter(1), 'grayscale(1) sepia(1) hue-rotate(85deg) saturate(2.4) brightness(0.75) contrast(1.3)');
+  assert.equal(ambientFor(0), 0.12);
+  assert.ok(Math.abs(ambientFor(1) - 0.67) < 1e-9);
+});
+
+test('the outline of the letters is a fixed share of their size, never thinner than 4 pixels', () => {
+  assert.equal(strokeWidth(106), 7);
+  assert.equal(strokeWidth(20), 4);
+  assert.ok(Math.abs(contrastRatio(STYLE.text, STYLE.outline) - 21) < 0.01);
+});
+
+test('the files the assemble step needs are listed, and the missing ones are named', () => {
+  const e = moonEpisode();
+
+  assert.deepEqual(missingThumbnails(e, () => true), []);
+  assert.deepEqual(missingThumbnails(e, (file) => file !== 'thumbnail-b.jpg'), ['thumbnail-b.jpg']);
+  assert.deepEqual(missingThumbnails(episode(), () => false), [], 'an episode without thumbnails needs none');
+});
+
+test('the render workflow draws the thumbnails in their own job, hands them to the assemble step, and keeps only the episode artifact', () => {
+  const text = fs.readFileSync('.github/workflows/render.yml', 'utf8');
+
+  assert.match(text, /\n {2}thumbnails:\n/);
+  assert.match(text, /node scripts\/thumbnails\.mjs --episode "\$\{\{ inputs\.episode \}\}"/);
+  assert.match(text, /needs: \[segment, thumbnails\]/);
+  assert.match(text, /name: thumbnails-\$\{\{ inputs\.episode \}\}/);
+  assert.match(text, /select\(\.name != "episode-\$\{\{ inputs\.episode \}\}"\)/, 'every artifact but the episode is deleted (the caller downloads them all)');
+  assert.ok(!/startswith\("segment-"\)/.test(text));
+});
+
+test('Preview stills can draw the thumbnails, and CI proves that they render', () => {
+  const preview = fs.readFileSync('.github/workflows/preview.yml', 'utf8');
+  const ci = fs.readFileSync('.github/workflows/ci.yml', 'utf8');
+
+  assert.match(preview, /kind:/);
+  assert.match(preview, /node scripts\/thumbnails\.mjs --episode/);
+  assert.match(preview, /name: thumbnails-\$\{\{ inputs\.episode \}\}/);
+  assert.match(ci, /node scripts\/thumbnails\.mjs --episode moon --procedural/);
 });

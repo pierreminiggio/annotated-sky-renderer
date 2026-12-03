@@ -1,8 +1,9 @@
 name: Render episode
 
 # Started by annotated-sky-content-manager (workflow_dispatch). One job per segment (a slice of a chapter) in parallel, then an assembly job.
-# The only artifact left at the end is `episode-<slug>` (episode.mp4, thumbnail.jpg, metadata.json): the segment
-# artifacts are deleted once assembled, because the caller downloads every artifact of the run.
+# The only artifact left at the end is `episode-<slug>` (episode.mp4, thumbnail.jpg, thumbnail-a.jpg... when the episode designs
+# its thumbnails, metadata.json): the segment and thumbnail artifacts are deleted once assembled, because the caller downloads
+# every artifact of the run.
 on:
   workflow_dispatch:
     inputs:
@@ -74,8 +75,35 @@ jobs:
           retention-days: 1
           compression-level: 0
 
+  thumbnails:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: System libraries for headless Chrome, ffmpeg, mono font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libvips-tools fonts-dejavu-core libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libgbm1 libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libcups2
+      - run: npm install --no-audit --no-fund
+      - uses: actions/cache@v4
+        with:
+          path: .cache/assets
+          key: assets-${{ inputs.episode }}-${{ hashFiles(format('episodes/{0}/episode.json', inputs.episode)) }}
+      - run: node scripts/fetch-assets.mjs --episode "${{ inputs.episode }}"
+      - run: node scripts/thumbnails.mjs --episode "${{ inputs.episode }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: thumbnails-${{ inputs.episode }}
+          path: out/thumbnails/*.jpg
+          if-no-files-found: ignore
+          retention-days: 1
+
   assemble:
-    needs: segment
+    needs: [segment, thumbnails]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -88,6 +116,11 @@ jobs:
         with:
           pattern: segment-*
           path: segments-download
+      - uses: actions/download-artifact@v4
+        continue-on-error: true # an episode without designed thumbnails has none; assemble.mjs names any missing one
+        with:
+          name: thumbnails-${{ inputs.episode }}
+          path: out/thumbnails
       - name: Gather the segment videos in one folder
         run: |
           mkdir -p out/segments
@@ -101,10 +134,10 @@ jobs:
           path: out/final/*
           retention-days: 3
           compression-level: 0
-      - name: Delete the segment artifacts (only the episode must remain)
+      - name: Delete the segment and thumbnail artifacts (only the episode must remain)
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --paginate --jq '.artifacts[] | select(.name | startswith("segment-")) | .id' \
+          gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --paginate --jq '.artifacts[] | select(.name != "episode-${{ inputs.episode }}") | .id' \
             | while read -r id; do gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/$id"; done

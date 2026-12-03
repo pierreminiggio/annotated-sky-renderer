@@ -4,6 +4,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { assembleArgs, concatList, thumbnailArgs } from '../lib/ffmpeg.js';
 import { buildMetadata } from '../lib/metadata.js';
+import { missingThumbnails, thumbnailPlan } from '../lib/thumbnails.js';
 import { frameCountArgs, frameProblems, parseFrameCount } from '../lib/verify.js';
 import { segmentFile, splitSegments } from '../lib/segments.js';
 import { compile } from '../lib/timeline.js';
@@ -19,6 +20,15 @@ const missing = files.filter((f) => !fs.existsSync(f));
 
 if (missing.length > 0) {
   console.error(`Missing segment videos:\n${missing.join('\n')}`);
+  process.exit(1);
+}
+
+// The designed thumbnails (scripts/thumbnails.mjs, drawn in their own job) must be there before the long assembly starts.
+const thumbnailsDir = args.thumbnails ?? 'out/thumbnails';
+const absentThumbnails = missingThumbnails(episode, (file) => fs.existsSync(path.join(thumbnailsDir, file)));
+
+if (absentThumbnails.length > 0) {
+  console.error(`Missing thumbnails in ${thumbnailsDir}: ${absentThumbnails.join(', ')} (run scripts/thumbnails.mjs, or re-run the thumbnails job).`);
   process.exit(1);
 }
 
@@ -65,5 +75,9 @@ if (total !== timeline.totalFrames) {
 
 const metadata = buildMetadata(episode);
 run('ffmpeg', thumbnailArgs({ video: `${final}/episode.mp4`, atSeconds: metadata.thumbnailAtSeconds, output: `${final}/thumbnail.jpg` }));
+for (const { file } of thumbnailPlan(episode)) {
+  fs.copyFileSync(path.join(thumbnailsDir, file), `${final}/${file}`);
+}
+
 fs.writeFileSync(`${final}/metadata.json`, JSON.stringify({ slug: episode.slug, durationSeconds: timeline.totalSeconds, ...metadata }, null, 2));
 console.log('assembled');

@@ -52,7 +52,7 @@ test('no job of a workflow can run for hours', () => {
 
 test('the render workflow leaves only the episode artifact', () => {
   const text = fs.readFileSync('.github/workflows/render.yml', 'utf8');
-  assert.match(text, /startswith\("segment-"\)/);
+  assert.match(text, /select\(\.name != "episode-\$\{\{ inputs\.episode \}\}"\)/);
   assert.match(text, /name: episode-\$\{\{ inputs\.episode \}\}/);
 });
 

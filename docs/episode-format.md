@@ -31,7 +31,7 @@ Each one is its own picture (the 3D Moon with the HUD off), not a frame of the v
 
 `npm test` refuses a thumbnail whose Moon is too small, whose text is too small, in the badge corner or over the Moon, and
 `node scripts/plan.mjs --episode <slug>` lists them. `metadata.json` gets `thumbnails: [{variant, name, file, default, text}]`;
-`thumbnailAtSeconds` stays as a fallback for an episode without `thumbnails`. (Drawing the stills and the `thumbnail-a.jpg` files is the next increment.)
+`thumbnailAtSeconds` stays as a fallback for an episode without `thumbnails`. `scripts/thumbnails.mjs` draws them (`out/thumbnails/thumbnail-a.png` and `.jpg`, `report.txt`); the render workflow puts the JPEGs in the episode artifact next to `thumbnail.jpg`.
 
 ## Sound
 The soundtrack is synthesised from the chapter moods. A bass joins at one third of the episode and a second, higher pad at two thirds (`lib/audio/soundtrack.js`, both very quiet). Typing sounds are put on the exact video frame where each character appears: the first letter of a line or sentence has a tick an octave

@@ -8,14 +8,23 @@ import { FOV_DEG } from '../lib/projection.js';
 import { useMoonTextures } from './textures.js';
 
 // Places the camera at every frame (the canvas only reads its camera props when it is created).
-export function Rig({ position, lookAt, near, far = 100, fov = FOV_DEG }) {
+export function Rig({ position, lookAt, near, far = 100, fov = FOV_DEG, viewOffset = null }) {
   const camera = useThree((state) => state.camera);
+  const size = useThree((state) => state.size);
   camera.position.set(...position);
   camera.up.set(0, 1, 0);
   camera.near = near;
   camera.far = far;
   camera.fov = fov;
   camera.lookAt(...lookAt);
+
+  if (viewOffset) {
+    // moves the body off the centre of the picture (thumbnails): the camera shows a window of a bigger, shifted picture
+    camera.setViewOffset(size.width, size.height, viewOffset.x, viewOffset.y, size.width, size.height);
+  } else {
+    camera.clearViewOffset();
+  }
+
   camera.updateProjectionMatrix();
 
   return null;
@@ -44,12 +53,12 @@ function MoonMesh({ textures, quality, bumpScale }) {
  * The body and its Sun. Radius 1; the camera is placed by the parent. `ambient` lights the night side (the infrared imager raises it).
  * A journey passes the lens (`fovDeg`), the depth range, the Sun's direction and `children` (stars, an asteroid).
  */
-export const Moon = ({ textures, quality, cameraPosition, lookAt, near, far = 100, fovDeg = FOV_DEG, sun = [6, 1.5, 4], ambient, children }) => {
+export const Moon = ({ textures, quality, cameraPosition, lookAt, near, far = 100, fovDeg = FOV_DEG, sun = [6, 1.5, 4], ambient, viewOffset = null, children }) => {
   const { width, height } = useVideoConfig();
 
   return (
     <ThreeCanvas width={width} height={height} camera={{ position: cameraPosition, fov: fovDeg, near, far }} gl={{ antialias: quality.antialias }}>
-      <Rig position={cameraPosition} lookAt={lookAt} near={near} far={far} fov={fovDeg} />
+      <Rig position={cameraPosition} lookAt={lookAt} near={near} far={far} fov={fovDeg} viewOffset={viewOffset} />
       <color attach="background" args={['#000000']} />
       <ambientLight intensity={ambient} />
       <directionalLight position={sun} intensity={3.2} />
