@@ -21,7 +21,9 @@ jobs:
           node-version: 22
       - run: npm test
       - name: Episodes are valid
-        run: node scripts/plan.mjs --episode moon
+        run: |
+          node scripts/plan.mjs --episode moon
+          node scripts/plan.mjs --episode mars
 
   render-smoke:
     needs: unit
@@ -35,7 +37,7 @@ jobs:
       - name: System libraries for headless Chrome, ffmpeg, mono font
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libgbm1 libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libcups2
+          sudo apt-get install -y ffmpeg libvips-tools fonts-dejavu-core libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libgbm1 libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libcups2
       - run: npm install --no-audit --no-fund
       - name: Render 30 frames of chapter 0 (procedural Moon)
         run: node scripts/smoke.mjs
@@ -43,6 +45,8 @@ jobs:
         run: ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames -of default=nw=1 out/segments/000.mp4
       - name: Targets, time lenses and the infrared imager render (procedural Moon)
         run: node scripts/stills.mjs --episode moon --procedural --scale 0.5
+      - name: The Mars journey renders: long-range lens, asteroid, Jupiter, Moon-to-Mars GPS (procedural Mars)
+        run: node scripts/stills.mjs --episode mars --procedural --scale 0.5 --only first-frame,gps-route,asteroid-close,jupiter-revealed,gps-mars
       - uses: actions/upload-artifact@v4
         with:
           name: stills-ci

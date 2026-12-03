@@ -17,11 +17,15 @@ workflow, polls it, downloads the final artifact and deletes the run.
 ## Working on it
 ```
 npm test                       # unit tests, no install needed
-node scripts/plan.mjs --episode moon
+node scripts/plan.mjs --episode moon   # or: --episode mars
 npm install && npm run studio  # preview in Remotion Studio (procedural Moon unless public/ has the textures)
 ```
-Textures are not in git: `node scripts/fetch-assets.mjs --episode moon` downloads them (needs ffmpeg) and prints their sha256;
+Textures are not in git: `node scripts/fetch-assets.mjs --episode moon` downloads them (needs ffmpeg, and vips for Mars: `libvips-tools`) and prints their sha256;
 paste the hashes into `episode.json` to pin them.
+
+## Episodes
+- `episodes/moon`: Approaching the Moon (~5 min).
+- `episodes/mars`: Journey to Mars (~5 min): the GPS shows the trip from the Moon, an asteroid passes the ship, the camera turns aside to reveal Jupiter, then Tharsis and Valles Marineris. See `docs/episode-format.md`, "A journey".
 
 ## Adding an episode
 Create `episodes/<slug>/episode.json` (copy the Moon one). `npm test` fails if it is invalid or if a camera jumps between chapters.

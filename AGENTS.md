@@ -85,8 +85,8 @@ Rules:
 - Remember that **typed log lines appear progressively**: the log panel grows while typing (max 4 lines). A target that is clear of a 1-line log may not be clear of a 4-line one.
 
 ### The sandbox the assistant works in (and why some things are verified by the owner)
-- The assistant's sandbox cannot run Remotion/Chrome/three.js (no npm packages, no Chrome), so **no picture is ever verified there**. Pure logic is covered by tests; looks are verified by the owner through `Preview stills` and `Render episode`. Do not claim a visual change "works" without stills.
-- JSX files are only syntax-checked (esbuild) in the sandbox. Keep components thin and put the maths in `lib/`.
+- Pure logic is covered by tests; looks are verified with stills. **A sandbox that can reach the npm registry can render stills itself** (found while building the Mars episode): `npm install`, then get a Chrome from the `@sparticuz/chromium` npm package (`await chromium.executablePath()` unpacks it to `/tmp/chromium`) and run `CHROME_PATH=/tmp/chromium node scripts/stills.mjs --episode <slug> --procedural --quality fast --scale 0.5 --only <names>` (`CHROME_PATH` is read by `scripts/_render.mjs`). Software GL takes 5-15 s per half-size still. Real textures are not reachable from such a sandbox (domains are restricted), so these stills use the procedural stand-ins: they verify composition, camera, HUD and logic, **not** the final look of the maps. If a sandbox has no network, nothing is verified there and the owner's `Preview stills` is the check. Do not claim a visual change "works" without stills.
+- JSX files are checked by rendering when possible, otherwise only syntax-checked (esbuild). Keep components thin and put the maths in `lib/`.
 - `node --test test/` does not work as a bare directory in Node 22; use the glob (`npm test` does).
 
 ### Audio facts
@@ -135,7 +135,15 @@ When you work on the sound, send the owner an **A/B audio extract** (about a min
 2. `npm test` (validation + visibility + readability tests) and `node scripts/plan.mjs --episode <slug>`.
 3. Run `Preview stills` (`previews` entries: a slug name, a known chapter, a time inside it) and look at every still, especially the ones with text over a bright surface, targets, the lens and the infrared imager.
 4. Fix, repeat, then `Render episode`. Read the `audio:` and BENCH lines in the logs.
-5. A new body needs new textures, a new light direction check, and a pass on the GPS (the route/map views are Moon-specific: the little Moon and Earth, the near-side convention centred on longitude 0).
+5. A new body needs new textures (with `convert.tool: vips` if the map is huge), `body.sun` chosen so the visited regions are lit, `body.palette`, and a `route` for the GPS. The map must be equirectangular, centred on longitude 0, east positive (that is what `lib/orientation.js` assumes; the USGS Viking mosaic is).
+
+### Journeys (the Mars episode): lens, looks, sky, asteroid
+- A fixed 50 degree lens cannot show a body from millions of km, and "never start without the object in view" still holds. Far away the camera is a **long-range lens** (`episode.lens`) that frames the body at a set size and widens as it closes in. It is announced in the log ("LONG-RANGE CAMERA LOCKED ON MARS"); the altitude readout and the GPS stay truthful.
+- A **look** is an excursion: the lens opens first, then the camera swings aside, holds, swings back, then the lens narrows. The camera must be **facing the body again** afterwards (tested). Never leave the body out of frame without a return.
+- Everything camera-dependent is in `lib/scene.js`; `test/targets-visible.test.js` runs on **every** episode with that real camera, and `test/mars-journey.test.js` pins the requested sequences (Jupiter revealed to one side, asteroid centred at closest approach, the GPS starting at the Moon). Jupiter must not be visible before its look (it would spoil the reveal): choose its direction on the side the asteroid look does not sweep.
+- The near plane shrinks (`LONG_RANGE_NEAR`) only in chapters with a flyby, and the far plane grows with the distance; the body is hundreds of thousands of radii from the camera there, so keep the camera looking at its centre (precision).
+- The asteroid is procedural and stylised (published size only); the NASA 3D model of 433 Eros would be an upgrade. The description says so.
+- Facts: only what a source states. The main asteroid belt lies **beyond** Mars; the asteroids between Earth and Mars are near-Earth ones such as 433 Eros (an Amor asteroid, orbit crossing Mars's).
 
 ## Known issues and backlog (as of this writing)
 

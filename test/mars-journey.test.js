@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { test } from 'node:test';
+import { discFraction } from '../lib/gaze.js';
+import { routeFor, routeProgress } from '../lib/gps.js';
+import { visibleLines } from '../lib/hud.js';
+import { hudLayout, intersects } from '../lib/layout.js';
+import { sceneAt } from '../lib/scene.js';
+import { lookSeconds } from '../lib/gaze.js';
+
+const mars = JSON.parse(fs.readFileSync('episodes/mars/episode.json', 'utf8'));
+const chapterIndex = (id) => mars.chapters.findIndex((c) => c.id === id);
+const R = mars.body.radiusKm;
+
+test('the first frame shows Mars, centred, as a disc of a readable size', () => {
+  const scene = sceneAt(mars, 0, 0);
+  const fraction = discFraction(scene.state.altitudeKm, R, scene.fovDeg);
+  assert.ok(fraction > 0.2 && fraction < 0.35, `${fraction}`);
+  assert.deepEqual(scene.lookAt, [0, 0, 0]);
+});
+
+test('the GPS shows the trip from the Moon to Mars, starting at the Moon and ending at Mars', () => {
+  const route = routeFor(mars);
+  assert.equal(route.from.name, 'MOON');
+  assert.equal(route.to.name, 'MARS');
+  const first = mars.chapters[0].camera.from.altitudeKm;
+  assert.ok(routeProgress(first, R, route.distanceKm) < 0.01, 'the ship starts at the Moon');
+  assert.ok(routeProgress(5000, R, route.distanceKm) > 0.9, 'and ends close to Mars');
+});
+
+test('an asteroid passes the ship and the camera follows it: it is big and in the middle at the closest approach, then Mars is back', () => {
+  const i = chapterIndex('asteroid');
+  const chapter = mars.chapters[i];
+  const flyby = chapter.flybys[0];
+  const closest = sceneAt(mars, i, flyby.closestAt);
+  assert.ok(Math.abs(closest.flybys[0].screen.x - 960) < 5 && Math.abs(closest.flybys[0].screen.y - 540) < 5);
+  assert.ok(closest.flybys[0].screen.radiusPx > 150, `${closest.flybys[0].screen.radiusPx}`);
+  const look = chapter.looks[0];
+  const after = sceneAt(mars, i, look.at + lookSeconds(look) + 1);
+  assert.deepEqual(after.lookAt, [0, 0, 0], 'facing Mars again');
+  assert.ok(after.fovDeg < 1, 'on the long-range lens again');
+  assert.ok(closest.flybys[0].distanceKm >= 50, 'it passes at a safe distance');
+});
+
+test('Jupiter is revealed slightly to one side while the camera is turned, and is not there before or after', () => {
+  const i = chapterIndex('jupiter');
+  const chapter = mars.chapters[i];
+  const look = chapter.looks[0];
+  const inFrame = (s) => s.screen.visible && s.screen.x > 0 && s.screen.x < 1920 && s.screen.y > 0 && s.screen.y < 1080;
+  let shown = 0;
+  const samples = 20;
+
+  for (let n = 0; n < samples; n++) {
+    const t = look.at + look.turn + (look.hold * n) / (samples - 1);
+    const scene = sceneAt(mars, i, t);
+    const jupiter = scene.sky.find((s) => s.id === 'jupiter');
+    const lines = visibleLines(chapter, t, { maxLines: 4 }).length;
+    const layout = hudLayout(1920, 1080, lines);
+    const box = { x: jupiter.screen.x - 40, y: jupiter.screen.y - 40, w: 80, h: 80 };
+
+    if (inFrame(jupiter) && ![layout.log, layout.gps, layout.rec, layout.title].some((p) => intersects(box, p)) && Math.abs(jupiter.screen.x - 960) > 80) {
+      shown++;
+    }
+  }
+
+  assert.ok(shown / samples >= 0.9, `Jupiter is visible, to the side, in only ${shown}/${samples} samples of the hold`);
+  assert.ok(Math.abs(chapter.looks[0].yawDeg) <= 35, 'the camera turns only slightly');
+
+  for (const t of [1, look.at - 0.5, look.at + lookSeconds(look) + 1, chapter.duration - 1]) {
+    assert.ok(!inFrame(sceneAt(mars, i, t).sky.find((s) => s.id === 'jupiter')), `Jupiter in the picture at ${t}s, before the camera turns`);
+  }
+});
+
+test('Jupiter is not seen while the camera follows the asteroid (it would spoil the reveal), nor in the first chapters', () => {
+  for (const id of ['departure', 'crossing', 'asteroid']) {
+    const i = chapterIndex(id);
+
+    for (let t = 0; t < mars.chapters[i].duration; t += 0.5) {
+      const jupiter = sceneAt(mars, i, t).sky[0].screen;
+      assert.ok(!(jupiter.visible && jupiter.x > 0 && jupiter.x < 1920 && jupiter.y > 0 && jupiter.y < 1080), `${id} ${t}s`);
+    }
+  }
+});
+
+test('the chapters tell the viewer how Jupiter can be observed from Mars (sourced) and that the main belt is beyond Mars', () => {
+  const texts = mars.chapters.flatMap((c) => c.lines);
+  assert.ok(texts.some((l) => /JUPITER/.test(l.text) && l.kind === 'fact' && /jpl\.nasa\.gov/.test(l.source)));
+  assert.ok(texts.some((l) => /VISIBLE/.test(l.text) && /SUN/.test(l.text)));
+  assert.ok(texts.some((l) => /MAIN ASTEROID BELT LIES BEYOND MARS/.test(l.text) && l.kind === 'fact' && /nasa\.gov/.test(l.source)));
+});

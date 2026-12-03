@@ -47,7 +47,8 @@ test('the HUD panels never overlap each other (log, GPS, REC, title)', () => {
 
 test('the longest log line fits in its panel', () => {
   const l = hudLayout(width, height, 4);
-  const longest = Math.max(...moon.chapters.flatMap((c) => c.lines.map((line) => line.text.length + 2)));
+  const episodes = fs.readdirSync('episodes').map((slug) => JSON.parse(fs.readFileSync(`episodes/${slug}/episode.json`, 'utf8')));
+  const longest = Math.max(...episodes.flatMap((e) => e.chapters.flatMap((c) => c.lines.map((line) => line.text.length + 2))));
   assert.ok(longest * FONT.log * 0.602 <= l.log.w - 2 * l.pad, 'a monospace line of the log is wider than the panel');
 });
 

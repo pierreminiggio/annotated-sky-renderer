@@ -8,12 +8,13 @@ import { FOV_DEG } from '../lib/projection.js';
 import { useMoonTextures } from './textures.js';
 
 // Places the camera at every frame (the canvas only reads its camera props when it is created).
-export function Rig({ position, lookAt, near }) {
+export function Rig({ position, lookAt, near, far = 100, fov = FOV_DEG }) {
   const camera = useThree((state) => state.camera);
   camera.position.set(...position);
   camera.up.set(0, 1, 0);
   camera.near = near;
-  camera.far = 100;
+  camera.far = far;
+  camera.fov = fov;
   camera.lookAt(...lookAt);
   camera.updateProjectionMatrix();
 
@@ -30,7 +31,7 @@ function MoonMesh({ textures, quality, bumpScale }) {
 
   return (
     <mesh geometry={sphere} rotation={[0, MESH_ROTATION_Y, 0]}>
-      {quality.bump ? (
+      {quality.bump && maps.bump ? (
         <meshStandardMaterial map={maps.color} bumpMap={maps.bump} bumpScale={bumpScale} roughness={1} metalness={0} />
       ) : (
         <meshStandardMaterial map={maps.color} roughness={1} metalness={0} />
@@ -39,16 +40,20 @@ function MoonMesh({ textures, quality, bumpScale }) {
   );
 }
 
-/** The Moon and its Sun. Radius 1; the camera is placed by the parent. `ambient` lights the night side (the infrared imager raises it). */
-export const Moon = ({ textures, quality, cameraPosition, lookAt, near, ambient }) => {
+/**
+ * The body and its Sun. Radius 1; the camera is placed by the parent. `ambient` lights the night side (the infrared imager raises it).
+ * A journey passes the lens (`fovDeg`), the depth range, the Sun's direction and `children` (stars, an asteroid).
+ */
+export const Moon = ({ textures, quality, cameraPosition, lookAt, near, far = 100, fovDeg = FOV_DEG, sun = [6, 1.5, 4], ambient, children }) => {
   const { width, height } = useVideoConfig();
 
   return (
-    <ThreeCanvas width={width} height={height} camera={{ position: cameraPosition, fov: FOV_DEG, near, far: 100 }} gl={{ antialias: quality.antialias }}>
-      <Rig position={cameraPosition} lookAt={lookAt} near={near} />
+    <ThreeCanvas width={width} height={height} camera={{ position: cameraPosition, fov: fovDeg, near, far }} gl={{ antialias: quality.antialias }}>
+      <Rig position={cameraPosition} lookAt={lookAt} near={near} far={far} fov={fovDeg} />
       <color attach="background" args={['#000000']} />
       <ambientLight intensity={ambient} />
-      <directionalLight position={[6, 1.5, 4]} intensity={3.2} />
+      <directionalLight position={sun} intensity={3.2} />
+      {children}
       <MoonMesh textures={textures} quality={quality} bumpScale={0.012} />
     </ThreeCanvas>
   );

@@ -1,0 +1,602 @@
+{
+  "schema": 1,
+  "slug": "mars",
+  "title": "Journey to Mars",
+  "description": {
+    "intro": "A quiet journey from the Moon to Mars: the GPS follows the route, an asteroid passes the ship, the camera turns aside to reveal Jupiter, and the approach ends over the giant volcanoes and the great canyon. Sourced facts are typed out on an observation log, over a synthesized ambient soundtrack. The asteroid is a stylised model scaled to the published size of 433 Eros, not spacecraft imagery.",
+    "keywordsParagraph": "Journey to Mars, Mars facts, space journey, Mars documentary, Moon to Mars, Olympus Mons, Valles Marineris, 433 Eros asteroid, Jupiter seen from Mars, built from NASA, USGS and ESA data, with ambient space music.",
+    "hashtags": [
+      "#mars",
+      "#space",
+      "#astronomy"
+    ],
+    "tags": [
+      "Mars",
+      "journey to Mars",
+      "Mars facts",
+      "space journey",
+      "Moon to Mars",
+      "Olympus Mons",
+      "Valles Marineris",
+      "433 Eros",
+      "Jupiter from Mars",
+      "ambient space music",
+      "space documentary"
+    ]
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "body": {
+    "name": "Mars",
+    "radiusKm": 3389.5,
+    "palette": "mars",
+    "sun": [
+      -5.8,
+      1.25,
+      -1.0
+    ]
+  },
+  "route": {
+    "from": {
+      "name": "MOON",
+      "kind": "moon"
+    },
+    "to": {
+      "name": "MARS"
+    },
+    "distanceKm": 78340000
+  },
+  "lens": {
+    "startDiscFraction": 0.26,
+    "wideBelowKm": 12000
+  },
+  "sky": {
+    "stars": 1800,
+    "objects": [
+      {
+        "id": "jupiter",
+        "lonDeg": 164.43,
+        "latDeg": -1.79,
+        "magnitude": -1.8
+      }
+    ]
+  },
+  "thumbnailAtSeconds": 150,
+  "assets": {
+    "color": {
+      "url": "https://planetarymaps.usgs.gov/mosaic/Mars_Viking_ClrMosaic_global_925m.tif",
+      "license": "Public domain (USGS Astrogeology Science Center)",
+      "credit": "Mars colour map: Viking Orbiter Global Color Mosaic (925 m), NASA/JPL/USGS Astrogeology Science Center.",
+      "sha256": "",
+      "file": "mars-color.jpg",
+      "convert": {
+        "tool": "vips",
+        "width": 8192,
+        "height": 4096
+      }
+    }
+  },
+  "chapters": [
+    {
+      "id": "departure",
+      "title": "Leaving the Moon",
+      "duration": 30,
+      "mood": "calm",
+      "camera": {
+        "from": {
+          "altitudeKm": 78340000,
+          "lonDeg": -55,
+          "latDeg": 14
+        },
+        "to": {
+          "altitudeKm": 40000000,
+          "lonDeg": -55,
+          "latDeg": 14
+        },
+        "ease": "linear"
+      },
+      "lines": [
+        {
+          "at": 1.5,
+          "text": "> LEAVING LUNAR ORBIT",
+          "kind": "title"
+        },
+        {
+          "at": 5,
+          "text": "> DESTINATION: MARS",
+          "kind": "status"
+        },
+        {
+          "at": 9,
+          "text": "> LONG-RANGE CAMERA LOCKED ON MARS",
+          "kind": "status"
+        },
+        {
+          "at": 14,
+          "text": "> EARTH TO MARS: 54.6 TO 401.4 MILLION KM",
+          "kind": "fact",
+          "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+        },
+        {
+          "at": 21,
+          "text": "> MEAN DISTANCE AT OPPOSITION: 78.3 MILLION KM",
+          "kind": "fact",
+          "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+        }
+      ]
+    },
+    {
+      "id": "crossing",
+      "title": "The long crossing",
+      "duration": 30,
+      "mood": "calm",
+      "camera": {
+        "from": {
+          "altitudeKm": 40000000,
+          "lonDeg": -55,
+          "latDeg": 14
+        },
+        "to": {
+          "altitudeKm": 22000000,
+          "lonDeg": -55,
+          "latDeg": 14
+        },
+        "ease": "linear"
+      },
+      "lines": [
+        {
+          "at": 2,
+          "text": "> CRUISING. MARS GROWS SLOWLY AHEAD",
+          "kind": "status"
+        },
+        {
+          "at": 8,
+          "text": "> SUNLIGHT TAKES 13 MINUTES TO REACH MARS",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/mars/facts/"
+        },
+        {
+          "at": 16,
+          "text": "> THE LENS WIDENS AS WE CLOSE IN",
+          "kind": "status"
+        }
+      ]
+    },
+    {
+      "id": "asteroid",
+      "title": "An asteroid on the way",
+      "duration": 48,
+      "mood": "wonder",
+      "camera": {
+        "from": {
+          "altitudeKm": 22000000,
+          "lonDeg": -55,
+          "latDeg": 14
+        },
+        "to": {
+          "altitudeKm": 14000000,
+          "lonDeg": -55,
+          "latDeg": 14
+        },
+        "ease": "linear"
+      },
+      "flybys": [
+        {
+          "id": "eros",
+          "closestAt": 24,
+          "closestKm": 80,
+          "speedKmS": 6,
+          "side": "right",
+          "sizeKm": [
+            34.4,
+            11.2,
+            11.2
+          ]
+        }
+      ],
+      "looks": [
+        {
+          "at": 8,
+          "turn": 4,
+          "hold": 22,
+          "track": "eros",
+          "fovDeg": 40
+        }
+      ],
+      "targets": [
+        {
+          "object": "eros",
+          "at": 14,
+          "duration": 16
+        }
+      ],
+      "lines": [
+        {
+          "at": 2,
+          "text": "> OBJECT NEAR OUR PATH: AN ASTEROID",
+          "kind": "status"
+        },
+        {
+          "at": 12,
+          "text": "> 433 EROS: A NEAR-EARTH ASTEROID, 34 KM LONG",
+          "kind": "fact",
+          "source": "https://arcnav.psi.edu/urn%3Anasa%3Apds%3Acontext%3Atarget%3Aasteroid.433_eros"
+        },
+        {
+          "at": 19,
+          "text": "> ITS ORBIT CROSSES THAT OF MARS",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/solar-system/asteroids/433-eros"
+        },
+        {
+          "at": 26,
+          "text": "> NEAR SHOEMAKER LANDED ON IT IN 2001",
+          "kind": "fact",
+          "source": "https://www.usgs.gov/publications/landing-near-shoemaker-spacecraft-asteroid-433-eros"
+        },
+        {
+          "at": 32,
+          "text": "> THE MAIN ASTEROID BELT LIES BEYOND MARS",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/solar-system/asteroids/433-eros"
+        },
+        {
+          "at": 40,
+          "text": "> RETURNING TO MARS",
+          "kind": "status"
+        }
+      ]
+    },
+    {
+      "id": "jupiter",
+      "title": "A glimpse of Jupiter",
+      "duration": 42,
+      "mood": "wonder",
+      "camera": {
+        "from": {
+          "altitudeKm": 14000000,
+          "lonDeg": -55,
+          "latDeg": 14
+        },
+        "to": {
+          "altitudeKm": 2400000,
+          "lonDeg": -55,
+          "latDeg": 14
+        },
+        "ease": "linear"
+      },
+      "looks": [
+        {
+          "at": 8,
+          "turn": 4,
+          "hold": 10,
+          "yawDeg": -30,
+          "pitchDeg": 6,
+          "fovDeg": 40
+        }
+      ],
+      "targets": [
+        {
+          "object": "jupiter",
+          "at": 13,
+          "duration": 9
+        }
+      ],
+      "lines": [
+        {
+          "at": 3,
+          "text": "> SWEEPING THE SKY BESIDE OUR PATH",
+          "kind": "status"
+        },
+        {
+          "at": 12,
+          "text": "> THE BRIGHT POINT IS JUPITER",
+          "kind": "title"
+        },
+        {
+          "at": 17,
+          "text": "> MGS PHOTOGRAPHED JUPITER FROM MARS ORBIT",
+          "kind": "fact",
+          "source": "https://www.jpl.nasa.gov/images/pia04532-jupiter-and-its-galilean-satellites-as-viewed-from-mars/"
+        },
+        {
+          "at": 24,
+          "text": "> ITS BRIGHTNESS THERE: MAGNITUDE -1.8",
+          "kind": "fact",
+          "source": "https://www.jpl.nasa.gov/images/pia04532-jupiter-and-its-galilean-satellites-as-viewed-from-mars/"
+        },
+        {
+          "at": 30,
+          "text": "> SOMETIMES VISIBLE, WHEN CLEAR OF THE SUN",
+          "kind": "status"
+        },
+        {
+          "at": 36,
+          "text": "> BACK TO MARS",
+          "kind": "status"
+        }
+      ]
+    },
+    {
+      "id": "arrival",
+      "title": "Arriving at Mars",
+      "duration": 40,
+      "mood": "wonder",
+      "camera": {
+        "from": {
+          "altitudeKm": 2400000,
+          "lonDeg": -55,
+          "latDeg": 14
+        },
+        "to": {
+          "altitudeKm": 6000,
+          "lonDeg": -55,
+          "latDeg": 14
+        },
+        "ease": "linear"
+      },
+      "lines": [
+        {
+          "at": 3,
+          "text": "> MARS: THE RED PLANET",
+          "kind": "title"
+        },
+        {
+          "at": 9,
+          "text": "> ITS RADIUS IS 53% OF EARTH'S",
+          "kind": "fact",
+          "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+        },
+        {
+          "at": 16,
+          "text": "> RUSTY DUST MAKES IT LOOK RED FROM AFAR",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/mars/facts/"
+        },
+        {
+          "at": 24,
+          "text": "> IT HAS TWO MOONS: PHOBOS AND DEIMOS",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/mars/facts/"
+        }
+      ]
+    },
+    {
+      "id": "tharsis",
+      "title": "The giants of Tharsis",
+      "duration": 45,
+      "mood": "deep",
+      "camera": {
+        "from": {
+          "altitudeKm": 6000,
+          "lonDeg": -55,
+          "latDeg": 14
+        },
+        "to": {
+          "altitudeKm": 3500,
+          "lonDeg": -105,
+          "latDeg": 6
+        },
+        "ease": "inOutSine"
+      },
+      "targets": [
+        {
+          "lonDeg": -133.8,
+          "latDeg": 18.7,
+          "radiusKm": 300,
+          "at": 14,
+          "duration": 12
+        },
+        {
+          "lonDeg": -104.5,
+          "latDeg": 11.8,
+          "radiusKm": 120,
+          "at": 24,
+          "duration": 10
+        },
+        {
+          "lonDeg": -113,
+          "latDeg": 1.5,
+          "radiusKm": 120,
+          "at": 24,
+          "duration": 10
+        },
+        {
+          "lonDeg": -120.1,
+          "latDeg": -8.3,
+          "radiusKm": 120,
+          "at": 24,
+          "duration": 10
+        }
+      ],
+      "lines": [
+        {
+          "at": 3,
+          "text": "> THE THARSIS REGION: VOLCANOES",
+          "kind": "title"
+        },
+        {
+          "at": 12,
+          "text": "> OLYMPUS MONS TOWERS ABOUT 22 KM",
+          "kind": "fact",
+          "source": "https://www.esa.int/Our_Activities/Space_Science/Mars_Express/At_the_foot_of_the_Red_Planet_s_giant_volcano"
+        },
+        {
+          "at": 23,
+          "text": "> THREE MORE GIANTS LINE UP BESIDE IT",
+          "kind": "status"
+        }
+      ]
+    },
+    {
+      "id": "canyon",
+      "title": "The great canyon",
+      "duration": 45,
+      "mood": "deep",
+      "camera": {
+        "from": {
+          "altitudeKm": 3500,
+          "lonDeg": -105,
+          "latDeg": 6
+        },
+        "to": {
+          "altitudeKm": 2000,
+          "lonDeg": -75,
+          "latDeg": -16
+        },
+        "ease": "outCubic"
+      },
+      "targets": [
+        {
+          "lonDeg": -70,
+          "latDeg": -10,
+          "radiusKm": 500,
+          "at": 12,
+          "duration": 16
+        }
+      ],
+      "lines": [
+        {
+          "at": 3,
+          "text": "> VALLES MARINERIS",
+          "kind": "title"
+        },
+        {
+          "at": 11,
+          "text": "> THE CANYON IS 4,000 KM LONG",
+          "kind": "fact",
+          "source": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/A_small_planet_with_dramatic_landscapes"
+        },
+        {
+          "at": 19,
+          "text": "> UP TO 600 KM WIDE AND 7 KM DEEP",
+          "kind": "fact",
+          "source": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/A_small_planet_with_dramatic_landscapes"
+        }
+      ]
+    },
+    {
+      "id": "drifting-away",
+      "title": "Leaving Mars",
+      "duration": 25,
+      "mood": "wonder",
+      "camera": {
+        "from": {
+          "altitudeKm": 2000,
+          "lonDeg": -75,
+          "latDeg": -16
+        },
+        "to": {
+          "altitudeKm": 20000,
+          "lonDeg": -20,
+          "latDeg": 20
+        },
+        "ease": "outCubic"
+      },
+      "lines": [
+        {
+          "at": 2,
+          "text": "> ONE DAY ON MARS: 24 H 37 MIN",
+          "kind": "fact",
+          "source": "https://m.esa.int/Our_Activities/Space_Science/Mars_Express/Facts_about_Mars"
+        },
+        {
+          "at": 8,
+          "text": "> ONE YEAR ON MARS: 687 EARTH DAYS",
+          "kind": "fact",
+          "source": "https://m.esa.int/Our_Activities/Space_Science/Mars_Express/Facts_about_Mars"
+        },
+        {
+          "at": 15,
+          "text": "> END OF TRANSMISSION",
+          "kind": "status"
+        },
+        {
+          "at": 19,
+          "text": "> ANNOTATED SKY",
+          "kind": "title"
+        }
+      ]
+    }
+  ],
+  "previews": [
+    {
+      "name": "first-frame",
+      "chapter": "departure",
+      "at": 0
+    },
+    {
+      "name": "gps-route",
+      "chapter": "departure",
+      "at": 8
+    },
+    {
+      "name": "crossing",
+      "chapter": "crossing",
+      "at": 20
+    },
+    {
+      "name": "asteroid-turning",
+      "chapter": "asteroid",
+      "at": 11
+    },
+    {
+      "name": "asteroid-close",
+      "chapter": "asteroid",
+      "at": 24
+    },
+    {
+      "name": "asteroid-passing",
+      "chapter": "asteroid",
+      "at": 33
+    },
+    {
+      "name": "asteroid-back",
+      "chapter": "asteroid",
+      "at": 39
+    },
+    {
+      "name": "jupiter-turning",
+      "chapter": "jupiter",
+      "at": 10
+    },
+    {
+      "name": "jupiter-revealed",
+      "chapter": "jupiter",
+      "at": 17
+    },
+    {
+      "name": "jupiter-back",
+      "chapter": "jupiter",
+      "at": 31
+    },
+    {
+      "name": "arrival",
+      "chapter": "arrival",
+      "at": 20
+    },
+    {
+      "name": "tharsis-targets",
+      "chapter": "tharsis",
+      "at": 26
+    },
+    {
+      "name": "gps-mars",
+      "chapter": "tharsis",
+      "at": 20
+    },
+    {
+      "name": "canyon",
+      "chapter": "canyon",
+      "at": 20
+    },
+    {
+      "name": "leaving",
+      "chapter": "drifting-away",
+      "at": 9
+    }
+  ]
+}

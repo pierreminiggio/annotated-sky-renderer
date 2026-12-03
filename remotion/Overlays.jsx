@@ -29,6 +29,25 @@ export const Targets = ({ targets, width, height, localSeconds }) => (
   </svg>
 );
 
+/** Planets seen as points of light (Jupiter from Mars): a bright core in a soft halo, brighter than the stars around it. */
+export const SkyPoints = ({ points, width, height }) => (
+  <svg width={width} height={height} style={{ position: 'absolute', inset: 0 }}>
+    <defs>
+      <radialGradient id="planet-halo">
+        <stop offset="0" stopColor="#fff6dc" stopOpacity="0.9" />
+        <stop offset="0.25" stopColor="#ffe9b8" stopOpacity="0.45" />
+        <stop offset="1" stopColor="#ffe9b8" stopOpacity="0" />
+      </radialGradient>
+    </defs>
+    {points.map((p) => (
+      <g key={p.id}>
+        <circle cx={p.x} cy={p.y} r={22} fill="url(#planet-halo)" />
+        <circle cx={p.x} cy={p.y} r={4.2} fill="#fffaf0" />
+      </g>
+    ))}
+  </svg>
+);
+
 const LOOK = {
   lava: { frame: PALETTE.text.lens, filter: 'none' },
   archive: { frame: '#e8e8e0', filter: 'grayscale(1) contrast(1.45) brightness(0.9) blur(0.7px)' },

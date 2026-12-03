@@ -1,5 +1,5 @@
 import React from 'react';
-import { departureLayout, footprintRects, formatCoords, gpsView, mapTargets, SUN_ANGLE, compassNeedle, routeBlink, routeProgress, routeStripLayout, scaleAbout, shipBetween, side, sunMarker, zoomPhases } from '../lib/gps.js';
+import { departureLayout, footprintRects, formatCoords, gpsView, mapTargets, SUN_ANGLE, compassNeedle, routeBlink, routeFor, routeProgress, routeStripLayout, scaleAbout, secondLine, shipBetween, sunMarker, zoomPhases } from '../lib/gps.js';
 import { formatDistance } from '../lib/hud.js';
 import { FONT, PALETTE, gpsLayout } from '../lib/layout.js';
 import { journeyPhase, trajectoryPaths } from '../lib/trajectory.js';
@@ -72,25 +72,25 @@ const toPoints = (piece) => piece.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)
  * logarithmic axis). When the ship is leaving there is no destination: `strip` has no Earth and no line, only the Moon.
  * The ship is drawn by the GPS, over this and over the map.
  */
-const Route = ({ w, h, strip, seconds, textures, quality, lineOpacity, captionOpacity }) => {
+const Route = ({ w, h, strip, seconds, textures, quality, lineOpacity, captionOpacity, route }) => {
   const { covered, remaining } = strip;
   const blink = routeBlink(seconds) * lineOpacity;
   const seg = (s) => `${s.x0},${s.y} ${s.x1},${s.y}`;
 
   return (
     <div style={{ position: 'absolute', left: 0, top: 0, width: w, height: h }}>
-      <RouteGlobes width={w} height={h} strip={strip} seconds={seconds} textures={textures} quality={quality} />
+      <RouteGlobes width={w} height={h} strip={strip} seconds={seconds} textures={textures} quality={quality} route={route} />
       <svg width={w} height={h} style={{ position: 'absolute', left: 0, top: 0 }}>
         {covered && lineOpacity > 0 && <Line points={seg(remaining)} colour={remainingColor} blink={blink} />}
         {covered && lineOpacity > 0 && <Line points={seg(covered)} colour={coveredColor} blink={blink} />}
         <g fontSize={FONT.gps} fontFamily={font} fill={dim} opacity={captionOpacity}>
           {strip.earth ? (
             <>
-              <text x={4} y={h * 0.42 + 24 + 22} textAnchor="start">EARTH</text>
-              <text x={w - 4} y={h * 0.42 + 24 + 22} textAnchor="end">MOON</text>
+              <text x={4} y={h * 0.42 + Math.max(route.sizes.from, route.sizes.to) + 22} textAnchor="start">{route.from.name}</text>
+              <text x={w - 4} y={h * 0.42 + Math.max(route.sizes.from, route.sizes.to) + 22} textAnchor="end">{route.to.name}</text>
             </>
           ) : (
-            <text x={4} y={h * 0.42 + 24 + 22} textAnchor="start">MOON</text>
+            <text x={4} y={h * 0.42 + route.sizes.to + 22} textAnchor="start">{route.to.name}</text>
           )}
         </g>
       </svg>
@@ -139,17 +139,17 @@ const MoonMap = ({ w, h, state, radiusKm, texture, paths, seconds, targets }) =>
  * Once the closest approach is over the ship is leaving: the far view is then only the Moon and the ship moving away from it.
  * `path` is trajectorySamples(episode); `seconds` the global time; `targets` the targets shown on the Moon right now, which are marked on the map too.
  */
-export const Gps = ({ rect, state, radiusKm, texture, textures, quality, seconds, path, targets = [] }) => {
-  const view = gpsView(state.altitudeKm);
+export const Gps = ({ rect, state, radiusKm, texture, textures, quality, seconds, path, targets = [], route = routeFor({}) }) => {
+  const view = gpsView(state.altitudeKm, radiusKm);
   const phase = zoomPhases(view.moon);
   const g = gpsLayout(rect.w);
   const { w, h } = g.visual;
-  const departing = journeyPhase(path, seconds) === 'departing'; // leaving the Moon: no destination, so no route
-  const progress = routeProgress(state.altitudeKm, radiusKm);
-  const strip = departing ? departureLayout(w, h, state.altitudeKm, radiusKm, phase.zoom) : routeStripLayout(w, h, progress, phase.zoom);
+  const departing = journeyPhase(path, seconds) === 'departing'; // leaving the body: no destination, so no route
+  const progress = routeProgress(state.altitudeKm, radiusKm, route.distanceKm);
+  const strip = departing ? departureLayout(w, h, state.altitudeKm, radiusKm, phase.zoom, route.sizes.to) : routeStripLayout(w, h, progress, phase.zoom, route.sizes);
   const paths = trajectoryPaths(path, seconds, state, w, h);
   const onMap = { ...scaleAbout(paths.ship, { x: w / 2, y: h / 2 }, phase.mapScale), size: 11 }; // stays on the line of the enlarged map
-  const farShip = departing ? departureLayout(w, h, state.altitudeKm, radiusKm).ship : routeStripLayout(w, h, progress).ship;
+  const farShip = departing ? departureLayout(w, h, state.altitudeKm, radiusKm, 0, route.sizes.to).ship : routeStripLayout(w, h, progress, 0, route.sizes).ship;
   const ship = shipBetween(farShip, onMap, phase.shipT);
 
   return (
@@ -158,7 +158,7 @@ export const Gps = ({ rect, state, radiusKm, texture, textures, quality, seconds
       <div style={{ position: 'absolute', left: g.visual.x, top: g.visual.y, width: w, height: h, overflow: 'hidden' }}>
         {view.moon < 1 && (
           <div style={{ position: 'absolute', inset: 0 }}>
-            <Route w={w} h={h} strip={strip} seconds={seconds} textures={textures} quality={quality} lineOpacity={phase.lineOpacity} captionOpacity={phase.captionOpacity} />
+            <Route w={w} h={h} strip={strip} seconds={seconds} textures={textures} quality={quality} lineOpacity={phase.lineOpacity} captionOpacity={phase.captionOpacity} route={route} />
           </div>
         )}
         {phase.mapOpacity > 0 && (
@@ -176,7 +176,7 @@ export const Gps = ({ rect, state, radiusKm, texture, textures, quality, seconds
       </div>
       <div style={{ position: 'absolute', left: g.coords.x, top: g.coords.y, width: g.coords.w, fontSize: FONT.gps, lineHeight: 1.25, whiteSpace: 'nowrap', opacity: phase.mapOpacity }}>
         <div>{formatCoords(state.latDeg, state.lonDeg)}</div>
-        <div style={{ color: dim }}>{side(state.lonDeg)}</div>
+        <div style={{ color: dim }}>{secondLine(route, state.lonDeg, state.latDeg)}</div>
       </div>
       <div style={{ position: 'absolute', left: g.altitude.x, top: g.altitude.y, width: g.altitude.w, textAlign: 'right', whiteSpace: 'nowrap', lineHeight: 1.25, textShadow: '0 0 6px rgba(0,0,0,0.95)' }}>
         <div style={{ fontSize: FONT.altitude }}>{formatDistance(state.altitudeKm)} KM</div>

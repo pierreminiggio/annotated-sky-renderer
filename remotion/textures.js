@@ -14,6 +14,35 @@ const remember = (key, make) => {
   return cache.get(key);
 };
 
+// A rusty, blotchy Mars drawn procedurally (dark and bright regions, polar caps): the stand-in when the real map is not there.
+function proceduralMars(seed) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+  const random = mulberry32(hashSeed(seed));
+  ctx.fillStyle = '#b4693d';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  for (let i = 0; i < 700; i++) {
+    const x = random() * canvas.width;
+    const y = random() * canvas.height;
+    const r = 3 + random() * random() * 70;
+    const dark = random() < 0.45;
+    const k = random();
+    ctx.fillStyle = dark ? `rgba(${70 + 40 * k},${38 + 20 * k},${22 + 12 * k},0.32)` : `rgba(${205 + 30 * k},${150 + 30 * k},${105 + 30 * k},0.3)`;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.fillStyle = '#f1ece6';
+  ctx.fillRect(0, 0, canvas.width, canvas.height * 0.045);
+  ctx.fillRect(0, canvas.height * 0.965, canvas.width, canvas.height * 0.035);
+
+  return canvas;
+}
+
 // A cratered grey texture drawn procedurally: used when the real maps are not there (smoke test, local studio).
 function procedural(seed, gray) {
   const canvas = document.createElement('canvas');
@@ -47,9 +76,11 @@ function finish(texture, colorSpace, anisotropy) {
   return texture;
 }
 
-function load(url, seed, gray, colorSpace, anisotropy) {
+function load(url, seed, gray, colorSpace, anisotropy, palette = 'moon') {
   if (!url) {
-    return Promise.resolve(finish(new THREE.CanvasTexture(procedural(seed, gray)), colorSpace, anisotropy));
+    const canvas = palette === 'mars' && !gray ? proceduralMars(`${palette}-${seed}`) : procedural(seed, gray);
+
+    return Promise.resolve(finish(new THREE.CanvasTexture(canvas), colorSpace, anisotropy));
   }
 
   return new Promise((resolve, reject) => {
@@ -57,7 +88,7 @@ function load(url, seed, gray, colorSpace, anisotropy) {
   });
 }
 
-export const loadColor = (url, anisotropy) => remember(`color:${url}:${anisotropy}`, () => load(url, 'moon-color', false, THREE.SRGBColorSpace, anisotropy));
+export const loadColor = (url, anisotropy, palette = 'moon') => remember(`color:${url}:${anisotropy}:${palette}`, () => load(url, 'moon-color', false, THREE.SRGBColorSpace, anisotropy, palette));
 export const loadBump = (url, anisotropy) => remember(`bump:${url}:${anisotropy}`, () => load(url, 'moon-bump', true, THREE.NoColorSpace, anisotropy));
 
 /** The dark plains (maria) as a bright mask: the colour map turned into a high-contrast negative, at a small size. */
@@ -88,8 +119,8 @@ export function useMoonTextures(textures, anisotropy, { bump = true, mask = fals
     let alive = true;
 
     Promise.all([
-      loadColor(textures.color, anisotropy),
-      bump ? loadBump(textures.bump, anisotropy) : Promise.resolve(null),
+      loadColor(textures.color, anisotropy, textures.palette),
+      bump && (textures.bump || !textures.color) ? loadBump(textures.bump, anisotropy) : Promise.resolve(null),
       mask ? loadMask(textures.color, anisotropy) : Promise.resolve(null),
       heat ? loadHeat(textures.color, anisotropy) : Promise.resolve(null),
     ])
@@ -104,7 +135,7 @@ export function useMoonTextures(textures, anisotropy, { bump = true, mask = fals
     return () => {
       alive = false;
     };
-  }, [textures.color, textures.bump, anisotropy, bump, mask, heat]);
+  }, [textures.color, textures.bump, textures.palette, anisotropy, bump, mask, heat]);
 
   return ready;
 }

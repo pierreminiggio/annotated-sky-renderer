@@ -6,14 +6,21 @@ import { progressFilter } from '../lib/progress.js';
 import { qualityFor } from '../lib/quality.js';
 import { outputSize } from '../lib/scale.js';
 
+/** CHROME_PATH (optional): the Chrome to use instead of the one Remotion downloads (for a machine that cannot download it). */
+const browserArgs = () => (process.env.CHROME_PATH ? [`--browser-executable=${process.env.CHROME_PATH}`] : []);
+
 export function texturesFor(episode, procedural) {
-  const textures = { color: null, bump: null };
+  const textures = { color: null, bump: null, palette: episode.body.palette ?? 'moon' };
 
   if (procedural) {
     return textures;
   }
 
   for (const [name, key] of [['color', 'color'], ['elevation', 'bump']]) {
+    if (!episode.assets[name] && name === 'elevation') {
+      continue; // a body without an elevation map is drawn without relief (the colour map carries its shading)
+    }
+
     const file = episode.assets[name].file;
 
     if (!fs.existsSync(path.join('public', file))) {
@@ -34,7 +41,7 @@ export function renderFrames({ episode, chapterIndex, from, to, output, textures
   fs.writeFileSync(propsFile, JSON.stringify({ episode, chapterIndex, textures, quality: qualityFor(qualityName) }));
   const cli = ['remotion', 'render', 'remotion/index.js', 'Chapter', output,
     `--props=${propsFile}`, '--gl=swangle', '--codec=h264', '--crf=18', '--pixel-format=yuv420p',
-    `--concurrency=${concurrency}`, '--timeout=300000', `--frames=${from}-${to}`];
+    `--concurrency=${concurrency}`, '--timeout=300000', `--frames=${from}-${to}`, ...browserArgs()];
 
   if (scale !== 1) {
     cli.push(`--scale=${scale}`);
@@ -82,7 +89,7 @@ export function renderStill({ episode, chapterIndex, frame, output, textures, qu
   fs.mkdirSync(path.dirname(output), { recursive: true });
   const propsFile = path.join('out', `props-still-${path.basename(output, '.png')}-${process.pid}.json`);
   fs.writeFileSync(propsFile, JSON.stringify({ episode, chapterIndex, textures, quality: qualityFor(qualityName) }));
-  const cli = ['remotion', 'still', 'remotion/index.js', 'Chapter', output, `--props=${propsFile}`, '--gl=swangle', `--frame=${frame}`, '--timeout=300000'];
+  const cli = ['remotion', 'still', 'remotion/index.js', 'Chapter', output, `--props=${propsFile}`, '--gl=swangle', `--frame=${frame}`, '--timeout=300000', ...browserArgs()];
 
   if (scale !== 1) {
     cli.push(`--scale=${scale}`);
