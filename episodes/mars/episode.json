@@ -3,8 +3,8 @@
   "slug": "mars",
   "title": "Journey to Mars",
   "description": {
-    "intro": "A quiet journey from the Moon to Mars: the GPS follows the route, an asteroid passes the ship, the camera turns aside to reveal Jupiter, and the approach ends over the giant volcanoes and the great canyon. Sourced facts are typed out on an observation log, over a synthesized ambient soundtrack. The asteroid is a stylised model scaled to the published size of 433 Eros, not spacecraft imagery.",
-    "keywordsParagraph": "Journey to Mars, Mars facts, space journey, Mars documentary, Moon to Mars, Olympus Mons, Valles Marineris, 433 Eros asteroid, Jupiter seen from Mars, built from NASA, USGS and ESA data, with ambient space music.",
+    "intro": "A quiet journey from the Moon to Mars: the GPS follows the route, an asteroid passes the ship, the camera turns aside to reveal Jupiter, and the approach passes the two moons of Mars before ending over the giant volcanoes and the great canyon. A zoom screen magnifies what is too small to see: Jupiter and the Martian moons. Sourced facts are typed out on an observation log, over a synthesized ambient soundtrack. Mars is shown enlarged while it is far away (the GPS keeps the true distance). The asteroid, the moons and Jupiter on the zoom screen are stylised models at their published sizes, not spacecraft imagery.",
+    "keywordsParagraph": "Journey to Mars, Mars facts, space journey, Mars documentary, Moon to Mars, Phobos and Deimos, Olympus Mons, Valles Marineris, 433 Eros asteroid, Jupiter seen from Mars, built from NASA, USGS and ESA data, with ambient space music.",
     "hashtags": [
       "#mars",
       "#space",
@@ -21,7 +21,19 @@
       "433 Eros",
       "Jupiter from Mars",
       "ambient space music",
-      "space documentary"
+      "space documentary",
+      "Phobos",
+      "Deimos",
+      "moons of Mars",
+      "Phobos",
+      "Deimos",
+      "moons of Mars",
+      "Phobos",
+      "Deimos",
+      "moons of Mars",
+      "Phobos",
+      "Deimos",
+      "moons of Mars"
     ]
   },
   "video": {
@@ -49,22 +61,18 @@
     },
     "distanceKm": 78340000
   },
-  "lens": {
-    "startDiscFraction": 0.26,
-    "wideBelowKm": 12000
-  },
   "sky": {
     "stars": 1800,
     "objects": [
       {
         "id": "jupiter",
-        "lonDeg": 164.43,
-        "latDeg": -1.79,
+        "lonDeg": 170.28,
+        "latDeg": -0.81,
         "magnitude": -1.8
       }
     ]
   },
-  "thumbnailAtSeconds": 150,
+  "thumbnailAtSeconds": 176,
   "assets": {
     "color": {
       "url": "https://planetarymaps.usgs.gov/mosaic/Mars_Viking_ClrMosaic_global_925m.tif",
@@ -111,7 +119,7 @@
         },
         {
           "at": 9,
-          "text": "> LONG-RANGE CAMERA LOCKED ON MARS",
+          "text": "> MARS SHOWN ENLARGED ON THE MAIN SCREEN",
           "kind": "status"
         },
         {
@@ -160,7 +168,7 @@
         },
         {
           "at": 16,
-          "text": "> THE LENS WIDENS AS WE CLOSE IN",
+          "text": "> THE GPS SHOWS THE TRUE DISTANCE",
           "kind": "status"
         }
       ]
@@ -188,7 +196,7 @@
           "id": "eros",
           "closestAt": 24,
           "closestKm": 80,
-          "speedKmS": 6,
+          "speedKmS": 3.5,
           "side": "right",
           "sizeKm": [
             34.4,
@@ -202,8 +210,7 @@
           "at": 8,
           "turn": 4,
           "hold": 22,
-          "track": "eros",
-          "fovDeg": 40
+          "track": "eros"
         }
       ],
       "targets": [
@@ -244,7 +251,7 @@
           "source": "https://science.nasa.gov/solar-system/asteroids/433-eros"
         },
         {
-          "at": 40,
+          "at": 41,
           "text": "> RETURNING TO MARS",
           "kind": "status"
         }
@@ -272,17 +279,24 @@
         {
           "at": 8,
           "turn": 4,
-          "hold": 10,
-          "yawDeg": -30,
-          "pitchDeg": 6,
-          "fovDeg": 40
+          "hold": 12,
+          "yawDeg": -34,
+          "pitchDeg": 6
         }
       ],
       "targets": [
         {
           "object": "jupiter",
+          "at": 14,
+          "duration": 10
+        }
+      ],
+      "zooms": [
+        {
+          "object": "jupiter",
           "at": 13,
-          "duration": 9
+          "duration": 12,
+          "corner": "top-left"
         }
       ],
       "lines": [
@@ -323,7 +337,7 @@
     {
       "id": "arrival",
       "title": "Arriving at Mars",
-      "duration": 40,
+      "duration": 28,
       "mood": "wonder",
       "camera": {
         "from": {
@@ -332,7 +346,7 @@
           "latDeg": 14
         },
         "to": {
-          "altitudeKm": 6000,
+          "altitudeKm": 40000,
           "lonDeg": -55,
           "latDeg": 14
         },
@@ -351,16 +365,127 @@
           "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
         },
         {
-          "at": 16,
+          "at": 17,
           "text": "> RUSTY DUST MAKES IT LOOK RED FROM AFAR",
           "kind": "fact",
           "source": "https://science.nasa.gov/mars/facts/"
+        }
+      ]
+    },
+    {
+      "id": "moons",
+      "title": "The moons of Mars",
+      "duration": 50,
+      "mood": "wonder",
+      "camera": {
+        "from": {
+          "altitudeKm": 40000,
+          "lonDeg": -55,
+          "latDeg": 14
+        },
+        "to": {
+          "altitudeKm": 6000,
+          "lonDeg": -55,
+          "latDeg": 14
+        },
+        "ease": "linear"
+      },
+      "moons": [
+        {
+          "id": "phobos",
+          "orbitKm": 9377,
+          "sizeKm": [
+            26.1,
+            22.8,
+            18.3
+          ],
+          "phaseDeg": 50,
+          "degPerSecond": 2.0,
+          "brightness": 0.5
         },
         {
-          "at": 24,
-          "text": "> IT HAS TWO MOONS: PHOBOS AND DEIMOS",
+          "id": "deimos",
+          "orbitKm": 23460,
+          "sizeKm": [
+            15.0,
+            12.1,
+            10.4
+          ],
+          "phaseDeg": 20,
+          "degPerSecond": 0.5,
+          "brightness": 0.55
+        }
+      ],
+      "looks": [
+        {
+          "at": 22,
+          "turn": 4,
+          "hold": 14,
+          "yawDeg": 40,
+          "pitchDeg": 0
+        }
+      ],
+      "targets": [
+        {
+          "object": "phobos",
+          "at": 8,
+          "duration": 14
+        },
+        {
+          "object": "deimos",
+          "at": 28,
+          "duration": 12
+        }
+      ],
+      "zooms": [
+        {
+          "object": "phobos",
+          "at": 8,
+          "duration": 14,
+          "corner": "top-right"
+        },
+        {
+          "object": "deimos",
+          "at": 28,
+          "duration": 12,
+          "corner": "top-right"
+        }
+      ],
+      "lines": [
+        {
+          "at": 2,
+          "text": "> MARS HAS TWO MOONS: PHOBOS AND DEIMOS",
           "kind": "fact",
-          "source": "https://science.nasa.gov/mars/facts/"
+          "source": "https://science.nasa.gov/?p=470971"
+        },
+        {
+          "at": 9,
+          "text": "> PHOBOS: 25 X 22 X 18 KM",
+          "kind": "fact",
+          "source": "https://starchild.gsfc.nasa.gov/docs/StarChild/solar_system_level2/mars_satellites.html"
+        },
+        {
+          "at": 14,
+          "text": "> PHOBOS CIRCLES MARS EVERY 8 HOURS",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/?p=470971"
+        },
+        {
+          "at": 29,
+          "text": "> DEIMOS: 16 X 12 X 10 KM",
+          "kind": "fact",
+          "source": "https://starchild.gsfc.nasa.gov/docs/StarChild/solar_system_level2/mars_satellites.html"
+        },
+        {
+          "at": 34,
+          "text": "> DEIMOS ORBITS MARS EVERY 30 HOURS",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/?p=470971"
+        },
+        {
+          "at": 44,
+          "text": "> BACK TO THE SURFACE",
+          "kind": "status"
         }
       ]
     },
@@ -556,7 +681,7 @@
     {
       "name": "asteroid-back",
       "chapter": "asteroid",
-      "at": 39
+      "at": 44
     },
     {
       "name": "jupiter-turning",
@@ -566,7 +691,7 @@
     {
       "name": "jupiter-revealed",
       "chapter": "jupiter",
-      "at": 17
+      "at": 18
     },
     {
       "name": "jupiter-back",
@@ -577,6 +702,21 @@
       "name": "arrival",
       "chapter": "arrival",
       "at": 20
+    },
+    {
+      "name": "phobos-zoom",
+      "chapter": "moons",
+      "at": 14
+    },
+    {
+      "name": "deimos-turning",
+      "chapter": "moons",
+      "at": 24
+    },
+    {
+      "name": "deimos-zoom",
+      "chapter": "moons",
+      "at": 34
     },
     {
       "name": "tharsis-targets",
@@ -598,5 +738,9 @@
       "chapter": "drifting-away",
       "at": 9
     }
-  ]
+  ],
+  "enlarge": {
+    "startDiscFraction": 0.26,
+    "naturalBelowKm": 12000
+  }
 }

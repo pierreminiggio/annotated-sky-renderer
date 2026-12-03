@@ -6,10 +6,12 @@ import { Asteroid } from './Asteroid.jsx';
 import { Moon } from './Moon.jsx';
 import { InfraredHud, SkyPoints, TimeLens, Targets } from './Overlays.jsx';
 import { Stars } from './Sky.jsx';
+import { ZoomScreen } from './ZoomScreen.jsx';
 import { routeFor } from '../lib/gps.js';
 import { hudLayout } from '../lib/layout.js';
 import { activeLens, ambientFor, infraredFilter, sensorLevel } from '../lib/overlays.js';
 import { sceneAt } from '../lib/scene.js';
+import { sunInCameraFrame } from '../lib/sky.js';
 import { compile } from '../lib/timeline.js';
 import { trajectorySamples } from '../lib/trajectory.js';
 
@@ -28,12 +30,14 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
   const ir = sensorLevel(chapter, local);
   const lens = activeLens(chapter, local);
   const route = useMemo(() => routeFor(episode), [episode]);
-  const planets = scene.sky.filter((object) => object.screen.visible && object.screen.x > -40 && object.screen.x < width + 40 && object.screen.y > -40 && object.screen.y < height + 40).map((object) => ({ id: object.id, ...object.screen }));
+  const sun = episode.body.sun ?? [6, 1.5, 4];
+  const moonPoints = scene.moons.filter((m) => m.screen.visible && m.screen.x > -40 && m.screen.x < width + 40 && m.screen.y > -40 && m.screen.y < height + 40).map((m) => ({ id: m.id, kind: 'moon', ...m.screen }));
+  const planets = scene.sky.filter((object) => object.screen.visible && object.screen.x > -40 && object.screen.x < width + 40 && object.screen.y > -40 && object.screen.y < height + 40).map((object) => ({ id: object.id, kind: 'planet', ...object.screen }));
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <AbsoluteFill style={{ filter: infraredFilter(ir) }}>
-        <Moon textures={textures} quality={quality} cameraPosition={scene.basis.eye} lookAt={scene.lookAt} near={scene.near} far={scene.far} fovDeg={scene.fovDeg} sun={episode.body.sun} ambient={ambientFor(ir)}>
+        <Moon textures={textures} quality={quality} cameraPosition={scene.basis.eye} lookAt={scene.lookAt} near={scene.near} far={scene.far} fovDeg={scene.fovDeg} sun={sun} ambient={ambientFor(ir)}>
           {episode.sky?.stars > 0 && <Stars seed={episode.slug} count={episode.sky.stars} cameraPosition={scene.basis.eye} near={scene.near} far={scene.far} />}
           {scene.flybys.map((f) => (
             <Asteroid key={f.id} id={f.id} sizeKm={f.flyby.sizeKm} position={f.position} kmToScene={1 / radius} seconds={compiled.startSec + local} />
@@ -41,8 +45,11 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
         </Moon>
       </AbsoluteFill>
       {ir > 0 && <InfraredHud level={ir} width={width} localSeconds={local} />}
-      {planets.length > 0 && <SkyPoints points={planets} width={width} height={height} />}
+      {planets.length + moonPoints.length > 0 && <SkyPoints points={[...planets, ...moonPoints]} width={width} height={height} />}
       <Targets targets={targets} width={width} height={height} localSeconds={local} />
+      {scene.zooms.map((zoom) => (
+        <ZoomScreen key={zoom.object} zoom={zoom} scene={scene} seconds={compiled.startSec + local} light={sunInCameraFrame(sun, scene.basis)} quality={quality} width={width} height={height} />
+      ))}
       {lens && <TimeLens lens={lens} textures={textures} anisotropy={quality.anisotropy} width={width} height={height} frame={frame} />}
       <Gps rect={hudLayout(width, height, 4).gps} state={state} radiusKm={radius} texture={textures.color} textures={textures} quality={quality} seconds={compiled.startSec + local} path={path} targets={targets} route={route} />
       <Hud

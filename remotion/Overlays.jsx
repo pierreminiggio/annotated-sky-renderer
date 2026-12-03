@@ -29,7 +29,10 @@ export const Targets = ({ targets, width, height, localSeconds }) => (
   </svg>
 );
 
-/** Planets seen as points of light (Jupiter from Mars): a bright core in a soft halo, brighter than the stars around it. */
+/**
+ * Planets and moons seen as points of light: a bright core in a soft halo (Jupiter, brighter than the stars around it), or a
+ * small grey dot for a moon (too small to show any shape: that is what the zoom screen is for).
+ */
 export const SkyPoints = ({ points, width, height }) => (
   <svg width={width} height={height} style={{ position: 'absolute', inset: 0 }}>
     <defs>
@@ -38,13 +41,24 @@ export const SkyPoints = ({ points, width, height }) => (
         <stop offset="0.25" stopColor="#ffe9b8" stopOpacity="0.45" />
         <stop offset="1" stopColor="#ffe9b8" stopOpacity="0" />
       </radialGradient>
+      <radialGradient id="moon-halo">
+        <stop offset="0" stopColor="#d9d4cc" stopOpacity="0.6" />
+        <stop offset="1" stopColor="#d9d4cc" stopOpacity="0" />
+      </radialGradient>
     </defs>
-    {points.map((p) => (
-      <g key={p.id}>
-        <circle cx={p.x} cy={p.y} r={22} fill="url(#planet-halo)" />
-        <circle cx={p.x} cy={p.y} r={4.2} fill="#fffaf0" />
-      </g>
-    ))}
+    {points.map((p) =>
+      p.kind === 'moon' ? (
+        <g key={p.id}>
+          <circle cx={p.x} cy={p.y} r={9} fill="url(#moon-halo)" />
+          <circle cx={p.x} cy={p.y} r={2.8} fill="#e6e1d8" />
+        </g>
+      ) : (
+        <g key={p.id}>
+          <circle cx={p.x} cy={p.y} r={22} fill="url(#planet-halo)" />
+          <circle cx={p.x} cy={p.y} r={4.2} fill="#fffaf0" />
+        </g>
+      ),
+    )}
   </svg>
 );
 

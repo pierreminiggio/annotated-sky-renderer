@@ -9,17 +9,19 @@ function journey() {
   const e = episode({
     body: { name: 'Mars', radiusKm: 3389.5, palette: 'mars', sun: [-5.8, 1.5, 0] },
     route: { from: { name: 'MOON', kind: 'moon' }, to: { name: 'MARS' }, distanceKm: 78340000 },
-    lens: { startDiscFraction: 0.26, wideBelowKm: 12000 },
+    enlarge: { startDiscFraction: 0.26, naturalBelowKm: 12000 },
     sky: { stars: 1500, objects: [{ id: 'jupiter', lonDeg: 10, latDeg: 5, magnitude: -1.8 }] },
   });
   e.chapters[0].camera = { from: { altitudeKm: 78340000, lonDeg: -60, latDeg: 15 }, to: { altitudeKm: 10000, lonDeg: -60, latDeg: 15 }, ease: 'linear' };
   e.chapters[1].camera.from = { altitudeKm: 10000, lonDeg: -60, latDeg: 15 };
   e.chapters[0].flybys = [{ id: 'eros', closestAt: 12, closestKm: 70, speedKmS: 8, side: 'left', sizeKm: [34.4, 11.2, 11.2] }];
   e.chapters[0].looks = [
-    { at: 4, turn: 3, hold: 2, track: 'eros', fovDeg: 40 },
-    { at: 12, turn: 3, hold: 2, yawDeg: -25, pitchDeg: 5, fovDeg: 40 },
+    { at: 4, turn: 3, hold: 2, track: 'eros' },
+    { at: 12, turn: 3, hold: 2, yawDeg: -25, pitchDeg: 5 },
   ];
-  e.chapters[0].targets = [{ object: 'eros', at: 8, duration: 6 }, { object: 'jupiter', at: 13, duration: 4 }];
+  e.chapters[0].moons = [{ id: 'phobos', orbitKm: 9376, sizeKm: [26.8, 22.4, 18.4], phaseDeg: 20, degPerSecond: 2 }];
+  e.chapters[0].targets = [{ object: 'eros', at: 8, duration: 6 }, { object: 'jupiter', at: 13, duration: 4 }, { object: 'phobos', at: 16, duration: 3 }];
+  e.chapters[0].zooms = [{ object: 'jupiter', at: 13, duration: 6, corner: 'top-left' }, { object: 'phobos', at: 16, duration: 3, corner: 'top-right' }];
 
   return e;
 }
@@ -42,11 +44,11 @@ test('the body, the route, the lens and the sky are checked', () => {
   e.route.distanceKm = 100;
   assert.match(errorsOf(e), /route.distanceKm/);
   e = journey();
-  e.lens.startDiscFraction = 2;
-  assert.match(errorsOf(e), /lens.startDiscFraction/);
+  e.enlarge.startDiscFraction = 2;
+  assert.match(errorsOf(e), /enlarge.startDiscFraction/);
   e = journey();
-  e.lens.wideBelowKm = 0;
-  assert.match(errorsOf(e), /lens.wideBelowKm/);
+  e.enlarge.naturalBelowKm = 0;
+  assert.match(errorsOf(e), /enlarge.naturalBelowKm/);
   e = journey();
   e.sky.stars = -1;
   assert.match(errorsOf(e), /sky.stars/);
@@ -78,8 +80,35 @@ test('a look must fit in the chapter, not overlap another, and follow something 
   delete e.chapters[0].looks[1].yawDeg;
   assert.match(errorsOf(e), /yawDeg/);
   e = journey();
-  e.chapters[0].looks[0].fovDeg = 120;
-  assert.match(errorsOf(e), /fovDeg/);
+  e.chapters[0].looks[0].fovDeg = 40;
+  assert.match(errorsOf(e), /fovDeg.*lens/);
+});
+
+test('a moon needs an id, an orbit, a size and a phase; ids are unique across the chapter', () => {
+  for (const [field, value, message] of [['id', 'Bad Id', /id/], ['orbitKm', 0, /orbitKm/], ['sizeKm', [1], /sizeKm/], ['phaseDeg', 'x', /phaseDeg/], ['degPerSecond', null, /degPerSecond/]]) {
+    const e = journey();
+    e.chapters[0].moons[0][field] = value;
+    assert.match(errorsOf(e), message, field);
+  }
+
+  const e = journey();
+  e.chapters[0].moons[0].id = 'eros';
+  assert.match(errorsOf(e), /already used/);
+});
+
+test('a zoom screen names an existing object and a top corner, inside the chapter', () => {
+  let e = journey();
+  e.chapters[0].zooms[0].object = 'pluto';
+  assert.match(errorsOf(e), /zooms\[0\].*pluto/);
+  e = journey();
+  e.chapters[0].zooms[0].corner = 'middle';
+  assert.match(errorsOf(e), /corner/);
+  e = journey();
+  e.chapters[0].zooms[0].at = 999;
+  assert.match(errorsOf(e), /zooms\[0\].*at/);
+  e = journey();
+  e.chapters[0].zooms[1].duration = 0;
+  assert.match(errorsOf(e), /zooms\[1\].*duration/);
 });
 
 test('a target can follow a sky object or an asteroid, and must name one that exists', () => {

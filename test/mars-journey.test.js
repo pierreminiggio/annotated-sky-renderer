@@ -14,8 +14,9 @@ const R = mars.body.radiusKm;
 
 test('the first frame shows Mars, centred, as a disc of a readable size', () => {
   const scene = sceneAt(mars, 0, 0);
-  const fraction = discFraction(scene.state.altitudeKm, R, scene.fovDeg);
+  const fraction = discFraction(scene.eyeState.altitudeKm, R, scene.fovDeg);
   assert.ok(fraction > 0.2 && fraction < 0.35, `${fraction}`);
+  assert.equal(scene.state.altitudeKm, mars.chapters[0].camera.from.altitudeKm, 'the readout is the true distance');
   assert.deepEqual(scene.lookAt, [0, 0, 0]);
 });
 
@@ -38,16 +39,43 @@ test('an asteroid passes the ship and the camera follows it: it is big and in th
   const look = chapter.looks[0];
   const after = sceneAt(mars, i, look.at + lookSeconds(look) + 1);
   assert.deepEqual(after.lookAt, [0, 0, 0], 'facing Mars again');
-  assert.ok(after.fovDeg < 1, 'on the long-range lens again');
   assert.ok(closest.flybys[0].distanceKm >= 50, 'it passes at a safe distance');
 });
 
-test('Jupiter is revealed slightly to one side while the camera is turned, and is not there before or after', () => {
+test('turning the camera is turning a head: the lens and the position never change in any look of the episode, so Mars keeps its scale', () => {
+  let looks = 0;
+
+  mars.chapters.forEach((chapter, i) => {
+    if (!chapter.looks?.length) {
+      return;
+    }
+
+    const still = structuredClone(mars);
+    still.chapters[i].looks = [];
+
+    for (const look of chapter.looks) {
+      for (let k = 0; k <= 24; k++) {
+        const t = look.at + (lookSeconds(look) * k) / 24;
+        const a = sceneAt(mars, i, t);
+        const b = sceneAt(still, i, t);
+        assert.equal(a.fovDeg, 50, `${chapter.id} ${t}s: lens`);
+        assert.deepEqual(a.basis.eye, b.basis.eye, `${chapter.id} ${t}s: position`);
+      }
+
+      looks++;
+    }
+  });
+
+  assert.equal(looks, 3, 'the asteroid, Jupiter and Deimos');
+});
+
+test('Jupiter is revealed slightly to one side while the camera is turned, with a zoom screen to see it by, and is not there before or after', () => {
   const i = chapterIndex('jupiter');
   const chapter = mars.chapters[i];
   const look = chapter.looks[0];
   const inFrame = (s) => s.screen.visible && s.screen.x > 0 && s.screen.x < 1920 && s.screen.y > 0 && s.screen.y < 1080;
   let shown = 0;
+  let zoomed = 0;
   const samples = 20;
 
   for (let n = 0; n < samples; n++) {
@@ -61,14 +89,52 @@ test('Jupiter is revealed slightly to one side while the camera is turned, and i
     if (inFrame(jupiter) && ![layout.log, layout.gps, layout.rec, layout.title].some((p) => intersects(box, p)) && Math.abs(jupiter.screen.x - 960) > 80) {
       shown++;
     }
+
+    if (n >= 2 && scene.zooms.some((z) => z.object === 'jupiter')) {
+      zoomed++;
+    }
   }
 
   assert.ok(shown / samples >= 0.9, `Jupiter is visible, to the side, in only ${shown}/${samples} samples of the hold`);
-  assert.ok(Math.abs(chapter.looks[0].yawDeg) <= 35, 'the camera turns only slightly');
+  assert.ok(zoomed >= samples * 0.6, `the zoom screen shows Jupiter in only ${zoomed}/${samples} samples`);
+  assert.ok(Math.abs(look.yawDeg) <= 35, 'the camera turns only slightly');
 
   for (const t of [1, look.at - 0.5, look.at + lookSeconds(look) + 1, chapter.duration - 1]) {
     assert.ok(!inFrame(sceneAt(mars, i, t).sky.find((s) => s.id === 'jupiter')), `Jupiter in the picture at ${t}s, before the camera turns`);
   }
+});
+
+test('the moons of Mars are shown, with a zoom screen, whenever the log talks about them', () => {
+  const i = chapterIndex('moons');
+  const chapter = mars.chapters[i];
+
+  for (const name of ['phobos', 'deimos']) {
+    const lines = chapter.lines.filter((l) => l.text.toUpperCase().includes(name.toUpperCase()) && l.kind === 'fact' && !/TWO MOONS/.test(l.text));
+    assert.ok(lines.length >= 2, `${name}: a size and a period are given`);
+
+    for (const line of lines) {
+      let inView = 0;
+      let zoomed = 0;
+
+      for (let n = 0; n < 5; n++) {
+        const t = line.at + 0.5 + n * 0.8;
+        const scene = sceneAt(mars, i, t);
+        inView += scene.moons.find((m) => m.id === name).screen.visible ? 1 : 0;
+        zoomed += scene.zooms.some((z) => z.object === name) ? 1 : 0;
+      }
+
+      assert.ok(inView >= 4 && zoomed >= 4, `${name} at ${line.at}s (${line.text}): in the picture ${inView}/5, zoomed ${zoomed}/5`);
+    }
+  }
+});
+
+test('the moons are real-sized and on their real orbits (NASA sizes; orbit radii 9,377 and 23,460 km)', () => {
+  const [phobos, deimos] = mars.chapters[chapterIndex('moons')].moons;
+  assert.equal(phobos.id, 'phobos');
+  assert.ok(phobos.orbitKm > 9300 && phobos.orbitKm < 9450 && Math.max(...phobos.sizeKm) < 30 && Math.max(...phobos.sizeKm) > 22);
+  assert.equal(deimos.id, 'deimos');
+  assert.ok(deimos.orbitKm > 23400 && deimos.orbitKm < 23520 && Math.max(...deimos.sizeKm) < 18 && Math.max(...deimos.sizeKm) > 13);
+  assert.ok(phobos.degPerSecond / deimos.degPerSecond > 3.5 && phobos.degPerSecond / deimos.degPerSecond < 4.5, 'their speeds keep the real ratio (8 h against 30 h)');
 });
 
 test('Jupiter is not seen while the camera follows the asteroid (it would spoil the reveal), nor in the first chapters', () => {

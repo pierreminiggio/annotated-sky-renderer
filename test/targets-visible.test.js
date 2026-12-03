@@ -40,7 +40,7 @@ test('every target of every episode is on screen during (nearly) its whole time'
           const layout = hudLayout(width, height, lines);
           const box = { x: p.x - half - 8, y: p.y - half - 8, w: 2 * half + 16, h: 2 * half + 16 };
           const onScreen = box.x > 150 && box.x + box.w < width - 150 && box.y > 130 && box.y + box.h < height - 150;
-          const overLog = [layout.log, layout.gps, layout.rec, layout.title].some((panel) => intersects(box, panel)); // the HUD panels
+          const overLog = [layout.log, layout.gps, layout.rec, layout.title, ...scene.zooms.map((z) => z.rect)].some((panel) => intersects(box, panel)); // the HUD panels, and the zoom screens
 
           if (onScreen && !overLog) {
             seen++;

@@ -61,3 +61,19 @@ test('trackerFor answers for the asteroids of one chapter only', () => {
   assert.equal(track('nope', 10), null);
   assert.equal(trackerFor({})('eros', 10), null);
 });
+
+test('the Sun as the camera sees it: the same direction, in the camera frame (x right, y up, z towards the viewer)', async () => {
+  const { sunInCameraFrame } = await import('../lib/sky.js');
+  const basis = cameraBasis({ altitudeKm: 5e4, lonDeg: -55, latDeg: 14 }, 3389.5);
+  const toward = (v) => [0, 1, 2].reduce((s, i) => s + v[i] * basis.forward[i], 0);
+  // the Sun straight ahead is straight away from the viewer: z negative
+  const ahead = sunInCameraFrame(basis.forward.map((x) => x * 5), basis);
+  assert.ok(Math.abs(ahead[0]) < 1e-9 && Math.abs(ahead[1]) < 1e-9 && ahead[2] < 0);
+  // the Sun on the right of the camera lands on +x
+  const right = sunInCameraFrame(basis.right.map((x) => x * 3), basis);
+  assert.ok(right[0] > 2.99 && Math.abs(right[2]) < 1e-9);
+  const behind = sunInCameraFrame(basis.forward.map((x) => -x), basis);
+  assert.ok(behind[2] > 0.99, 'a Sun behind the camera lights what the camera sees');
+  assert.ok(Math.abs(Math.hypot(...sunInCameraFrame([-5.8, 1.25, -1], basis)) - Math.hypot(-5.8, 1.25, -1)) < 1e-9, 'a rotation keeps the length');
+  assert.ok(toward(basis.forward) > 0.99);
+});

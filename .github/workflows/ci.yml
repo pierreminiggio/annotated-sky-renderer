@@ -48,7 +48,7 @@ jobs:
       - name: The thumbnails render and fit under 2 MB (procedural Moon)
         run: node scripts/thumbnails.mjs --episode moon --procedural --scale 0.5 --quality fast
       - name: The Mars journey renders (long-range lens, asteroid, Jupiter, Moon-to-Mars GPS; procedural Mars)
-        run: node scripts/stills.mjs --episode mars --procedural --scale 0.5 --only gps-route,asteroid-close,jupiter-revealed,gps-mars
+        run: node scripts/stills.mjs --episode mars --procedural --scale 0.5 --only gps-route,asteroid-close,jupiter-revealed,phobos-zoom,gps-mars
       - uses: actions/upload-artifact@v4
         with:
           name: stills-ci
