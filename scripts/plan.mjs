@@ -3,6 +3,7 @@ import { validateEpisode } from '../lib/episode.js';
 import { splitSegments } from '../lib/segments.js';
 import { compile } from '../lib/timeline.js';
 import { buildMetadata } from '../lib/metadata.js';
+import { textOf, thumbnailPlan } from '../lib/thumbnails.js';
 import { loadEpisode, parseArgs } from './_args.mjs';
 
 const args = parseArgs(process.argv.slice(2));
@@ -22,4 +23,11 @@ if (args.matrix) {
 } else {
   console.log(`${episode.title}: ${timeline.totalSeconds}s, ${timeline.totalFrames} frames, ${timeline.chapters.length} chapters`);
   console.log(buildMetadata(episode).description);
+
+  const thumbnails = thumbnailPlan(episode);
+
+  if (thumbnails.length > 0) {
+    console.log('\nThumbnails:');
+    thumbnails.forEach((t) => console.log(`  ${t.variant}${t.isDefault ? ' (default)' : ''} ${t.file} ${t.name}: ${textOf(t.thumb) ?? '(no text)'}`));
+  }
 }

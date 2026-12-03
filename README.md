@@ -27,6 +27,9 @@ paste the hashes into `episode.json` to pin them.
 - `episodes/moon`: Approaching the Moon (~5 min).
 - `episodes/mars`: Journey to Mars (~5 min): the GPS shows the trip from the Moon, an asteroid passes the ship, the camera turns aside to reveal Jupiter, then Tharsis and Valles Marineris. See `docs/episode-format.md`, "A journey".
 
+## Thumbnails
+`thumbnails` in `episode.json` (up to three, the first is the default; see `docs/episode-format.md`) describes the YouTube thumbnails; `lib/thumbnails.js` validates them (Moon size, text size and place, JPEG under 2 MB).
+
 ## Adding an episode
 Create `episodes/<slug>/episode.json` (copy the Moon one). `npm test` fails if it is invalid or if a camera jumps between chapters.
 

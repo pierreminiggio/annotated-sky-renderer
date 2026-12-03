@@ -34,6 +34,62 @@
     "radiusKm": 1737.4
   },
   "thumbnailAtSeconds": 40,
+  "thumbnails": [
+    {
+      "name": "far-side-question",
+      "camera": {
+        "altitudeKm": 3500,
+        "lonDeg": 150,
+        "latDeg": 5
+      },
+      "shift": {
+        "x": -0.2,
+        "y": 0
+      },
+      "text": {
+        "lines": [
+          "WHAT'S ON",
+          "THE FAR",
+          "SIDE?"
+        ],
+        "side": "right",
+        "vertical": "middle"
+      }
+    },
+    {
+      "name": "far-side-plain",
+      "camera": {
+        "altitudeKm": 3500,
+        "lonDeg": 150,
+        "latDeg": 5
+      },
+      "shift": {
+        "x": -0.2,
+        "y": 0
+      }
+    },
+    {
+      "name": "night-side-infrared",
+      "camera": {
+        "altitudeKm": 3500,
+        "lonDeg": 236,
+        "latDeg": 0
+      },
+      "shift": {
+        "x": -0.2,
+        "y": 0
+      },
+      "infrared": true,
+      "text": {
+        "lines": [
+          "SEEN IN",
+          "INFRARED"
+        ],
+        "side": "right",
+        "vertical": "middle"
+      }
+    }
+  ],
   "assets": {
     "color": {
       "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_16bit_srgb_8k.tif",

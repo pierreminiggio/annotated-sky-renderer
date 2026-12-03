@@ -12,6 +12,27 @@ The end of a chapter's camera must be the start of the next one.
 - **sensors**: `{ mode: infrared, from, to }` in chapter seconds. `from: 0` = already on when the chapter starts (no fade in); no `to` = stays on until the chapter ends (no fade out). Use it where the camera is over the night side. The Sun is fixed: it lights longitude ~56 degrees east, so the dark side is around longitude 236.
 - **previews** (episode level): `{ name, chapter, at }`: stills the Preview workflow renders.
 
+## Thumbnails (`thumbnails`, episode level, optional)
+Up to **three** YouTube thumbnails (what YouTube's A/B test accepts). The **first is the default**: the content manager sets it through the API.
+The others are for the A/B test, which YouTube only offers in Studio (desktop), so they are added by hand there.
+Each one is its own picture (the 3D Moon with the HUD off), not a frame of the video:
+
+`{ name, camera: {altitudeKm, lonDeg, latDeg}, shift?: {x, y}, infrared?: bool, text?: {lines, side?, vertical?} }`
+
+- **camera**: the same camera as the chapters (it looks at the centre of the Moon). Lower the altitude to make the Moon bigger: its diameter must
+  cover at least **70% of the picture height** (about 3,500 km gives 75%).
+- **shift**: moves the Moon off the centre, as a fraction of the picture (-0.35 to 0.35; `x` negative = left). It makes room for the text.
+- **infrared**: the infrared imager look (use it on the night side, longitude about 236).
+- **text**: at most 3 `lines`, **5 words**, **28 characters** in all, upper case, no `<` `>`, **no number** (a number on a thumbnail must first be a sourced fact in a chapter).
+  `side` (`right` by default or `left`) and `vertical` (`middle` by default, `top`, `bottom`). The text is as big as its column (40% of the width)
+  allows, at least 9% and at most 16% of the picture height; it is white with a black outline on a dark veil (`STYLE` in `lib/thumbnails.js`).
+  It must not sit in the bottom right corner (YouTube's duration badge) nor over the Moon.
+- To test one thing at a time, vary one thing: the Moon episode has A (a hook), B (the same picture without text) and C (the infrared night side).
+
+`npm test` refuses a thumbnail whose Moon is too small, whose text is too small, in the badge corner or over the Moon, and
+`node scripts/plan.mjs --episode <slug>` lists them. `metadata.json` gets `thumbnails: [{variant, name, file, default, text}]`;
+`thumbnailAtSeconds` stays as a fallback for an episode without `thumbnails`. (Drawing the stills and the `thumbnail-a.jpg` files is the next increment.)
+
 ## Sound
 The soundtrack is synthesised from the chapter moods. A bass joins at one third of the episode and a second, higher pad at two thirds (`lib/audio/soundtrack.js`, both very quiet). Typing sounds are put on the exact video frame where each character appears: the first letter of a line or sentence has a tick an octave
 higher and louder, the following ticks are about 9 dB softer. The music is stereo (every note is three voices: -14 cents panned left, natural in

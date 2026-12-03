@@ -110,7 +110,8 @@ A calm, wordless-feeling **journey seen from a spaceship**: a camera approaches 
 - **Typed text** is part of the identity: monospace, appears character by character (34 chars/s) with a blinking cursor and a tick per character. A tick must never come before the character it belongs to.
 - **Facts must be true and sourced.** Every fact line carries a `source` URL (NASA fact sheets, science.nasa.gov, peer-reviewed or agency articles). Do not add a number from memory. Titles are exact (the first episode is titled exactly "Approaching the Moon"); extra keywords go in the description, not in the title.
 - Credit and licence: data and images used (NASA SVS textures, CC BY 4.0 sources) are listed in `assets` and ending up in `metadata.json`/the video description. Keep the credits when you swap a source.
-- The thumbnail frame is chosen in the JSON (`thumbnailAtSeconds`, 40 for the Moon): pick a frame where the body is large and recognisable.
+- The thumbnail frame is chosen in the JSON (`thumbnailAtSeconds`, 40 for the Moon): pick a frame where the body is large and recognisable. It is the fallback for an episode without `thumbnails`.
+- **Thumbnails are designed, not extracted** (`thumbnails` in `episode.json`, `lib/thumbnails.js`): up to three, each its own picture (the Moon with the HUD off, a short hook in white on a dark veil), the first being the default and the others the variants of YouTube's A/B test (Studio only; no API). Vary **one** thing between variants (text or no text, lit or infrared) so the test teaches something. YouTube picks the winner by **watch time share**, not clicks: a hook the video does not pay off loses. Text on a thumbnail has the same honesty rule as the HUD: no number from memory, nothing the episode does not show. Rules enforced by `test/thumbnails.test.js`: Moon diameter at least 70% of the height, text 9-16% of the height and at most 5 words / 28 characters, nothing in the bottom right corner (duration badge) or over the Moon, white text readable on the brightest Moon behind its veil (4.5:1). Like everything visual, they are judged by looking: the stills and the A/B choice are the owner's.
 
 ### Visual vocabulary
 - Palette: pale mint green text (`#c8ffe4`, dim `#a6e6c8`), warm orange for the time lens (`#ffb27a`), a dark green-black translucent panel (`#02100a`, 70%), a red recording dot. Greys for the GPS route. Nothing else competes with the Moon.
@@ -128,6 +129,10 @@ Feedback on the first soundtrack: the chords are fine, the **sound design** was 
 - **Opening (a sub hit)**: a saw wave of the root note in the second octave (C2 for a C chord) through a **third-order low-pass with a high Q** (a resonant two-pole stage plus a one-pole stage, Q 5) whose cutoff **falls from 300 Hz to 50 Hz in 300 ms on a curve that moves fast first**; the amp envelope decays over **2 seconds**; played at the very beginning of the clip. Its level is one constant (`INTRO_LEVEL` in `lib/audio/ambient.js`).
 - The earlier "extra instruments as we approach" idea stays: bass in at 1/3 and extra pads at 2/3 of the track, very subtle.
 When you work on the sound, send the owner an **A/B audio extract** (about a minute covering a chapter change and some typing) before changing the rest.
+
+## Thumbnails: status
+Increment 1 (done): the format, the validation, the layout and the JPEG-fitting logic, the Moon episode's three thumbnails (a hook, the same picture without text, the infrared night side), `thumbnails` in `metadata.json`.
+Increment 2 (next): the Remotion still (`Thumbnail` composition, HUD off, `shift` as a camera view offset), a `thumbnails` option of `Preview stills`, and the assemble step that writes `thumbnail-a.jpg` to `thumbnail-c.jpg` (best JPEG quality under `LIMITS.maxBytes`) into the `episode-<slug>` artifact. Until then the artifact holds only `thumbnail.jpg`. The content manager sets the default through the API and keeps the other two for the owner's A/B test.
 
 ## Adding or changing an episode
 
