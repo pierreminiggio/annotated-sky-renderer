@@ -3,7 +3,7 @@
   "slug": "mars",
   "title": "Journey to Mars",
   "description": {
-    "intro": "A quiet journey from the Moon to Mars: the GPS follows the route, an asteroid passes the ship, the camera turns aside to reveal Jupiter, and the approach passes the two moons of Mars before ending over the giant volcanoes and the great canyon. A zoom screen magnifies what is too small to see: Jupiter and the Martian moons. Sourced facts are typed out on an observation log, over a synthesized ambient soundtrack. Mars is shown enlarged while it is far away (the GPS keeps the true distance). The asteroid, the moons and Jupiter on the zoom screen are stylised models at their published sizes, not spacecraft imagery.",
+    "intro": "A quiet journey from the Moon to Mars: the GPS follows the route, an asteroid passes the ship, the camera turns aside to reveal Jupiter, and the approach passes the two moons of Mars before ending over the giant volcanoes and the great canyon. A zoom screen magnifies what is too small to see: Jupiter and the Martian moons. Sourced facts are typed out on an observation log, over a synthesized ambient soundtrack. Mars is shown enlarged while it is far away (the GPS keeps the true distance). The asteroid is drawn from the real shape model of 433 Eros built from NEAR Shoemaker images, and Jupiter from a NASA map made from Voyager images; the shapes of Phobos and Deimos are stylised models at their published sizes, not spacecraft data.",
     "keywordsParagraph": "Journey to Mars, Mars facts, space journey, Mars documentary, Moon to Mars, Phobos and Deimos, Olympus Mons, Valles Marineris, 433 Eros asteroid, Jupiter seen from Mars, built from NASA, USGS and ESA data, with ambient space music.",
     "hashtags": [
       "#mars",
@@ -68,7 +68,8 @@
         "id": "jupiter",
         "lonDeg": 170.28,
         "latDeg": -0.81,
-        "magnitude": -1.8
+        "magnitude": -1.8,
+        "texture": "jupiter"
       }
     ]
   },
@@ -85,6 +86,24 @@
         "width": 8192,
         "height": 4096
       }
+    },
+    "jupiter": {
+      "url": "https://assets.science.nasa.gov/content/dam/science/cds/3d/resources/image/jupiter/Jupiter.jpg",
+      "license": "Public domain (NASA, JPL/Caltech)",
+      "credit": "Jupiter map: from Voyager images, JPL & Caltech (NASA 3D Resources).",
+      "sha256": "",
+      "file": "jupiter.jpg",
+      "convert": {
+        "width": 2048,
+        "height": 1024
+      }
+    },
+    "eros-shape": {
+      "url": "https://sbnarchive.psi.edu/pds4/non_mission/gaskell.ast-eros.shape-model_V1_1/data/vertex/ver128q.tab",
+      "license": "Public domain (NASA Planetary Data System)",
+      "credit": "Asteroid 433 Eros shape model: R. Gaskell, from NEAR Shoemaker MSI images, NASA Planetary Data System.",
+      "sha256": "",
+      "file": "eros-shape.tab"
     }
   },
   "chapters": [
@@ -202,7 +221,8 @@
             34.4,
             11.2,
             11.2
-          ]
+          ],
+          "model": "eros-shape"
         }
       ],
       "looks": [

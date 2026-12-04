@@ -10,10 +10,21 @@ import { outputSize } from '../lib/scale.js';
 const browserArgs = () => (process.env.CHROME_PATH ? [`--browser-executable=${process.env.CHROME_PATH}`] : []);
 
 export function texturesFor(episode, procedural) {
-  const textures = { color: null, bump: null, palette: episode.body.palette ?? 'moon' };
+  // `files`: the other assets (shape models, the maps of other worlds) by name, when the real ones are there
+  const textures = { color: null, bump: null, palette: episode.body.palette ?? 'moon', files: {} };
 
   if (procedural) {
     return textures;
+  }
+
+  for (const [name, asset] of Object.entries(episode.assets)) {
+    if (name !== 'color' && name !== 'elevation') {
+      if (!fs.existsSync(path.join('public', asset.file))) {
+        throw new Error(`Missing public/${asset.file}: run scripts/fetch-assets.mjs first (or pass --procedural).`);
+      }
+
+      textures.files[name] = asset.file;
+    }
   }
 
   for (const [name, key] of [['color', 'color'], ['elevation', 'bump']]) {

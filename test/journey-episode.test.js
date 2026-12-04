@@ -125,3 +125,21 @@ test('the Mars episode of this repository is valid when it exists', async () => 
     assert.deepEqual(validateEpisode(JSON.parse(fs.readFileSync(url, 'utf8'))).errors, []);
   }
 });
+
+test('an asteroid, a moon or a sky object can name the real model or texture to draw it with, which must be an asset of the episode', () => {
+  const e = journey();
+  e.assets['eros-shape'] = { url: 'https://example.org/ver128q.tab', license: 'Public domain', credit: 'Shape model: R. Gaskell, NASA PDS.', sha256: '', file: 'eros-shape.tab' };
+  e.assets.jupiter = { url: 'https://example.org/Jupiter.jpg', license: 'Public domain', credit: 'Jupiter map: JPL/Caltech.', sha256: '', file: 'jupiter.jpg', convert: { width: 2048, height: 1024 } };
+  e.chapters[0].flybys[0].model = 'eros-shape';
+  e.chapters[0].moons[0].model = 'eros-shape';
+  e.sky.objects[0].texture = 'jupiter';
+  assert.deepEqual(validateEpisode(e).errors, [], 'a file that is not an image needs no conversion');
+  e.chapters[0].flybys[0].model = 'nope';
+  assert.match(errorsOf(e), /flybys\[0\].*model "nope"/);
+  e.chapters[0].flybys[0].model = 'eros-shape';
+  e.chapters[0].moons[0].model = 'nope';
+  assert.match(errorsOf(e), /moons\[0\].*model "nope"/);
+  e.chapters[0].moons[0].model = 'eros-shape';
+  e.sky.objects[0].texture = 'nope';
+  assert.match(errorsOf(e), /sky.objects\[0\].*texture "nope"/);
+});

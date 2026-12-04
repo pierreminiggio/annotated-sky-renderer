@@ -28,3 +28,7 @@ test('the converter of an asset is checked in the episode', () => {
   e.assets.color.convert = { tool: 'vips', width: 8, height: 4 };
   assert.deepEqual(validateEpisode(e).errors, []);
 });
+
+test('a downloaded file that is not an image (a shape model) is installed as it is', () => {
+  assert.deepEqual(conversionFor({}, 'cache/eros.tab', 'public/eros-shape.tab'), { command: 'copy', args: ['cache/eros.tab', 'public/eros-shape.tab'] });
+});

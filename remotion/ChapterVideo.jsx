@@ -40,7 +40,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
         <Moon textures={textures} quality={quality} cameraPosition={scene.basis.eye} lookAt={scene.lookAt} near={scene.near} far={scene.far} fovDeg={scene.fovDeg} sun={sun} ambient={ambientFor(ir)}>
           {episode.sky?.stars > 0 && <Stars seed={episode.slug} count={episode.sky.stars} cameraPosition={scene.basis.eye} near={scene.near} far={scene.far} />}
           {scene.flybys.map((f) => (
-            <Asteroid key={f.id} id={f.id} sizeKm={f.flyby.sizeKm} position={f.position} kmToScene={1 / radius} seconds={compiled.startSec + local} />
+            <Asteroid key={f.id} id={f.id} sizeKm={f.flyby.sizeKm} position={f.position} kmToScene={1 / radius} seconds={compiled.startSec + local} shape={textures.files?.[f.flyby.model] ?? null} />
           ))}
         </Moon>
       </AbsoluteFill>
@@ -48,7 +48,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
       {planets.length + moonPoints.length > 0 && <SkyPoints points={[...planets, ...moonPoints]} width={width} height={height} />}
       <Targets targets={targets} width={width} height={height} localSeconds={local} />
       {scene.zooms.map((zoom) => (
-        <ZoomScreen key={zoom.object} zoom={zoom} scene={scene} seconds={compiled.startSec + local} light={sunInCameraFrame(sun, scene.basis)} quality={quality} width={width} height={height} />
+        <ZoomScreen key={zoom.object} zoom={zoom} scene={scene} seconds={compiled.startSec + local} light={sunInCameraFrame(sun, scene.basis)} quality={quality} width={width} height={height} textures={textures} />
       ))}
       {lens && <TimeLens lens={lens} textures={textures} anisotropy={quality.anisotropy} width={width} height={height} frame={frame} />}
       <Gps rect={hudLayout(width, height, 4).gps} state={state} radiusKm={radius} texture={textures.color} textures={textures} quality={quality} seconds={compiled.startSec + local} path={path} targets={targets} route={route} />

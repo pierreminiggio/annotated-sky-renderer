@@ -43,6 +43,45 @@ function proceduralMars(seed) {
   return canvas;
 }
 
+// Jupiter's cloud bands (belts and zones, a red spot) drawn procedurally: the stand-in when the real map is not there.
+function proceduralJupiter(seed) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+  const random = mulberry32(hashSeed(seed));
+  const bands = ['#e9d2b0', '#b98a5e', '#e6cfa9', '#a8704a', '#ecdcbc', '#c79a6c', '#efe0c0', '#b3825a', '#e8d3ae', '#a9744d', '#e5cfaa', '#b88b62'];
+  const h = canvas.height;
+  const bandH = h / bands.length;
+  bands.forEach((color, i) => {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, i * bandH);
+
+    for (let x = 0; x <= canvas.width; x += 8) {
+      ctx.lineTo(x, i * bandH + Math.sin(x * 0.03 + i * 2.1) * 3 + Math.sin(x * 0.011 + i) * 2);
+    }
+
+    ctx.lineTo(canvas.width, (i + 1) * bandH + 4);
+    ctx.lineTo(0, (i + 1) * bandH + 4);
+    ctx.fill();
+  });
+
+  for (let i = 0; i < 260; i++) {
+    ctx.fillStyle = `rgba(${random() < 0.5 ? '120,80,50' : '245,230,205'},0.07)`;
+    ctx.beginPath();
+    ctx.ellipse(random() * canvas.width, random() * h, 6 + random() * 40, 1.5 + random() * 3, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.fillStyle = 'rgba(176,82,58,0.9)';
+  ctx.beginPath();
+  ctx.ellipse(canvas.width * 0.3, h * 0.62, 34, 18, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  return canvas;
+}
+
 // A cratered grey texture drawn procedurally: used when the real maps are not there (smoke test, local studio).
 function procedural(seed, gray) {
   const canvas = document.createElement('canvas');
@@ -78,7 +117,7 @@ function finish(texture, colorSpace, anisotropy) {
 
 function load(url, seed, gray, colorSpace, anisotropy, palette = 'moon') {
   if (!url) {
-    const canvas = palette === 'mars' && !gray ? proceduralMars(`${palette}-${seed}`) : procedural(seed, gray);
+    const canvas = palette === 'jupiter' && !gray ? proceduralJupiter(`${palette}-${seed}`) : palette === 'mars' && !gray ? proceduralMars(`${palette}-${seed}`) : procedural(seed, gray);
 
     return Promise.resolve(finish(new THREE.CanvasTexture(canvas), colorSpace, anisotropy));
   }
@@ -209,4 +248,28 @@ export function earthTexture() {
   earth.wrapS = THREE.RepeatWrapping;
 
   return earth;
+}
+
+/** A colour map for a world drawn apart from the main body (Jupiter on the zoom screen): the file, or the procedural stand-in. null until loaded. */
+export function useColorMap(file, palette, anisotropy) {
+  const [handle] = useState(() => delayRender(`map ${palette}`));
+  const [map, setMap] = useState(null);
+
+  useEffect(() => {
+    let alive = true;
+    loadColor(file, anisotropy, palette)
+      .then((texture) => {
+        if (alive) {
+          setMap(texture);
+          continueRender(handle);
+        }
+      })
+      .catch((error) => cancelRender(error));
+
+    return () => {
+      alive = false;
+    };
+  }, [file, palette, anisotropy]);
+
+  return map;
 }
