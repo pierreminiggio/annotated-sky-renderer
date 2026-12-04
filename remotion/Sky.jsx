@@ -52,7 +52,7 @@ export const Stars = ({ seed, count, cameraPosition, near, far }) => {
     return g;
   }, [seed, count]);
 
-  const material = useMemo(() => new THREE.ShaderMaterial({ vertexShader: vertex, fragmentShader: fragment, transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { scale: { value: dpr } } }), [dpr]);
+  const material = useMemo(() => new THREE.ShaderMaterial({ vertexShader: vertex, fragmentShader: fragment, transparent: false, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { scale: { value: dpr } } }), [dpr]);
 
   return (
     <group position={cameraPosition} scale={radius}>
