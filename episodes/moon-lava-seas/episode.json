@@ -55,6 +55,17 @@
     "height": 2048,
     "gray": true
    }
+  },
+  "langren-1645": {
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Langrenus_map_of_the_Moon_1645.jpg",
+   "license": "Public domain (published in 1645)",
+   "credit": "Map of the Moon by Michael van Langren, 1645 (Plenilunii lumina Austriaca Philippica), via Wikimedia Commons, public domain.",
+   "sha256": "",
+   "file": "langren-1645.jpg",
+   "convert": {
+    "width": 1000,
+    "height": 1291
+   }
   }
  },
  "chapters": [
@@ -92,25 +103,37 @@
    ],
    "targets": [
     {
-     "at": 1.5,
+     "at": 5.2,
      "lonDeg": 31.4,
      "latDeg": 8.5,
      "radiusKm": 440,
-     "duration": 9
+     "duration": 6.4
     },
     {
-     "at": 1.5,
+     "at": 5.2,
      "lonDeg": 59,
      "latDeg": 17,
      "radiusKm": 270,
-     "duration": 9
+     "duration": 6.4
     },
     {
-     "at": 1.5,
+     "at": 5.2,
      "lonDeg": 17.5,
      "latDeg": 28,
      "radiusKm": 350,
-     "duration": 9
+     "duration": 6.4
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.6,
+     "duration": 4.6,
+     "asset": "langren-1645",
+     "label": "VAN LANGREN, 1645",
+     "focus": {
+      "x": 0.5,
+      "y": 0.5
+     }
     }
    ]
   },
@@ -219,6 +242,11 @@
    "name": "hook",
    "chapter": "seas",
    "at": 1.2
+  },
+  {
+   "name": "photo-window",
+   "chapter": "seas",
+   "at": 3
   },
   {
    "name": "targets",

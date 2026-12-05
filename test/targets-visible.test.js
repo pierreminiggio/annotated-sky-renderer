@@ -72,7 +72,7 @@ test('a target does not close in on the lens: they are never open together on th
     const zone = { x: lensBox.x - 44, y: lensBox.y - 44, w: lensBox.w + 88, h: lensBox.h + 88 }; // the lens and a margin of 44 px
 
     episode.chapters.forEach((chapter, chapterIndex) => {
-      for (const lens of chapter.lens ?? []) {
+      for (const lens of [...(chapter.lens ?? []), ...(chapter.photos ?? [])]) { // the photo window sits in the slot of the lens
         const end = lens.at + (lens.duration ?? LENS_SECONDS);
 
         for (const target of chapter.targets ?? []) {

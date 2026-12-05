@@ -4,12 +4,12 @@ import { Gps } from './Gps.jsx';
 import { Hud } from './Hud.jsx';
 import { Asteroid } from './Asteroid.jsx';
 import { Moon } from './Moon.jsx';
-import { InfraredHud, SkyPoints, TimeLens, Targets } from './Overlays.jsx';
+import { InfraredHud, PhotoWindow, SkyPoints, TimeLens, Targets } from './Overlays.jsx';
 import { Stars } from './Sky.jsx';
 import { ZoomScreen } from './ZoomScreen.jsx';
 import { routeFor } from '../lib/gps.js';
 import { hudLayout } from '../lib/layout.js';
-import { activeLens, ambientFor, infraredFilter, sensorLevel } from '../lib/overlays.js';
+import { activeLens, activePhoto, ambientFor, infraredFilter, sensorLevel } from '../lib/overlays.js';
 import { sceneAt } from '../lib/scene.js';
 import { sunInCameraFrame } from '../lib/sky.js';
 import { compile } from '../lib/timeline.js';
@@ -29,6 +29,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
   const { state, targets } = scene;
   const ir = sensorLevel(chapter, local);
   const lens = activeLens(chapter, local);
+  const photo = activePhoto(chapter, local);
   const route = useMemo(() => routeFor(episode), [episode]);
   const sun = episode.body.sun ?? [6, 1.5, 4];
   const moonPoints = scene.moons.filter((m) => m.screen.visible && m.screen.x > -40 && m.screen.x < width + 40 && m.screen.y > -40 && m.screen.y < height + 40).map((m) => ({ id: m.id, kind: 'moon', ...m.screen }));
@@ -51,6 +52,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
         <ZoomScreen key={zoom.object} zoom={zoom} scene={scene} seconds={compiled.startSec + local} light={sunInCameraFrame(sun, scene.basis)} quality={quality} width={width} height={height} textures={textures} />
       ))}
       {lens && <TimeLens lens={lens} textures={textures} anisotropy={quality.anisotropy} width={width} height={height} frame={frame} />}
+      {photo && <PhotoWindow photo={photo} file={textures.files?.[photo.asset] ?? null} width={width} height={height} />}
       <Gps rect={hudLayout(width, height, 4).gps} font={hudLayout(width, height, 4).font} state={state} radiusKm={radius} texture={textures.color} textures={textures} quality={quality} seconds={compiled.startSec + local} path={path} targets={targets} route={route} />
       <Hud
         chapter={chapter}

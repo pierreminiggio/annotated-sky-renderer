@@ -161,7 +161,7 @@ test('every line and every lens label of a portrait episode (a Short) fits the p
         assert.ok(line.text.length + 2 <= logColumns(layout), `${short.slug}/${chapter.id}: "${line.text}" is ${line.text.length} characters, at most ${logColumns(layout) - 2}`);
       }
 
-      for (const lens of chapter.lens ?? []) {
+      for (const lens of [...(chapter.lens ?? []), ...(chapter.photos ?? [])]) { // the photo window has the header of the lens
         assert.ok(lens.label.length <= lensLabelColumns(layout), `${short.slug}/${chapter.id}: the lens label "${lens.label}" is longer than ${lensLabelColumns(layout)} characters`);
       }
     }

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Img, staticFile } from 'remotion';
 import { bracketHalf } from '../lib/overlays.js';
 import { PALETTE, hudLayout } from '../lib/layout.js';
 import { LensMoon } from './LensMoon.jsx';
@@ -100,6 +101,43 @@ export const TimeLens = ({ lens, textures, anisotropy, width, height, frame }) =
         )}
         <div style={{ position: 'absolute', left: 0, right: 0, top: sweep, height: 3, background: look.frame, opacity: 0.35 }} />
         <div style={{ position: 'absolute', inset: 0, background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px, transparent 1px, transparent 3px)' }} />
+      </div>
+      <div style={corner({ left: -8, top: -8, borderRight: 0, borderBottom: 0 })} />
+      <div style={corner({ right: -8, top: -8, borderLeft: 0, borderBottom: 0 })} />
+      <div style={corner({ left: -8, bottom: -8, borderRight: 0, borderTop: 0 })} />
+      <div style={corner({ right: -8, bottom: -8, borderLeft: 0, borderTop: 0 })} />
+    </div>
+  );
+};
+
+const PHOTO_FRAME = '#e8e8e0'; // bone white: not the lens orange nor the HUD green
+
+/**
+ * The photo window: the slot of the time lens (same square, same header) showing a real picture, an archive map or a photograph.
+ * The picture fills the square and is cropped around `focus`. `file` is null when the real picture is not there (stills with
+ * --procedural): a hatched stand-in is drawn instead.
+ */
+export const PhotoWindow = ({ photo, file, width, height }) => {
+  const layout = hudLayout(width, height, 4);
+  const FONT = layout.font;
+  const size = layout.lens.w;
+  const { x: left, y: top } = layout.lens;
+  const headerTop = layout.lensHeader.y - top;
+  const corner = (extra) => ({ position: 'absolute', width: 34, height: 34, border: `4px solid ${PHOTO_FRAME}`, ...extra });
+
+  return (
+    <div style={{ position: 'absolute', left, top, width: size, height: size, opacity: photo.open, transform: `scale(${0.92 + 0.08 * photo.open})`, fontFamily: font }}>
+      <div style={{ position: 'absolute', left: '50%', top: headerTop, transform: 'translateX(-50%)', padding: '6px 18px', background: `rgba(2,16,10,${PALETTE.panelAlpha})`, borderRadius: 6, textAlign: 'center', whiteSpace: 'nowrap', color: PHOTO_FRAME, textShadow: '0 0 6px #000' }}>
+        <div style={{ fontSize: FONT.lensKicker, letterSpacing: 6, lineHeight: 1.2 }}>PHOTO</div>
+        <div style={{ fontSize: FONT.lensLabel, letterSpacing: 2, lineHeight: 1.2 }}>{photo.label}</div>
+      </div>
+      <div style={{ position: 'absolute', inset: 0, border: `2px solid ${PHOTO_FRAME}`, background: '#101210', overflow: 'hidden' }}>
+        {file ? (
+          <Img src={staticFile(file)} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${photo.focus.x * 100}% ${photo.focus.y * 100}%` }} />
+        ) : (
+          <div style={{ position: 'absolute', inset: 0, background: 'repeating-linear-gradient(45deg, #1d211e 0px, #1d211e 14px, #262b27 14px, #262b27 28px)' }} />
+        )}
+        <div style={{ position: 'absolute', inset: 0, background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.14) 0px, rgba(0,0,0,0.14) 1px, transparent 1px, transparent 3px)' }} />
       </div>
       <div style={corner({ left: -8, top: -8, borderRight: 0, borderBottom: 0 })} />
       <div style={corner({ right: -8, top: -8, borderLeft: 0, borderBottom: 0 })} />
