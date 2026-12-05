@@ -162,3 +162,18 @@ test('a spot on the surface is projected with the drawn camera', () => {
   near(scene.targets[0].x, 960, 1);
   near(scene.targets[0].y, 540, 1);
 });
+
+test('a spot on the surface knows how face-on it is: 1 at the middle of the disc, 0 on the limb', () => {
+  const e = journey();
+  e.chapters[0].looks = [];
+  e.chapters[0].flybys = [];
+  e.chapters[0].zooms = [];
+  e.chapters[0].moons = [];
+  e.chapters[0].targets = [
+    { lonDeg: -60, latDeg: 15, radiusKm: 100, at: 3, duration: 6 }, // straight below the camera
+    { lonDeg: 20, latDeg: 15, radiusKm: 100, at: 3, duration: 6 }, // 80 degrees away in longitude: near the limb
+  ];
+  const [centre, edge] = sceneAt(e, 0, 4).targets;
+  assert.ok(centre.mu > 0.99, `${centre.mu}`);
+  assert.ok(edge.mu > 0 && edge.mu < 0.25, `${edge.mu}`);
+});

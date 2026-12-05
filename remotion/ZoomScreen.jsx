@@ -19,7 +19,7 @@ const JupiterZoom = ({ w, h, seconds, light, quality, file }) => {
       <ambientLight intensity={0.1} />
       <directionalLight position={light.map((x) => x * 5)} intensity={3.4} />
       {map && (
-        <group rotation={[0, 0, 0.05]} scale={[0.62, 0.62 * 0.935, 0.62]}>
+        <group rotation={[0, 0, 0.05]} scale={[0.68, 0.68 * 0.935, 0.68]}>
           <mesh rotation={[0, 3.6 + seconds * 0.09, 0]}>
             <sphereGeometry args={[1, 128, 64]} />
             <meshStandardMaterial map={map} roughness={1} metalness={0} />
