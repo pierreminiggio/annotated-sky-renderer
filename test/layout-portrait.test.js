@@ -1,0 +1,101 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { FONT, FONT_PORTRAIT, PORTRAIT_FONT_SCALE, SHORTS_SAFE, fontFor, gpsLayout, hudLayout, intersects, isPortrait, logColumns } from '../lib/layout.js';
+import { ROUTE_ABOVE_KM, formatCoords } from '../lib/gps.js';
+import { formatDistance } from '../lib/hud.js';
+
+// The Shorts format: 1080x1920. The long episodes stay 1920x1080 (their layout is pinned by readability.test.js).
+const W = 1080;
+const H = 1920;
+const inside = (r, box) => r.x >= box.x && r.y >= box.y && r.x + r.w <= box.x + box.w && r.y + r.h <= box.y + box.h;
+const safeBox = { x: SHORTS_SAFE.left, y: SHORTS_SAFE.top, w: W - SHORTS_SAFE.left - SHORTS_SAFE.right, h: H - SHORTS_SAFE.top - SHORTS_SAFE.bottom };
+
+test('portrait means taller than wide, and only then the portrait fonts are used', () => {
+  assert.ok(isPortrait(1080, 1920) && !isPortrait(1920, 1080) && !isPortrait(1080, 1080));
+  assert.equal(fontFor(1920, 1080), FONT);
+  assert.equal(fontFor(1080, 1920), FONT_PORTRAIT);
+});
+
+test('portrait text is 25% bigger than landscape text (the video fills the short side of the phone)', () => {
+  for (const [name, size] of Object.entries(FONT)) {
+    assert.equal(FONT_PORTRAIT[name], Math.round(size * PORTRAIT_FONT_SCALE), name);
+    assert.ok(FONT_PORTRAIT[name] / FONT[name] >= 1.2, `${name} is not bigger enough in portrait`);
+    assert.ok(FONT_PORTRAIT[name] / W >= 0.022, `${name} is ${FONT_PORTRAIT[name]}px, under 2.2% of the width`);
+  }
+});
+
+test('the landscape layout is unchanged: brackets at the 3.5% margin, 90 px long, landscape fonts', () => {
+  const l = hudLayout(1920, 1080, 4);
+  assert.equal(l.font, FONT);
+  assert.equal(l.bracket, 90);
+  assert.deepEqual(l.frame, { x: l.m, y: l.m, w: 1920 - 2 * l.m, h: 1080 - 2 * l.m });
+  assert.deepEqual(l.rec, { x: 173, y: 65, w: 330, h: 70 });
+  assert.deepEqual(l.gps, { x: 1363, y: 739, w: 384, h: 268 });
+});
+
+test('every portrait panel stays inside the Shorts safe box, for 1 to 4 lines of log', () => {
+  for (let lines = 1; lines <= 4; lines++) {
+    const l = hudLayout(W, H, lines);
+    assert.deepEqual(l.safe, safeBox);
+
+    for (const name of ['rec', 'title', 'log', 'gps', 'lens', 'lensHeader']) {
+      assert.ok(name === 'lensHeader' ? l[name].x >= 0 && l[name].x + l[name].w <= W : inside(l[name], safeBox), `${name} leaves the safe box with ${lines} log lines`);
+    }
+  }
+});
+
+test('the portrait panels never overlap each other (REC, title, log, GPS), whatever the log length', () => {
+  for (let lines = 1; lines <= 4; lines++) {
+    const l = hudLayout(W, H, lines);
+    const panels = Object.entries({ rec: l.rec, title: l.title, log: l.log, gps: l.gps });
+
+    for (let i = 0; i < panels.length; i++) {
+      for (let j = i + 1; j < panels.length; j++) {
+        assert.ok(!intersects(panels[i][1], panels[j][1]), `${panels[i][0]} overlaps ${panels[j][0]} with ${lines} lines`);
+      }
+    }
+  }
+});
+
+test('the log grows upwards from the bottom of the safe box and the GPS and lens never move while it types', () => {
+  const four = hudLayout(W, H, 4);
+
+  for (let lines = 1; lines <= 4; lines++) {
+    const l = hudLayout(W, H, lines);
+    assert.equal(l.log.y + l.log.h, four.log.y + four.log.h, 'the bottom of the log is fixed');
+    assert.deepEqual(l.gps, four.gps);
+    assert.deepEqual(l.lens, four.lens);
+    assert.equal(l.log.h, lines * l.lineH + 2 * l.pad);
+  }
+});
+
+test('the time lens sits between the title and the GPS, with its header above it, clear of the log', () => {
+  const l = hudLayout(W, H, 4);
+  assert.ok(l.lensHeader.y >= l.title.y + l.title.h, 'the header starts under the title');
+  assert.ok(l.lensHeader.y + l.lensHeader.h <= l.lens.y, 'the header ends where the lens starts');
+  assert.ok(l.lens.x + l.lens.w / 2 === W / 2, 'centred horizontally');
+  assert.ok(!intersects(l.lens, l.gps) && !intersects(l.lens, l.log) && !intersects(l.lensHeader, l.title));
+});
+
+test('the corner brackets frame the safe box without covering a panel', () => {
+  const l = hudLayout(W, H, 4);
+  assert.equal(l.bracket, 60);
+  assert.ok(l.frame.x < l.safe.x && l.frame.y < l.safe.y && l.frame.x + l.frame.w > l.safe.x + l.safe.w && l.frame.y + l.frame.h > l.safe.y + l.safe.h);
+  assert.ok(l.frame.x >= 0 && l.frame.y >= 0 && l.frame.x + l.frame.w <= W && l.frame.y + l.frame.h <= H, 'inside the picture');
+});
+
+test('the typed log holds at least 31 monospace columns, the "> " prefix included (so a Short line is 29 characters or fewer)', () => {
+  const l = hudLayout(W, H, 4);
+  assert.ok(logColumns(l) >= 31, `${logColumns(l)} columns`);
+  assert.ok(logColumns(hudLayout(1920, 1080, 4)) >= 55);
+});
+
+test('the portrait GPS is as tall as its content, and the widest coordinates and altitude fit on their line', () => {
+  const l = hudLayout(W, H, 4);
+  const g = gpsLayout(l.gps.w, FONT_PORTRAIT);
+  assert.equal(l.gps.h, g.height);
+  assert.ok(g.visual.h >= 150, 'the map stays big enough to read');
+  assert.ok(formatCoords(-89.9, -179.9).length * FONT_PORTRAIT.gps * 0.602 <= g.coords.w, 'the coordinates fit their column');
+  assert.ok(`${formatDistance(ROUTE_ABOVE_KM)} KM`.length * FONT_PORTRAIT.altitude * 0.602 <= g.altitude.w, 'the altitude fits its column');
+  assert.ok(g.altitude.x - (g.coords.x + g.coords.w) >= 6, 'a gap between the two');
+});

@@ -51,7 +51,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
         <ZoomScreen key={zoom.object} zoom={zoom} scene={scene} seconds={compiled.startSec + local} light={sunInCameraFrame(sun, scene.basis)} quality={quality} width={width} height={height} textures={textures} />
       ))}
       {lens && <TimeLens lens={lens} textures={textures} anisotropy={quality.anisotropy} width={width} height={height} frame={frame} />}
-      <Gps rect={hudLayout(width, height, 4).gps} state={state} radiusKm={radius} texture={textures.color} textures={textures} quality={quality} seconds={compiled.startSec + local} path={path} targets={targets} route={route} />
+      <Gps rect={hudLayout(width, height, 4).gps} font={hudLayout(width, height, 4).font} state={state} radiusKm={radius} texture={textures.color} textures={textures} quality={quality} seconds={compiled.startSec + local} path={path} targets={targets} route={route} />
       <Hud
         chapter={chapter}
         chapterTitle={chapter.title}

@@ -1,7 +1,7 @@
 import React from 'react';
 import { departureLayout, footprintRects, formatCoords, gpsView, mapTargets, SUN_ANGLE, compassNeedle, routeBlink, routeFor, routeProgress, routeStripLayout, scaleAbout, secondLine, shipBetween, sunMarker, zoomPhases } from '../lib/gps.js';
 import { formatDistance } from '../lib/hud.js';
-import { FONT, PALETTE, gpsLayout } from '../lib/layout.js';
+import { FONT as LANDSCAPE_FONT, PALETTE, gpsLayout } from '../lib/layout.js';
 import { journeyPhase, trajectoryPaths } from '../lib/trajectory.js';
 import { staticFile } from 'remotion';
 import { RouteGlobes } from './RouteGlobes.jsx';
@@ -72,7 +72,7 @@ const toPoints = (piece) => piece.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)
  * logarithmic axis). When the ship is leaving there is no destination: `strip` has no Earth and no line, only the Moon.
  * The ship is drawn by the GPS, over this and over the map.
  */
-const Route = ({ w, h, strip, seconds, textures, quality, lineOpacity, captionOpacity, route }) => {
+const Route = ({ w, h, strip, seconds, textures, quality, lineOpacity, captionOpacity, route, fontSize }) => {
   const { covered, remaining } = strip;
   const blink = routeBlink(seconds) * lineOpacity;
   const seg = (s) => `${s.x0},${s.y} ${s.x1},${s.y}`;
@@ -83,7 +83,7 @@ const Route = ({ w, h, strip, seconds, textures, quality, lineOpacity, captionOp
       <svg width={w} height={h} style={{ position: 'absolute', left: 0, top: 0 }}>
         {covered && lineOpacity > 0 && <Line points={seg(remaining)} colour={remainingColor} blink={blink} />}
         {covered && lineOpacity > 0 && <Line points={seg(covered)} colour={coveredColor} blink={blink} />}
-        <g fontSize={FONT.gps} fontFamily={font} fill={dim} opacity={captionOpacity}>
+        <g fontSize={fontSize} fontFamily={font} fill={dim} opacity={captionOpacity}>
           {strip.earth ? (
             <>
               <text x={4} y={h * 0.42 + Math.max(route.sizes.from, route.sizes.to) + 22} textAnchor="start">{route.from.name}</text>
@@ -139,10 +139,10 @@ const MoonMap = ({ w, h, state, radiusKm, texture, paths, seconds, targets }) =>
  * Once the closest approach is over the ship is leaving: the far view is then only the Moon and the ship moving away from it.
  * `path` is trajectorySamples(episode); `seconds` the global time; `targets` the targets shown on the Moon right now, which are marked on the map too.
  */
-export const Gps = ({ rect, state, radiusKm, texture, textures, quality, seconds, path, targets = [], route = routeFor({}) }) => {
+export const Gps = ({ rect, font: FONT = LANDSCAPE_FONT, state, radiusKm, texture, textures, quality, seconds, path, targets = [], route = routeFor({}) }) => {
   const view = gpsView(state.altitudeKm, radiusKm);
   const phase = zoomPhases(view.moon);
-  const g = gpsLayout(rect.w);
+  const g = gpsLayout(rect.w, FONT);
   const { w, h } = g.visual;
   const departing = journeyPhase(path, seconds) === 'departing'; // leaving the body: no destination, so no route
   const progress = routeProgress(state.altitudeKm, radiusKm, route.distanceKm);
@@ -158,7 +158,7 @@ export const Gps = ({ rect, state, radiusKm, texture, textures, quality, seconds
       <div style={{ position: 'absolute', left: g.visual.x, top: g.visual.y, width: w, height: h, overflow: 'hidden' }}>
         {view.moon < 1 && (
           <div style={{ position: 'absolute', inset: 0 }}>
-            <Route w={w} h={h} strip={strip} seconds={seconds} textures={textures} quality={quality} lineOpacity={phase.lineOpacity} captionOpacity={phase.captionOpacity} route={route} />
+            <Route w={w} h={h} strip={strip} seconds={seconds} textures={textures} quality={quality} lineOpacity={phase.lineOpacity} captionOpacity={phase.captionOpacity} route={route} fontSize={FONT.gps} />
           </div>
         )}
         {phase.mapOpacity > 0 && (
