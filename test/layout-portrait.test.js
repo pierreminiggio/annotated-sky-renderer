@@ -8,7 +8,7 @@ import { formatDistance } from '../lib/hud.js';
 const W = 1080;
 const H = 1920;
 const inside = (r, box) => r.x >= box.x && r.y >= box.y && r.x + r.w <= box.x + box.w && r.y + r.h <= box.y + box.h;
-const safeBox = { x: SHORTS_SAFE.left, y: SHORTS_SAFE.top, w: W - SHORTS_SAFE.left - SHORTS_SAFE.right, h: H - SHORTS_SAFE.top - SHORTS_SAFE.bottom };
+const safeBox = { x: SHORTS_SAFE.side, y: SHORTS_SAFE.top, w: W - 2 * SHORTS_SAFE.side, h: H - SHORTS_SAFE.top - SHORTS_SAFE.bottom };
 
 test('portrait means taller than wide, and only then the portrait fonts are used', () => {
   assert.ok(isPortrait(1080, 1920) && !isPortrait(1920, 1080) && !isPortrait(1080, 1080));
@@ -42,6 +42,18 @@ test('every portrait panel stays inside the Shorts safe box, for 1 to 4 lines of
       assert.ok(name === 'lensHeader' ? l[name].x >= 0 && l[name].x + l[name].w <= W : inside(l[name], safeBox), `${name} leaves the safe box with ${lines} log lines`);
     }
   }
+});
+
+test('the portrait HUD is centred: the same margin on the left and on the right, for the box, the brackets, the lens and the panels that span the width', () => {
+  const l = hudLayout(W, H, 4);
+  assert.equal(l.safe.x, W - (l.safe.x + l.safe.w), 'the safe box');
+  assert.equal(l.frame.x, W - (l.frame.x + l.frame.w), 'the corner brackets');
+  assert.equal(l.lens.x, W - (l.lens.x + l.lens.w), 'the time lens');
+  assert.equal(l.lensHeader.x, W - (l.lensHeader.x + l.lensHeader.w), 'the lens header');
+  assert.equal(l.log.x, W - (l.log.x + l.log.w), 'the log');
+  assert.equal(l.title.x, W - (l.title.x + l.title.w), 'the title row');
+  assert.equal(l.rec.x, l.safe.x, 'REC on the left edge of the box');
+  assert.equal(l.gps.x + l.gps.w, l.safe.x + l.safe.w, 'the GPS on its right edge');
 });
 
 test('the portrait panels never overlap each other (REC, title, log, GPS), whatever the log length', () => {
