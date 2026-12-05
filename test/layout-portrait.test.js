@@ -148,3 +148,22 @@ test('a lens label of 30 characters fits the portrait header; every label of the
     assert.ok(label.length <= lensLabelColumns(hudLayout(1920, 1080, 4)), `${label} is too long for the landscape header`);
   }
 });
+
+test('every line and every lens label of a portrait episode (a Short) fits the portrait HUD', () => {
+  const shorts = fs.readdirSync('episodes').map((slug) => JSON.parse(fs.readFileSync(`episodes/${slug}/episode.json`, 'utf8'))).filter((e) => isPortrait(e.video.width, e.video.height));
+  assert.ok(shorts.length > 0, 'there is a Short');
+
+  for (const short of shorts) {
+    const layout = hudLayout(short.video.width, short.video.height, 4);
+
+    for (const chapter of short.chapters) {
+      for (const line of chapter.lines) {
+        assert.ok(line.text.length + 2 <= logColumns(layout), `${short.slug}/${chapter.id}: "${line.text}" is ${line.text.length} characters, at most ${logColumns(layout) - 2}`);
+      }
+
+      for (const lens of chapter.lens ?? []) {
+        assert.ok(lens.label.length <= lensLabelColumns(layout), `${short.slug}/${chapter.id}: the lens label "${lens.label}" is longer than ${lensLabelColumns(layout)} characters`);
+      }
+    }
+  }
+});

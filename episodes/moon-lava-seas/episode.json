@@ -1,0 +1,239 @@
+{
+ "schema": 1,
+ "slug": "moon-lava-seas",
+ "title": "The Moon's 'seas' are really lava plains",
+ "description": {
+  "stop": "the Moon's dark seas",
+  "keywordsParagraph": "The dark 'seas' of the Moon are not water: lunar maria, basalt lava plains, lava-filled impact basins, the near side of the Moon.",
+  "hashtags": [
+   "#moon",
+   "#space",
+   "#astronomy",
+   "#Shorts"
+  ],
+  "tags": [
+   "Moon",
+   "lunar maria",
+   "Moon seas",
+   "lava plains",
+   "Moon facts",
+   "near side of the Moon",
+   "space",
+   "NASA LRO"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Moon",
+  "radiusKm": 1737.4
+ },
+ "thumbnailAtSeconds": 6,
+ "assets": {
+  "color": {
+   "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_16bit_srgb_8k.tif",
+   "license": "NASA, public domain (credit requested)",
+   "credit": "Moon colour map: NASA's Scientific Visualization Studio, CGI Moon Kit; LROC WAC colour mosaic, NASA/GSFC/Arizona State University.",
+   "sha256": "",
+   "file": "moon-color.jpg",
+   "convert": {
+    "width": 8192,
+    "height": 4096
+   }
+  },
+  "elevation": {
+   "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16_uint.tif",
+   "license": "NASA, public domain (credit requested)",
+   "credit": "Moon elevation map: NASA's Scientific Visualization Studio, CGI Moon Kit; LRO LOLA data, NASA/GSFC.",
+   "sha256": "",
+   "file": "moon-bump.png",
+   "convert": {
+    "width": 4096,
+    "height": 2048,
+    "gray": true
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "seas",
+   "title": "Called seas",
+   "duration": 12,
+   "mood": "calm",
+   "camera": {
+    "from": {
+     "altitudeKm": 5000,
+     "lonDeg": 30,
+     "latDeg": -5
+    },
+    "to": {
+     "altitudeKm": 4000,
+     "lonDeg": 30,
+     "latDeg": -5
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> 1645: THEY NAMED THEM SEAS",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/moon-water-and-ices/"
+    },
+    {
+     "at": 5,
+     "text": "> NOT WATER: BASALT PLAINS",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/moon-water-and-ices/"
+    }
+   ],
+   "targets": [
+    {
+     "at": 1.5,
+     "lonDeg": 31.4,
+     "latDeg": 8.5,
+     "radiusKm": 440,
+     "duration": 9
+    },
+    {
+     "at": 1.5,
+     "lonDeg": 59,
+     "latDeg": 17,
+     "radiusKm": 270,
+     "duration": 9
+    },
+    {
+     "at": 1.5,
+     "lonDeg": 17.5,
+     "latDeg": 28,
+     "radiusKm": 350,
+     "duration": 9
+    }
+   ]
+  },
+  {
+   "id": "lava",
+   "title": "Lava plains",
+   "duration": 14,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 4000,
+     "lonDeg": 30,
+     "latDeg": -5
+    },
+    "to": {
+     "altitudeKm": 2800,
+     "lonDeg": 25,
+     "latDeg": -2
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 1,
+     "text": "> LAVA-FILLED IMPACT BASINS",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/facts/"
+    },
+    {
+     "at": 5,
+     "text": "> THE LAVA FLOWED 4.2 TO",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/facts/"
+    },
+    {
+     "at": 6.1,
+     "text": "> 1.2 BILLION YEARS AGO",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/facts/"
+    }
+   ],
+   "targets": [
+    {
+     "at": 1.0,
+     "lonDeg": 31.4,
+     "latDeg": 8.5,
+     "radiusKm": 440,
+     "duration": 3.2
+    },
+    {
+     "at": 1.0,
+     "lonDeg": 59,
+     "latDeg": 17,
+     "radiusKm": 270,
+     "duration": 3.2
+    },
+    {
+     "at": 1.0,
+     "lonDeg": 17.5,
+     "latDeg": 28,
+     "radiusKm": 350,
+     "duration": 3.2
+    }
+   ],
+   "lens": [
+    {
+     "at": 4.5,
+     "duration": 9,
+     "epoch": "lava",
+     "label": "4.2 - 1.2 BILLION YEARS AGO",
+     "lonDeg": 0,
+     "latDeg": 10
+    }
+   ]
+  },
+  {
+   "id": "same-side",
+   "title": "Always the same side",
+   "duration": 12,
+   "mood": "calm",
+   "camera": {
+    "from": {
+     "altitudeKm": 2800,
+     "lonDeg": 25,
+     "latDeg": -2
+    },
+    "to": {
+     "altitudeKm": 1600,
+     "lonDeg": 20,
+     "latDeg": 0
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 1,
+     "text": "> THE SAME SIDE FACES EARTH",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/facts/"
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "hook",
+   "chapter": "seas",
+   "at": 1.2
+  },
+  {
+   "name": "targets",
+   "chapter": "seas",
+   "at": 4
+  },
+  {
+   "name": "lava-lens",
+   "chapter": "lava",
+   "at": 9
+  },
+  {
+   "name": "same-side",
+   "chapter": "same-side",
+   "at": 4
+  }
+ ]
+}

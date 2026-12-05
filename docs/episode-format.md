@@ -96,3 +96,12 @@ All of these are optional; an episode without them is the Moon episode, unchange
 - **`assets.<name>.convert.tool`** (`ffmpeg`, default, or `vips`): use `vips` (package `libvips-tools`, installed by the workflows) for maps too big or too oddly stored for ffmpeg. The Mars colour map (USGS Viking mosaic, 23,059 x 11,530) uses it. `elevation` is optional: a body without it is drawn without relief.
 
 Everything on screen that depends on the camera (drawn altitude, gaze, asteroid, moons, sky, targets, zoom screens) is computed once in `lib/scene.js` (`sceneAt`), used by the renderer and by the tests.
+
+## Shorts (portrait episodes)
+A Short is an episode of its own (`episodes/<slug>/`) with `video` set to **1080x1920**; everything above applies, with these differences (see `AGENTS.md`, "Shorts are portrait"):
+- A **line** is **29 characters or fewer**, the `> ` included (the log holds 31 columns, the cursor needs two). Split a sentence over two consecutive lines of the same source when it is longer.
+- A lens **label** is **30 characters or fewer** (the limit of 44 above is for the landscape header).
+- The camera is the portrait lens (65 degrees): the whole body is in the frame above about 3,400 km of altitude for the Moon, and it overflows the sides below.
+- Targets must be clear of the HUD inside the safe box: aim the camera a few degrees away from them (a body is centred higher than the middle of the picture, and the GPS covers its lower right).
+- No `thumbnails` (they are landscape pictures). The description is still the episode one for now.
+- `npm test` checks all of this on every portrait episode.
