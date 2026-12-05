@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildMetadata, timestamp } from '../lib/metadata.js';
+import { CALL_TO_ACTION, WELCOME, buildMetadata, timestamp } from '../lib/metadata.js';
 import { episode } from './fixtures.js';
 
 test('timestamps use the format YouTube turns into chapters', () => {
@@ -15,7 +15,7 @@ test('the metadata carries the title, the chapters, the keywords, the sources an
 
   assert.equal(data.title, 'Approaching the Test Moon');
   assert.deepEqual(data.chapters, [{ time: '0:00', title: 'Far away' }, { time: '0:20', title: 'Closer' }, { time: '0:40', title: 'Low orbit' }]);
-  assert.match(data.description, /^A slow approach\.\n\nMoon facts, space journey\./);
+  assert.ok(data.description.startsWith(`${WELCOME} This stop: the Test Moon.\n\n${CALL_TO_ACTION}\n\nMoon facts, space journey.`));
   assert.match(data.description, /Chapters\n0:00 Far away\n0:20 Closer\n0:40 Low orbit/);
   assert.match(data.description, /Sources of the facts\nhttps:\/\/nssdc\.gsfc\.nasa\.gov\/planetary\/factsheet\/moonfact\.html/);
   assert.match(data.description, /Image and data credits\nNASA SVS/);
@@ -50,10 +50,37 @@ test('the thumbnail frame defaults to a few seconds into the first chapter and c
 
 test('a description YouTube would refuse is an error, and so are angle brackets', () => {
   const long = episode();
-  long.description.intro = 'x'.repeat(5000);
+  long.description.note = 'x'.repeat(5000);
   assert.throws(() => buildMetadata(long), /YouTube accepts 5,000/);
 
   const bracket = episode();
   bracket.title = 'Moon <b>';
   assert.throws(() => buildMetadata(bracket), /must not contain/);
+});
+
+test('every description opens the same way: the welcome, this stop, then the call to action, before the keywords', () => {
+  const { description } = buildMetadata(episode());
+  const blocks = description.split('\n\n');
+
+  assert.equal(blocks[0], `${WELCOME} This stop: the Test Moon.`);
+  assert.equal(blocks[1], CALL_TO_ACTION);
+  assert.equal(blocks[2], 'Moon facts, space journey.');
+  assert.match(WELCOME, /^Welcome to Annotated Sky's exploration mission\./);
+  assert.equal(CALL_TO_ACTION, 'Where should we go next? Tell us in the comments!');
+});
+
+test('an optional note goes in its own paragraph between the opening and the call to action', () => {
+  const e = episode();
+  e.description.note = 'The asteroid is a stylised model.';
+  const blocks = buildMetadata(e).description.split('\n\n');
+
+  assert.equal(blocks[0], `${WELCOME} This stop: the Test Moon.`);
+  assert.equal(blocks[1], 'The asteroid is a stylised model.');
+  assert.equal(blocks[2], CALL_TO_ACTION);
+});
+
+test('the opening says nothing technical: no data, narrator or tool talk', () => {
+  const opening = buildMetadata(episode()).description.split('\n\n').slice(0, 2).join(' ');
+
+  assert.doesNotMatch(opening, /NASA|narrat|render|data|synthes/i);
 });

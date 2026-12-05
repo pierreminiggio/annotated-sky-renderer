@@ -3,8 +3,9 @@
   "slug": "mars",
   "title": "Journey to Mars",
   "description": {
-    "intro": "A quiet journey from the Moon to Mars: the GPS follows the route, an asteroid passes the ship, the camera turns aside to reveal Jupiter, and the approach passes the two moons of Mars before ending over the giant volcanoes and the great canyon. A zoom screen magnifies what is too small to see: Jupiter and the Martian moons. Sourced facts are typed out on an observation log, over a synthesized ambient soundtrack. Mars is shown enlarged while it is far away (the GPS keeps the true distance). The asteroid is drawn from the real shape model of 433 Eros built from NEAR Shoemaker images, and Jupiter from a NASA map made from Voyager images; the shapes of Phobos and Deimos are stylised models at their published sizes, not spacecraft data.",
-    "keywordsParagraph": "Journey to Mars, Mars facts, space journey, Mars documentary, Moon to Mars, Phobos and Deimos, Olympus Mons, Valles Marineris, 433 Eros asteroid, Jupiter seen from Mars, built from NASA, USGS and ESA data, with ambient space music.",
+    "stop": "Mars",
+    "note": "Mars is shown enlarged while it is far away (the GPS keeps the true distance). The asteroid is drawn from the real shape model of 433 Eros built from NEAR Shoemaker images, and Jupiter from a NASA map made from Voyager images; the shapes of Phobos and Deimos are stylised models at their published sizes, not spacecraft data.",
+    "keywordsParagraph": "Journey to Mars: Mars facts, the trip from the Moon to Mars, Olympus Mons, Valles Marineris, the asteroid 433 Eros and Jupiter seen from Mars.",
     "hashtags": [
       "#mars",
       "#space",

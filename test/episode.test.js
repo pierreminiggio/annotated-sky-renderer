@@ -37,6 +37,24 @@ test('the description must carry the keywords paragraph and valid hashtags', () 
   assert.match(errorsOf(e), /hashtags/);
 });
 
+test('the description names the stop, and the old free-text intro is refused with the way out', () => {
+  const missing = episode();
+  delete missing.description.stop;
+  assert.match(errorsOf(missing), /description\.stop is required/);
+
+  const tooLong = episode();
+  tooLong.description.stop = 'the far away place that has a really very long name';
+  assert.match(errorsOf(tooLong), /description\.stop/);
+
+  const old = episode();
+  old.description.intro = 'A slow approach.';
+  assert.match(errorsOf(old), /description\.intro was replaced by description\.stop/);
+
+  const note = episode();
+  note.description.note = 42;
+  assert.match(errorsOf(note), /description\.note/);
+});
+
 test('every asset needs an https URL, a credit and a licence; a checksum is optional but well formed', () => {
   const e = episode();
   e.assets.color = { url: 'http://x', license: '', credit: '', sha256: 'abc' };

@@ -6,7 +6,7 @@ export function episode(overrides = {}) {
     slug: 'test-moon',
     title: 'Approaching the Test Moon',
     description: {
-      intro: 'A slow approach.',
+      stop: 'the Test Moon',
       keywordsParagraph: 'Moon facts, space journey.',
       hashtags: ['#moon', '#space'],
       tags: ['moon facts'],
