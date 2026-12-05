@@ -1,6 +1,6 @@
 import React from 'react';
 import { bracketHalf } from '../lib/overlays.js';
-import { FONT, PALETTE } from '../lib/layout.js';
+import { PALETTE, hudLayout } from '../lib/layout.js';
 import { LensMoon } from './LensMoon.jsx';
 
 const GREEN = PALETTE.text.primary;
@@ -70,16 +70,18 @@ const LOOK = {
 
 /** The time lens: a square window in the middle of the HUD showing a past state of the Moon. */
 export const TimeLens = ({ lens, textures, anisotropy, width, height, frame }) => {
-  const size = Math.round(height * 0.4);
+  const layout = hudLayout(width, height, 4);
+  const FONT = layout.font;
+  const size = layout.lens.w;
   const look = LOOK[lens.epoch];
-  const left = Math.round((width - size) / 2);
-  const top = Math.round(height * 0.4 - size / 2);
+  const { x: left, y: top } = layout.lens;
+  const headerTop = layout.lensHeader.y - top;
   const sweep = ((lens.local * 0.55) % 1) * size;
   const corner = (extra) => ({ position: 'absolute', width: 34, height: 34, border: `4px solid ${look.frame}`, ...extra });
 
   return (
     <div style={{ position: 'absolute', left, top, width: size, height: size, opacity: lens.open, transform: `scale(${0.92 + 0.08 * lens.open})`, fontFamily: font }}>
-      <div style={{ position: 'absolute', left: '50%', top: -80, transform: 'translateX(-50%)', padding: '6px 18px', background: `rgba(2,16,10,${PALETTE.panelAlpha})`, borderRadius: 6, textAlign: 'center', whiteSpace: 'nowrap', color: look.frame, textShadow: '0 0 6px #000' }}>
+      <div style={{ position: 'absolute', left: '50%', top: headerTop, transform: 'translateX(-50%)', padding: '6px 18px', background: `rgba(2,16,10,${PALETTE.panelAlpha})`, borderRadius: 6, textAlign: 'center', whiteSpace: 'nowrap', color: look.frame, textShadow: '0 0 6px #000' }}>
         <div style={{ fontSize: FONT.lensKicker, letterSpacing: 6, lineHeight: 1.2 }}>TIME LENS</div>
         <div style={{ fontSize: FONT.lensLabel, letterSpacing: 2, lineHeight: 1.2 }}>{lens.label}</div>
       </div>
@@ -108,11 +110,16 @@ export const TimeLens = ({ lens, textures, anisotropy, width, height, frame }) =
 };
 
 /** What the infrared imager adds to the HUD: its badge and faint scanlines. */
-export const InfraredHud = ({ level, width, localSeconds }) => (
+export const InfraredHud = ({ level, width, height, localSeconds }) => {
+  const layout = hudLayout(width, height, 4);
+  const b = layout.badge;
+
+  return (
   <>
     <div style={{ position: 'absolute', inset: 0, opacity: level * 0.18, background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.6) 0px, rgba(0,0,0,0.6) 1px, transparent 1px, transparent 4px)' }} />
-    <div style={{ position: 'absolute', left: 0, width, top: 46, textAlign: 'center', fontFamily: font, fontSize: FONT.badge, letterSpacing: 6, color: GREEN, opacity: level, textShadow: '0 0 6px #000' }}>
+    <div style={{ position: 'absolute', left: b.x, width: b.w, top: b.y, textAlign: b.align, lineHeight: b.lineHeight ? `${b.lineHeight}px` : undefined, fontFamily: font, fontSize: layout.font.badge, letterSpacing: 6, color: GREEN, opacity: level, textShadow: '0 0 6px #000' }}>
       <span style={{ opacity: Math.floor(localSeconds * 2) % 2 === 0 ? 1 : 0.35 }}>●</span> IR IMAGER ON
     </div>
   </>
-);
+  );
+};

@@ -44,7 +44,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
           ))}
         </Moon>
       </AbsoluteFill>
-      {ir > 0 && <InfraredHud level={ir} width={width} localSeconds={local} />}
+      {ir > 0 && <InfraredHud level={ir} width={width} height={height} localSeconds={local} />}
       {planets.length + moonPoints.length > 0 && <SkyPoints points={[...planets, ...moonPoints]} width={width} height={height} />}
       <Targets targets={targets} width={width} height={height} localSeconds={local} />
       {scene.zooms.map((zoom) => (

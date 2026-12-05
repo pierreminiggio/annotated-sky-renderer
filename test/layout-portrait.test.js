@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { FONT, FONT_PORTRAIT, PORTRAIT_FONT_SCALE, SHORTS_SAFE, fontFor, gpsLayout, hudLayout, intersects, isPortrait, logColumns } from '../lib/layout.js';
+import fs from 'node:fs';
+import { FONT, FONT_PORTRAIT, PORTRAIT_FONT_SCALE, SHORTS_SAFE, badgeWidth, fontFor, gpsLayout, hudLayout, intersects, isPortrait, lensLabelColumns, logColumns } from '../lib/layout.js';
 import { ROUTE_ABOVE_KM, formatCoords } from '../lib/gps.js';
 import { formatDistance } from '../lib/hud.js';
 
@@ -31,6 +32,9 @@ test('the landscape layout is unchanged: brackets at the 3.5% margin, 90 px long
   assert.deepEqual(l.frame, { x: l.m, y: l.m, w: 1920 - 2 * l.m, h: 1080 - 2 * l.m });
   assert.deepEqual(l.rec, { x: 173, y: 65, w: 330, h: 70 });
   assert.deepEqual(l.gps, { x: 1363, y: 739, w: 384, h: 268 });
+  assert.deepEqual(l.lens, { x: 744, y: 216, w: 432, h: 432 });
+  assert.equal(l.lensHeader.y - l.lens.y, -80, 'the lens header stays 80 px above the lens');
+  assert.deepEqual(l.badge, { x: 0, y: 46, w: 1920, align: 'center', lineHeight: null });
 });
 
 test('every portrait panel stays inside the Shorts safe box, for 1 to 4 lines of log', () => {
@@ -38,8 +42,8 @@ test('every portrait panel stays inside the Shorts safe box, for 1 to 4 lines of
     const l = hudLayout(W, H, lines);
     assert.deepEqual(l.safe, safeBox);
 
-    for (const name of ['rec', 'title', 'log', 'gps', 'lens', 'lensHeader']) {
-      assert.ok(name === 'lensHeader' ? l[name].x >= 0 && l[name].x + l[name].w <= W : inside(l[name], safeBox), `${name} leaves the safe box with ${lines} log lines`);
+    for (const name of ['rec', 'title', 'log', 'gps', 'lens', 'lensHeader', 'badge']) {
+      assert.ok(inside(l[name], safeBox), `${name} leaves the safe box with ${lines} log lines`);
     }
   }
 });
@@ -110,4 +114,30 @@ test('the portrait GPS is as tall as its content, and the widest coordinates and
   assert.ok(formatCoords(-89.9, -179.9).length * FONT_PORTRAIT.gps * 0.602 <= g.coords.w, 'the coordinates fit their column');
   assert.ok(`${formatDistance(ROUTE_ABOVE_KM)} KM`.length * FONT_PORTRAIT.altitude * 0.602 <= g.altitude.w, 'the altitude fits its column');
   assert.ok(g.altitude.x - (g.coords.x + g.coords.w) >= 6, 'a gap between the two');
+});
+
+test('the IR badge sits on the REC row, right aligned, clear of REC and of the title, and its text fits', () => {
+  const l = hudLayout(W, H, 4);
+  assert.equal(l.badge.y, l.rec.y);
+  assert.equal(l.badge.align, 'right');
+  assert.equal(l.badge.x + l.badge.w, l.safe.x + l.safe.w, 'it ends on the right edge of the safe box');
+  assert.ok(!intersects(l.badge, l.rec) && !intersects(l.badge, l.title) && !intersects(l.badge, l.lensHeader));
+  assert.ok(badgeWidth(l) <= l.badge.w, `the badge text is ${Math.round(badgeWidth(l))}px in a ${l.badge.w}px box`);
+});
+
+test('the time lens header holds its two lines, and sits clear of the title and of the lens corner marks', () => {
+  const l = hudLayout(W, H, 4);
+  assert.ok(l.lensHeader.h >= 12 + FONT_PORTRAIT.lensKicker * 1.2 + FONT_PORTRAIT.lensLabel * 1.2, 'room for the kicker and the label');
+  assert.ok(l.lensHeader.y - (l.title.y + l.title.h) >= 16, 'at least 16 px under the title, so the two do not read as one block');
+  assert.ok(l.lens.y - (l.lensHeader.y + l.lensHeader.h) >= 8, 'the lens corner marks stick out by 8 px');
+});
+
+test('a lens label of 30 characters fits the portrait header; every label of the long episodes fits the landscape one', () => {
+  assert.ok(lensLabelColumns(hudLayout(W, H, 4)) >= 30, `${lensLabelColumns(hudLayout(W, H, 4))} columns`);
+  const labels = fs.readdirSync('episodes').flatMap((slug) => JSON.parse(fs.readFileSync(`episodes/${slug}/episode.json`, 'utf8')).chapters.flatMap((c) => (c.lens ?? []).map((lens) => lens.label)));
+  assert.ok(labels.length > 0);
+
+  for (const label of labels) {
+    assert.ok(label.length <= lensLabelColumns(hudLayout(1920, 1080, 4)), `${label} is too long for the landscape header`);
+  }
 });
