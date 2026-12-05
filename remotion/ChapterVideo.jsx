@@ -37,7 +37,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <AbsoluteFill style={{ filter: infraredFilter(ir) }}>
-        <Moon textures={textures} quality={quality} cameraPosition={scene.basis.eye} lookAt={scene.lookAt} near={scene.near} far={scene.far} fovDeg={scene.fovDeg} sun={sun} ambient={ambientFor(ir)}>
+        <Moon textures={textures} quality={quality} cameraPosition={scene.basis.eye} lookAt={scene.lookAt} near={scene.near} far={scene.far} fovDeg={scene.fovDeg} sun={sun} ambient={ambientFor(ir)} viewOffset={scene.viewOffset}>
           {episode.sky?.stars > 0 && <Stars seed={episode.slug} count={episode.sky.stars} cameraPosition={scene.basis.eye} near={scene.near} far={scene.far} />}
           {scene.flybys.map((f) => (
             <Asteroid key={f.id} id={f.id} sizeKm={f.flyby.sizeKm} position={f.position} kmToScene={1 / radius} seconds={compiled.startSec + local} shape={textures.files?.[f.flyby.model] ?? null} />

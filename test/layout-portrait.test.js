@@ -25,6 +25,13 @@ test('portrait text is 25% bigger than landscape text (the video fills the short
   }
 });
 
+test('the layout says where the camera looks: the middle of the picture in landscape, of the safe box in portrait', () => {
+  assert.deepEqual(hudLayout(1920, 1080, 4).center, { x: 960, y: 540 });
+  const l = hudLayout(W, H, 4);
+  assert.equal(l.center.x, W / 2);
+  assert.equal(l.center.y, Math.round(l.safe.y + l.safe.h / 2));
+});
+
 test('the landscape layout is unchanged: brackets at the 3.5% margin, 90 px long, landscape fonts', () => {
   const l = hudLayout(1920, 1080, 4);
   assert.equal(l.font, FONT);
