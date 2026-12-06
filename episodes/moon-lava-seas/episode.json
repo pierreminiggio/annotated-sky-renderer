@@ -233,6 +233,16 @@
      "text": "> THE SAME SIDE FACES EARTH",
      "kind": "fact",
      "source": "https://science.nasa.gov/moon/facts/"
+    },
+    {
+     "at": 6.5,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 8.5,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
     }
    ]
   }
@@ -262,6 +272,11 @@
    "name": "same-side",
    "chapter": "same-side",
    "at": 4
+  },
+  {
+   "name": "sign-off",
+   "chapter": "same-side",
+   "at": 10.5
   }
  ]
 }
