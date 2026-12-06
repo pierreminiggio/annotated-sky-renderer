@@ -1,0 +1,252 @@
+{
+ "schema": 1,
+ "slug": "moon-temperature",
+ "title": "The Moon swings from -178°C to +117°C",
+ "description": {
+  "stop": "the Moon's day and night",
+  "keywordsParagraph": "How hot and how cold the Moon gets: 95 K to 390 K at the equator, from lunar day to lunar night, and Hermite crater near the north pole, the coldest place ever measured in the Solar System.",
+  "hashtags": [
+   "#moon",
+   "#space",
+   "#astronomy",
+   "#Shorts"
+  ],
+  "tags": [
+   "Moon",
+   "Moon temperature",
+   "lunar night",
+   "coldest place in the solar system",
+   "Hermite crater",
+   "LRO Diviner",
+   "Moon facts",
+   "space",
+   "NASA"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Moon",
+  "radiusKm": 1737.4
+ },
+ "thumbnailAtSeconds": 6,
+ "assets": {
+  "color": {
+   "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_16bit_srgb_8k.tif",
+   "license": "NASA, public domain (credit requested)",
+   "credit": "Moon colour map: NASA's Scientific Visualization Studio, CGI Moon Kit; LROC WAC colour mosaic, NASA/GSFC/Arizona State University.",
+   "sha256": "",
+   "file": "moon-color.jpg",
+   "convert": {
+    "width": 8192,
+    "height": 4096
+   }
+  },
+  "elevation": {
+   "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16_uint.tif",
+   "license": "NASA, public domain (credit requested)",
+   "credit": "Moon elevation map: NASA's Scientific Visualization Studio, CGI Moon Kit; LRO LOLA data, NASA/GSFC.",
+   "sha256": "",
+   "file": "moon-bump.png",
+   "convert": {
+    "width": 4096,
+    "height": 2048,
+    "gray": true
+   }
+  },
+  "hermite": {
+   "url": "https://science.nasa.gov/wp-content/uploads/2024/01/hermite.jpg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "Hermite Crater, NASA (Diviner and LOLA data of the Lunar Reconnaissance Orbiter), via NASA Science.",
+   "sha256": "",
+   "file": "hermite.jpg",
+   "convert": {
+    "width": 492,
+    "height": 609
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "day",
+   "title": "The day side",
+   "duration": 10,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 4500,
+     "lonDeg": 60,
+     "latDeg": 0
+    },
+    "to": {
+     "altitudeKm": 3000,
+     "lonDeg": 10,
+     "latDeg": 0
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.8,
+     "text": "> EQUATOR: 95 K TO 390 K",
+     "kind": "fact",
+     "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html"
+    },
+    {
+     "at": 4.5,
+     "text": "> ABOUT -178 C TO +117 C",
+     "kind": "status"
+    }
+   ]
+  },
+  {
+   "id": "night",
+   "title": "Into the night",
+   "duration": 14,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 3000,
+     "lonDeg": 10,
+     "latDeg": 0
+    },
+    "to": {
+     "altitudeKm": 600,
+     "lonDeg": -60,
+     "latDeg": 25
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 1.5,
+     "text": "> HEADING FOR THE NIGHT SIDE",
+     "kind": "status"
+    },
+    {
+     "at": 7.8,
+     "text": "> LOW-LIGHT SENSOR: INFRARED",
+     "kind": "status"
+    }
+   ],
+   "sensors": [
+    {
+     "mode": "infrared",
+     "from": 7.6
+    }
+   ]
+  },
+  {
+   "id": "coldest",
+   "title": "The coldest place",
+   "duration": 14,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 600,
+     "lonDeg": -60,
+     "latDeg": 25
+    },
+    "to": {
+     "altitudeKm": 1400,
+     "lonDeg": -93,
+     "latDeg": 84
+    },
+    "ease": "outCubic"
+   },
+   "lines": [
+    {
+     "at": 0.8,
+     "text": "> COLDEST PLACE EVER MEASURED",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/image-detail/hermite/"
+    },
+    {
+     "at": 3.2,
+     "text": "> -249 C, HERMITE CRATER",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/image-detail/hermite/"
+    },
+    {
+     "at": 5.4,
+     "text": "> PARTS OF IT NEVER SEE SUN",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/image-detail/hermite/"
+    },
+    {
+     "at": 8.6,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 10.4,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
+    }
+   ],
+   "sensors": [
+    {
+     "mode": "infrared",
+     "from": 0
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.8,
+     "duration": 6,
+     "asset": "hermite",
+     "label": "HERMITE CRATER",
+     "kicker": "NASA IMAGE",
+     "focus": {
+      "x": 0.5,
+      "y": 0.5
+     }
+    }
+   ],
+   "targets": [
+    {
+     "at": 9,
+     "lonDeg": -93.32,
+     "latDeg": 86.17,
+     "radiusKm": 54,
+     "duration": 3.6
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "hook",
+   "chapter": "day",
+   "at": 1.5
+  },
+  {
+   "name": "terminator",
+   "chapter": "night",
+   "at": 8.4
+  },
+  {
+   "name": "night-ir",
+   "chapter": "night",
+   "at": 12
+  },
+  {
+   "name": "photo",
+   "chapter": "coldest",
+   "at": 3.5
+  },
+  {
+   "name": "hermite-target",
+   "chapter": "coldest",
+   "at": 10.5
+  },
+  {
+   "name": "sign-off",
+   "chapter": "coldest",
+   "at": 12.5
+  }
+ ]
+}

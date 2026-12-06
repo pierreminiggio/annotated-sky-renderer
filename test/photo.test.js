@@ -5,7 +5,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { USER_AGENT, fetchAsset } from '../lib/assets.js';
 import { validateEpisode } from '../lib/episode.js';
-import { PHOTO_SECONDS, activePhoto } from '../lib/overlays.js';
+import { MAX_KICKER, PHOTO_SECONDS, activePhoto } from '../lib/overlays.js';
 
 const short = JSON.parse(fs.readFileSync('episodes/moon-lava-seas/episode.json', 'utf8'));
 const clone = () => structuredClone(short);
@@ -96,4 +96,19 @@ test('a downloaded asset is requested with a User-Agent that says who is asking 
   assert.equal(seen.options.headers['User-Agent'], USER_AGENT);
   assert.match(USER_AGENT, /annotated-sky/);
   assert.equal(fs.readFileSync(path.join(dir, 'map.jpg'), 'utf8'), 'picture');
+});
+
+test('the photo window header says PHOTO unless the episode says what the picture is', () => {
+  assert.equal(activePhoto({ photos: [{ at: 0, asset: 'a', label: 'L' }] }, 1).kicker, 'PHOTO');
+  assert.equal(activePhoto({ photos: [{ at: 0, asset: 'a', label: 'L', kicker: 'NASA IMAGE' }] }, 1).kicker, 'NASA IMAGE');
+
+  const custom = clone();
+  custom.chapters[0].photos[0].kicker = 'MAP';
+  assert.deepEqual(problems(custom), []);
+
+  for (const bad of ['', '   ', 'X'.repeat(MAX_KICKER + 1), 7]) {
+    const wrong = clone();
+    wrong.chapters[0].photos[0].kicker = bad;
+    assert.ok(problems(wrong).some((m) => /kicker must be a short text/.test(m)), JSON.stringify(bad));
+  }
 });

@@ -128,7 +128,7 @@ export const PhotoWindow = ({ photo, file, width, height }) => {
   return (
     <div style={{ position: 'absolute', left, top, width: size, height: size, opacity: photo.open, transform: `scale(${0.92 + 0.08 * photo.open})`, fontFamily: font }}>
       <div style={{ position: 'absolute', left: '50%', top: headerTop, transform: 'translateX(-50%)', padding: '6px 18px', background: `rgba(2,16,10,${PALETTE.panelAlpha})`, borderRadius: 6, textAlign: 'center', whiteSpace: 'nowrap', color: PHOTO_FRAME, textShadow: '0 0 6px #000' }}>
-        <div style={{ fontSize: FONT.lensKicker, letterSpacing: 6, lineHeight: 1.2 }}>PHOTO</div>
+        <div style={{ fontSize: FONT.lensKicker, letterSpacing: 6, lineHeight: 1.2 }}>{photo.kicker}</div>
         <div style={{ fontSize: FONT.lensLabel, letterSpacing: 2, lineHeight: 1.2 }}>{photo.label}</div>
       </div>
       <div style={{ position: 'absolute', inset: 0, border: `2px solid ${PHOTO_FRAME}`, background: '#101210', overflow: 'hidden' }}>
