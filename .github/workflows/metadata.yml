@@ -1,0 +1,40 @@
+name: Episode metadata
+
+# Started by annotated-sky-content-manager (workflow_dispatch) to get the metadata.json of an episode again WITHOUT rendering it: a minute,
+# no ffmpeg, no Chrome. Used to give an episode that is already on YouTube a new description (the call to action becomes
+# "Next stop, <next episode>: <link>"). The only artifact is `metadata-<slug>`, holding metadata.json. Inputs go through the
+# environment, never into the shell command, because the call to action is free text.
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: Episode slug (folder of episodes/)
+        required: true
+        default: moon
+      call_to_action:
+        description: 'Optional, one line: replaces the default call to action of the description'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  metadata:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build metadata.json
+        env:
+          EPISODE: ${{ inputs.episode }}
+          CALL_TO_ACTION: ${{ inputs.call_to_action }}
+        run: node scripts/metadata.mjs --episode "$EPISODE" --call-to-action "$CALL_TO_ACTION" --out out/metadata
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metadata-${{ inputs.episode }}
+          path: out/metadata/metadata.json
+          retention-days: 1

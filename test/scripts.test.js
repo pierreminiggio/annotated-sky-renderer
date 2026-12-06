@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import os from 'node:os';
 import { test } from 'node:test';
 import { parseArgs } from '../scripts/_args.mjs';
 
@@ -68,5 +69,61 @@ test('every scale of the benchmark matrix gives an encodable size', async () => 
 
   for (const [, scale] of text.matchAll(/scale: '([\d.]+)'/g)) {
     assert.doesNotThrow(() => outputSize({ width: 1920, height: 1080 }, Number(scale)), `scale ${scale}`);
+  }
+});
+
+test('metadata.mjs writes the metadata.json of an episode, without rendering, with the call to action it is given', () => {
+  const out = fs.mkdtempSync(`${os.tmpdir()}/metadata-`);
+  const text = 'Next stop, Mars: https://www.youtube.com/watch?v=abc&list=PL1';
+  const run = spawnSync('node', ['scripts/metadata.mjs', '--episode', 'moon', '--call-to-action', text, '--out', out], { encoding: 'utf8' });
+
+  assert.equal(run.status, 0, run.stderr);
+  const data = JSON.parse(fs.readFileSync(`${out}/metadata.json`, 'utf8'));
+  assert.equal(data.slug, 'moon');
+  assert.equal(data.title, 'Approaching the Moon');
+  assert.ok(data.description.split('\n\n').includes(text));
+  assert.ok(!data.description.includes('Where should we go next?'));
+  assert.ok(data.chapters.length >= 3 && data.chapters[0].time === '0:00');
+  assert.ok(data.durationSeconds > 0);
+  fs.rmSync(out, { recursive: true });
+});
+
+test('metadata.mjs keeps the default call to action when none is given (an empty one is none)', () => {
+  const out = fs.mkdtempSync(`${os.tmpdir()}/metadata-`);
+
+  for (const extra of [[], ['--call-to-action', '']]) {
+    const run = spawnSync('node', ['scripts/metadata.mjs', '--episode', 'moon', '--out', out, ...extra], { encoding: 'utf8' });
+    assert.equal(run.status, 0, run.stderr);
+    assert.ok(JSON.parse(fs.readFileSync(`${out}/metadata.json`, 'utf8')).description.includes('Where should we go next? Tell us in the comments!'));
+  }
+
+  fs.rmSync(out, { recursive: true });
+});
+
+test('metadata.mjs refuses an unknown episode and a call to action YouTube would refuse', () => {
+  const out = fs.mkdtempSync(`${os.tmpdir()}/metadata-`);
+  const unknown = spawnSync('node', ['scripts/metadata.mjs', '--episode', 'nope', '--out', out], { encoding: 'utf8' });
+  const bad = spawnSync('node', ['scripts/metadata.mjs', '--episode', 'moon', '--call-to-action', 'a <b> tag', '--out', out], { encoding: 'utf8' });
+
+  assert.notEqual(unknown.status, 0);
+  assert.notEqual(bad.status, 0);
+  assert.match(bad.stderr, /must not contain/);
+  assert.ok(!fs.existsSync(`${out}/metadata.json`));
+  fs.rmSync(out, { recursive: true });
+});
+
+test('the metadata workflow builds metadata.json only (no render) and never puts free text inside a shell command', () => {
+  const text = fs.readFileSync('.github/workflows/metadata.yml', 'utf8');
+
+  assert.match(text, /workflow_dispatch/);
+  assert.match(text, /call_to_action:/);
+  assert.match(text, /name: metadata-\$\{\{ inputs\.episode \}\}/);
+  assert.match(text, /node scripts\/metadata\.mjs --episode "\$EPISODE" --call-to-action "\$CALL_TO_ACTION"/);
+  assert.ok(!/ffmpeg|remotion|fetch-assets/i.test(text.replace(/^#.*$/gm, '')), 'a metadata run needs no renderer tooling');
+
+  for (const line of text.split('\n')) {
+    if (/^\s*(?:-\s+)?run:/.test(line)) {
+      assert.ok(!line.includes('${{'), `an input is interpolated into a shell command: ${line.trim()}`);
+    }
   }
 });

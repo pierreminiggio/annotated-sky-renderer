@@ -106,3 +106,12 @@ A Short is an episode of its own (`episodes/<slug>/`) with `video` set to **1080
 - Targets must be clear of the HUD inside the safe box: aim the camera a few degrees away from them (a body is centred higher than the middle of the picture, and the GPS covers its lower right).
 - No `thumbnails` (they are landscape pictures). The description is still the episode one for now.
 - `npm test` checks all of this on every portrait episode.
+
+## Metadata without a render
+
+`node scripts/metadata.mjs --episode <slug> [--call-to-action "..."] [--out out/metadata]` writes `metadata.json` exactly as the assembly
+does (same function, `metadataDocument` in `lib/metadata.js`) but without rendering anything: it only reads `episode.json`. The call to
+action is the sentence that closes the opening of the description; by default "Where should we go next? Tell us in the comments!". A custom
+one must be a single line of 500 characters or fewer without `<` or `>`; an empty one means the default. The `Episode metadata` workflow
+(`.github/workflows/metadata.yml`, inputs `episode` and `call_to_action`) runs the same script and uploads `metadata-<slug>`, so the content
+manager can give an episode already on YouTube a description that points to the next stop.

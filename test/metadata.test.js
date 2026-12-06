@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CALL_TO_ACTION, WELCOME, buildMetadata, timestamp } from '../lib/metadata.js';
+import { CALL_TO_ACTION, WELCOME, buildMetadata, metadataDocument, timestamp } from '../lib/metadata.js';
+import { compile } from '../lib/timeline.js';
 import { episode } from './fixtures.js';
 
 test('timestamps use the format YouTube turns into chapters', () => {
@@ -83,4 +84,52 @@ test('the opening says nothing technical: no data, narrator or tool talk', () =>
   const opening = buildMetadata(episode()).description.split('\n\n').slice(0, 2).join(' ');
 
   assert.doesNotMatch(opening, /NASA|narrat|render|data|synthes/i);
+});
+
+test('without a custom call to action the default sentence is used, whatever the option holds', () => {
+  const defaults = buildMetadata(episode()).description;
+
+  assert.equal(buildMetadata(episode(), {}).description, defaults);
+  assert.equal(buildMetadata(episode(), { callToAction: undefined }).description, defaults);
+  assert.equal(buildMetadata(episode(), { callToAction: '' }).description, defaults);
+  assert.equal(buildMetadata(episode(), { callToAction: '   ' }).description, defaults);
+});
+
+test('a custom call to action replaces the default sentence, in its place and nowhere else', () => {
+  const text = 'Next stop, Mars: https://www.youtube.com/watch?v=abc123&list=PL42';
+  const { description } = buildMetadata(episode(), { callToAction: `  ${text}  ` });
+  const blocks = description.split('\n\n');
+
+  assert.equal(blocks[0], `${WELCOME} This stop: the Test Moon.`);
+  assert.equal(blocks[1], text);
+  assert.equal(blocks[2], 'Moon facts, space journey.');
+  assert.ok(!description.includes(CALL_TO_ACTION));
+  assert.equal(description.replace(text, CALL_TO_ACTION), buildMetadata(episode()).description);
+});
+
+test('a custom call to action sits between the note and the keywords too', () => {
+  const e = episode();
+  e.description.note = 'The asteroid is a stylised model.';
+  const blocks = buildMetadata(e, { callToAction: 'Next stop, Mars: https://youtu.be/x' }).description.split('\n\n');
+
+  assert.equal(blocks[1], 'The asteroid is a stylised model.');
+  assert.equal(blocks[2], 'Next stop, Mars: https://youtu.be/x');
+});
+
+test('a custom call to action is one short line without < or >, and the description still has to fit', () => {
+  assert.throws(() => buildMetadata(episode(), { callToAction: 'one\n\ntwo' }), /single line/);
+  assert.throws(() => buildMetadata(episode(), { callToAction: 'one\ntwo' }), /single line/);
+  assert.throws(() => buildMetadata(episode(), { callToAction: 'x'.repeat(501) }), /500 characters/);
+  assert.throws(() => buildMetadata(episode(), { callToAction: 'Next <b>stop</b>' }), /must not contain/);
+  assert.doesNotThrow(() => buildMetadata(episode(), { callToAction: 'x'.repeat(500) }));
+});
+
+test('the metadata document is what metadata.json holds: slug, duration, then everything else', () => {
+  const e = episode();
+  const doc = metadataDocument(e, { callToAction: 'Next stop, Mars: https://youtu.be/x' });
+
+  assert.deepEqual(Object.keys(doc).slice(0, 3), ['slug', 'durationSeconds', 'title']);
+  assert.equal(doc.slug, e.slug);
+  assert.equal(doc.durationSeconds, compile(e).totalSeconds);
+  assert.deepEqual({ ...doc, slug: undefined, durationSeconds: undefined }, { ...buildMetadata(e, { callToAction: 'Next stop, Mars: https://youtu.be/x' }), slug: undefined, durationSeconds: undefined });
 });

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { assembleArgs, concatList, thumbnailArgs } from '../lib/ffmpeg.js';
-import { buildMetadata } from '../lib/metadata.js';
+import { metadataDocument } from '../lib/metadata.js';
 import { missingThumbnails, thumbnailPlan } from '../lib/thumbnails.js';
 import { frameCountArgs, frameProblems, parseFrameCount } from '../lib/verify.js';
 import { segmentFile, splitSegments } from '../lib/segments.js';
@@ -73,11 +73,11 @@ if (total !== timeline.totalFrames) {
   process.exit(1);
 }
 
-const metadata = buildMetadata(episode);
+const metadata = metadataDocument(episode);
 run('ffmpeg', thumbnailArgs({ video: `${final}/episode.mp4`, atSeconds: metadata.thumbnailAtSeconds, output: `${final}/thumbnail.jpg` }));
 for (const { file } of thumbnailPlan(episode)) {
   fs.copyFileSync(path.join(thumbnailsDir, file), `${final}/${file}`);
 }
 
-fs.writeFileSync(`${final}/metadata.json`, JSON.stringify({ slug: episode.slug, durationSeconds: timeline.totalSeconds, ...metadata }, null, 2));
+fs.writeFileSync(`${final}/metadata.json`, JSON.stringify(metadata, null, 2));
 console.log('assembled');
