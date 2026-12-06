@@ -127,3 +127,12 @@ test('the metadata workflow builds metadata.json only (no render) and never puts
     }
   }
 });
+
+test('has-thumbnails says whether an episode designs thumbnails: the long episodes do, a Short does not', () => {
+  const says = (slug) => spawnSync('node', ['scripts/has-thumbnails.mjs', '--episode', slug], { encoding: 'utf8' });
+
+  assert.equal(says('moon').stdout.trim(), 'designed=true');
+  assert.equal(says('moon-lava-seas').stdout.trim(), 'designed=false');
+  assert.equal(says('moon-temperature').stdout.trim(), 'designed=false');
+  assert.notEqual(says('nope').status, 0);
+});

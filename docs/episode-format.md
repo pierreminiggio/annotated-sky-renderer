@@ -105,7 +105,7 @@ A Short is an episode of its own (`episodes/<slug>/`) with `video` set to **1080
 - The camera is the portrait lens (65 degrees): the whole body is in the frame above about 3,400 km of altitude for the Moon, and it overflows the sides below.
 - Targets must be clear of the HUD inside the safe box: aim the camera a few degrees away from them (a body is centred higher than the middle of the picture, and the GPS covers its lower right).
 - The last chapter ends with the sign-off of the long episodes: the line `> END OF TRANSMISSION` (kind `status`), then `> ANNOTATED SKY` (kind `title`), the last one finished typing at least 2 s before the end of the Short.
-- No `thumbnails` (they are landscape pictures). The description is still the episode one for now.
+- No `thumbnails` (they are landscape pictures): the render workflow checks it (`scripts/has-thumbnails.mjs`) and does not download a thumbnails artifact for a Short. The description is still the episode one for now.
 - `npm test` checks all of this on every portrait episode.
 
 ## Metadata without a render

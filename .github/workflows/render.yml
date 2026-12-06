@@ -3,7 +3,7 @@ name: Render episode
 # Started by annotated-sky-content-manager (workflow_dispatch). One job per segment (a slice of a chapter) in parallel, then an assembly job.
 # The only artifact left at the end is `episode-<slug>` (episode.mp4, thumbnail.jpg, thumbnail-a.jpg... when the episode designs
 # its thumbnails, metadata.json): the segment and thumbnail artifacts are deleted once assembled, because the caller downloads
-# every artifact of the run.
+# every artifact of the run. A Short (portrait) designs no thumbnails, so there is no thumbnail artifact and the assembly does not ask for one.
 on:
   workflow_dispatch:
     inputs:
@@ -116,8 +116,13 @@ jobs:
         with:
           pattern: segment-*
           path: segments-download
+      - id: thumbnails
+        name: Does the episode design thumbnails (a Short does not)?
+        run: node scripts/has-thumbnails.mjs --episode "${{ inputs.episode }}" >> "$GITHUB_OUTPUT"
+      # a Short has no thumbnails artifact to download, and assemble.mjs names any thumbnail that is missing
       - uses: actions/download-artifact@v4
-        continue-on-error: true # an episode without designed thumbnails has none; assemble.mjs names any missing one
+        if: steps.thumbnails.outputs.designed == 'true'
+        continue-on-error: true
         with:
           name: thumbnails-${{ inputs.episode }}
           path: out/thumbnails

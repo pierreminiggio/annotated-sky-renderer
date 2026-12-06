@@ -38,3 +38,14 @@ test('the workflows use spaces for indentation (a tab is a YAML error)', () => {
     });
   }
 });
+
+test('the render workflow downloads the thumbnails artifact only when the episode designs thumbnails (a Short has none)', () => {
+  const text = fs.readFileSync(`${dir}/render.yml`, 'utf8');
+  const steps = text.split(/\n      - /);
+  const check = steps.find((step) => step.includes('id: thumbnails'));
+  const download = steps.find((step) => step.includes('download-artifact@v4') && step.includes('thumbnails-${{ inputs.episode }}'));
+
+  assert.ok(check?.includes('scripts/has-thumbnails.mjs'), 'a step asks has-thumbnails.mjs');
+  assert.ok(download?.includes("if: steps.thumbnails.outputs.designed == 'true'"), 'the download waits for its answer');
+  assert.ok(text.indexOf('id: thumbnails') < text.indexOf("if: steps.thumbnails.outputs.designed == 'true'"), 'the question comes before the download');
+});
