@@ -3,8 +3,10 @@ import { useThree } from '@react-three/fiber';
 import { ThreeCanvas } from '@remotion/three';
 import { useVideoConfig } from 'remotion';
 import * as THREE from 'three';
+import { axesOf, surfaceNormal, surfacePoint } from '../lib/bodies.js';
 import { MESH_ROTATION_Y } from '../lib/orientation.js';
 import { FOV_DEG } from '../lib/projection.js';
+import { Asteroid } from './Asteroid.jsx';
 import { useMoonTextures } from './textures.js';
 
 // Places the camera at every frame (the canvas only reads its camera props when it is created).
@@ -30,12 +32,40 @@ export function Rig({ position, lookAt, near, far = 100, fov = FOV_DEG, viewOffs
   return null;
 }
 
-function MoonMesh({ textures, quality, bumpScale }) {
+/** A sphere, or the ellipsoid of a flattened world (Vesta, Ceres): every vertex pushed to the surface in its direction, with the true normals. */
+function bodyGeometry(quality, body) {
+  const geometry = new THREE.SphereGeometry(1, quality.sphere[0], quality.sphere[1]);
+  const axes = axesOf(body);
+
+  if (!axes) {
+    return geometry;
+  }
+
+  const position = geometry.attributes.position;
+  const normal = geometry.attributes.normal;
+
+  for (let i = 0; i < position.count; i++) {
+    const p = surfacePoint([position.getX(i), position.getY(i), position.getZ(i)], axes);
+    const n = surfaceNormal(p, axes);
+    const length = Math.hypot(...n);
+    position.setXYZ(i, ...p);
+    normal.setXYZ(i, n[0] / length, n[1] / length, n[2] / length);
+  }
+
+  return geometry;
+}
+
+function MoonMesh({ textures, quality, bumpScale, body, seconds }) {
   const maps = useMoonTextures(textures, quality.anisotropy, { bump: quality.bump });
-  const sphere = useMemo(() => new THREE.SphereGeometry(1, quality.sphere[0], quality.sphere[1]), [quality.sphere[0], quality.sphere[1]]);
+  const sphere = useMemo(() => bodyGeometry(quality, body), [quality.sphere[0], quality.sphere[1], body?.radiusKm, ...(body?.axesKm ?? [])]);
 
   if (!maps) {
     return null;
+  }
+
+  if (textures.model) {
+    // a body with a real shape model (Psyche, from lightcurves and radar): the model turns slowly, there is no map to wrap
+    return <Asteroid id={body.name} sizeKm={body.sizeKm} position={[0, 0, 0]} kmToScene={1 / body.radiusKm} seconds={seconds} spin={body.spinRadPerSecond ?? 0.05} brightness={body.brightness ?? 1.1} shape={textures.model} fitKm={Math.max(...body.sizeKm)} />;
   }
 
   return (
@@ -53,7 +83,7 @@ function MoonMesh({ textures, quality, bumpScale }) {
  * The body and its Sun. Radius 1; the camera is placed by the parent. `ambient` lights the night side (the infrared imager raises it).
  * A journey passes the lens (`fovDeg`), the depth range, the Sun's direction and `children` (stars, an asteroid).
  */
-export const Moon = ({ textures, quality, cameraPosition, lookAt, near, far = 100, fovDeg = FOV_DEG, sun = [6, 1.5, 4], ambient, viewOffset = null, children }) => {
+export const Moon = ({ textures, quality, cameraPosition, lookAt, near, far = 100, fovDeg = FOV_DEG, sun = [6, 1.5, 4], ambient, viewOffset = null, body = null, seconds = 0, children }) => {
   const { width, height } = useVideoConfig();
 
   return (
@@ -63,7 +93,7 @@ export const Moon = ({ textures, quality, cameraPosition, lookAt, near, far = 10
       <ambientLight intensity={ambient} />
       <directionalLight position={sun} intensity={3.2} />
       {children}
-      <MoonMesh textures={textures} quality={quality} bumpScale={0.012} />
+      <MoonMesh textures={textures} quality={quality} bumpScale={0.012} body={body} seconds={seconds} />
     </ThreeCanvas>
   );
 };

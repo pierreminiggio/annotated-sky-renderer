@@ -98,6 +98,15 @@ All of these are optional; an episode without them is the Moon episode, unchange
 
 Everything on screen that depends on the camera (drawn altitude, gaze, asteroid, moons, sky, targets, zoom screens) is computed once in `lib/scene.js` (`sceneAt`), used by the renderer and by the tests.
 
+## Several stops (the asteroid belt episode)
+
+A journey that visits several worlds lists them in `episode.bodies`; `episode.body` stays the default body (id `main`: the first stop). See `episodes/asteroid-belt/episode.json`. All of it is optional: an episode without `bodies` is unchanged.
+
+- **`bodies.<id>`** `{name, radiusKm, axesKm?, palette?, sun?, color?, elevation?, model?, sizeKm?, route?, enlarge?, brightness?, spinRadPerSecond?}`. `radiusKm` is the mean radius (the camera altitude counts from it). `axesKm` = three **semi-axes** (towards longitude 90, towards the pole, towards longitude 0; keep the first and the last equal): the world is drawn as an ellipsoid with the real normals, and target brackets, their visibility (`mu`) and the horizon follow it (`lib/bodies.js`, `projectSurfacePoint`). `color` / `elevation` name assets (an equirectangular map centred on longitude 0, east positive). `model` names a shape-model asset (a vertex-facet `.tab`, DAMIT files included) for a world with no map (16 Psyche): it is scaled so that its longest side is `max(sizeKm)` (DAMIT units are arbitrary), turns slowly and is painted plain; no surface targets on it. `route` and `enlarge` are the same as at the episode level but belong to this body: the GPS strip runs from `route.from` (kind `earth`, `moon`, `mars` or `rock`) to this body, and the enlargement counts from the first altitude of the body's first chapter. `palette: "rock"` is the grey stand-in used by `--procedural`.
+- **`chapter.body`**: the body the chapter's camera flies around (default: the main body). The camera, GPS, trajectory map, sun, textures and enlargement are all those of that body.
+- **`chapter.jump: true`**: required on the chapter that reaches another body (and refused when the body does not change). The worlds are millions of km apart, so the camera does not fly between them: the picture dips to black over the last second of the chapter before and comes back over the first second of this one (`lib/transitions.js`, `JUMP_FADE_SECONDS`). The camera continuity check only applies inside one body. Start the chapter at the route distance so the GPS ship leaves the left end, with the body enlarged and in view.
+- The GPS map and the departing / arriving phase are computed per body (`trajectorySamples(episode, step, bodyId)`).
+
 ## Shorts (portrait episodes)
 A Short is an episode of its own (`episodes/<slug>/`) with `video` set to **1080x1920**; everything above applies, with these differences (see `AGENTS.md`, "Shorts are portrait"):
 - A **line** is **29 characters or fewer**, the `> ` included (the log holds 31 columns, the cursor needs two). Split a sentence over two consecutive lines of the same source when it is longer.

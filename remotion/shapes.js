@@ -5,11 +5,13 @@ import { parseVertexFacet, shapeExtent } from '../lib/shape.js';
 
 const cache = new Map();
 
-/** Loads a real shape model (vertex-facet table), centred on its bounding box, in kilometres. */
-const loadShape = (file) => {
-  if (!cache.has(file)) {
+/** Loads a real shape model (vertex-facet table), centred on its bounding box, in kilometres. `fitKm`: scale it (uniformly) so its longest side is that long (a model in arbitrary units, such as DAMIT's). */
+const loadShape = (file, fitKm) => {
+  const key = `${file}:${fitKm ?? ''}`;
+
+  if (!cache.has(key)) {
     cache.set(
-      file,
+      key,
       fetch(staticFile(file))
         .then((response) => {
           if (!response.ok) {
@@ -20,12 +22,13 @@ const loadShape = (file) => {
         })
         .then((text) => {
           const { positions, indices } = parseVertexFacet(text);
-          const { centre } = shapeExtent(positions);
+          const { centre, longest } = shapeExtent(positions);
+          const k = fitKm ? fitKm / longest : 1;
 
           for (let i = 0; i < positions.length; i += 3) {
-            positions[i] -= centre[0];
-            positions[i + 1] -= centre[1];
-            positions[i + 2] -= centre[2];
+            positions[i] = (positions[i] - centre[0]) * k;
+            positions[i + 1] = (positions[i + 1] - centre[1]) * k;
+            positions[i + 2] = (positions[i + 2] - centre[2]) * k;
           }
 
           const geometry = new THREE.BufferGeometry();
@@ -38,11 +41,11 @@ const loadShape = (file) => {
     );
   }
 
-  return cache.get(file);
+  return cache.get(key);
 };
 
 /** The geometry of a real shape model, or null while loading, or when there is no file (the caller then draws the stand-in). */
-export function useShapeGeometry(file) {
+export function useShapeGeometry(file, fitKm = null) {
   const [handle] = useState(() => (file ? delayRender(`shape ${file}`) : null));
   const [geometry, setGeometry] = useState(null);
 
@@ -52,7 +55,7 @@ export function useShapeGeometry(file) {
     }
 
     let alive = true;
-    loadShape(file)
+    loadShape(file, fitKm)
       .then((g) => {
         if (alive) {
           setGeometry(g);
@@ -64,7 +67,7 @@ export function useShapeGeometry(file) {
     return () => {
       alive = false;
     };
-  }, [file]);
+  }, [file, fitKm]);
 
   return geometry;
 }

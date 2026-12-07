@@ -157,6 +157,14 @@ Increment 2 (done): the `Thumbnail` Remotion composition (HUD off, `shift` as a 
 - The asteroid is procedural and stylised (published size only); the NASA 3D model of 433 Eros would be an upgrade. The description says so.
 - Facts: only what a source states. The main asteroid belt lies **beyond** Mars; the asteroids between Earth and Mars are near-Earth ones such as 433 Eros (an Amor asteroid, orbit crossing Mars's).
 
+### Several stops (the asteroid belt episode)
+- **Bodies, not a world's worth of engine.** `episode.bodies` + `chapter.body` + `chapter.jump` (see `docs/episode-format.md`, "Several stops"); `lib/bodies.js` is the one place that knows which body a chapter flies around (`bodyOf`), its ellipsoid (`axesOf`, `surfacePoint`, `surfaceNormal`) and where its enlargement starts. Everything camera-dependent (`lib/scene.js`) goes through it; do not read `episode.body` directly in new code.
+- **A jump is a deliberate break of "camera-continuous chapters"**: only between two different bodies, only with `jump: true`, with a one second dip to black on each side. The validator keeps rejecting jumps inside one body.
+- **Vesta and Ceres are flattened spheres with a real Dawn map, not meshes.** The USGS HAMO / global mosaics are grey. The flattening uses the published axes (NSSDC); the Rheasilvia basin is therefore only in the texture, not in the silhouette. Upgrade path: a mesh from the Dawn DLR DTM (`DWNVSPG_2`, radius = DN x 2 m + 255 km, a PDS raster: unread so far) or NASA's glTF (`Vesta_1_100.glb`, `Ceres_1_1000.glb` on science.nasa.gov/3d-resources: orientation and scale unknown, they would need a placement check).
+- **Psyche is a DAMIT convex model** (CC BY 4.0), scaled to its published longest side (280 km), plain grey (no map exists). The NASA/Shepard 2021 radar shape (`psyche_shepard2021_k003_v1.bds`, binary DSK) would be better and needs a SPICE tool to turn into plates.
+- **The Trojans are described, not shown**: no spacecraft has visited one (Lucy's first flyby, Eurybates, is August 2027). Do not invent a swarm picture.
+- **Checked here only with stand-ins.** The sandbox cannot reach USGS, DAMIT or NASA: the real maps and the DAMIT file were never opened. Owner to check with `Preview stills`: Occator (19.8 N, 239.3 E = -120.7) and Ahuna Mons (10.5 S, 316.2 E = -43.8) brackets land on the features (their coordinates come from memory of the IAU gazetteer: **not sourced yet**), Rheasilvia is at the south pole (bracket at -85), the DAMIT file parses (`fetch-assets` fails with a clear message if not) and Psyche looks right, the vips conversion of the 341 MB Vesta mosaic. Pin the sha256 values after the first fetch.
+
 ## Known issues and backlog (as of this writing)
 
 - Infrared on the lit side washes out to a flat bright green: lower the brightness and add contrast.

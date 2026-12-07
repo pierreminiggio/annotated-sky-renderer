@@ -11,19 +11,34 @@ const browserArgs = () => (process.env.CHROME_PATH ? [`--browser-executable=${pr
 
 export function texturesFor(episode, procedural) {
   // `files`: the other assets (shape models, the maps of other worlds) by name, when the real ones are there
-  const textures = { color: null, bump: null, palette: episode.body.palette ?? 'moon', files: {} };
+  const textures = { color: null, bump: null, palette: episode.body.palette ?? 'moon', files: {}, bodies: {} };
+  const own = new Set(['color', 'elevation']); // the maps of bodies (the default body's are named color and elevation)
+
+  for (const body of Object.values(episode.bodies ?? {})) {
+    [body.color, body.elevation, body.model].filter(Boolean).forEach((name) => own.add(name));
+  }
+
+  for (const [id, body] of Object.entries(episode.bodies ?? {})) {
+    textures.bodies[id] = { color: null, bump: null, model: null, palette: body.palette ?? 'moon' };
+  }
 
   if (procedural) {
     return textures;
   }
 
-  for (const [name, asset] of Object.entries(episode.assets)) {
-    if (name !== 'color' && name !== 'elevation') {
-      if (!fs.existsSync(path.join('public', asset.file))) {
-        throw new Error(`Missing public/${asset.file}: run scripts/fetch-assets.mjs first (or pass --procedural).`);
-      }
+  const installed = (name) => {
+    const file = episode.assets[name].file;
 
-      textures.files[name] = asset.file;
+    if (!fs.existsSync(path.join('public', file))) {
+      throw new Error(`Missing public/${file}: run scripts/fetch-assets.mjs first (or pass --procedural).`);
+    }
+
+    return file;
+  };
+
+  for (const name of Object.keys(episode.assets)) {
+    if (!own.has(name)) {
+      textures.files[name] = installed(name);
     }
   }
 
@@ -32,13 +47,11 @@ export function texturesFor(episode, procedural) {
       continue; // a body without an elevation map is drawn without relief (the colour map carries its shading)
     }
 
-    const file = episode.assets[name].file;
+    textures[key] = installed(name);
+  }
 
-    if (!fs.existsSync(path.join('public', file))) {
-      throw new Error(`Missing public/${file}: run scripts/fetch-assets.mjs first (or pass --procedural).`);
-    }
-
-    textures[key] = file;
+  for (const [id, body] of Object.entries(episode.bodies ?? {})) {
+    textures.bodies[id] = { color: body.color ? installed(body.color) : null, bump: body.elevation ? installed(body.elevation) : null, model: body.model ? installed(body.model) : null, palette: body.palette ?? 'moon' };
   }
 
   return textures;

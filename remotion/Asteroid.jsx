@@ -7,8 +7,8 @@ import { useShapeGeometry } from './shapes.js';
  * The asteroid: a lumpy elongated body built from the seeded shape of lib/asteroid.js (a stylised model, to the published size).
  * `position` is in body radii (the scene's unit), the mesh is in kilometres scaled by `kmToScene`. It tumbles slowly end over end.
  */
-export const Asteroid = ({ id, sizeKm, position, kmToScene, seconds, spin = 0.45, brightness = 1, shape = null }) => {
-  const real = useShapeGeometry(shape); // the real shape model (spacecraft data) when the episode has one, else the stylised stand-in
+export const Asteroid = ({ id, sizeKm, position, kmToScene, seconds, spin = 0.45, brightness = 1, shape = null, fitKm = null }) => {
+  const real = useShapeGeometry(shape, fitKm); // the real shape model (spacecraft data) when the episode has one, else the stylised stand-in
   const procedural = useMemo(() => {
     if (shape) {
       return null;

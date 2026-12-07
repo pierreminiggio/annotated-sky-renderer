@@ -27,6 +27,7 @@ paste the hashes into `episode.json` to pin them.
 ## Episodes
 - `episodes/moon`: Approaching the Moon (~5 min).
 - `episodes/mars`: Journey to Mars (~5 min): the GPS shows the trip from the Moon, an asteroid passes the ship, the camera turns aside (like a head) to reveal Jupiter, a zoom screen magnifies Jupiter and the moons Phobos and Deimos, then Tharsis and Valles Marineris. See `docs/episode-format.md`, "A journey".
+- `episodes/asteroid-belt`: Crossing the Asteroid Belt (~4:40): Mars left behind, then Vesta, Ceres and 16 Psyche, each its own body reached by a jump (Dawn maps, a shape model), ending with Jupiter and its Trojan swarms ahead. See `docs/episode-format.md`, "Several stops".
 
 ## Thumbnails
 `thumbnails` in `episode.json` (up to three, the first is the default; see `docs/episode-format.md`) describes the YouTube thumbnails; `lib/thumbnails.js` validates them (body size, text size and place, JPEG under 2 MB). Draw them with `node scripts/thumbnails.mjs --episode <slug>` (or the `kind` input of the *Preview stills* workflow), judge them by looking, then the render workflow adds them to the episode artifact.

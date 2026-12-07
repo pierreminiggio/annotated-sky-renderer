@@ -1,0 +1,828 @@
+{
+  "schema": 1,
+  "slug": "asteroid-belt",
+  "title": "Crossing the Asteroid Belt",
+  "description": {
+    "stop": "the asteroid belt",
+    "note": "Vesta and Ceres are drawn from NASA's Dawn mosaics wrapped on a flattened sphere with their published axes (not a 3D mesh), 16 Psyche from a convex shape model scaled to its published size and painted plain grey because no map of it exists, Mars from a Viking map and Jupiter from a Voyager map. Each world is shown enlarged while it is far away (the GPS keeps the true distance), and the ship jumps from one stop to the next. The Trojan asteroids are described, not shown: NASA's Lucy will make its first Trojan flyby in August 2027.",
+    "keywordsParagraph": "Crossing the asteroid belt: the trip from Mars toward Jupiter, the main asteroid belt, Vesta and its giant Rheasilvia basin, the dwarf planet Ceres and the bright spots of Occator crater, the metal-rich asteroid 16 Psyche and the Jupiter Trojans.",
+    "hashtags": [
+      "#asteroidbelt",
+      "#space",
+      "#astronomy"
+    ],
+    "tags": [
+      "asteroid belt",
+      "journey through the asteroid belt",
+      "Vesta",
+      "Ceres",
+      "16 Psyche",
+      "Occator crater",
+      "Rheasilvia",
+      "Dawn mission",
+      "Psyche mission",
+      "Jupiter Trojans",
+      "Lucy mission",
+      "Mars to Jupiter",
+      "space journey",
+      "space documentary",
+      "ambient space music"
+    ]
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "body": {
+    "name": "Mars",
+    "radiusKm": 3389.5,
+    "palette": "mars",
+    "sun": [
+      -5.8,
+      1.25,
+      -1.0
+    ]
+  },
+  "route": {
+    "from": {
+      "name": "MOON",
+      "kind": "moon"
+    },
+    "to": {
+      "name": "MARS"
+    },
+    "distanceKm": 78340000
+  },
+  "bodies": {
+    "vesta": {
+      "name": "Vesta",
+      "radiusKm": 262.5,
+      "axesKm": [
+        281,
+        226.5,
+        281
+      ],
+      "palette": "rock",
+      "sun": [
+        -3,
+        -2.5,
+        4
+      ],
+      "color": "vesta-color",
+      "route": {
+        "from": {
+          "name": "MARS",
+          "kind": "mars"
+        },
+        "to": {
+          "name": "VESTA"
+        },
+        "distanceKm": 125000000
+      },
+      "enlarge": {
+        "startDiscFraction": 0.22,
+        "naturalBelowKm": 1500
+      }
+    },
+    "ceres": {
+      "name": "Ceres",
+      "radiusKm": 470,
+      "axesKm": [
+        481.5,
+        445.5,
+        481.5
+      ],
+      "palette": "rock",
+      "sun": [
+        -4,
+        1.5,
+        0.5
+      ],
+      "color": "ceres-color",
+      "route": {
+        "from": {
+          "name": "VESTA",
+          "kind": "rock"
+        },
+        "to": {
+          "name": "CERES"
+        },
+        "distanceKm": 60700000
+      },
+      "enlarge": {
+        "startDiscFraction": 0.22,
+        "naturalBelowKm": 2500
+      }
+    },
+    "psyche": {
+      "name": "Psyche",
+      "radiusKm": 110,
+      "sizeKm": [
+        280,
+        232,
+        189
+      ],
+      "palette": "rock",
+      "sun": [
+        1,
+        1,
+        4
+      ],
+      "model": "psyche-shape",
+      "route": {
+        "from": {
+          "name": "CERES",
+          "kind": "rock"
+        },
+        "to": {
+          "name": "PSYCHE"
+        },
+        "distanceKm": 23000000
+      },
+      "enlarge": {
+        "startDiscFraction": 0.2,
+        "naturalBelowKm": 600
+      }
+    }
+  },
+  "sky": {
+    "stars": 1800,
+    "objects": [
+      {
+        "id": "jupiter",
+        "lonDeg": -97,
+        "latDeg": 12,
+        "magnitude": -1.8,
+        "texture": "jupiter"
+      }
+    ]
+  },
+  "thumbnailAtSeconds": 76,
+  "assets": {
+    "color": {
+      "url": "https://planetarymaps.usgs.gov/mosaic/Mars_Viking_ClrMosaic_global_925m.tif",
+      "license": "Public domain (USGS Astrogeology Science Center)",
+      "credit": "Mars colour map: Viking Orbiter Global Color Mosaic (925 m), NASA/JPL/USGS Astrogeology Science Center.",
+      "sha256": "",
+      "file": "mars-color.jpg",
+      "convert": {
+        "tool": "vips",
+        "width": 8192,
+        "height": 4096
+      }
+    },
+    "jupiter": {
+      "url": "https://assets.science.nasa.gov/content/dam/science/cds/3d/resources/image/jupiter/Jupiter.jpg",
+      "license": "Public domain (NASA, JPL/Caltech)",
+      "credit": "Jupiter map: from Voyager images, JPL & Caltech (NASA 3D Resources).",
+      "sha256": "",
+      "file": "jupiter.jpg",
+      "convert": {
+        "width": 2048,
+        "height": 1024
+      }
+    },
+    "vesta-color": {
+      "url": "https://planetarymaps.usgs.gov/mosaic/Vesta_Dawn_FC_HAMO_Mosaic_Global_74ppd.tif",
+      "license": "Public domain (NASA, USGS Astrogeology Science Center)",
+      "credit": "Vesta map: Dawn Framing Camera HAMO global mosaic (about 60 m per pixel), NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, USGS Astrogeology Science Center.",
+      "sha256": "",
+      "file": "vesta-color.jpg",
+      "convert": {
+        "tool": "vips",
+        "width": 8192,
+        "height": 4096
+      }
+    },
+    "ceres-color": {
+      "url": "https://planetarymaps.usgs.gov/mosaic/Ceres_Dawn_FC_DLR_global_20ppd_Oct2015.tif",
+      "license": "Public domain (NASA, USGS Astrogeology Science Center)",
+      "credit": "Ceres map: Dawn Framing Camera global mosaic (400 m per pixel), NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, USGS Astrogeology Science Center.",
+      "sha256": "",
+      "file": "ceres-color.jpg",
+      "convert": {
+        "tool": "vips",
+        "width": 8192,
+        "height": 4096
+      }
+    },
+    "psyche-shape": {
+      "url": "https://damit.cuni.cz/projects/damit/stored_files/open/103/shape.txt",
+      "license": "CC BY 4.0 (DAMIT)",
+      "credit": "16 Psyche shape model (convex model from lightcurve inversion): DAMIT, Database of Asteroid Models from Inversion Techniques (Durech, Sidorin and Kaasalainen 2010), CC BY 4.0.",
+      "sha256": "",
+      "file": "psyche-shape.tab"
+    }
+  },
+  "chapters": [
+    {
+      "id": "leaving-mars",
+      "title": "Leaving Mars",
+      "duration": 22,
+      "mood": "calm",
+      "camera": {
+        "from": {
+          "altitudeKm": 20000,
+          "lonDeg": -20,
+          "latDeg": 20
+        },
+        "to": {
+          "altitudeKm": 500000,
+          "lonDeg": -20,
+          "latDeg": 20
+        },
+        "ease": "linear"
+      },
+      "lines": [
+        {
+          "at": 1,
+          "text": "> LEAVING MARS",
+          "kind": "title"
+        },
+        {
+          "at": 4.5,
+          "text": "> NEXT STOP: THE ASTEROID BELT",
+          "kind": "status"
+        },
+        {
+          "at": 9,
+          "text": "> THE ASTEROID BELT: BETWEEN MARS AND JUPITER",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/solar-system/asteroids"
+        },
+        {
+          "at": 16,
+          "text": "> CRUISING TO THE FIRST STOP: VESTA",
+          "kind": "status"
+        }
+      ]
+    },
+    {
+      "id": "belt",
+      "title": "The asteroid belt",
+      "duration": 34,
+      "mood": "wonder",
+      "body": "vesta",
+      "jump": true,
+      "camera": {
+        "from": {
+          "altitudeKm": 125000000,
+          "lonDeg": -60,
+          "latDeg": -35
+        },
+        "to": {
+          "altitudeKm": 40000,
+          "lonDeg": -60,
+          "latDeg": -35
+        },
+        "ease": "linear"
+      },
+      "lines": [
+        {
+          "at": 1.5,
+          "text": "> VESTA AHEAD, SHOWN ENLARGED",
+          "kind": "status"
+        },
+        {
+          "at": 6,
+          "text": "> 1.1 TO 1.9 MILLION ASTEROIDS OVER 1 KM",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/solar-system/asteroids/facts/"
+        },
+        {
+          "at": 13,
+          "text": "> TOGETHER THEY WEIGH LESS THAN OUR MOON",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/solar-system/asteroids"
+        },
+        {
+          "at": 20,
+          "text": "> NEIGHBOURS ARE A FEW 100,000 KM APART",
+          "kind": "fact",
+          "source": "https://lucy.swri.edu/MainBeltDensity.html"
+        },
+        {
+          "at": 28,
+          "text": "> APPROACHING VESTA",
+          "kind": "status"
+        }
+      ]
+    },
+    {
+      "id": "vesta",
+      "title": "Vesta",
+      "duration": 38,
+      "mood": "deep",
+      "body": "vesta",
+      "camera": {
+        "from": {
+          "altitudeKm": 40000,
+          "lonDeg": -60,
+          "latDeg": -35
+        },
+        "to": {
+          "altitudeKm": 450,
+          "lonDeg": 0,
+          "latDeg": -62
+        },
+        "ease": "linear"
+      },
+      "targets": [
+        {
+          "lonDeg": 0,
+          "latDeg": -85,
+          "radiusKm": 250,
+          "at": 16,
+          "duration": 12
+        }
+      ],
+      "lines": [
+        {
+          "at": 2,
+          "text": "> VESTA: 525 KM ACROSS ON AVERAGE",
+          "kind": "fact",
+          "source": "https://trek.nasa.gov/vesta/jpl/assets/quickfacts/vesta/quick-facts.html"
+        },
+        {
+          "at": 9,
+          "text": "> SOME METEORITES ON EARTH COME FROM VESTA",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/mission/dawn/science/vesta/"
+        },
+        {
+          "at": 16,
+          "text": "> RHEASILVIA BASIN: 500 KM WIDE",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/mission/dawn/science/vesta/"
+        },
+        {
+          "at": 23,
+          "text": "> CENTRAL PEAK: 23 KM ABOVE THE FLOOR",
+          "kind": "fact",
+          "source": "https://trek.nasa.gov/vesta/jpl/assets/quickfacts/vesta/quick-facts.html"
+        },
+        {
+          "at": 30,
+          "text": "> DAWN ORBITED VESTA FROM 2011 TO 2012",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/solar-system/asteroids/4-vesta/"
+        }
+      ]
+    },
+    {
+      "id": "vesta-leaving",
+      "title": "Leaving Vesta",
+      "duration": 14,
+      "mood": "calm",
+      "body": "vesta",
+      "camera": {
+        "from": {
+          "altitudeKm": 450,
+          "lonDeg": 0,
+          "latDeg": -62
+        },
+        "to": {
+          "altitudeKm": 30000,
+          "lonDeg": 40,
+          "latDeg": -30
+        },
+        "ease": "outCubic"
+      },
+      "lines": [
+        {
+          "at": 1.5,
+          "text": "> LEAVING VESTA",
+          "kind": "title"
+        },
+        {
+          "at": 6,
+          "text": "> NEXT STOP: CERES",
+          "kind": "status"
+        }
+      ]
+    },
+    {
+      "id": "ceres-approach",
+      "title": "Approaching Ceres",
+      "duration": 24,
+      "mood": "wonder",
+      "body": "ceres",
+      "jump": true,
+      "camera": {
+        "from": {
+          "altitudeKm": 60700000,
+          "lonDeg": -115,
+          "latDeg": 18
+        },
+        "to": {
+          "altitudeKm": 20000,
+          "lonDeg": -115,
+          "latDeg": 18
+        },
+        "ease": "linear"
+      },
+      "lines": [
+        {
+          "at": 1.5,
+          "text": "> CERES AHEAD, SHOWN ENLARGED",
+          "kind": "status"
+        },
+        {
+          "at": 6,
+          "text": "> CERES: A DWARF PLANET SINCE 2006",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/?p=107483"
+        },
+        {
+          "at": 13,
+          "text": "> ONE YEAR THERE LASTS 4.6 EARTH YEARS",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/?p=107483"
+        },
+        {
+          "at": 20,
+          "text": "> APPROACHING CERES",
+          "kind": "status"
+        }
+      ]
+    },
+    {
+      "id": "ceres",
+      "title": "Ceres",
+      "duration": 38,
+      "mood": "deep",
+      "body": "ceres",
+      "camera": {
+        "from": {
+          "altitudeKm": 20000,
+          "lonDeg": -115,
+          "latDeg": 18
+        },
+        "to": {
+          "altitudeKm": 1800,
+          "lonDeg": -55,
+          "latDeg": -4
+        },
+        "ease": "linear"
+      },
+      "targets": [
+        {
+          "lonDeg": -120.7,
+          "latDeg": 19.8,
+          "radiusKm": 60,
+          "at": 10,
+          "duration": 12
+        },
+        {
+          "lonDeg": -43.8,
+          "latDeg": -10.5,
+          "radiusKm": 40,
+          "at": 27,
+          "duration": 9
+        }
+      ],
+      "lines": [
+        {
+          "at": 2,
+          "text": "> DAWN: FIRST TO VISIT A DWARF PLANET",
+          "kind": "fact",
+          "source": "https://www.nasa.gov/news-release/nasas-dawn-mission-to-asteroid-belt-comes-to-end"
+        },
+        {
+          "at": 9.5,
+          "text": "> OCCATOR CRATER: 92 KM WIDE",
+          "kind": "fact",
+          "source": "https://www.jpl.nasa.gov/news/mystery-solved-bright-areas-on-ceres-come-from-salty-water-below/"
+        },
+        {
+          "at": 15.5,
+          "text": "> BRIGHT SPOTS: MOSTLY SODIUM CARBONATE",
+          "kind": "fact",
+          "source": "https://www.jpl.nasa.gov/news/mystery-solved-bright-areas-on-ceres-come-from-salty-water-below/"
+        },
+        {
+          "at": 22,
+          "text": "> ABOUT 25% OF CERES IS ICE BY MASS",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/mission/dawn/science/ceres"
+        },
+        {
+          "at": 27.5,
+          "text": "> AHUNA MONS STANDS ABOUT 4 KM HIGH",
+          "kind": "fact",
+          "source": "https://www.jpl.nasa.gov/news/dawns-first-year-at-ceres-a-mountain-emerges/"
+        }
+      ]
+    },
+    {
+      "id": "ceres-leaving",
+      "title": "Leaving Ceres",
+      "duration": 14,
+      "mood": "calm",
+      "body": "ceres",
+      "camera": {
+        "from": {
+          "altitudeKm": 1800,
+          "lonDeg": -55,
+          "latDeg": -4
+        },
+        "to": {
+          "altitudeKm": 40000,
+          "lonDeg": -20,
+          "latDeg": 20
+        },
+        "ease": "outCubic"
+      },
+      "lines": [
+        {
+          "at": 1.5,
+          "text": "> LEAVING CERES",
+          "kind": "title"
+        },
+        {
+          "at": 6,
+          "text": "> NEXT STOP: 16 PSYCHE",
+          "kind": "status"
+        }
+      ]
+    },
+    {
+      "id": "psyche-approach",
+      "title": "Approaching Psyche",
+      "duration": 22,
+      "mood": "wonder",
+      "body": "psyche",
+      "jump": true,
+      "camera": {
+        "from": {
+          "altitudeKm": 23000000,
+          "lonDeg": -30,
+          "latDeg": 20
+        },
+        "to": {
+          "altitudeKm": 8000,
+          "lonDeg": -30,
+          "latDeg": 20
+        },
+        "ease": "linear"
+      },
+      "lines": [
+        {
+          "at": 1.5,
+          "text": "> PSYCHE AHEAD, SHOWN ENLARGED",
+          "kind": "status"
+        },
+        {
+          "at": 6.5,
+          "text": "> 16 PSYCHE: 280 KM AT ITS WIDEST",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/solar-system/asteroids/16-psyche"
+        },
+        {
+          "at": 13,
+          "text": "> ORBIT: 2.5 TO 3.3 TIMES EARTH'S DISTANCE",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/solar-system/asteroids/16-psyche"
+        },
+        {
+          "at": 19,
+          "text": "> APPROACHING",
+          "kind": "status"
+        }
+      ]
+    },
+    {
+      "id": "psyche",
+      "title": "A metal-rich world",
+      "duration": 36,
+      "mood": "deep",
+      "body": "psyche",
+      "camera": {
+        "from": {
+          "altitudeKm": 8000,
+          "lonDeg": -30,
+          "latDeg": 20
+        },
+        "to": {
+          "altitudeKm": 350,
+          "lonDeg": 40,
+          "latDeg": -10
+        },
+        "ease": "linear"
+      },
+      "lines": [
+        {
+          "at": 2,
+          "text": "> METAL MAY BE 30% TO 60% OF ITS VOLUME",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/solar-system/asteroids/16-psyche"
+        },
+        {
+          "at": 10,
+          "text": "> IT TURNS ONCE IN JUST OVER 4 HOURS",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/solar-system/asteroids/16-psyche"
+        },
+        {
+          "at": 18,
+          "text": "> NASA'S PSYCHE PROBE LAUNCHED IN OCT 2023",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/mission/psyche/"
+        },
+        {
+          "at": 26,
+          "text": "> IT WILL ARRIVE IN AUGUST 2029",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/mission/psyche/"
+        }
+      ]
+    },
+    {
+      "id": "trojans",
+      "title": "Ahead: Jupiter's Trojans",
+      "duration": 40,
+      "mood": "wonder",
+      "body": "psyche",
+      "camera": {
+        "from": {
+          "altitudeKm": 350,
+          "lonDeg": 40,
+          "latDeg": -10
+        },
+        "to": {
+          "altitudeKm": 20000,
+          "lonDeg": 40,
+          "latDeg": -10
+        },
+        "ease": "outCubic"
+      },
+      "looks": [
+        {
+          "at": 6,
+          "turn": 4,
+          "hold": 20,
+          "yawDeg": -34,
+          "pitchDeg": 6
+        }
+      ],
+      "targets": [
+        {
+          "object": "jupiter",
+          "at": 12,
+          "duration": 12
+        }
+      ],
+      "zooms": [
+        {
+          "object": "jupiter",
+          "at": 11,
+          "duration": 14,
+          "corner": "top-left"
+        }
+      ],
+      "lines": [
+        {
+          "at": 2,
+          "text": "> LEAVING PSYCHE",
+          "kind": "title"
+        },
+        {
+          "at": 8,
+          "text": "> AHEAD, THE BRIGHT POINT: JUPITER",
+          "kind": "title"
+        },
+        {
+          "at": 13.5,
+          "text": "> ONE SWARM AHEAD OF JUPITER, ONE BEHIND",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/solar-system/planets/jupiter/nasas-lucy-mission-a-journey-to-the-young-solar-system/"
+        },
+        {
+          "at": 20,
+          "text": "> TIME CAPSULES FROM THE SOLAR SYSTEM'S BIRTH",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/mission/lucy/"
+        },
+        {
+          "at": 26.5,
+          "text": "> NASA'S LUCY LAUNCHED IN OCTOBER 2021",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/mission/lucy/frequently-asked-questions/"
+        },
+        {
+          "at": 31.5,
+          "text": "> END OF TRANSMISSION",
+          "kind": "status"
+        },
+        {
+          "at": 35,
+          "text": "> ANNOTATED SKY",
+          "kind": "title"
+        }
+      ]
+    }
+  ],
+  "previews": [
+    {
+      "name": "first-frame",
+      "chapter": "leaving-mars",
+      "at": 0
+    },
+    {
+      "name": "mars-behind",
+      "chapter": "leaving-mars",
+      "at": 14
+    },
+    {
+      "name": "belt-start",
+      "chapter": "belt",
+      "at": 0
+    },
+    {
+      "name": "belt-mid",
+      "chapter": "belt",
+      "at": 22
+    },
+    {
+      "name": "vesta-approach",
+      "chapter": "vesta",
+      "at": 8
+    },
+    {
+      "name": "vesta-rheasilvia",
+      "chapter": "vesta",
+      "at": 20
+    },
+    {
+      "name": "vesta-close",
+      "chapter": "vesta",
+      "at": 34
+    },
+    {
+      "name": "vesta-leaving",
+      "chapter": "vesta-leaving",
+      "at": 8
+    },
+    {
+      "name": "ceres-far",
+      "chapter": "ceres-approach",
+      "at": 10
+    },
+    {
+      "name": "ceres-approach",
+      "chapter": "ceres-approach",
+      "at": 22
+    },
+    {
+      "name": "ceres-occator",
+      "chapter": "ceres",
+      "at": 16
+    },
+    {
+      "name": "ceres-ahuna",
+      "chapter": "ceres",
+      "at": 31
+    },
+    {
+      "name": "ceres-leaving",
+      "chapter": "ceres-leaving",
+      "at": 8
+    },
+    {
+      "name": "psyche-far",
+      "chapter": "psyche-approach",
+      "at": 10
+    },
+    {
+      "name": "psyche-approach",
+      "chapter": "psyche-approach",
+      "at": 20
+    },
+    {
+      "name": "psyche-close",
+      "chapter": "psyche",
+      "at": 22
+    },
+    {
+      "name": "psyche-near",
+      "chapter": "psyche",
+      "at": 34
+    },
+    {
+      "name": "jupiter-turning",
+      "chapter": "trojans",
+      "at": 8
+    },
+    {
+      "name": "jupiter-revealed",
+      "chapter": "trojans",
+      "at": 18
+    },
+    {
+      "name": "end",
+      "chapter": "trojans",
+      "at": 38
+    }
+  ]
+}

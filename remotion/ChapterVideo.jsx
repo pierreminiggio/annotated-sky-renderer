@@ -13,32 +13,35 @@ import { activeLens, activePhoto, ambientFor, infraredFilter, sensorLevel } from
 import { sceneAt } from '../lib/scene.js';
 import { sunInCameraFrame } from '../lib/sky.js';
 import { compile } from '../lib/timeline.js';
+import { jumpFade } from '../lib/transitions.js';
 import { trajectorySamples } from '../lib/trajectory.js';
 
 export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const timeline = compile(episode);
-  const path = useMemo(() => trajectorySamples(episode, 1), [episode]);
   const chapter = episode.chapters[chapterIndex];
+  const path = useMemo(() => trajectorySamples(episode, 1, chapter.body ?? 'main'), [episode, chapter.body]);
   const compiled = timeline.chapters[chapterIndex];
   const local = frame / fps;
-  const radius = episode.body.radiusKm;
   // Where the camera is, what it looks at, the lens, the asteroid, the sky and the targets: all from one place (lib/scene.js).
   const scene = sceneAt(episode, chapterIndex, local, { width, height });
-  const { state, targets } = scene;
+  const { state, targets, body } = scene;
+  const radius = body.radiusKm;
+  const bodyTextures = textures.bodies?.[body.id] ?? textures; // a journey with several stops has a map (or a model) per body
   const ir = sensorLevel(chapter, local);
   const lens = activeLens(chapter, local);
   const photo = activePhoto(chapter, local);
-  const route = useMemo(() => routeFor(episode), [episode]);
-  const sun = episode.body.sun ?? [6, 1.5, 4];
+  const route = useMemo(() => routeFor({ route: body.route }), [body]);
+  const sun = body.sun ?? [6, 1.5, 4];
+  const brightness = jumpFade(episode, chapterIndex, local);
   const moonPoints = scene.moons.filter((m) => m.screen.visible && m.screen.x > -40 && m.screen.x < width + 40 && m.screen.y > -40 && m.screen.y < height + 40).map((m) => ({ id: m.id, kind: 'moon', ...m.screen }));
   const planets = scene.sky.filter((object) => object.screen.visible && object.screen.x > -40 && object.screen.x < width + 40 && object.screen.y > -40 && object.screen.y < height + 40).map((object) => ({ id: object.id, kind: 'planet', ...object.screen }));
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <AbsoluteFill style={{ filter: infraredFilter(ir) }}>
-        <Moon textures={textures} quality={quality} cameraPosition={scene.basis.eye} lookAt={scene.lookAt} near={scene.near} far={scene.far} fovDeg={scene.fovDeg} sun={sun} ambient={ambientFor(ir)} viewOffset={scene.viewOffset}>
+        <Moon textures={bodyTextures} body={body} seconds={compiled.startSec + local} quality={quality} cameraPosition={scene.basis.eye} lookAt={scene.lookAt} near={scene.near} far={scene.far} fovDeg={scene.fovDeg} sun={sun} ambient={ambientFor(ir)} viewOffset={scene.viewOffset}>
           {episode.sky?.stars > 0 && <Stars seed={episode.slug} count={episode.sky.stars} cameraPosition={scene.basis.eye} near={scene.near} far={scene.far} />}
           {scene.flybys.map((f) => (
             <Asteroid key={f.id} id={f.id} sizeKm={f.flyby.sizeKm} position={f.position} kmToScene={1 / radius} seconds={compiled.startSec + local} shape={textures.files?.[f.flyby.model] ?? null} />
@@ -53,7 +56,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
       ))}
       {lens && <TimeLens lens={lens} textures={textures} anisotropy={quality.anisotropy} width={width} height={height} frame={frame} />}
       {photo && <PhotoWindow photo={photo} file={textures.files?.[photo.asset] ?? null} width={width} height={height} />}
-      <Gps rect={hudLayout(width, height, 4).gps} font={hudLayout(width, height, 4).font} state={state} radiusKm={radius} texture={textures.color} textures={textures} quality={quality} seconds={compiled.startSec + local} path={path} targets={targets} route={route} />
+      <Gps rect={hudLayout(width, height, 4).gps} font={hudLayout(width, height, 4).font} state={state} radiusKm={radius} texture={bodyTextures.color} textures={bodyTextures} quality={quality} seconds={compiled.startSec + local} path={path} targets={targets} route={route} />
       <Hud
         chapter={chapter}
         chapterTitle={chapter.title}
@@ -62,6 +65,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
         width={width}
         height={height}
       />
+      {brightness < 1 && <AbsoluteFill style={{ backgroundColor: '#000', opacity: 1 - brightness }} />}
     </AbsoluteFill>
   );
 };
