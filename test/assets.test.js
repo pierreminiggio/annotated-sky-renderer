@@ -105,3 +105,15 @@ test('a failing server is retried, then reported', async () => {
     await s.close();
   }
 });
+
+test('a download that fails to connect says why (certificate, DNS, reset...), not just "fetch failed"', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'assets-'));
+  const refused = () => {
+    throw Object.assign(new TypeError('fetch failed'), { cause: Object.assign(new Error('unable to verify the first certificate'), { code: 'UNABLE_TO_VERIFY_LEAF_SIGNATURE' }) });
+  };
+
+  await assert.rejects(
+    fetchAsset({ url: 'https://example.org/shape.txt' }, path.join(dir, 'a.tab'), { fetchImpl: refused, retries: 1 }),
+    /fetch failed.*UNABLE_TO_VERIFY_LEAF_SIGNATURE.*unable to verify the first certificate/,
+  );
+});
