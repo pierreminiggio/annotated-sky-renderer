@@ -1,0 +1,273 @@
+{
+ "schema": 1,
+ "slug": "moon-far-side",
+ "title": "We first saw the Moon's far side in 1959",
+ "description": {
+  "stop": "the Moon's far side",
+  "keywordsParagraph": "The first photographs of the far side of the Moon, taken by the Soviet probe Luna 3 in 1959: Mare Moscoviense, Tsiolkovskiy crater and what the Lunar Reconnaissance Orbiter shows there today.",
+  "hashtags": [
+   "#moon",
+   "#space",
+   "#astronomy",
+   "#Shorts"
+  ],
+  "tags": [
+   "Moon",
+   "far side of the Moon",
+   "Luna 3",
+   "1959",
+   "Tsiolkovskiy",
+   "Mare Moscoviense",
+   "Moon facts",
+   "space",
+   "NASA"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Moon",
+  "radiusKm": 1737.4,
+  "sun": [
+   4.68,
+   1.28,
+   -5.58
+  ]
+ },
+ "thumbnailAtSeconds": 6,
+ "assets": {
+  "color": {
+   "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_16bit_srgb_8k.tif",
+   "license": "NASA, public domain (credit requested)",
+   "credit": "Moon colour map: NASA's Scientific Visualization Studio, CGI Moon Kit; LROC WAC colour mosaic, NASA/GSFC/Arizona State University.",
+   "sha256": "",
+   "file": "moon-color.jpg",
+   "convert": {
+    "width": 8192,
+    "height": 4096
+   }
+  },
+  "elevation": {
+   "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16_uint.tif",
+   "license": "NASA, public domain (credit requested)",
+   "credit": "Moon elevation map: NASA's Scientific Visualization Studio, CGI Moon Kit; LRO LOLA data, NASA/GSFC.",
+   "sha256": "",
+   "file": "moon-bump.png",
+   "convert": {
+    "width": 4096,
+    "height": 2048,
+    "gray": true
+   }
+  },
+  "tsiolkovskiy": {
+   "url": "https://science.nasa.gov/wp-content/uploads/2024/01/tsiolkovsky.png",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "Central peak of Tsiolkovskiy crater, LROC NAC oblique view looking east: NASA/GSFC/ASU, via NASA Science.",
+   "sha256": "",
+   "file": "tsiolkovskiy.jpg",
+   "convert": {
+    "width": 600
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "first-look",
+   "title": "The first look",
+   "duration": 12,
+   "mood": "calm",
+   "camera": {
+    "from": {
+     "altitudeKm": 15000,
+     "lonDeg": 120,
+     "latDeg": 15
+    },
+    "to": {
+     "altitudeKm": 4500,
+     "lonDeg": 120,
+     "latDeg": 15
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> FAR SIDE FIRST SEEN: 1959",
+     "kind": "fact",
+     "source": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/lu3_phc6.html"
+    },
+    {
+     "at": 3,
+     "text": "> LUNA 3 TOOK 29 PHOTOS",
+     "kind": "fact",
+     "source": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/lu3_phc6.html"
+    },
+    {
+     "at": 5,
+     "text": "> IN ABOUT 40 MINUTES",
+     "kind": "fact",
+     "source": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/lu3_phc6.html"
+    },
+    {
+     "at": 7,
+     "text": "> THEY COVERED 70% OF IT",
+     "kind": "fact",
+     "source": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/lu3_phc6.html"
+    }
+   ],
+   "lens": [
+    {
+     "at": 1,
+     "duration": 9,
+     "epoch": "archive",
+     "label": "LUNA 3 VIEW, RECONSTRUCTED",
+     "lonDeg": 120,
+     "latDeg": 15
+    }
+   ]
+  },
+  {
+   "id": "what-they-saw",
+   "title": "What they saw",
+   "duration": 14,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 4500,
+     "lonDeg": 120,
+     "latDeg": 15
+    },
+    "to": {
+     "altitudeKm": 3500,
+     "lonDeg": 130,
+     "latDeg": -50
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 1,
+     "text": "> DARK PATCH IN THE IMAGE:",
+     "kind": "fact",
+     "source": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/lu3_phc6.html"
+    },
+    {
+     "at": 2.9,
+     "text": "> MARE MOSCOVIENSE",
+     "kind": "fact",
+     "source": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/lu3_phc6.html"
+    },
+    {
+     "at": 6.6,
+     "text": "> SMALL DARK CIRCLE:",
+     "kind": "fact",
+     "source": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/lu3_phc6.html"
+    },
+    {
+     "at": 8.3,
+     "text": "> TSIOLKOVSKIY CRATER",
+     "kind": "fact",
+     "source": "https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/lu3_phc6.html"
+    },
+    {
+     "at": 10.5,
+     "text": "> 185 KM WIDE",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/image-detail/tsiolkovsky/"
+    }
+   ],
+   "targets": [
+    {
+     "at": 1,
+     "lonDeg": 147.9,
+     "latDeg": 27.3,
+     "radiusKm": 138,
+     "duration": 5.2
+    },
+    {
+     "at": 7.4,
+     "lonDeg": 128.97,
+     "latDeg": -20.38,
+     "radiusKm": 92,
+     "duration": 5.4
+    }
+   ]
+  },
+  {
+   "id": "today",
+   "title": "Today",
+   "duration": 14,
+   "mood": "calm",
+   "camera": {
+    "from": {
+     "altitudeKm": 3500,
+     "lonDeg": 130,
+     "latDeg": -50
+    },
+    "to": {
+     "altitudeKm": 1600,
+     "lonDeg": 129,
+     "latDeg": -30
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.8,
+     "text": "> CENTRAL PEAK: OVER 3,400 M",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/image-detail/tsiolkovsky/"
+    },
+    {
+     "at": 8.6,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 10.4,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.8,
+     "duration": 7,
+     "asset": "tsiolkovskiy",
+     "label": "TSIOLKOVSKIY, TODAY",
+     "kicker": "NASA IMAGE"
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "luna3-lens",
+   "chapter": "first-look",
+   "at": 5
+  },
+  {
+   "name": "moscoviense",
+   "chapter": "what-they-saw",
+   "at": 4
+  },
+  {
+   "name": "tsiolkovskiy",
+   "chapter": "what-they-saw",
+   "at": 10
+  },
+  {
+   "name": "today-photo",
+   "chapter": "today",
+   "at": 4
+  },
+  {
+   "name": "sign-off",
+   "chapter": "today",
+   "at": 12.5
+  }
+ ]
+}
