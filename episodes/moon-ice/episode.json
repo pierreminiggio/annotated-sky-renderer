@@ -1,0 +1,293 @@
+{
+ "schema": 1,
+ "slug": "moon-ice",
+ "title": "Water ice hides in the Moon's dark craters",
+ "description": {
+  "stop": "the Moon's dark craters",
+  "keywordsParagraph": "Water ice on the Moon: permanently shadowed craters near the poles, the LCROSS impact of 2009, and the Moon Mineralogy Mapper map that confirmed ice in 2018.",
+  "hashtags": [
+   "#moon",
+   "#space",
+   "#astronomy",
+   "#Shorts"
+  ],
+  "tags": [
+   "Moon",
+   "water on the Moon",
+   "lunar ice",
+   "permanently shadowed regions",
+   "LCROSS",
+   "Moon Mineralogy Mapper",
+   "Chandrayaan-1",
+   "Moon facts",
+   "space",
+   "NASA"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Moon",
+  "radiusKm": 1737.4
+ },
+ "thumbnailAtSeconds": 6,
+ "assets": {
+  "color": {
+   "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_16bit_srgb_8k.tif",
+   "license": "NASA, public domain (credit requested)",
+   "credit": "Moon colour map: NASA's Scientific Visualization Studio, CGI Moon Kit; LROC WAC colour mosaic, NASA/GSFC/Arizona State University.",
+   "sha256": "",
+   "file": "moon-color.jpg",
+   "convert": {
+    "width": 8192,
+    "height": 4096
+   }
+  },
+  "elevation": {
+   "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16_uint.tif",
+   "license": "NASA, public domain (credit requested)",
+   "credit": "Moon elevation map: NASA's Scientific Visualization Studio, CGI Moon Kit; LRO LOLA data, NASA/GSFC.",
+   "sha256": "",
+   "file": "moon-bump.png",
+   "convert": {
+    "width": 4096,
+    "height": 2048,
+    "gray": true
+   }
+  },
+  "shackleton": {
+   "url": "https://assets.science.nasa.gov/content/dam/science/psd/lunar-science/internal_resources/573/IdeasofWater.jpg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "Shackleton Crater, at the Moon's south pole, in a permanently shadowed region. NASA, via NASA Science.",
+   "sha256": "",
+   "file": "shackleton.jpg",
+   "convert": {
+    "width": 1000
+   }
+  },
+  "lcross-art": {
+   "url": "https://assets.science.nasa.gov/content/dam/science/psd/lunar-science/internal_resources/580/ObservationsofLunarDebris.jpg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "Artist's rendering of the LCROSS spacecraft discharging a projectile into the Moon, NASA/JPL, via NASA Science.",
+   "sha256": "",
+   "file": "lcross-art.jpg",
+   "convert": {
+    "width": 1000
+   }
+  },
+  "m3-ice": {
+   "url": "https://assets.science.nasa.gov/content/dam/science/psd/lunar-science/internal_resources/582/Confirmation_ShadowedRegions.jpg",
+   "license": "As published by NASA Science, with the credit given (ISRO/NASA/JPL-Caltech/Brown University/USGS)",
+   "credit": "Moon Mineralogy Mapper composite, the blue shows confirmed water ice: ISRO/NASA/JPL-Caltech/Brown University/USGS, via NASA Science.",
+   "sha256": "",
+   "file": "m3-ice.jpg",
+   "convert": {
+    "width": 1000
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "dark",
+   "title": "Craters without sun",
+   "duration": 10,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 4500,
+     "lonDeg": 0,
+     "latDeg": -45
+    },
+    "to": {
+     "altitudeKm": 3200,
+     "lonDeg": 0,
+     "latDeg": -65
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.8,
+     "text": "> 1961: ICE COULD STICK TO",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/moon-water-and-ices/"
+    },
+    {
+     "at": 2.6,
+     "text": "> CRATERS NEVER LIT BY SUN",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/moon-water-and-ices/"
+    },
+    {
+     "at": 5.4,
+     "text": "> PERMANENTLY SHADOWED",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/moon-water-and-ices/"
+    }
+   ],
+   "sensors": [
+    {
+     "mode": "infrared",
+     "from": 0
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.8,
+     "duration": 7,
+     "asset": "shackleton",
+     "label": "SHACKLETON CRATER",
+     "kicker": "NASA IMAGE"
+    }
+   ]
+  },
+  {
+   "id": "impact",
+   "title": "The impact",
+   "duration": 14,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 3200,
+     "lonDeg": 0,
+     "latDeg": -65
+    },
+    "to": {
+     "altitudeKm": 2000,
+     "lonDeg": 0,
+     "latDeg": -80
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 1,
+     "text": "> 2009: LCROSS HIT A CRATER",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/moon-water-and-ices/"
+    },
+    {
+     "at": 3,
+     "text": "> IT FLEW THROUGH THE DEBRIS",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/moon-water-and-ices/"
+    },
+    {
+     "at": 5.6,
+     "text": "> GRAINS OF WATER ICE FOUND",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/moon-water-and-ices/"
+    }
+   ],
+   "sensors": [
+    {
+     "mode": "infrared",
+     "from": 0
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.8,
+     "duration": 7,
+     "asset": "lcross-art",
+     "label": "LCROSS, ARTIST'S VIEW",
+     "kicker": "NASA ARTWORK"
+    }
+   ]
+  },
+  {
+   "id": "confirmed",
+   "title": "Confirmed",
+   "duration": 14,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 2000,
+     "lonDeg": 0,
+     "latDeg": -80
+    },
+    "to": {
+     "altitudeKm": 1400,
+     "lonDeg": 0,
+     "latDeg": -87
+    },
+    "ease": "outCubic"
+   },
+   "lines": [
+    {
+     "at": 0.8,
+     "text": "> 2018: M3 DATA CONFIRMED ICE",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/moon-water-and-ices/"
+    },
+    {
+     "at": 3,
+     "text": "> IN SHADOWED REGIONS",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/moon-water-and-ices/"
+    },
+    {
+     "at": 5.2,
+     "text": "> 100 TIMES DRIER THAN SAHARA",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/moon-water-and-ices/"
+    },
+    {
+     "at": 8.6,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 10.4,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
+    }
+   ],
+   "sensors": [
+    {
+     "mode": "infrared",
+     "from": 0
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.8,
+     "duration": 7,
+     "asset": "m3-ice",
+     "label": "CONFIRMED ICE IN BLUE",
+     "kicker": "NASA MAP"
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "shadowed",
+   "chapter": "dark",
+   "at": 3
+  },
+  {
+   "name": "lcross",
+   "chapter": "impact",
+   "at": 4
+  },
+  {
+   "name": "m3-map",
+   "chapter": "confirmed",
+   "at": 4
+  },
+  {
+   "name": "pole",
+   "chapter": "confirmed",
+   "at": 11
+  },
+  {
+   "name": "sign-off",
+   "chapter": "confirmed",
+   "at": 12.5
+  }
+ ]
+}

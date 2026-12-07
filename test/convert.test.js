@@ -32,3 +32,11 @@ test('the converter of an asset is checked in the episode', () => {
 test('a downloaded file that is not an image (a shape model) is installed as it is', () => {
   assert.deepEqual(conversionFor({}, 'cache/eros.tab', 'public/eros-shape.tab'), { command: 'copy', args: ['cache/eros.tab', 'public/eros-shape.tab'] });
 });
+
+test('without a height the picture keeps its proportions, with ffmpeg and with vips', () => {
+  assert.ok(conversionFor({ convert: { width: 1000 } }, 'in.jpg', 'public/photo.jpg').args.join(' ').includes('scale=1000:-2'));
+
+  const { args } = conversionFor({ convert: { tool: 'vips', width: 1000 } }, 'in.tif', 'public/photo.jpg');
+  assert.deepEqual(args, ['thumbnail', 'in.tif', 'public/photo.jpg[Q=92]', '1000', '--height', '1000000']);
+  assert.ok(!args.includes('--size'), 'never forced to a size');
+});

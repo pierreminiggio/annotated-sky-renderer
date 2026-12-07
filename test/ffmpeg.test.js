@@ -21,6 +21,7 @@ test('thumbnail and texture commands', () => {
   assert.ok(textureArgs({ input: 'a.tif', output: 'a.jpg', width: 4096, height: 2048 }).join(' ').includes('scale=4096:2048'));
   assert.ok(textureArgs({ input: 'a.tif', output: 'a.png', width: 8, height: 4, gray: true }).join(' ').includes('format=gray'));
   assert.ok(!textureArgs({ input: 'a.tif', output: 'a.png', width: 8, height: 4 }).includes('-q:v'));
+  assert.ok(textureArgs({ input: 'a.jpg', output: 'b.jpg', width: 1000 }).join(' ').includes('scale=1000:-2:'), 'no height: the picture keeps its proportions');
 });
 
 test('segments can be laid end to end with their exact length', () => {
