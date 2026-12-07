@@ -16,19 +16,22 @@ The end of a chapter's camera must be the start of the next one.
 ## Thumbnails (`thumbnails`, episode level, optional)
 Up to **three** YouTube thumbnails (what YouTube's A/B test accepts). The **first is the default**: the content manager sets it through the API.
 The others are for the A/B test, which YouTube only offers in Studio (desktop), so they are added by hand there.
-Each one is its own picture (the 3D Moon with the HUD off), not a frame of the video:
+Each one is its own picture (the 3D body with the HUD off), not a frame of the video. **Every long (landscape) episode designs them** (at least a default and one variant; a test enforces it):
 
-`{ name, camera: {altitudeKm, lonDeg, latDeg}, shift?: {x, y}, infrared?: bool, text?: {lines, side?, vertical?} }`
+`{ name, body?: id, camera: {altitudeKm, lonDeg, latDeg}, shift?: {x, y}, infrared?: bool, text?: {lines, side?, vertical?} }`
+
+- **body**: the id of one of `episode.bodies` (the asteroid belt's `ceres`, `vesta`), the episode's own body when absent. The radius, the flattened axes, the Sun and the maps are those of that body; the altitude counts from its surface, and its size on the picture is its widest extent.
 
 - **camera**: the same camera as the chapters (it looks at the centre of the Moon). Lower the altitude to make the Moon bigger: its diameter must
   cover at least **70% of the picture height** (about 3,500 km gives 75%).
 - **shift**: moves the Moon off the centre, as a fraction of the picture (-0.35 to 0.35; `x` negative = left). It makes room for the text.
-- **infrared**: the infrared imager look (use it on the night side, longitude about 236).
+- **A lit side**: unless `infrared` is on, the camera must see a body that is at least 35% lit (the Sun is not at the same longitude for every body: Moon ~56 E, Mars ~-100, see `body.sun`; longitude = atan2(sun x, sun z)). `npm test` says how much is lit.
+- **infrared**: the infrared imager look (use it on the night side, longitude about 236 for the Moon).
 - **text**: at most 3 `lines`, **5 words**, **28 characters** in all, upper case, no `<` `>`, **no number** (a number on a thumbnail must first be a sourced fact in a chapter).
   `side` (`right` by default or `left`) and `vertical` (`middle` by default, `top`, `bottom`). The text is as big as its column (40% of the width)
   allows, at least 9% and at most 16% of the picture height; it is white with a black outline on a dark veil (`STYLE` in `lib/thumbnails.js`).
   It must not sit in the bottom right corner (YouTube's duration badge) nor over the Moon.
-- To test one thing at a time, vary one thing: the Moon episode has A (a hook), B (the same picture without text) and C (the infrared night side).
+- To test one thing at a time, vary one thing: the Moon episode has A (a hook), B (the same picture without text) and C (the infrared night side); Mars has A ("WHY IS MARS RED?" over the canyon face), B (the same without text) and C (the Tharsis face, "GIANT VOLCANOES"); the asteroid belt has A (Ceres, "WHAT'S SO BRIGHT ON CERES?"), B (the same without text) and C (Vesta, "VESTA'S GIANT BASIN"). A hook must be paid off by a sourced fact in the episode.
 
 `npm test` refuses a thumbnail whose Moon is too small, whose text is too small, in the badge corner or over the Moon, and
 `node scripts/plan.mjs --episode <slug>` lists them. `metadata.json` gets `thumbnails: [{variant, name, file, default, text}]`;

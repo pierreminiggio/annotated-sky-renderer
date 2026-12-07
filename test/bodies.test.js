@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { axesOf, bodiesOf, bodyOf, bodyStartAltitudeKm, surfacePoint, surfaceNormal } from '../lib/bodies.js';
+import { DEFAULT_SUN, axesOf, bodiesOf, bodyOf, bodyStartAltitudeKm, extentKm, surfacePoint, surfaceNormal, texturesOf } from '../lib/bodies.js';
 import { jumpFade, JUMP_FADE_SECONDS } from '../lib/transitions.js';
 import { validateEpisode } from '../lib/episode.js';
 import { cameraBasis, projectSurfacePoint } from '../lib/projection.js';
@@ -141,4 +141,22 @@ test('the trajectory and the phase of the GPS are those of the chapters around o
   const main = trajectorySamples(e, 1, 'main');
   assert.equal(main.at(-1).t, 60);
   assert.equal(trajectorySamples(e, 1).length > main.length, true, 'without a body: all of them (the Moon episode)');
+});
+
+test('the extent of a body is the radius of the smallest sphere that holds it (what a thumbnail must keep clear of text)', () => {
+  assert.equal(extentKm({ radiusKm: 1737.4 }), 1737.4, 'a sphere');
+  assert.equal(extentKm({ radiusKm: 262.5, axesKm: [281, 226.5, 281] }), 281, 'a flattened world: its widest semi-axis');
+  assert.equal(extentKm({ radiusKm: 110, sizeKm: [280, 232, 189] }), 140, 'an irregular body: half its longest side');
+});
+
+test('the maps of a body: its own when the episode lists them per body, the episode ones otherwise', () => {
+  const textures = { color: 'mars.jpg', bump: null, bodies: { vesta: { color: 'vesta.jpg' } } };
+
+  assert.deepEqual(texturesOf(textures, 'vesta'), { color: 'vesta.jpg' });
+  assert.equal(texturesOf(textures, 'main'), textures);
+  assert.equal(texturesOf({ color: 'moon.jpg' }, 'main').color, 'moon.jpg');
+});
+
+test('the default Sun is the Moon one (lit centre about 56 degrees east)', () => {
+  assert.deepEqual(DEFAULT_SUN, [6, 1.5, 4]);
 });

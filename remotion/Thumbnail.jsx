@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { Moon } from './Moon.jsx';
+import { texturesOf } from '../lib/bodies.js';
 import { infraredFilter } from '../lib/overlays.js';
 import { PALETTE } from '../lib/layout.js';
 import { STYLE, strokeWidth, thumbnailPlan, thumbnailScene } from '../lib/thumbnails.js';
@@ -11,7 +12,7 @@ const { primary } = PALETTE.text;
 const Bracket = ({ style }) => <div style={{ position: 'absolute', width: 90, height: 90, border: `4px solid ${primary}`, ...style }} />;
 
 /**
- * A YouTube thumbnail: the body with the HUD off (it is a poster, not a frame of the video), the four corner brackets of the
+ * A YouTube thumbnail: the body (the one it names, a world of a journey included) with the HUD off (it is a poster, not a frame of the video), the four corner brackets of the
  * cockpit as the signature, and a short hook. Props: { episode, thumbnailIndex, textures, quality }. One frame.
  */
 export const Thumbnail = ({ episode, thumbnailIndex, textures, quality }) => {
@@ -24,7 +25,7 @@ export const Thumbnail = ({ episode, thumbnailIndex, textures, quality }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <AbsoluteFill style={{ filter: infraredFilter(scene.ir) }}>
-        <Moon textures={textures} quality={quality} cameraPosition={scene.basis.eye} lookAt={scene.lookAt} near={scene.near} far={scene.far} fovDeg={scene.fovDeg} sun={scene.sun} ambient={scene.ambient} viewOffset={scene.viewOffset} />
+        <Moon textures={texturesOf(textures, scene.body.id)} body={scene.body} quality={quality} cameraPosition={scene.basis.eye} lookAt={scene.lookAt} near={scene.near} far={scene.far} fovDeg={scene.fovDeg} sun={scene.sun} ambient={scene.ambient} viewOffset={scene.viewOffset} />
       </AbsoluteFill>
 
       {text && (

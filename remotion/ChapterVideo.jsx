@@ -3,6 +3,7 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Gps } from './Gps.jsx';
 import { Hud } from './Hud.jsx';
 import { Asteroid } from './Asteroid.jsx';
+import { DEFAULT_SUN, texturesOf } from '../lib/bodies.js';
 import { Moon } from './Moon.jsx';
 import { InfraredHud, PhotoWindow, SkyPoints, TimeLens, Targets } from './Overlays.jsx';
 import { Stars } from './Sky.jsx';
@@ -28,12 +29,12 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
   const scene = sceneAt(episode, chapterIndex, local, { width, height });
   const { state, targets, body } = scene;
   const radius = body.radiusKm;
-  const bodyTextures = textures.bodies?.[body.id] ?? textures; // a journey with several stops has a map (or a model) per body
+  const bodyTextures = texturesOf(textures, body.id); // a journey with several stops has a map (or a model) per body
   const ir = sensorLevel(chapter, local);
   const lens = activeLens(chapter, local);
   const photo = activePhoto(chapter, local);
   const route = useMemo(() => routeFor({ route: body.route }), [body]);
-  const sun = body.sun ?? [6, 1.5, 4];
+  const sun = body.sun ?? DEFAULT_SUN;
   const brightness = jumpFade(episode, chapterIndex, local);
   const moonPoints = scene.moons.filter((m) => m.screen.visible && m.screen.x > -40 && m.screen.x < width + 40 && m.screen.y > -40 && m.screen.y < height + 40).map((m) => ({ id: m.id, kind: 'moon', ...m.screen }));
   const planets = scene.sky.filter((object) => object.screen.visible && object.screen.x > -40 && object.screen.x < width + 40 && object.screen.y > -40 && object.screen.y < height + 40).map((object) => ({ id: object.id, kind: 'planet', ...object.screen }));

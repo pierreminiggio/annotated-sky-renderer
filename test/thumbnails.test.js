@@ -8,10 +8,12 @@ import { ambientFor, infraredFilter } from '../lib/overlays.js';
 import { projectSurfacePoint } from '../lib/projection.js';
 import { scenePosition } from '../lib/camera.js';
 import { buildMetadata } from '../lib/metadata.js';
+import { DEFAULT_SUN } from '../lib/bodies.js';
 import {
   LIMITS, MAX_CHARS, MAX_THUMBNAILS, MAX_WORDS, QSCALES, STYLE,
-  badgeZone, fitJpeg, missingThumbnails, bodyDisc, strokeWidth, textBackdrop, textLayout, thumbnailPlan, thumbnailProblems, thumbnailScene,
+  MIN_LIT, badgeZone, fitJpeg, litFraction, missingThumbnails, bodyDisc, strokeWidth, textBackdrop, textLayout, thumbnailBody, thumbnailPlan, thumbnailProblems, thumbnailScene,
 } from '../lib/thumbnails.js';
+import { extentKm } from '../lib/bodies.js';
 import { episode } from './fixtures.js';
 
 const size = { width: 1920, height: 1080 };
@@ -34,6 +36,17 @@ const withThumbnails = (list) => {
 };
 
 const errorsOf = (e) => validateEpisode(e).errors.join('\n');
+
+/** Every episode of the project that is a long episode (landscape): the Shorts are portrait and design no thumbnails. */
+function landscapeEpisodes() {
+  const root = new URL('../episodes/', import.meta.url);
+
+  return fs.readdirSync(root)
+    .map((slug) => [slug, JSON.parse(fs.readFileSync(new URL(`${slug}/episode.json`, root), 'utf8'))])
+    .filter(([, e]) => e.video.width > e.video.height);
+}
+
+
 
 test('an episode without thumbnails keeps working: the frame of thumbnailAtSeconds is the only one', () => {
   assert.deepEqual(thumbnailPlan(episode()), []);
@@ -175,11 +188,11 @@ test('the Moon episode has three thumbnails: the default with a hook, the same p
 });
 
 test('no number on a thumbnail: a number needs a sourced fact in the video first (nothing from memory)', () => {
-  const moon = JSON.parse(fs.readFileSync(new URL('../episodes/moon/episode.json', import.meta.url), 'utf8'));
-
-  for (const p of thumbnailPlan(moon)) {
-    const text = p.thumb.text?.lines.join(' ') ?? '';
-    assert.ok(!/\d/.test(text), `"${text}" holds a number: numbers on a thumbnail need a source in the video, add the fact to a chapter first`);
+  for (const [slug, e] of landscapeEpisodes()) {
+    for (const p of thumbnailPlan(e)) {
+      const text = p.thumb.text?.lines.join(' ') ?? '';
+      assert.ok(!/\d/.test(text), `${slug}: "${text}" holds a number: numbers on a thumbnail need a source in the video first, add the fact to a chapter first`);
+    }
   }
 });
 
@@ -265,4 +278,145 @@ test('Preview stills can draw the thumbnails, and CI proves that they render', (
   assert.match(preview, /node scripts\/thumbnails\.mjs --episode/);
   assert.match(preview, /name: thumbnails-\$\{\{ inputs\.episode \}\}/);
   assert.match(ci, /node scripts\/thumbnails\.mjs --episode moon --procedural/);
+});
+
+// ---- thumbnails of any body (Mars, the asteroid belt's worlds), not only the Moon ----
+
+/** The Moon episode fixture with a second, flattened body (Vesta) a thumbnail can be about. */
+const withVesta = (list) => {
+  const e = withThumbnails(list);
+  e.bodies = { vesta: { name: 'Vesta', radiusKm: 262.5, axesKm: [281, 226.5, 281], palette: 'rock', sun: [-3, -2.5, 4], route: { from: { name: 'MOON', kind: 'moon' }, to: { name: 'VESTA' }, distanceKm: 1000000 }, enlarge: { startDiscFraction: 0.2, naturalBelowKm: 1500 } } };
+  e.chapters.push({ id: 'four', title: 'Vesta far', duration: 20, mood: 'wonder', body: 'vesta', jump: true, camera: { from: { altitudeKm: 1000000, lonDeg: 0, latDeg: -30 }, to: { altitudeKm: 20000, lonDeg: 0, latDeg: -40 }, ease: 'linear' }, lines: [] });
+
+  return e;
+};
+
+const vestaThumb = (overrides = {}) => thumb({ name: 'vesta-basin', body: 'vesta', camera: { altitudeKm: 590, lonDeg: -20, latDeg: -60 }, ...overrides });
+
+test('a thumbnail is about the default body unless it names one of the episode bodies', () => {
+  const e = withVesta([thumb(), vestaThumb()]);
+
+  assert.equal(thumbnailBody(e, e.thumbnails[0]).id, 'main');
+  assert.equal(thumbnailBody(e, e.thumbnails[0]).radiusKm, 1737.4);
+  assert.equal(thumbnailBody(e, e.thumbnails[1]).id, 'vesta');
+  assert.equal(thumbnailBody(e, e.thumbnails[1]).radiusKm, 262.5);
+});
+
+test('a thumbnail of another body is sized with THAT body (590 km over Vesta is a big Vesta, over the Moon it would be tiny)', () => {
+  assert.deepEqual(validateEpisode(withVesta([vestaThumb()])), { ok: true, errors: [] });
+  assert.match(errorsOf(withVesta([vestaThumb({ body: 'nope' })])), /thumbnails\[0\]: body "nope" is not one of episode.bodies/);
+  assert.match(errorsOf(withVesta([vestaThumb({ body: 3 })])), /thumbnails\[0\]: body must be/);
+  assert.match(errorsOf(withThumbnails([vestaThumb()])), /body "vesta" is not one of episode.bodies/, 'an episode without that body refuses it');
+});
+
+test('the size of a flattened or irregular body on the picture is its widest extent, not its mean radius', () => {
+  const sphere = bodyDisc(vestaThumb({ shift: { x: 0, y: 0 } }), size, 262.5);
+  const flattened = bodyDisc(vestaThumb({ shift: { x: 0, y: 0 } }), size, 262.5, 281);
+
+  assert.ok(flattened.r > sphere.r, 'the widest axis is wider than the mean radius');
+  assert.ok(Math.abs(bodyDisc(thumb(), size, RADIUS, RADIUS).r - bodyDisc(thumb(), size, RADIUS).r) < 1e-9, 'a sphere is unchanged');
+  assert.ok(Math.abs(flattened.r - ((size.height / 2) * Math.tan(Math.asin(281 / (262.5 + 590)))) / Math.tan((50 * Math.PI) / 360)) < 1e-9);
+});
+
+test('the scene of a thumbnail of another body: its radius, its Sun, its own shape', () => {
+  const e = withVesta([thumb(), vestaThumb()]);
+  const main = thumbnailScene(e, e.thumbnails[0]);
+  const vesta = thumbnailScene(e, e.thumbnails[1]);
+
+  assert.equal(main.body.id, 'main');
+  assert.equal(vesta.body.id, 'vesta');
+  assert.deepEqual(vesta.body.axesKm, [281, 226.5, 281]);
+  assert.deepEqual(vesta.sun, [-3, -2.5, 4]);
+  assert.deepEqual(vesta.basis.eye, scenePosition(e.thumbnails[1].camera, 262.5), 'the camera is at the altitude above Vesta');
+  assert.equal(main.sun, undefined, 'the Moon keeps the default Sun of the renderer');
+});
+
+test('the lit side: a thumbnail whose camera sees mostly night is refused, unless it is the infrared night side', () => {
+  const night = thumb({ camera: { altitudeKm: 3500, lonDeg: 236, latDeg: 0 }, shift: { x: -0.2, y: 0 }, text: undefined });
+  const view = { ...size, radiusKm: RADIUS };
+
+  assert.ok(Math.abs(litFraction({ lonDeg: 56.31, latDeg: 11.6 }, DEFAULT_SUN) - 1) < 1e-3, 'looking at the lit centre: all lit');
+  assert.ok(litFraction({ lonDeg: 56.31 + 180, latDeg: -11.6 }, DEFAULT_SUN) < 1e-3, 'looking at the middle of the night: none');
+  assert.ok(Math.abs(litFraction({ lonDeg: 56.31 + 90, latDeg: 0 }, DEFAULT_SUN) - 0.5) < 0.1, 'half and half at the terminator');
+  assert.match(thumbnailProblems(night, view).join('\n'), /only \d+% lit \(at least \d+%\)/);
+  assert.deepEqual(thumbnailProblems({ ...night, infrared: true }, view), [], 'the infrared imager is made for the night side');
+  assert.ok(MIN_LIT > 0 && MIN_LIT < 0.5);
+});
+
+test('the view offset puts the body where bodyDisc says, for the thumbnails of every episode', () => {
+  for (const [slug, e] of landscapeEpisodes()) {
+    for (const p of thumbnailPlan(e)) {
+      const body = thumbnailBody(e, p.thumb);
+      const scene = thumbnailScene(e, p.thumb);
+      const disc = bodyDisc(p.thumb, e.video, body.radiusKm, extentKm(body));
+
+      assert.equal(e.video.width / 2 - scene.viewOffset.x, disc.x, `${slug} ${p.name}`);
+      assert.equal(e.video.height / 2 - scene.viewOffset.y, disc.y, `${slug} ${p.name}`);
+    }
+  }
+});
+
+test('every long episode designs its own thumbnails: a default and at least one variant for the A/B test', () => {
+  for (const [slug, e] of landscapeEpisodes()) {
+    const plan = thumbnailPlan(e);
+
+    assert.ok(plan.length >= 2, `${slug} designs ${plan.length} thumbnail(s): a long episode needs a default and at least one variant (up to ${MAX_THUMBNAILS})`);
+    assert.ok(plan[0].thumb.text, `${slug}: the default thumbnail (a) carries the hook`);
+    assert.deepEqual(validateEpisode(e), { ok: true, errors: [] }, slug);
+
+    for (const p of plan) {
+      const body = thumbnailBody(e, p.thumb);
+      assert.deepEqual(thumbnailProblems(p.thumb, { ...e.video, radiusKm: body.radiusKm, extentKm: extentKm(body), sun: body.sun }), [], `${slug} ${p.name}`);
+    }
+  }
+});
+
+test('the Mars episode: a hook, the same picture without text, and the other face of Mars', () => {
+  const mars = JSON.parse(fs.readFileSync(new URL('../episodes/mars/episode.json', import.meta.url), 'utf8'));
+  const plan = thumbnailPlan(mars);
+
+  assert.equal(plan.length, 3);
+  assert.equal(plan[1].thumb.text, undefined, 'B is the same picture without text');
+  assert.deepEqual({ ...plan[1].thumb, name: '', text: undefined }, { ...plan[0].thumb, name: '', text: undefined });
+  assert.ok(plan[2].thumb.text, 'C has its own hook');
+  assert.notEqual(plan[2].thumb.camera.lonDeg, plan[0].thumb.camera.lonDeg, 'C looks at another side of the planet');
+});
+
+test('the asteroid belt episode: Ceres with a hook, Ceres without, and Vesta; each drawn with its own radius, axes and Sun', () => {
+  const belt = JSON.parse(fs.readFileSync(new URL('../episodes/asteroid-belt/episode.json', import.meta.url), 'utf8'));
+  const plan = thumbnailPlan(belt);
+
+  assert.equal(plan.length, 3);
+  assert.deepEqual(plan.map((p) => thumbnailBody(belt, p.thumb).id), ['ceres', 'ceres', 'vesta']);
+  assert.deepEqual({ ...plan[1].thumb, name: '', text: undefined }, { ...plan[0].thumb, name: '', text: undefined });
+  assert.equal(plan[1].thumb.text, undefined);
+  assert.deepEqual(thumbnailScene(belt, plan[2].thumb).sun, belt.bodies.vesta.sun);
+});
+
+test('plan.mjs lists the thumbnails of the Mars and asteroid belt episodes too', async () => {
+  const { spawnSync } = await import('node:child_process');
+
+  for (const slug of ['mars', 'asteroid-belt']) {
+    const run = spawnSync('node', ['scripts/plan.mjs', '--episode', slug], { encoding: 'utf8' });
+
+    assert.equal(run.status, 0, run.stderr);
+    assert.match(run.stdout, /Thumbnails:\n {2}a \(default\) thumbnail-a\.jpg /, slug);
+  }
+});
+
+test('the picture draws the body of its thumbnail with that body\'s own textures', () => {
+  const picture = fs.readFileSync('remotion/Thumbnail.jsx', 'utf8');
+  const chapter = fs.readFileSync('remotion/ChapterVideo.jsx', 'utf8');
+
+  assert.match(picture, /texturesOf\(textures, scene\.body\.id\)/);
+  assert.match(picture, /body=\{scene\.body\}/);
+  assert.match(chapter, /texturesOf\(textures, body\.id\)/, 'the video and the thumbnails pick the maps of a body the same way');
+});
+
+test('CI proves that the thumbnails of every episode that designs them render (procedural textures)', () => {
+  const ci = fs.readFileSync('.github/workflows/ci.yml', 'utf8');
+
+  for (const slug of ['moon', 'mars', 'asteroid-belt']) {
+    assert.match(ci, new RegExp(`node scripts/thumbnails\\.mjs --episode ${slug} --procedural`), slug);
+  }
 });

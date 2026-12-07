@@ -159,6 +159,65 @@
     ]
   },
   "thumbnailAtSeconds": 76,
+  "thumbnails": [
+    {
+      "name": "bright-spots-question",
+      "body": "ceres",
+      "camera": {
+        "altitudeKm": 990,
+        "lonDeg": -105,
+        "latDeg": 18
+      },
+      "shift": {
+        "x": -0.2,
+        "y": 0
+      },
+      "text": {
+        "lines": [
+          "WHAT'S SO",
+          "BRIGHT ON",
+          "CERES?"
+        ],
+        "side": "right",
+        "vertical": "middle"
+      }
+    },
+    {
+      "name": "ceres-plain",
+      "body": "ceres",
+      "camera": {
+        "altitudeKm": 990,
+        "lonDeg": -105,
+        "latDeg": 18
+      },
+      "shift": {
+        "x": -0.2,
+        "y": 0
+      }
+    },
+    {
+      "name": "vesta-giant-basin",
+      "body": "vesta",
+      "camera": {
+        "altitudeKm": 590,
+        "lonDeg": -20,
+        "latDeg": -60
+      },
+      "shift": {
+        "x": -0.2,
+        "y": 0
+      },
+      "text": {
+        "lines": [
+          "VESTA'S",
+          "GIANT",
+          "BASIN"
+        ],
+        "side": "right",
+        "vertical": "middle"
+      }
+    }
+  ],
   "assets": {
     "color": {
       "url": "https://planetarymaps.usgs.gov/mosaic/Mars_Viking_ClrMosaic_global_925m.tif",

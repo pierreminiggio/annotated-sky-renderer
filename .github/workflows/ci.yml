@@ -24,6 +24,7 @@ jobs:
         run: |
           node scripts/plan.mjs --episode moon
           node scripts/plan.mjs --episode mars
+          node scripts/plan.mjs --episode asteroid-belt
 
   render-smoke:
     needs: unit
@@ -47,6 +48,10 @@ jobs:
         run: node scripts/stills.mjs --episode moon --procedural --scale 0.5
       - name: The thumbnails render and fit under 2 MB (procedural Moon)
         run: node scripts/thumbnails.mjs --episode moon --procedural --scale 0.5 --quality fast
+      - name: The Mars thumbnails render and fit under 2 MB (procedural Mars)
+        run: node scripts/thumbnails.mjs --episode mars --procedural --scale 0.5 --quality fast
+      - name: The asteroid belt thumbnails render (Ceres and Vesta, each with its own radius, axes and Sun; procedural)
+        run: node scripts/thumbnails.mjs --episode asteroid-belt --procedural --scale 0.5 --quality fast
       - name: The Mars journey renders (long-range lens, asteroid, Jupiter, Moon-to-Mars GPS; procedural Mars)
         run: node scripts/stills.mjs --episode mars --procedural --scale 0.5 --only gps-route,asteroid-close,jupiter-revealed,phobos-zoom,gps-mars
       - uses: actions/upload-artifact@v4

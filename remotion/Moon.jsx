@@ -3,7 +3,7 @@ import { useThree } from '@react-three/fiber';
 import { ThreeCanvas } from '@remotion/three';
 import { useVideoConfig } from 'remotion';
 import * as THREE from 'three';
-import { axesOf, surfaceNormal, surfacePoint } from '../lib/bodies.js';
+import { DEFAULT_SUN, axesOf, surfaceNormal, surfacePoint } from '../lib/bodies.js';
 import { MESH_ROTATION_Y } from '../lib/orientation.js';
 import { FOV_DEG } from '../lib/projection.js';
 import { Asteroid } from './Asteroid.jsx';
@@ -83,7 +83,7 @@ function MoonMesh({ textures, quality, bumpScale, body, seconds }) {
  * The body and its Sun. Radius 1; the camera is placed by the parent. `ambient` lights the night side (the infrared imager raises it).
  * A journey passes the lens (`fovDeg`), the depth range, the Sun's direction and `children` (stars, an asteroid).
  */
-export const Moon = ({ textures, quality, cameraPosition, lookAt, near, far = 100, fovDeg = FOV_DEG, sun = [6, 1.5, 4], ambient, viewOffset = null, body = null, seconds = 0, children }) => {
+export const Moon = ({ textures, quality, cameraPosition, lookAt, near, far = 100, fovDeg = FOV_DEG, sun = DEFAULT_SUN, ambient, viewOffset = null, body = null, seconds = 0, children }) => {
   const { width, height } = useVideoConfig();
 
   return (
