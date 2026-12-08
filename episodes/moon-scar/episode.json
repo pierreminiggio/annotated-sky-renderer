@@ -1,0 +1,286 @@
+{
+ "schema": 1,
+ "slug": "moon-scar",
+ "title": "The biggest crater we know is on the Moon's far side",
+ "description": {
+  "stop": "the Moon's biggest basin",
+  "keywordsParagraph": "The South Pole-Aitken basin: the largest impact crater known in the Solar System, over 2,500 km wide and about 10 km deep on the far side of the Moon, the giant mass buried under it found by GRAIL, and why Artemis wants its samples.",
+  "hashtags": [
+   "#moon",
+   "#space",
+   "#astronomy",
+   "#Shorts"
+  ],
+  "tags": [
+   "Moon",
+   "South Pole-Aitken basin",
+   "far side of the Moon",
+   "largest crater",
+   "GRAIL",
+   "Artemis",
+   "Moon facts",
+   "space",
+   "NASA"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Moon",
+  "radiusKm": 1737.4,
+  "sun": [
+   -3.57,
+   -1.92,
+   -6.19
+  ]
+ },
+ "thumbnailAtSeconds": 6,
+ "assets": {
+  "color": {
+   "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_16bit_srgb_8k.tif",
+   "license": "NASA, public domain (credit requested)",
+   "credit": "Moon colour map: NASA's Scientific Visualization Studio, CGI Moon Kit; LROC WAC colour mosaic, NASA/GSFC/Arizona State University.",
+   "sha256": "",
+   "file": "moon-color.jpg",
+   "convert": {
+    "width": 8192,
+    "height": 4096
+   }
+  },
+  "elevation": {
+   "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16_uint.tif",
+   "license": "NASA, public domain (credit requested)",
+   "credit": "Moon elevation map: NASA's Scientific Visualization Studio, CGI Moon Kit; LRO LOLA data, NASA/GSFC.",
+   "sha256": "",
+   "file": "moon-bump.png",
+   "convert": {
+    "width": 4096,
+    "height": 2048,
+    "gray": true
+   }
+  },
+  "spa-topographic": {
+   "url": "https://science.nasa.gov/wp-content/uploads/2024/09/spa-topographic.jpg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "Topographic map of the Moon's far side, the South Pole-Aitken basin in dark blue and purple: NASA/GSFC/University of Arizona, via NASA Science.",
+   "sha256": "",
+   "file": "spa-topographic.jpg",
+   "convert": {
+    "width": 1000
+   }
+  },
+  "spa-mass": {
+   "url": "https://science.nasa.gov/wp-content/uploads/2024/09/south-pole-aitken-basin-annotated.png",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines); the annotation is by P. James (Baylor University), as credited on the page",
+   "credit": "Topographic map with the dense mass under the South Pole-Aitken basin (dotted circle): NASA/GSFC/University of Arizona; annotations: P. James (Baylor University), via NASA Science.",
+   "sha256": "",
+   "file": "spa-mass.jpg",
+   "convert": {
+    "width": 1000
+   }
+  },
+  "spa-callouts": {
+   "url": "https://science.nasa.gov/wp-content/uploads/2024/09/spa-image.png",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "The Moon's far side, the South Pole-Aitken basin between Aitken crater and the south pole: NASA/GSFC/Arizona State University, via NASA Science.",
+   "sha256": "",
+   "file": "spa-callouts.jpg",
+   "convert": {
+    "width": 1000
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "biggest",
+   "title": "The biggest",
+   "duration": 12,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 6000,
+     "lonDeg": -169,
+     "latDeg": -53
+    },
+    "to": {
+     "altitudeKm": 4200,
+     "lonDeg": -169,
+     "latDeg": -53
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> LARGEST CRATER KNOWN IN",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/lunar-craters/what-is-the-south-pole-aitken-basin/"
+    },
+    {
+     "at": 2.3,
+     "text": "> THE SOLAR SYSTEM",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/lunar-craters/what-is-the-south-pole-aitken-basin/"
+    },
+    {
+     "at": 4.6,
+     "text": "> OVER 2,500 KM WIDE",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/lunar-craters/what-is-the-south-pole-aitken-basin/"
+    },
+    {
+     "at": 6.6,
+     "text": "> 10 KM DEEP ON AVERAGE",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/lunar-craters/what-is-the-south-pole-aitken-basin/"
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.8,
+     "duration": 8,
+     "asset": "spa-topographic",
+     "label": "SOUTH POLE-AITKEN BASIN",
+     "kicker": "NASA MAP"
+    }
+   ]
+  },
+  {
+   "id": "mass",
+   "title": "The buried mass",
+   "duration": 14,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 4200,
+     "lonDeg": -169,
+     "latDeg": -53
+    },
+    "to": {
+     "altitudeKm": 3200,
+     "lonDeg": -169,
+     "latDeg": -53
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.8,
+     "text": "> GRAIL FOUND A GIANT MASS",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/lunar-craters/what-is-the-south-pole-aitken-basin/"
+    },
+    {
+     "at": 2.8,
+     "text": "> 5 TIMES HAWAII'S BIG ISLAND",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/lunar-craters/what-is-the-south-pole-aitken-basin/"
+    },
+    {
+     "at": 5.2,
+     "text": "> IT DRAGS THE FLOOR DOWN",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/lunar-craters/what-is-the-south-pole-aitken-basin/"
+    },
+    {
+     "at": 7.2,
+     "text": "> MAYBE THE ASTEROID'S METAL",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/lunar-craters/what-is-the-south-pole-aitken-basin/"
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.8,
+     "duration": 9,
+     "asset": "spa-mass",
+     "label": "THE BURIED MASS (DOTTED)",
+     "kicker": "NASA MAP"
+    }
+   ]
+  },
+  {
+   "id": "sides",
+   "title": "Two different sides",
+   "duration": 14,
+   "mood": "calm",
+   "camera": {
+    "from": {
+     "altitudeKm": 3200,
+     "lonDeg": -169,
+     "latDeg": -53
+    },
+    "to": {
+     "altitudeKm": 2200,
+     "lonDeg": -169,
+     "latDeg": -60
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.8,
+     "text": "> MAYBE WHY THE TWO SIDES",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/lunar-craters/what-is-the-south-pole-aitken-basin/"
+    },
+    {
+     "at": 2.6,
+     "text": "> OF THE MOON DIFFER",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/lunar-craters/what-is-the-south-pole-aitken-basin/"
+    },
+    {
+     "at": 5.2,
+     "text": "> A PRIME TARGET FOR ARTEMIS",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/lunar-craters/what-is-the-south-pole-aitken-basin/"
+    },
+    {
+     "at": 8.6,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 10.4,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.8,
+     "duration": 7,
+     "asset": "spa-callouts",
+     "label": "AITKEN TO THE SOUTH POLE",
+     "kicker": "NASA IMAGE"
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "biggest",
+   "chapter": "biggest",
+   "at": 4
+  },
+  {
+   "name": "mass",
+   "chapter": "mass",
+   "at": 4
+  },
+  {
+   "name": "sides",
+   "chapter": "sides",
+   "at": 4
+  },
+  {
+   "name": "sign-off",
+   "chapter": "sides",
+   "at": 12.5
+  }
+ ]
+}
