@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import { test } from 'node:test';
 import { bodiesOf, bodyOf } from '../lib/bodies.js';
 import { discFraction } from '../lib/gaze.js';
-import { routeFor, routeProgress } from '../lib/gps.js';
+import { gpsView, routeFor, routeProgress } from '../lib/gps.js';
+import { journeyPhase, trajectorySamples } from '../lib/trajectory.js';
 import { visibleLines } from '../lib/hud.js';
 import { hudLayout, intersects } from '../lib/layout.js';
 import { compile } from '../lib/timeline.js';
@@ -25,31 +26,98 @@ test('the belt episode lasts about five minutes and starts with Mars in view, as
   assert.ok(discFraction(scene.eyeState.altitudeKm, belt.body.radiusKm, scene.fovDeg) > 0.2, 'Mars is a disc you recognise');
 });
 
-test('it visits Vesta, Ceres and Psyche, each its own body, reached by a jump', () => {
+test('it visits Vesta, Ceres and Psyche, each its own body, reached by flying there: no jump, no black screen', () => {
   assert.deepEqual(bodiesOf(belt).map((b) => b.name), ['Mars', 'Vesta', 'Ceres', 'Psyche']);
-  assert.deepEqual(belt.chapters.filter((c) => c.jump).map((c) => c.body), ['vesta', 'ceres', 'psyche']);
+  assert.deepEqual(belt.chapters.filter((c) => c.ahead).map((c) => c.ahead.body), ['vesta', 'ceres', 'psyche']);
+  assert.ok(belt.chapters.every((c) => c.jump === undefined), 'no teleporting');
 });
 
-test('after a jump the new world is in view at once, as a disc of a readable size (never a black screen once the fade is over)', () => {
-  for (const chapter of belt.chapters.filter((c) => c.jump)) {
+test('every handover is seamless: the next chapter starts with the same view direction, the same Sun, the same size and the same distance to go', () => {
+  for (const chapter of belt.chapters.filter((c) => c.ahead)) {
     const i = index(chapter.id);
-    const body = bodyOf(belt, chapter);
-    const scene = sceneAt(belt, i, 1);
-    const fraction = discFraction(scene.eyeState.altitudeKm, body.radiusKm, scene.fovDeg);
-    assert.ok(fraction > 0.15 && fraction < 0.45, `${body.name}: ${fraction}`);
-    assert.deepEqual(scene.lookAt, [0, 0, 0]);
+    const last = sceneAt(belt, i, chapter.duration);
+    const first = sceneAt(belt, i + 1, 0);
+
+    for (const axis of ['forward', 'up']) {
+      for (let k = 0; k < 3; k++) {
+        assert.ok(Math.abs(last.basis[axis][k] - first.basis[axis][k]) < 1e-6, `${chapter.id} ${axis}[${k}]`);
+      }
+    }
+
+    const unit = (v) => v.map((c) => c / Math.hypot(...v));
+    unit(last.sun).forEach((c, k) => assert.ok(Math.abs(c - unit(first.sun)[k]) < 1e-6, `${chapter.id} sun`));
+    const dest = belt.bodies[chapter.ahead.body];
+    const seen = (last.ahead.screen.radiusPx * 2) / 1080;
+    const next = discFraction(first.eyeState.altitudeKm, dest.radiusKm, first.fovDeg);
+    assert.ok(Math.abs(seen - next) < 0.02, `${chapter.id}: ${seen} vs ${next}`);
+    assert.ok(Math.abs(last.ahead.screen.x - 960) < 1 && Math.abs(last.ahead.screen.y - 540) < 1, `${chapter.id}: the world ahead is in the middle at the end`);
   }
 });
 
-test('the GPS is truthful: each leg of the route starts where the camera of its first chapter starts, so the ship leaves the left end', () => {
+test('the ship is seen leaving: the world it leaves shrinks to a small disc before it turns', () => {
+  for (const chapter of belt.chapters.filter((c) => c.ahead)) {
+    const i = index(chapter.id);
+    const body = bodyOf(belt, chapter);
+    const at = (t) => {
+      const scene = sceneAt(belt, i, t);
+
+      return discFraction(scene.eyeState.altitudeKm, body.radiusKm, scene.fovDeg);
+    };
+    const turn = chapter.looks.at(-1).at;
+    assert.ok(at(0) > 0.2, `${chapter.id}: starts as a recognisable disc (${at(0)})`);
+    assert.ok(at(turn) < 0.25, `${chapter.id}: a small disc when it turns (${at(turn)})`);
+    assert.ok(Math.abs(at(chapter.duration) - 0.04) < 0.003, `${chapter.id}: a speck at the end`);
+    assert.ok(at(turn) < at(turn / 2) && at(turn / 2) < at(0), `${chapter.id}: shrinks all along`);
+  }
+});
+
+test('the first frame says the ship is leaving Mars, not heading to it', () => {
+  const first = belt.chapters[0];
+  const path = trajectorySamples(belt, 1, 'main');
+  assert.equal(journeyPhase(path, 0), 'departing');
+  assert.equal(first.ahead.body, 'vesta');
+});
+
+test('the GPS is truthful and continuous: the leg to each world starts at its left end, and the progress at the handover is the same on both sides', () => {
   for (const body of bodiesOf(belt).slice(1)) {
     const route = routeFor({ route: body.route });
-    const start = belt.chapters.find((c) => c.body === body.id).camera.from.altitudeKm;
-    assert.equal(start, body.route.distanceKm, body.name);
-    assert.ok(routeProgress(start, body.radiusKm, route.distanceKm) < 0.01, body.name);
+    const first = belt.chapters.find((c) => c.body === body.id);
+    const start = first.camera.from.altitudeKm;
+    assert.ok(start < body.route.distanceKm, body.name);
+    const leaving = belt.chapters[belt.chapters.indexOf(first) - 1];
+    const before = routeProgress(body.route.distanceKm - bodyOf(belt, leaving).radiusKm - leaving.camera.to.altitudeKm - body.radiusKm, body.radiusKm, route.distanceKm);
+    const after = routeProgress(start, body.radiusKm, route.distanceKm);
+    assert.ok(Math.abs(before - after) < 0.002, `${body.name}: ${before} vs ${after}`);
   }
 
   assert.deepEqual(bodiesOf(belt).slice(1).map((b) => b.route.from.name), ['MARS', 'VESTA', 'CERES'], 'each leg starts at the previous stop');
+  assert.deepEqual(bodiesOf(belt).slice(1).map((b) => b.route.from.body), ['main', 'vesta', 'ceres'], "and draws that world's own map");
+});
+
+test('the map of the belt is shown while the ship travels, with the stops at the distances of their orbits and the GPS legs adding up', () => {
+  const map = belt.solarMap;
+  assert.deepEqual(map.stops.map((s) => s.body), ['main', 'vesta', 'ceres', 'psyche']);
+  assert.ok(map.belt.innerAu >= 2 && map.belt.outerAu <= 3.3, 'the belt lies between 2.1 and 3.2 AU');
+  assert.equal(map.orbits[0].name, 'MARS');
+  assert.equal(map.orbits.at(-1).name, 'JUPITER');
+  assert.equal(map.swarms.length, 2, 'one swarm ahead of Jupiter, one behind');
+  const travelling = belt.chapters.filter((c) => c.ahead || /approach/.test(c.id) || c.id === 'trojans');
+  assert.ok(travelling.every((c) => c.solarMap !== undefined), 'every leg of the trip shows the map');
+  assert.ok(belt.chapters.filter((c) => c.solarMap).length >= 7);
+});
+
+test('there is a real route around Vesta and Ceres on the GPS map: long, low, below the map threshold', () => {
+  for (const [id, minSeconds] of [['vesta', 8], ['ceres', 8]]) {
+    const body = belt.bodies[id];
+    const samples = trajectorySamples(belt, 1, id);
+    const low = samples.filter((p) => gpsView(p.altitudeKm, body.radiusKm).moon >= 1);
+    assert.ok(low.length >= minSeconds, `${id}: ${low.length}s on the local map`);
+    const lons = low.map((p) => p.lonDeg);
+    assert.ok(Math.max(...lons) - Math.min(...lons) >= 40 || low.length >= 12, `${id}: the route covers a stretch of the map`);
+  }
+
+  const psyche = belt.bodies.psyche;
+  assert.ok(trajectorySamples(belt, 1, 'psyche').every((p) => gpsView(p.altitudeKm, psyche.radiusKm).moon === 0), 'no local map for a world with no map to draw');
 });
 
 test('every world is drawn from real data: Dawn maps for Vesta and Ceres, a shape model for Psyche, Viking for Mars', () => {
@@ -89,41 +157,52 @@ test('the log shows what the camera shows: Rheasilvia and Occator are bracketed 
   }
 });
 
-test('the Trojans are only described: Jupiter is revealed to one side with a zoom screen, and is not in the picture before or after', () => {
+test('Jupiter is ahead: the ship turns round to face it, it ends up in the middle with a zoom screen, and it is not in the picture while looking back at Psyche', () => {
   const i = index('trojans');
   const chapter = belt.chapters[i];
   const look = chapter.looks[0];
-  let shown = 0;
-  let zoomed = 0;
-  const samples = 20;
+  assert.ok(look.stay && Math.abs(look.yawDeg) === 180);
 
-  for (let n = 0; n < samples; n++) {
-    const t = look.at + look.turn + (look.hold * n) / (samples - 1);
-    const scene = sceneAt(belt, i, t);
-    const jupiter = scene.sky.find((s) => s.id === 'jupiter');
-    const layout = hudLayout(1920, 1080, visibleLines(chapter, t, { maxLines: 4 }).length);
-    const box = { x: jupiter.screen.x - 40, y: jupiter.screen.y - 40, w: 80, h: 80 };
-
-    if (inFrame(jupiter.screen) && ![layout.log, layout.gps, layout.rec, layout.title].some((p) => intersects(box, p)) && Math.abs(jupiter.screen.x - 960) > 80) {
-      shown++;
-    }
-
-    if (n >= 2 && scene.zooms.some((z) => z.object === 'jupiter')) {
-      zoomed++;
-    }
+  for (const t of [0, look.at - 0.5]) {
+    assert.ok(!inFrame(sceneAt(belt, i, t).sky[0].screen), `Jupiter in the picture at ${t}s while the ship looks back`);
   }
 
-  assert.ok(shown / samples >= 0.9, `${shown}/${samples}`);
-  assert.ok(zoomed >= samples * 0.6, `${zoomed}`);
+  const end = sceneAt(belt, i, chapter.duration).sky[0];
+  assert.ok(Math.abs(end.screen.x - 960) < 2 && Math.abs(end.screen.y - 540) < 2, 'Jupiter dead ahead when the chapter ends');
+  assert.ok(inFrame(sceneAt(belt, i, look.at + look.turn + 0.5).sky[0].screen), 'in the picture as soon as the turn is done');
 
-  for (const t of [0, look.at - 0.5, look.at + lookSeconds(look) + 1, chapter.duration - 1]) {
-    assert.ok(!inFrame(sceneAt(belt, i, t).sky[0].screen), `Jupiter in the picture at ${t}s`);
-  }
-
+  const zoom = chapter.zooms[0];
+  assert.ok(zoom.at >= look.at && zoom.corner === 'top-left', 'the zoom screen opens as the ship turns, in the corner the map does not use');
+  assert.ok(chapter.solarMap, 'and the map shows where it is');
   const texts = chapter.lines.map((l) => l.text).join(' ');
   assert.match(texts, /JUPITER/);
   assert.match(texts, /LUCY/);
   assert.ok(chapter.lines.some((l) => /AHEAD OF JUPITER/.test(l.text) && l.kind === 'fact' && /nasa\.gov/.test(l.source)));
+});
+
+test('every mission, photograph or event the log mentions is illustrated by a photo window or on the object', () => {
+  const lucy = belt.chapters.find((c) => c.lines.some((l) => /LUCY LAUNCHED/.test(l.text)));
+  const launched = lucy.lines.find((l) => /LUCY LAUNCHED/.test(l.text));
+  const shown = (chapter, line, asset) => chapter.photos.some((p) => p.asset === asset && p.at <= line.at + 2 && p.at + (p.duration ?? 8) > line.at + 1);
+  assert.ok(shown(lucy, launched, 'lucy-launch'), 'Lucy');
+  const psyche = belt.chapters.find((c) => c.id === 'psyche');
+  assert.ok(shown(psyche, psyche.lines.find((l) => /LAUNCHED IN OCT 2023/.test(l.text)), 'psyche-launch'), 'the Psyche launch');
+  assert.ok(shown(psyche, psyche.lines.find((l) => /ARRIVE IN AUGUST 2029/.test(l.text)), 'psyche-craft'), 'the arrival');
+  assert.ok(shown(belt.chapters[index('vesta')], belt.chapters[index('vesta')].lines.find((l) => /DAWN ORBITED VESTA/.test(l.text)), 'dawn-vesta'), 'Dawn at Vesta');
+  const ceres = belt.chapters[index('ceres')];
+  assert.ok(shown(ceres, ceres.lines.find((l) => /DAWN: FIRST/.test(l.text)), 'dawn-ceres'), 'Dawn at Ceres');
+  assert.ok(shown(ceres, ceres.lines.find((l) => /BRIGHT SPOTS/.test(l.text)), 'occator'), 'the bright spots');
+
+  for (const chapter of belt.chapters) {
+    for (const photo of chapter.photos ?? []) {
+      const asset = belt.assets[photo.asset];
+      assert.ok(asset.credit && asset.license && /^https:\/\//.test(asset.url), photo.asset);
+    }
+
+    for (const line of chapter.lines) {
+      assert.ok(!/METEORITES|SINCE 2006/.test(line.text), `${line.text}: nothing in the log without a picture`);
+    }
+  }
 });
 
 test('the episode stops right after the last object before Jupiter and signs off, the last line typed with seconds to spare', () => {
@@ -136,7 +215,7 @@ test('the episode stops right after the last object before Jupiter and signs off
 });
 
 test('every stop says what it is with sourced facts: the belt, Vesta, Ceres and Psyche', () => {
-  for (const [id, words] of [['belt', ['MILLION', 'MOON']], ['vesta', ['RHEASILVIA', 'METEORITES']], ['ceres', ['OCCATOR', 'AHUNA']], ['psyche', ['METAL', 'LAUNCHED']]]) {
+  for (const [id, words] of [['vesta-approach', ['MILLION', 'MOON']], ['vesta', ['RHEASILVIA', 'CENTRAL PEAK']], ['ceres', ['OCCATOR', 'AHUNA']], ['psyche', ['METAL', 'LAUNCHED']]]) {
     const facts = belt.chapters[index(id)].lines.filter((l) => l.kind === 'fact');
     assert.ok(facts.length >= 3, id);
     assert.ok(facts.every((l) => /^https:\/\//.test(l.source)), id);

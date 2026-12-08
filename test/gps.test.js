@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { BLINK_PERIOD_S, EARTH_MOON_KM, NEAR_SIDE_TURN, earthSpin, footprintRects, formatCoords, gpsView, mapPoint, routeBlink, routeProgress, routeStripLayout, scaleAbout, shipBetween, side, wrapLon, zoomPhases, moonTurn, SUN_LIGHT, SUN_ANGLE, compassNeedle, sunMarker, DEPARTURE_RANGE_KM, departureLayout, departureProgress, mapTargets } from '../lib/gps.js';
+import { BLINK_PERIOD_S, EARTH_MOON_KM, NEAR_SIDE_TURN, earthSpin, footprintRects, formatCoords, gpsView, mapPoint, routeBlink, routeFor, routeProgress, routeStripLayout, scaleAbout, shipBetween, side, wrapLon, zoomPhases, moonTurn, SUN_LIGHT, SUN_ANGLE, compassNeedle, sunMarker, DEPARTURE_RANGE_KM, departureLayout, departureProgress, mapTargets } from '../lib/gps.js';
 import fs from 'node:fs';
 import { activeTargets } from '../lib/overlays.js';
 import { mapDirection } from '../lib/orientation.js';
@@ -337,4 +337,20 @@ test('in the Moon episode every target shown on the Moon is on the map, inside i
   }
 
   assert.ok(seen >= 1, 'the episode has targets to check');
+});
+
+test('a ship leaving a world on the way to the next zooms onto the world it leaves (the left end of the strip), not onto the destination', () => {
+  const w = 384;
+  const h = 192;
+  const from = routeStripLayout(w, h, 0.02, 1, { from: 14, to: 18 }, 'from');
+  assert.ok(Math.abs(from.earth.x - w / 2) < 1 && Math.abs(from.earth.y - h / 2) < 1, 'the origin ends up in the middle of the area');
+  assert.ok(from.earth.r > Math.hypot(w, h) / 2, 'and covers it, for the map to come in over it');
+  const to = routeStripLayout(w, h, 0.02, 1, { from: 14, to: 18 });
+  assert.ok(Math.abs(to.moon.x - w / 2) < 1, 'by default the zoom goes to the destination');
+  assert.deepEqual(routeStripLayout(w, h, 0.02, 0, { from: 14, to: 18 }, 'from').earth, routeStripLayout(w, h, 0.02, 0, { from: 14, to: 18 }).earth, 'unzoomed, the same strip');
+});
+
+test('the route of a body can name where it starts: its textures are those of that body', () => {
+  const route = routeFor({ route: { from: { name: 'MARS', kind: 'mars', body: 'main' }, to: { name: 'VESTA' }, distanceKm: 125000000 } });
+  assert.equal(route.from.body, 'main');
 });

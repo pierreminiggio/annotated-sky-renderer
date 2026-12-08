@@ -1,35 +1,18 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { DEFAULT_SUN, axesOf, bodiesOf, bodyOf, bodyStartAltitudeKm, extentKm, surfacePoint, surfaceNormal, texturesOf } from '../lib/bodies.js';
-import { jumpFade, JUMP_FADE_SECONDS } from '../lib/transitions.js';
 import { validateEpisode } from '../lib/episode.js';
 import { cameraBasis, projectSurfacePoint } from '../lib/projection.js';
 import { sceneAt } from '../lib/scene.js';
 import { trajectorySamples, journeyPhase } from '../lib/trajectory.js';
-import { episode } from './fixtures.js';
+import { VESTA_FIRST_KM, addVesta, episode } from './fixtures.js';
 
 const errorsOf = (e) => validateEpisode(e).errors.join('\n');
 
-/** Two bodies: the Moon (default) then Vesta, a flattened world, reached by a jump. */
+/** Two bodies: the Moon (default) then Vesta, a flattened world, reached with no cut (the last Moon chapter turns to face it). */
 function stops() {
-  const e = episode({
-    bodies: {
-      vesta: {
-        name: 'Vesta',
-        radiusKm: 262.5,
-        axesKm: [281, 226.5, 281],
-        palette: 'rock',
-        sun: [-5, -1, 3],
-        route: { from: { name: 'MOON', kind: 'moon' }, to: { name: 'VESTA' }, distanceKm: 1000000 },
-        enlarge: { startDiscFraction: 0.2, naturalBelowKm: 1500 },
-      },
-    },
-  });
-  e.chapters[2].camera.to = { altitudeKm: 5000, lonDeg: 90, latDeg: -20 };
-  e.chapters.push(
-    { id: 'four', title: 'Vesta far', duration: 20, mood: 'wonder', body: 'vesta', jump: true, camera: { from: { altitudeKm: 1000000, lonDeg: 0, latDeg: -30 }, to: { altitudeKm: 20000, lonDeg: 0, latDeg: -40 }, ease: 'linear' }, lines: [] },
-    { id: 'five', title: 'Vesta close', duration: 20, mood: 'deep', body: 'vesta', camera: { from: { altitudeKm: 20000, lonDeg: 0, latDeg: -40 }, to: { altitudeKm: 600, lonDeg: 0, latDeg: -70 }, ease: 'linear' }, lines: [] },
-  );
+  const e = addVesta(episode());
+  e.chapters.push({ id: 'five', title: 'Vesta close', duration: 20, mood: 'deep', body: 'vesta', camera: { from: { altitudeKm: 20000, lonDeg: -140, latDeg: -40 }, to: { altitudeKm: 600, lonDeg: 0, latDeg: -70 }, ease: 'linear' }, lines: [] });
 
   return e;
 }
@@ -47,7 +30,7 @@ test('a chapter belongs to the default body unless it names one of the episode b
 
 test('the enlargement of a body starts at the first altitude of its first chapter', () => {
   const e = stops();
-  assert.equal(bodyStartAltitudeKm(e, 'vesta'), 1000000);
+  assert.equal(bodyStartAltitudeKm(e, 'vesta'), VESTA_FIRST_KM);
   assert.equal(bodyStartAltitudeKm(e, 'main'), 100000);
 });
 
@@ -77,21 +60,21 @@ test('the camera of a chapter is drawn around ITS body: radius, enlargement and 
   const e = stops();
   const far = sceneAt(e, 3, 0);
   assert.equal(far.body.id, 'vesta');
-  assert.ok(far.eyeState.altitudeKm < 1000000 / 3, 'Vesta is drawn nearer than it is (enlarged)');
-  assert.ok(Math.abs(far.state.altitudeKm - 1000000) < 1e-3, 'the readout keeps the true distance');
+  assert.ok(far.eyeState.altitudeKm < VESTA_FIRST_KM / 3, 'Vesta is drawn nearer than it is (enlarged)');
+  assert.ok(Math.abs(far.state.altitudeKm - VESTA_FIRST_KM) < 1e-3, 'the readout keeps the true distance');
   const moon = sceneAt(e, 0, 0);
   assert.equal(moon.body.id, 'main');
   assert.equal(moon.eyeState.altitudeKm, moon.state.altitudeKm);
 });
 
-test('a jump to another body is allowed only when the chapter says so, and the camera of the new body may start anywhere', () => {
+test('the camera passes to another body only after a chapter that is ahead of it, and stays continuous around one body', () => {
   assert.deepEqual(validateEpisode(stops()), { ok: true, errors: [] });
-  const noJump = stops();
-  delete noJump.chapters[3].jump;
-  assert.match(errorsOf(noJump), /four.*another body.*jump/);
+  const cut = stops();
+  delete cut.chapters[2].ahead;
+  assert.match(errorsOf(cut), /four.*another body.*ahead/);
   const pointless = stops();
-  pointless.chapters[4].jump = true;
-  assert.match(errorsOf(pointless), /five.*jump.*same body/);
+  pointless.chapters[3].ahead = { body: 'vesta' };
+  assert.match(errorsOf(pointless), /ahead.*must be around vesta/);
   const jumpy = stops();
   jumpy.chapters[4].camera.from.altitudeKm = 50000;
   assert.match(errorsOf(jumpy), /camera jumps between "four" and "five"/);
@@ -121,21 +104,10 @@ test('a body can be drawn from a colour map and a shape model, which must be ass
   assert.match(errorsOf(e), /bodies.vesta.model "nope"/);
 });
 
-test('the picture fades to black into a jump and back from black out of it, and is otherwise untouched', () => {
-  const e = stops();
-  assert.equal(jumpFade(e, 2, 5), 1, 'middle of a chapter');
-  assert.ok(Math.abs(jumpFade(e, 2, e.chapters[2].duration) - 0) < 1e-9, 'black at the very end of the chapter before a jump');
-  assert.ok(jumpFade(e, 2, e.chapters[2].duration - JUMP_FADE_SECONDS / 2) < 1);
-  assert.ok(Math.abs(jumpFade(e, 3, 0)) < 1e-9, 'black at the very start after the jump');
-  assert.equal(jumpFade(e, 3, JUMP_FADE_SECONDS + 0.1), 1);
-  assert.equal(jumpFade(e, 0, 0), 1, 'the first chapter of the episode starts with the body in view, not black');
-  assert.equal(jumpFade(e, 4, 0), 1, 'no jump, no fade');
-});
-
 test('the trajectory and the phase of the GPS are those of the chapters around one body', () => {
   const e = stops();
   const vesta = trajectorySamples(e, 1, 'vesta');
-  assert.ok(vesta.every((s) => s.altitudeKm <= 1000000));
+  assert.ok(vesta.every((s) => s.altitudeKm <= VESTA_FIRST_KM));
   assert.equal(vesta[0].t, 60);
   assert.equal(journeyPhase(vesta, 70), 'arriving');
   const main = trajectorySamples(e, 1, 'main');
@@ -159,4 +131,12 @@ test('the maps of a body: its own when the episode lists them per body, the epis
 
 test('the default Sun is the Moon one (lit centre about 56 degrees east)', () => {
   assert.deepEqual(DEFAULT_SUN, [6, 1.5, 4]);
+});
+
+test('the world a route starts from may be named, to draw its real maps on the little globe of the GPS', () => {
+  const e = stops();
+  e.bodies.vesta.route.from.body = 'main';
+  assert.deepEqual(validateEpisode(e).errors, []);
+  e.bodies.vesta.route.from.body = 'nowhere';
+  assert.match(errorsOf(e), /route.from.body "nowhere"/);
 });

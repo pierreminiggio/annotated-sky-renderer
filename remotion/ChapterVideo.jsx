@@ -3,18 +3,20 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Gps } from './Gps.jsx';
 import { Hud } from './Hud.jsx';
 import { Asteroid } from './Asteroid.jsx';
-import { DEFAULT_SUN, texturesOf } from '../lib/bodies.js';
+import { texturesOf } from '../lib/bodies.js';
 import { Moon } from './Moon.jsx';
 import { InfraredHud, PhotoWindow, SkyPoints, TimeLens, Targets } from './Overlays.jsx';
+import { SolarMap } from './SolarMap.jsx';
 import { Stars } from './Sky.jsx';
 import { ZoomScreen } from './ZoomScreen.jsx';
 import { routeFor } from '../lib/gps.js';
 import { hudLayout } from '../lib/layout.js';
 import { activeLens, activePhoto, ambientFor, infraredFilter, sensorLevel } from '../lib/overlays.js';
 import { sceneAt } from '../lib/scene.js';
+import { activeSolarMap } from '../lib/solarmap.js';
+import { aheadBodyOf, hopRemainingKm } from '../lib/transit.js';
 import { sunInCameraFrame } from '../lib/sky.js';
 import { compile } from '../lib/timeline.js';
-import { jumpFade } from '../lib/transitions.js';
 import { trajectorySamples } from '../lib/trajectory.js';
 
 export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
@@ -33,16 +35,21 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
   const ir = sensorLevel(chapter, local);
   const lens = activeLens(chapter, local);
   const photo = activePhoto(chapter, local);
-  const route = useMemo(() => routeFor({ route: body.route }), [body]);
-  const sun = body.sun ?? DEFAULT_SUN;
-  const brightness = jumpFade(episode, chapterIndex, local);
+  const solar = episode.solarMap ? activeSolarMap(chapter, local) : null;
+  const destination = aheadBodyOf(episode, chapter); // a chapter that leaves for the next world shows the route of that leg
+  const route = useMemo(() => routeFor({ route: (destination ?? body).route }), [body, destination]);
+  const hop = destination ? { remainingKm: hopRemainingKm(episode, chapter, state), radiusKm: destination.radiusKm } : null;
+  const gpsTextures = destination ? texturesOf(textures, destination.id) : bodyTextures; // the far end of the strip is the world ahead
+  const fromTextures = route.from.body ? texturesOf(textures, route.from.body) : null;
+  const sun = scene.sun; // the Sun turns with the ship when it faces its destination (lib/transit.js)
+  const ahead = scene.ahead ? { body: scene.ahead.body, position: scene.ahead.position, textures: texturesOf(textures, scene.ahead.body.id) } : null;
   const moonPoints = scene.moons.filter((m) => m.screen.visible && m.screen.x > -40 && m.screen.x < width + 40 && m.screen.y > -40 && m.screen.y < height + 40).map((m) => ({ id: m.id, kind: 'moon', ...m.screen }));
   const planets = scene.sky.filter((object) => object.screen.visible && object.screen.x > -40 && object.screen.x < width + 40 && object.screen.y > -40 && object.screen.y < height + 40).map((object) => ({ id: object.id, kind: 'planet', ...object.screen }));
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <AbsoluteFill style={{ filter: infraredFilter(ir) }}>
-        <Moon textures={bodyTextures} body={body} seconds={compiled.startSec + local} quality={quality} cameraPosition={scene.basis.eye} lookAt={scene.lookAt} near={scene.near} far={scene.far} fovDeg={scene.fovDeg} sun={sun} ambient={ambientFor(ir)} viewOffset={scene.viewOffset}>
+        <Moon textures={bodyTextures} body={body} seconds={compiled.startSec + local} quality={quality} cameraPosition={scene.basis.eye} lookAt={scene.lookAt} near={scene.near} far={scene.far} fovDeg={scene.fovDeg} sun={sun} ambient={ambientFor(ir)} viewOffset={scene.viewOffset} ahead={ahead}>
           {episode.sky?.stars > 0 && <Stars seed={episode.slug} count={episode.sky.stars} cameraPosition={scene.basis.eye} near={scene.near} far={scene.far} />}
           {scene.flybys.map((f) => (
             <Asteroid key={f.id} id={f.id} sizeKm={f.flyby.sizeKm} position={f.position} kmToScene={1 / radius} seconds={compiled.startSec + local} shape={textures.files?.[f.flyby.model] ?? null} />
@@ -55,9 +62,10 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
       {scene.zooms.map((zoom) => (
         <ZoomScreen key={zoom.object} zoom={zoom} scene={scene} seconds={compiled.startSec + local} light={sunInCameraFrame(sun, scene.basis)} quality={quality} width={width} height={height} textures={textures} />
       ))}
+      {solar && <SolarMap episode={episode} chapterIndex={chapterIndex} state={state} map={solar} width={width} height={height} seconds={compiled.startSec + local} />}
       {lens && <TimeLens lens={lens} textures={textures} anisotropy={quality.anisotropy} width={width} height={height} frame={frame} />}
       {photo && <PhotoWindow photo={photo} file={textures.files?.[photo.asset] ?? null} width={width} height={height} />}
-      <Gps rect={hudLayout(width, height, 4).gps} font={hudLayout(width, height, 4).font} state={state} radiusKm={radius} texture={bodyTextures.color} textures={bodyTextures} quality={quality} seconds={compiled.startSec + local} path={path} targets={targets} route={route} />
+      <Gps rect={hudLayout(width, height, 4).gps} font={hudLayout(width, height, 4).font} state={state} radiusKm={radius} texture={bodyTextures.color} textures={gpsTextures} fromTextures={fromTextures} hop={hop} quality={quality} seconds={compiled.startSec + local} path={path} targets={targets} route={route} />
       <Hud
         chapter={chapter}
         chapterTitle={chapter.title}
@@ -66,7 +74,6 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
         width={width}
         height={height}
       />
-      {brightness < 1 && <AbsoluteFill style={{ backgroundColor: '#000', opacity: 1 - brightness }} />}
     </AbsoluteFill>
   );
 };

@@ -14,7 +14,7 @@ import {
   MIN_LIT, badgeZone, fitJpeg, litFraction, missingThumbnails, bodyDisc, strokeWidth, textBackdrop, textLayout, thumbnailBody, thumbnailPlan, thumbnailProblems, thumbnailScene,
 } from '../lib/thumbnails.js';
 import { extentKm } from '../lib/bodies.js';
-import { episode } from './fixtures.js';
+import { addVesta, episode } from './fixtures.js';
 
 const size = { width: 1920, height: 1080 };
 const RADIUS = 1737.4;
@@ -285,8 +285,7 @@ test('Preview stills can draw the thumbnails, and CI proves that they render', (
 /** The Moon episode fixture with a second, flattened body (Vesta) a thumbnail can be about. */
 const withVesta = (list) => {
   const e = withThumbnails(list);
-  e.bodies = { vesta: { name: 'Vesta', radiusKm: 262.5, axesKm: [281, 226.5, 281], palette: 'rock', sun: [-3, -2.5, 4], route: { from: { name: 'MOON', kind: 'moon' }, to: { name: 'VESTA' }, distanceKm: 1000000 }, enlarge: { startDiscFraction: 0.2, naturalBelowKm: 1500 } } };
-  e.chapters.push({ id: 'four', title: 'Vesta far', duration: 20, mood: 'wonder', body: 'vesta', jump: true, camera: { from: { altitudeKm: 1000000, lonDeg: 0, latDeg: -30 }, to: { altitudeKm: 20000, lonDeg: 0, latDeg: -40 }, ease: 'linear' }, lines: [] });
+  addVesta(e, { sun: [-3, -2.5, 4] });
 
   return e;
 };

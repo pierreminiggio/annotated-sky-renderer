@@ -138,6 +138,12 @@ test('the ship is arriving until its closest approach to the Moon is over, and l
   assert.equal(journeyPhase([], 12), 'arriving');
 });
 
+test('a ship that only moves away from the body is leaving from the very first frame', () => {
+  const samples = [500, 800, 3000, 9000].map((altitudeKm, i) => ({ t: i * 10, lonDeg: 0, latDeg: 0, altitudeKm }));
+  assert.equal(journeyPhase(samples, 0), 'departing', 'the first frame must not show a ship heading to the body');
+  assert.equal(journeyPhase(samples, 12), 'departing');
+});
+
 test('in the Moon episode the ship arrives at the start and leaves in the last chapter', () => {
   const moon = JSON.parse(fs.readFileSync('episodes/moon/episode.json', 'utf8'));
   const timeline = compile(moon);

@@ -14,9 +14,9 @@ const toScene = (x, y, w, h) => [x - w / 2, h / 2 - y, 0];
  * The 3D Earth (turning slowly, absent when the ship is leaving) and Moon (near side towards the Earth) at the two ends of the route: tiny on the route, and
  * growing as the view zooms onto the Moon (the layout gives their sizes), which turns to face the viewer.
  */
-export const RouteGlobes = ({ width, height, strip, seconds, textures, quality, route }) => {
+export const RouteGlobes = ({ width, height, strip, seconds, textures, fromTextures = null, quality, route }) => {
   const maps = useMoonTextures(textures, quality.anisotropy, { bump: false });
-  const originMoon = useMoonTextures({ color: null, bump: null, palette: ORIGIN_PALETTE[route.from.kind] ?? 'moon' }, quality.anisotropy, { bump: false }); // a route can start at the Moon, Mars or an asteroid
+  const originMoon = useMoonTextures(fromTextures ?? { color: null, bump: null, palette: ORIGIN_PALETTE[route.from.kind] ?? 'moon' }, quality.anisotropy, { bump: false }); // the real map of the world the route starts from when the episode has it // a route can start at the Moon, Mars or an asteroid
   const sphere = useMemo(() => new THREE.SphereGeometry(1, 128, 64), []);
   const earth = useMemo(() => earthTexture(), []);
 

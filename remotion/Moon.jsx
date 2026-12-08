@@ -55,7 +55,8 @@ function bodyGeometry(quality, body) {
   return geometry;
 }
 
-function MoonMesh({ textures, quality, bumpScale, body, seconds }) {
+/** A world: the one the camera flies around (at the centre, radius 1) or the one that is ahead (`position`, in the radii of the scene's own body: `unitKm`). */
+function MoonMesh({ textures, quality, bumpScale, body, seconds, position = [0, 0, 0], unitKm = body?.radiusKm ?? 1 }) {
   const maps = useMoonTextures(textures, quality.anisotropy, { bump: quality.bump });
   const sphere = useMemo(() => bodyGeometry(quality, body), [quality.sphere[0], quality.sphere[1], body?.radiusKm, ...(body?.axesKm ?? [])]);
 
@@ -65,11 +66,11 @@ function MoonMesh({ textures, quality, bumpScale, body, seconds }) {
 
   if (textures.model) {
     // a body with a real shape model (Psyche, from lightcurves and radar): the model turns slowly, there is no map to wrap
-    return <Asteroid id={body.name} sizeKm={body.sizeKm} position={[0, 0, 0]} kmToScene={1 / body.radiusKm} seconds={seconds} spin={body.spinRadPerSecond ?? 0.05} brightness={body.brightness ?? 1.1} shape={textures.model} fitKm={Math.max(...body.sizeKm)} />;
+    return <Asteroid id={body.name} sizeKm={body.sizeKm} position={position} kmToScene={1 / unitKm} seconds={seconds} spin={body.spinRadPerSecond ?? 0.05} brightness={body.brightness ?? 1.1} shape={textures.model} fitKm={Math.max(...body.sizeKm)} />;
   }
 
   return (
-    <mesh geometry={sphere} rotation={[0, MESH_ROTATION_Y, 0]}>
+    <mesh geometry={sphere} position={position} scale={(body?.radiusKm ?? unitKm) / unitKm} rotation={[0, MESH_ROTATION_Y, 0]}>
       {quality.bump && maps.bump ? (
         <meshStandardMaterial map={maps.color} bumpMap={maps.bump} bumpScale={bumpScale} roughness={1} metalness={0} />
       ) : (
@@ -83,7 +84,7 @@ function MoonMesh({ textures, quality, bumpScale, body, seconds }) {
  * The body and its Sun. Radius 1; the camera is placed by the parent. `ambient` lights the night side (the infrared imager raises it).
  * A journey passes the lens (`fovDeg`), the depth range, the Sun's direction and `children` (stars, an asteroid).
  */
-export const Moon = ({ textures, quality, cameraPosition, lookAt, near, far = 100, fovDeg = FOV_DEG, sun = DEFAULT_SUN, ambient, viewOffset = null, body = null, seconds = 0, children }) => {
+export const Moon = ({ textures, quality, cameraPosition, lookAt, near, far = 100, fovDeg = FOV_DEG, sun = DEFAULT_SUN, ambient, viewOffset = null, body = null, seconds = 0, ahead = null, children }) => {
   const { width, height } = useVideoConfig();
 
   return (
@@ -94,6 +95,7 @@ export const Moon = ({ textures, quality, cameraPosition, lookAt, near, far = 10
       <directionalLight position={sun} intensity={3.2} />
       {children}
       <MoonMesh textures={textures} quality={quality} bumpScale={0.012} body={body} seconds={seconds} />
+      {ahead && <MoonMesh key={ahead.body.id} textures={ahead.textures} quality={quality} bumpScale={0.012} body={ahead.body} seconds={seconds} position={ahead.position} unitKm={body.radiusKm} />}
     </ThreeCanvas>
   );
 };

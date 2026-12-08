@@ -72,14 +72,14 @@ const toPoints = (piece) => piece.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)
  * logarithmic axis). When the ship is leaving there is no destination: `strip` has no Earth and no line, only the Moon.
  * The ship is drawn by the GPS, over this and over the map.
  */
-const Route = ({ w, h, strip, seconds, textures, quality, lineOpacity, captionOpacity, route, fontSize }) => {
+const Route = ({ w, h, strip, seconds, textures, fromTextures, quality, lineOpacity, captionOpacity, route, fontSize }) => {
   const { covered, remaining } = strip;
   const blink = routeBlink(seconds) * lineOpacity;
   const seg = (s) => `${s.x0},${s.y} ${s.x1},${s.y}`;
 
   return (
     <div style={{ position: 'absolute', left: 0, top: 0, width: w, height: h }}>
-      <RouteGlobes width={w} height={h} strip={strip} seconds={seconds} textures={textures} quality={quality} route={route} />
+      <RouteGlobes width={w} height={h} strip={strip} seconds={seconds} textures={textures} fromTextures={fromTextures} quality={quality} route={route} />
       <svg width={w} height={h} style={{ position: 'absolute', left: 0, top: 0 }}>
         {covered && lineOpacity > 0 && <Line points={seg(remaining)} colour={remainingColor} blink={blink} />}
         {covered && lineOpacity > 0 && <Line points={seg(covered)} colour={coveredColor} blink={blink} />}
@@ -139,17 +139,20 @@ const MoonMap = ({ w, h, state, radiusKm, texture, paths, seconds, targets }) =>
  * Once the closest approach is over the ship is leaving: the far view is then only the Moon and the ship moving away from it.
  * `path` is trajectorySamples(episode); `seconds` the global time; `targets` the targets shown on the Moon right now, which are marked on the map too.
  */
-export const Gps = ({ rect, font: FONT = LANDSCAPE_FONT, state, radiusKm, texture, textures, quality, seconds, path, targets = [], route = routeFor({}) }) => {
+export const Gps = ({ rect, font: FONT = LANDSCAPE_FONT, state, radiusKm, texture, textures, fromTextures = null, quality, seconds, path, targets = [], route = routeFor({}), hop = null }) => {
   const view = gpsView(state.altitudeKm, radiusKm);
   const phase = zoomPhases(view.moon);
   const g = gpsLayout(rect.w, FONT);
   const { w, h } = g.visual;
-  const departing = journeyPhase(path, seconds) === 'departing'; // leaving the body: no destination, so no route
-  const progress = routeProgress(state.altitudeKm, radiusKm, route.distanceKm);
-  const strip = departing ? departureLayout(w, h, state.altitudeKm, radiusKm, phase.zoom, route.sizes.to) : routeStripLayout(w, h, progress, phase.zoom, route.sizes);
+  // leaving the body with no destination: no route. A ship on its way to the next world (`hop`: how far it still has to go) keeps the route
+  // of that leg, the world it leaves at the left end, and its progress is measured to the destination: it carries on into the next chapter.
+  const departing = journeyPhase(path, seconds) === 'departing' && !hop;
+  const progress = hop ? routeProgress(hop.remainingKm - hop.radiusKm, hop.radiusKm, route.distanceKm) : routeProgress(state.altitudeKm, radiusKm, route.distanceKm);
+  const focus = hop ? 'from' : 'to';
+  const strip = departing ? departureLayout(w, h, state.altitudeKm, radiusKm, phase.zoom, route.sizes.to) : routeStripLayout(w, h, progress, phase.zoom, route.sizes, focus);
   const paths = trajectoryPaths(path, seconds, state, w, h);
   const onMap = { ...scaleAbout(paths.ship, { x: w / 2, y: h / 2 }, phase.mapScale), size: 11 }; // stays on the line of the enlarged map
-  const farShip = departing ? departureLayout(w, h, state.altitudeKm, radiusKm, 0, route.sizes.to).ship : routeStripLayout(w, h, progress, 0, route.sizes).ship;
+  const farShip = departing ? departureLayout(w, h, state.altitudeKm, radiusKm, 0, route.sizes.to).ship : routeStripLayout(w, h, progress, 0, route.sizes, focus).ship;
   const ship = shipBetween(farShip, onMap, phase.shipT);
 
   return (
@@ -158,7 +161,7 @@ export const Gps = ({ rect, font: FONT = LANDSCAPE_FONT, state, radiusKm, textur
       <div style={{ position: 'absolute', left: g.visual.x, top: g.visual.y, width: w, height: h, overflow: 'hidden' }}>
         {view.moon < 1 && (
           <div style={{ position: 'absolute', inset: 0 }}>
-            <Route w={w} h={h} strip={strip} seconds={seconds} textures={textures} quality={quality} lineOpacity={phase.lineOpacity} captionOpacity={phase.captionOpacity} route={route} fontSize={FONT.gps} />
+            <Route w={w} h={h} strip={strip} seconds={seconds} textures={textures} fromTextures={fromTextures} quality={quality} lineOpacity={phase.lineOpacity} captionOpacity={phase.captionOpacity} route={route} fontSize={FONT.gps} />
           </div>
         )}
         {phase.mapOpacity > 0 && (
