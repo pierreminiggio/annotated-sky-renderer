@@ -95,12 +95,12 @@ test('a failing server is retried, then reported', async () => {
 
   try {
     const dest = path.join(tmp(), 'f');
-    await fetchAsset({ url: s.url }, dest);
+    await fetchAsset({ url: s.url }, dest, { sleep: async () => {} });
     assert.equal(hits, 3);
     assert.equal(fs.readFileSync(dest, 'utf8'), 'ok now');
 
     hits = -10;
-    await assert.rejects(fetchAsset({ url: s.url }, path.join(tmp(), 'g'), { retries: 2 }), /Could not fetch .* HTTP 503/);
+    await assert.rejects(fetchAsset({ url: s.url }, path.join(tmp(), 'g'), { retries: 2, sleep: async () => {} }), /Could not fetch .* HTTP 503/);
   } finally {
     await s.close();
   }
@@ -116,4 +116,29 @@ test('a download that fails to connect says why (certificate, DNS, reset...), no
     fetchAsset({ url: 'https://example.org/shape.txt' }, path.join(dir, 'a.tab'), { fetchImpl: refused, retries: 1 }),
     /fetch failed.*UNABLE_TO_VERIFY_LEAF_SIGNATURE.*unable to verify the first certificate/,
   );
+});
+
+test('a rate-limited download waits (as long as the server asks) before trying again', async () => {
+  let hits = 0;
+  const s = await server((req, res) => {
+    hits++;
+
+    if (hits === 1) { res.statusCode = 429; res.setHeader('Retry-After', '7'); res.end(); return; }
+    if (hits === 2) { res.statusCode = 429; res.end(); return; }
+
+    res.end('finally');
+  });
+
+  try {
+    const waits = [];
+    const dest = path.join(tmp(), 'r');
+    await fetchAsset({ url: s.url }, dest, { sleep: async (ms) => { waits.push(ms); } });
+
+    assert.equal(fs.readFileSync(dest, 'utf8'), 'finally');
+    assert.equal(waits.length, 2, 'one pause per failed attempt, none after success');
+    assert.equal(waits[0], 7000, 'the server\'s Retry-After is honoured');
+    assert.ok(waits[1] >= 5000, `without Retry-After the pause is still long enough for a rate limit, got ${waits[1]}`);
+  } finally {
+    await s.close();
+  }
 });
