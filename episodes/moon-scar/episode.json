@@ -102,8 +102,8 @@
    "camera": {
     "from": {
      "altitudeKm": 6000,
-     "lonDeg": -169,
-     "latDeg": -53
+     "lonDeg": -170,
+     "latDeg": -75
     },
     "to": {
      "altitudeKm": 4200,
@@ -140,11 +140,20 @@
    ],
    "photos": [
     {
-     "at": 0.8,
-     "duration": 8,
+     "at": 6.2,
+     "duration": 5.6,
      "asset": "spa-topographic",
      "label": "SOUTH POLE-AITKEN BASIN",
      "kicker": "NASA MAP"
+    }
+   ],
+   "targets": [
+    {
+     "at": 0.8,
+     "lonDeg": -169,
+     "latDeg": -53,
+     "radiusKm": 1250,
+     "duration": 5.2
     }
    ]
   },
@@ -263,9 +272,14 @@
  ],
  "previews": [
   {
+   "name": "where",
+   "chapter": "biggest",
+   "at": 3.5
+  },
+  {
    "name": "biggest",
    "chapter": "biggest",
-   "at": 4
+   "at": 8.5
   },
   {
    "name": "mass",
