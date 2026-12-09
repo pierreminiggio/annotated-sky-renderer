@@ -117,7 +117,7 @@ function finish(texture, colorSpace, anisotropy) {
 
 function load(url, seed, gray, colorSpace, anisotropy, palette = 'moon') {
   if (!url) {
-    const canvas = palette === 'jupiter' && !gray ? proceduralJupiter(`${palette}-${seed}`) : palette === 'mars' && !gray ? proceduralMars(`${palette}-${seed}`) : procedural(seed, gray);
+    const canvas = palette === 'jupiter' && !gray ? proceduralJupiter(`${palette}-${seed}`) : palette === 'mars' && !gray ? proceduralMars(`${palette}-${seed}`) : palette === 'earth' && !gray ? earthCanvas() : procedural(seed, gray);
 
     return Promise.resolve(finish(new THREE.CanvasTexture(canvas), colorSpace, anisotropy));
   }
@@ -207,6 +207,15 @@ export function earthTexture() {
     return earth;
   }
 
+  earth = new THREE.CanvasTexture(earthCanvas());
+  earth.colorSpace = THREE.SRGBColorSpace;
+  earth.wrapS = THREE.RepeatWrapping;
+
+  return earth;
+}
+
+/** The painted Earth map itself (the stand-in of a zoom screen when the real map is not there). */
+function earthCanvas() {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
   canvas.height = 256;
@@ -243,11 +252,7 @@ export function earthTexture() {
     }
   }
 
-  earth = new THREE.CanvasTexture(canvas);
-  earth.colorSpace = THREE.SRGBColorSpace;
-  earth.wrapS = THREE.RepeatWrapping;
-
-  return earth;
+  return canvas;
 }
 
 /** A colour map for a world drawn apart from the main body (Jupiter on the zoom screen): the file, or the procedural stand-in. null until loaded. */

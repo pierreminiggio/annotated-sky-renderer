@@ -1,0 +1,282 @@
+{
+ "schema": 1,
+ "slug": "moon-leaving",
+ "title": "The Moon is drifting away from Earth: 3.8 cm a year",
+ "description": {
+  "stop": "the Moon and Earth drifting apart",
+  "keywordsParagraph": "The Moon moves away from the Earth by 3.8 centimetres a year, measured with laser pulses bounced off the mirrors the Apollo astronauts left on the Moon.",
+  "hashtags": [
+   "#moon",
+   "#space",
+   "#astronomy",
+   "#Shorts"
+  ],
+  "tags": [
+   "Moon",
+   "Earth",
+   "Moon drifting away",
+   "lunar laser ranging",
+   "Apollo retroreflectors",
+   "Moon facts",
+   "space",
+   "NASA"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Moon",
+  "radiusKm": 1737.4
+ },
+ "sky": {
+  "stars": 1800,
+  "objects": [
+   {
+    "id": "earth",
+    "lonDeg": 0,
+    "latDeg": 0,
+    "magnitude": -6,
+    "texture": "earth",
+    "world": "earth"
+   }
+  ]
+ },
+ "thumbnailAtSeconds": 6,
+ "assets": {
+  "color": {
+   "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_16bit_srgb_8k.tif",
+   "license": "NASA, public domain (credit requested)",
+   "credit": "Moon colour map: NASA's Scientific Visualization Studio, CGI Moon Kit; LROC WAC colour mosaic, NASA/GSFC/Arizona State University.",
+   "sha256": "",
+   "file": "moon-color.jpg",
+   "convert": {
+    "width": 8192,
+    "height": 4096
+   }
+  },
+  "elevation": {
+   "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16_uint.tif",
+   "license": "NASA, public domain (credit requested)",
+   "credit": "Moon elevation map: NASA's Scientific Visualization Studio, CGI Moon Kit; LRO LOLA data, NASA/GSFC.",
+   "sha256": "",
+   "file": "moon-bump.png",
+   "convert": {
+    "width": 4096,
+    "height": 2048,
+    "gray": true
+   }
+  },
+  "earth": {
+   "url": "https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73884/world.topo.bathy.200411.3x5400x2700.jpg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "Blue Marble Next Generation (cloud-free true-colour Earth, 2004): NASA Earth Observatory, NASA/Reto Stöckli, via NASA Visible Earth.",
+   "sha256": "",
+   "file": "earth.jpg",
+   "convert": {
+    "width": 2048,
+    "height": 1024
+   }
+  },
+  "apollo-reflector": {
+   "url": "https://www.nasa.gov/wp-content/uploads/2020/08/apollo_reflector.jpg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "The laser reflecting panel deployed by the Apollo 14 astronauts on the Moon in 1971: NASA, via nasa.gov.",
+   "sha256": "",
+   "file": "apollo-reflector.jpg",
+   "convert": {
+    "width": 1000
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "drifting",
+   "title": "Drifting apart",
+   "duration": 12,
+   "mood": "calm",
+   "camera": {
+    "from": {
+     "altitudeKm": 5000,
+     "lonDeg": 70,
+     "latDeg": 0
+    },
+    "to": {
+     "altitudeKm": 4200,
+     "lonDeg": 70,
+     "latDeg": 0
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> EARTH AND MOON DRIFT APART",
+     "kind": "fact",
+     "source": "https://www.nasa.gov/missions/lro/laser-beams-reflected-between-earth-and-moon-boost-science/"
+    },
+    {
+     "at": 2.8,
+     "text": "> 3.8 CM A YEAR",
+     "kind": "fact",
+     "source": "https://www.nasa.gov/missions/lro/laser-beams-reflected-between-earth-and-moon-boost-science/"
+    },
+    {
+     "at": 4.6,
+     "text": "> AS FAST AS FINGERNAILS GROW",
+     "kind": "fact",
+     "source": "https://www.nasa.gov/missions/lro/laser-beams-reflected-between-earth-and-moon-boost-science/"
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "title": "Home",
+   "duration": 14,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 4200,
+     "lonDeg": 70,
+     "latDeg": 0
+    },
+    "to": {
+     "altitudeKm": 3700,
+     "lonDeg": 70,
+     "latDeg": 0
+    },
+    "ease": "linear"
+   },
+   "looks": [
+    {
+     "at": 1.5,
+     "turn": 2.5,
+     "hold": 5,
+     "yawDeg": -101,
+     "pitchDeg": 7
+    }
+   ],
+   "lines": [
+    {
+     "at": 1,
+     "text": "> ABOUT 385,000 KM APART",
+     "kind": "fact",
+     "source": "https://www.nasa.gov/missions/lro/laser-beams-reflected-between-earth-and-moon-boost-science/"
+    },
+    {
+     "at": 3.6,
+     "text": "> EARTH, SEEN FROM THE MOON",
+     "kind": "status"
+    },
+    {
+     "at": 6.2,
+     "text": "> 30 EARTHS FIT BETWEEN",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/facts/"
+    }
+   ],
+   "zooms": [
+    {
+     "object": "earth",
+     "at": 3.8,
+     "duration": 5.2,
+     "corner": "top-left"
+    }
+   ],
+   "targets": [
+    {
+     "object": "earth",
+     "at": 3.8,
+     "duration": 5.2
+    }
+   ]
+  },
+  {
+   "id": "how",
+   "title": "How we know",
+   "duration": 14,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 3700,
+     "lonDeg": 70,
+     "latDeg": 0
+    },
+    "to": {
+     "altitudeKm": 2800,
+     "lonDeg": 70,
+     "latDeg": 0
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.8,
+     "text": "> 5 MIRROR PANELS ON THE MOON",
+     "kind": "fact",
+     "source": "https://www.nasa.gov/missions/lro/laser-beams-reflected-between-earth-and-moon-boost-science/"
+    },
+    {
+     "at": 2.8,
+     "text": "> LASER PULSES BOUNCE BACK",
+     "kind": "fact",
+     "source": "https://www.nasa.gov/missions/lro/laser-beams-reflected-between-earth-and-moon-boost-science/"
+    },
+    {
+     "at": 4.8,
+     "text": "> ROUND TRIP: ~2.5 SECONDS",
+     "kind": "fact",
+     "source": "https://www.nasa.gov/missions/lro/laser-beams-reflected-between-earth-and-moon-boost-science/"
+    },
+    {
+     "at": 6.8,
+     "text": "> DISTANCE TO A FEW MM",
+     "kind": "fact",
+     "source": "https://www.nasa.gov/missions/lro/laser-beams-reflected-between-earth-and-moon-boost-science/"
+    },
+    {
+     "at": 9.6,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 11.4,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.8,
+     "duration": 8,
+     "asset": "apollo-reflector",
+     "label": "APOLLO 14 REFLECTOR"
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "drifting",
+   "chapter": "drifting",
+   "at": 4
+  },
+  {
+   "name": "earth-zoom",
+   "chapter": "home",
+   "at": 6
+  },
+  {
+   "name": "reflector",
+   "chapter": "how",
+   "at": 4
+  },
+  {
+   "name": "sign-off",
+   "chapter": "how",
+   "at": 12.5
+  }
+ ]
+}
