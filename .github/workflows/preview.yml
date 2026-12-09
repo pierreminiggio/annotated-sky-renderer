@@ -45,6 +45,9 @@ jobs:
         with:
           path: .cache/assets
           key: assets-${{ inputs.episode }}-${{ hashFiles(format('episodes/{0}/episode.json', inputs.episode)) }}
+          # a changed episode.json starts from the last cache of the episode: only the new assets are downloaded (the sites that host them
+          # sometimes time out, and every parallel job would otherwise ask them again)
+          restore-keys: assets-${{ inputs.episode }}-
       - run: node scripts/fetch-assets.mjs --episode "${{ inputs.episode }}"
       - if: inputs.kind != 'thumbnails'
         run: node scripts/stills.mjs --episode "${{ inputs.episode }}" ${{ inputs.only != '' && format('--only "{0}"', inputs.only) || '' }}

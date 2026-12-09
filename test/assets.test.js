@@ -142,3 +142,31 @@ test('a rate-limited download waits (as long as the server asks) before trying a
     await s.close();
   }
 });
+
+test('a cached file is reused when it was downloaded from the same address, or when we do not know where from (an older cache), and fetched again from another', async () => {
+  let hits = 0;
+  const s = await server((req, res) => { hits++; res.end(`v${hits}`); });
+
+  try {
+    const dir = tmp();
+    const dest = path.join(dir, 'cached.jpg');
+    const url = `${s.url}/one`;
+    await fetchAsset({ url }, dest);
+    assert.equal(fs.readFileSync(dest, 'utf8'), 'v1');
+    await fetchAsset({ url }, dest);
+    assert.equal(hits, 1, 'same address: from the cache');
+
+    fs.rmSync(`${dest}.url`);
+    await fetchAsset({ url: `${s.url}/two` }, dest);
+    assert.equal(hits, 1, 'a cache saved before the address was recorded is trusted (it cannot be told apart)');
+
+    await fetchAsset({ url }, dest); // records nothing new: the file is still the one of the first address
+    fs.writeFileSync(`${dest}.url`, `${s.url}/one`);
+    await fetchAsset({ url: `${s.url}/two` }, dest);
+    assert.equal(hits, 2, 'another address: downloaded again');
+    assert.equal(fs.readFileSync(dest, 'utf8'), 'v2');
+    assert.equal(fs.readFileSync(`${dest}.url`, 'utf8'), `${s.url}/two`);
+  } finally {
+    await s.close();
+  }
+});
