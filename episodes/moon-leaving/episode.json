@@ -70,9 +70,9 @@
    }
   },
   "earth": {
-   "url": "https://eoimages.gsfc.nasa.gov/images/imagerecords/73000/73884/world.topo.bathy.200411.3x5400x2700.jpg",
+   "url": "https://svs.gsfc.nasa.gov/vis/a000000/a002900/a002915/bluemarble-2048.png",
    "license": "NASA content, free to use with credit (NASA media usage guidelines)",
-   "credit": "Blue Marble Next Generation (cloud-free true-colour Earth, 2004): NASA Earth Observatory, NASA/Reto Stöckli, via NASA Visible Earth.",
+   "credit": "Blue Marble, a seamless true-colour mosaic of the Earth (2004): NASA/Goddard Space Flight Center Scientific Visualization Studio; the Blue Marble Next Generation data is courtesy of Reto Stockli (NASA/GSFC) and NASA's Earth Observatory.",
    "sha256": "",
    "file": "earth.jpg",
    "convert": {
