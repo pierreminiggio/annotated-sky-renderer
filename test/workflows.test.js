@@ -39,6 +39,37 @@ test('the workflows use spaces for indentation (a tab is a YAML error)', () => {
   }
 });
 
+test('the render workflow takes an optional language (English by default) and checks it in the plan job, before anything renders', () => {
+  const text = fs.readFileSync(`${dir}/render.yml`, 'utf8');
+  const input = text.match(/^ {6}language:\n((?: {8}.+\n)+)/m);
+
+  assert.ok(input, 'a `language` input');
+  assert.match(input[1], /required: false/);
+  assert.match(input[1], /default: en\b/);
+
+  const jobs = text.split(/\n  (?=[a-z]+:\n    (?:needs|runs-on))/);
+  const planJob = jobs.find((job) => job.startsWith('plan:'));
+
+  assert.ok(planJob, 'the plan job');
+  assert.match(planJob, /env:\n\s+EPISODE_LANGUAGE: \$\{\{ inputs\.language \}\}/, 'the language goes through the environment');
+  assert.equal(planJob.match(/scripts\/plan\.mjs/g).length, 2);
+  assert.equal(planJob.match(/scripts\/plan\.mjs[^\n]*--language "\$EPISODE_LANGUAGE"/g).length, 2, 'both plan calls get it');
+
+  for (const job of jobs.filter((j) => /^[a-z]+:\n/.test(j) && !j.startsWith('plan:'))) {
+    assert.ok(/needs:/.test(job), 'every other job waits for the plan (and so for its language check)');
+  }
+});
+
+test('the language, free text, is never written into a shell command', () => {
+  for (const file of files) {
+    for (const line of fs.readFileSync(`${dir}/${file}`, 'utf8').split('\n')) {
+      if (/inputs\.language/.test(line)) {
+        assert.ok(/^\s+(EPISODE_LANGUAGE:|language:)/.test(line) || /^\s*#/.test(line), `${file}: ${line.trim()}`);
+      }
+    }
+  }
+});
+
 test('the render workflow downloads the thumbnails artifact only when the episode designs thumbnails (a Short has none)', () => {
   const text = fs.readFileSync(`${dir}/render.yml`, 'utf8');
   const steps = text.split(/\n      - /);

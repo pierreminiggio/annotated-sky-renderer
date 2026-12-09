@@ -23,6 +23,10 @@ on:
         description: Longest segment, in frames
         required: false
         default: '450'
+      language:
+        description: Language code of the episode (en, fr...); the run fails at once when the episode does not exist in it
+        required: false
+        default: en
 
 permissions:
   contents: read
@@ -40,9 +44,13 @@ jobs:
         with:
           node-version: 22
       - id: plan
+        # the language is free text: it goes through the environment, never into the command line. An episode that does not exist in
+        # it fails here, before any segment, thumbnail or assembly job starts (they all need this one).
+        env:
+          EPISODE_LANGUAGE: ${{ inputs.language }}
         run: |
-          node scripts/plan.mjs --episode "${{ inputs.episode }}"
-          echo "matrix=$(node scripts/plan.mjs --episode "${{ inputs.episode }}" --matrix --segment-frames "${{ inputs.segment_frames }}")" >> "$GITHUB_OUTPUT"
+          node scripts/plan.mjs --episode "${{ inputs.episode }}" --language "$EPISODE_LANGUAGE"
+          echo "matrix=$(node scripts/plan.mjs --episode "${{ inputs.episode }}" --language "$EPISODE_LANGUAGE" --matrix --segment-frames "${{ inputs.segment_frames }}")" >> "$GITHUB_OUTPUT"
 
   segment:
     needs: plan

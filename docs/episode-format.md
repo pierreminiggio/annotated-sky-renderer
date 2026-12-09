@@ -129,3 +129,13 @@ action is the sentence that closes the opening of the description; by default "W
 one must be a single line of 500 characters or fewer without `<` or `>`; an empty one means the default. The `Episode metadata` workflow
 (`.github/workflows/metadata.yml`, inputs `episode` and `call_to_action`) runs the same script and uploads `metadata-<slug>`, so the content
 manager can give an episode already on YouTube a description that points to the next stop.
+
+## Language
+
+An episode is rendered in one language. Every episode is written in English and none is translated yet, so `en` is the only language
+available (`availableLanguages` in `lib/language.js`; a translation will extend it). `node scripts/plan.mjs --episode <slug> [--language <code>]`
+and the `language` input of the `Render episode` workflow (optional, default `en`) check it before anything renders: no language, an empty
+one or `en` passes; any other code (`fr`) fails with `Episode "<slug>" is not available in "fr" (available: en).`, and so does a value that
+is not a language code (`EN`, `en-us`, `english`: a lowercase two-letter code, optionally with an upper-case region such as `pt-BR`). The
+check is in the `plan` job, which every other job needs, so a refused language costs seconds and renders nothing. The language is free
+text, so the workflow passes it through the environment, never in the command line.

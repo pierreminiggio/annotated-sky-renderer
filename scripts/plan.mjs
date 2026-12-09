@@ -1,5 +1,7 @@
 // Validates an episode and prints its plan; with --matrix prints the GitHub Actions matrix of segments (JSON).
+// --language <code> (default en) makes it fail when the episode does not exist in that language.
 import { validateEpisode } from '../lib/episode.js';
+import { checkLanguage } from '../lib/language.js';
 import { splitSegments } from '../lib/segments.js';
 import { compile } from '../lib/timeline.js';
 import { buildMetadata } from '../lib/metadata.js';
@@ -8,6 +10,15 @@ import { loadEpisode, parseArgs } from './_args.mjs';
 
 const args = parseArgs(process.argv.slice(2));
 const episode = await loadEpisode(args.episode);
+
+// --language <code>: no language means English; an episode that does not exist in the language fails here, before any job renders.
+const language = checkLanguage(episode, args.language);
+
+if (!language.ok) {
+  console.error(language.error);
+  process.exit(1);
+}
+
 const result = validateEpisode(episode);
 
 if (!result.ok) {
