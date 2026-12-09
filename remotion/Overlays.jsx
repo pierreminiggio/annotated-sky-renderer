@@ -34,6 +34,8 @@ export const Targets = ({ targets, width, height, localSeconds }) => (
  * Planets and moons seen as points of light: a bright core in a soft halo (Jupiter, brighter than the stars around it), or a
  * small grey dot for a moon (too small to show any shape: that is what the zoom screen is for).
  */
+const LABEL_FONT = '"DejaVu Sans Mono", "Liberation Mono", monospace';
+
 export const SkyPoints = ({ points, width, height }) => (
   <svg width={width} height={height} style={{ position: 'absolute', inset: 0 }}>
     <defs>
@@ -48,7 +50,13 @@ export const SkyPoints = ({ points, width, height }) => (
       </radialGradient>
     </defs>
     {points.map((p) =>
-      p.kind === 'moon' ? (
+      p.kind === 'world' ? (
+        <g key={p.id} opacity={p.opacity}>
+          <circle cx={p.x} cy={p.y} r={18} fill="url(#planet-halo)" />
+          <circle cx={p.x} cy={p.y} r={3} fill="#fffaf0" />
+          <text x={p.x + 24} y={p.y + 7} fill={PALETTE.text.primary} fontFamily={LABEL_FONT} fontSize={hudLayout(width, height, 1).font.gps} letterSpacing="2" style={{ paintOrder: 'stroke', stroke: '#000', strokeWidth: 4, strokeLinejoin: 'round' }}>{p.label}</text>
+        </g>
+      ) : p.kind === 'moon' ? (
         <g key={p.id}>
           <circle cx={p.x} cy={p.y} r={9} fill="url(#moon-halo)" />
           <circle cx={p.x} cy={p.y} r={2.8} fill="#e6e1d8" />

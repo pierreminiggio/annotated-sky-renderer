@@ -45,6 +45,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
   const sun = scene.sun; // the Sun turns with the ship when it faces its destination (lib/transit.js)
   const ahead = scene.ahead ? { body: scene.ahead.body, position: scene.ahead.position, textures: texturesOf(textures, scene.ahead.body.id) } : null;
   const moonPoints = scene.moons.filter((m) => m.screen.visible && m.screen.x > -40 && m.screen.x < width + 40 && m.screen.y > -40 && m.screen.y < height + 40).map((m) => ({ id: m.id, kind: 'moon', ...m.screen }));
+  const worldDots = scene.dots.map((d) => ({ id: `world-${d.id}`, kind: 'world', x: d.x, y: d.y, opacity: d.opacity, label: d.name.toUpperCase() }));
   const planets = scene.sky.filter((object) => object.screen.visible && object.screen.x > -40 && object.screen.x < width + 40 && object.screen.y > -40 && object.screen.y < height + 40).map((object) => ({ id: object.id, kind: 'planet', ...object.screen }));
 
   return (
@@ -58,7 +59,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
         </Moon>
       </AbsoluteFill>
       {ir > 0 && <InfraredHud level={ir} width={width} height={height} localSeconds={local} />}
-      {planets.length + moonPoints.length > 0 && <SkyPoints points={[...planets, ...moonPoints]} width={width} height={height} />}
+      {planets.length + moonPoints.length + worldDots.length > 0 && <SkyPoints points={[...planets, ...moonPoints, ...worldDots]} width={width} height={height} />}
       <Targets targets={targets} width={width} height={height} localSeconds={local} />
       {scene.zooms.map((zoom) => (
         <ZoomScreen key={zoom.object} zoom={zoom} scene={scene} seconds={compiled.startSec + local} light={sunInCameraFrame(sun, scene.basis)} quality={quality} width={width} height={height} textures={textures} />

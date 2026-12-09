@@ -55,21 +55,71 @@ test('every handover is seamless: the next chapter starts with the same view dir
   }
 });
 
-test('the ship is seen leaving: the world it leaves shrinks to a small disc before it turns', () => {
+test('every world is drawn at its true size and distance: nothing is enlarged, the ship is what moves', () => {
+  assert.equal(belt.enlarge, undefined);
+
+  for (const body of bodiesOf(belt)) {
+    assert.equal(body.enlarge, undefined, `${body.id}: no enlargement`);
+  }
+
+  for (const [i, chapter] of belt.chapters.entries()) {
+    assert.equal(chapter.enlarge, undefined, `${chapter.id}: no enlargement`);
+
+    for (const t of [0, chapter.duration / 3, (2 * chapter.duration) / 3, chapter.duration]) {
+      const scene = sceneAt(belt, i, t);
+      assert.equal(scene.eyeState.altitudeKm, scene.state.altitudeKm, `${chapter.id} at ${t}s: the camera is at its true altitude`);
+
+      if (scene.ahead) {
+        const truth = belt.bodies[chapter.ahead.body].radiusKm + (belt.bodies[chapter.ahead.body].route.distanceKm - bodyOf(belt, chapter).radiusKm - scene.state.altitudeKm - belt.bodies[chapter.ahead.body].radiusKm);
+        assert.ok(Math.abs(scene.ahead.distanceKm - truth) < 1, `${chapter.id} at ${t}s: the world ahead is at its true distance`);
+      }
+    }
+  }
+});
+
+test('the ship is seen leaving: the world it leaves shrinks all along, and is only a speck when the ship turns to face the next one', () => {
   for (const chapter of belt.chapters.filter((c) => c.ahead)) {
     const i = index(chapter.id);
     const body = bodyOf(belt, chapter);
-    const at = (t) => {
+    const px = (t) => {
       const scene = sceneAt(belt, i, t);
 
-      return discFraction(scene.eyeState.altitudeKm, body.radiusKm, scene.fovDeg);
+      return discFraction(scene.eyeState.altitudeKm, body.radiusKm, scene.fovDeg) * 540; // the disc's radius in pixels (1080 px picture)
     };
     const turn = chapter.looks.at(-1).at;
-    assert.ok(at(0) > 0.2, `${chapter.id}: starts as a recognisable disc (${at(0)})`);
-    assert.ok(at(turn) < 0.25, `${chapter.id}: a small disc when it turns (${at(turn)})`);
-    assert.ok(Math.abs(at(chapter.duration) - 0.04) < 0.003, `${chapter.id}: a speck at the end`);
-    assert.ok(at(turn) < at(turn / 2) && at(turn / 2) < at(0), `${chapter.id}: shrinks all along`);
+    assert.ok(px(0) > 100, `${chapter.id}: starts as a big disc (${px(0)} px)`);
+    assert.ok(px(turn) < 12, `${chapter.id}: a few pixels when the turn starts (${px(turn)} px)`);
+    assert.ok(px(chapter.duration) < 1, `${chapter.id}: a point at the end (${px(chapter.duration)} px)`);
+    assert.ok(px(turn) < px(turn / 2) && px(turn / 2) < px(0), `${chapter.id}: shrinks all along`);
   }
+});
+
+test('a world far away is a labelled point of light, which fades into its disc as the ship nears it', () => {
+  const i = index('vesta-approach');
+  const first = sceneAt(belt, i, 0);
+  assert.equal(first.dots.length, 1);
+  assert.equal(first.dots[0].name, 'Vesta');
+  assert.equal(first.dots[0].opacity, 1);
+  assert.ok(first.dots[0].radiusPx < 0.1, `a speck: ${first.dots[0].radiusPx} px`);
+
+  const chapter = belt.chapters[i];
+  const lastDot = [...Array(281).keys()].map((k) => (k / 280) * chapter.duration).filter((t) => sceneAt(belt, i, t).dots.length > 0).at(-1);
+  assert.ok(lastDot > 3 && lastDot < 11, `the point is replaced by the disc after ${lastDot}s: the dead part of the flight is short`);
+  assert.equal(sceneAt(belt, i, chapter.duration).dots.length, 0, 'a disc at the end: no point');
+
+  // the ship turns towards the world ahead while it is still a speck: it comes into the picture as a point
+  const leaving = index('vesta-leaving');
+  const turned = sceneAt(belt, leaving, belt.chapters[leaving].duration);
+  assert.ok(turned.dots.some((d) => d.name === 'Ceres' && d.opacity === 1), 'the world ahead is a point of light dead ahead after the turn');
+  assert.ok(Math.hypot(turned.dots.find((d) => d.name === 'Ceres').x - turned.center.x, turned.dots.find((d) => d.name === 'Ceres').y - turned.center.y) < 2, 'in the middle of the picture');
+});
+
+test('the camera planes reach the true distances of the journey', () => {
+  const i = index('vesta-approach');
+  const scene = sceneAt(belt, i, 0);
+  const distance = (bodyOf(belt, belt.chapters[i]).radiusKm + scene.state.altitudeKm) / bodyOf(belt, belt.chapters[i]).radiusKm;
+  assert.ok(scene.far > distance && scene.near < distance, 'the world is between the near and the far plane');
+  assert.ok(scene.far / scene.near < 5e7, `a depth range the GPU can resolve (${scene.far / scene.near})`);
 });
 
 test('the first frame says the ship is leaving Mars, not heading to it', () => {

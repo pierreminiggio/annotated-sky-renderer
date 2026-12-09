@@ -4,7 +4,7 @@
   "title": "Crossing the Asteroid Belt",
   "description": {
     "stop": "the asteroid belt",
-    "note": "Vesta and Ceres are drawn from NASA's Dawn mosaics wrapped on a flattened sphere with their published axes (not a 3D mesh), 16 Psyche from a convex shape model scaled to its published size and painted plain grey because no map of it exists, Mars from a Viking map and Jupiter from a Voyager map. Each world is shown enlarged while it is far away (the GPS keeps the true distance); the ship flies from one stop to the next and turns to face the next world. The map of the belt draws the stops on one line outwards from the Sun, at the distances of their orbits: the real positions of the bodies on their orbits are not shown. The Trojan swarms on it are schematic, and the Trojan asteroids are not shown up close: NASA's Lucy will make its first Trojan flyby in August 2027. Mission pictures (Dawn, Psyche, Lucy) are marked as photographs or artwork on screen.",
+    "note": "Vesta and Ceres are drawn from NASA's Dawn mosaics wrapped on a flattened sphere with their published axes (not a 3D mesh), 16 Psyche from a convex shape model scaled to its published size and painted plain grey because no map of it exists, Mars from a Viking map and Jupiter from a Voyager map. Every world is drawn at its true size and true distance (a world too far away to show a disc is a point of light); the ship flies from one stop to the next, fast through the empty middle and slowly near each world, and turns to face the next world. The map of the belt draws the stops on one line outwards from the Sun, at the distances of their orbits: the real positions of the bodies on their orbits are not shown. The Trojan swarms on it are schematic, and the Trojan asteroids are not shown up close: NASA's Lucy will make its first Trojan flyby in August 2027. Mission pictures (Dawn, Psyche, Lucy) are marked as photographs or artwork on screen.",
     "keywordsParagraph": "Crossing the asteroid belt: the trip from Mars toward Jupiter, the main asteroid belt, Vesta and its giant Rheasilvia basin, the dwarf planet Ceres and the bright spots of Occator crater, the metal-rich asteroid 16 Psyche and the Jupiter Trojans.",
     "hashtags": [
       "#asteroidbelt",
@@ -80,10 +80,6 @@
           "name": "VESTA"
         },
         "distanceKm": 125000000
-      },
-      "enlarge": {
-        "startDiscFraction": 0.22,
-        "naturalBelowKm": 1500
       }
     },
     "ceres": {
@@ -111,10 +107,6 @@
           "name": "CERES"
         },
         "distanceKm": 60700000
-      },
-      "enlarge": {
-        "startDiscFraction": 0.22,
-        "naturalBelowKm": 2500
       }
     },
     "psyche": {
@@ -142,10 +134,6 @@
           "name": "PSYCHE"
         },
         "distanceKm": 23000000
-      },
-      "enlarge": {
-        "startDiscFraction": 0.2,
-        "naturalBelowKm": 600
       }
     }
   },
@@ -356,11 +344,6 @@
       "ahead": {
         "body": "vesta"
       },
-      "enlarge": {
-        "startDiscFraction": 0.04,
-        "naturalBelowKm": 20000,
-        "startAltitudeKm": 62996348.0
-      },
       "camera": {
         "from": {
           "altitudeKm": 20000,
@@ -430,12 +413,12 @@
           "lonDeg": -100,
           "latDeg": -35
         },
-        "ease": "inOutSine"
+        "ease": "outCubic"
       },
       "lines": [
         {
           "at": 1.5,
-          "text": "> VESTA AHEAD, SHOWN ENLARGED",
+          "text": "> VESTA AHEAD, STILL A POINT OF LIGHT",
           "kind": "status"
         },
         {
@@ -536,11 +519,6 @@
       "ahead": {
         "body": "ceres"
       },
-      "enlarge": {
-        "startDiscFraction": 0.04,
-        "naturalBelowKm": 1500,
-        "startAltitudeKm": 30699267.5
-      },
       "camera": {
         "from": {
           "altitudeKm": 250,
@@ -599,12 +577,12 @@
           "lonDeg": -135,
           "latDeg": 20
         },
-        "ease": "inOutSine"
+        "ease": "outCubic"
       },
       "lines": [
         {
           "at": 1.5,
-          "text": "> CERES AHEAD, SHOWN ENLARGED",
+          "text": "> CERES AHEAD, STILL A POINT OF LIGHT",
           "kind": "status"
         },
         {
@@ -726,11 +704,6 @@
       "ahead": {
         "body": "psyche"
       },
-      "enlarge": {
-        "startDiscFraction": 0.04,
-        "naturalBelowKm": 2500,
-        "startAltitudeKm": 11999420
-      },
       "camera": {
         "from": {
           "altitudeKm": 450,
@@ -746,8 +719,8 @@
       },
       "looks": [
         {
-          "at": 8,
-          "turn": 8,
+          "at": 10,
+          "turn": 7,
           "yawDeg": 180,
           "stay": true
         }
@@ -789,12 +762,12 @@
           "lonDeg": -30,
           "latDeg": 20
         },
-        "ease": "inOutSine"
+        "ease": "outCubic"
       },
       "lines": [
         {
           "at": 1.5,
-          "text": "> PSYCHE AHEAD, SHOWN ENLARGED",
+          "text": "> PSYCHE AHEAD, STILL A POINT OF LIGHT",
           "kind": "status"
         },
         {
@@ -886,11 +859,6 @@
       "body": "psyche",
       "solarMap": {
         "at": 0
-      },
-      "enlarge": {
-        "startDiscFraction": 0.06,
-        "naturalBelowKm": 600,
-        "startAltitudeKm": 2000000
       },
       "camera": {
         "from": {
