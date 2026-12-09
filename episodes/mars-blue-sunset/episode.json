@@ -1,0 +1,235 @@
+{
+ "schema": 1,
+ "slug": "mars-blue-sunset",
+ "title": "Sunsets on Mars are blue",
+ "description": {
+  "stop": "Mars",
+  "keywordsParagraph": "Why sunsets on Mars look blue: the very fine dust in the Martian atmosphere keeps blue light close to the direction of the Sun, as Curiosity's Mastcam photographed from Gale Crater on April 15, 2015.",
+  "hashtags": [
+   "#mars",
+   "#space",
+   "#astronomy",
+   "#Shorts"
+  ],
+  "tags": [
+   "Mars",
+   "blue sunset",
+   "Mars sunset",
+   "Curiosity",
+   "Gale Crater",
+   "Mars facts",
+   "space",
+   "NASA"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Mars",
+  "radiusKm": 3389.5,
+  "palette": "mars",
+  "sun": [
+   5.4,
+   0.5,
+   5.0
+  ]
+ },
+ "route": {
+  "from": {
+   "name": "HIGH ORBIT",
+   "kind": "mars"
+  },
+  "to": {
+   "name": "MARS"
+  },
+  "distanceKm": 12000
+ },
+ "thumbnailAtSeconds": 12,
+ "assets": {
+  "color": {
+   "url": "https://planetarymaps.usgs.gov/mosaic/Mars_Viking_ClrMosaic_global_925m.tif",
+   "license": "Public domain (USGS Astrogeology Science Center)",
+   "credit": "Mars colour map: Viking Orbiter Global Color Mosaic (925 m), NASA/JPL/USGS Astrogeology Science Center.",
+   "sha256": "",
+   "file": "mars-color.jpg",
+   "convert": {
+    "tool": "vips",
+    "width": 8192,
+    "height": 4096
+   }
+  },
+  "sunset": {
+   "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA19400.jpg",
+   "license": "NASA/JPL image, free to use with credit (JPL image use policy)",
+   "credit": "Sunset in Mars' Gale Crater, Curiosity rover Mastcam, sol 956 (April 15, 2015): NASA/JPL-Caltech/MSSS/Texas A&M Univ.",
+   "sha256": "",
+   "file": "mars-sunset.jpg",
+   "convert": {
+    "width": 600
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "two-sunsets",
+   "title": "Two sunsets",
+   "duration": 10,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 12000,
+     "lonDeg": 137,
+     "latDeg": -5
+    },
+    "to": {
+     "altitudeKm": 9500,
+     "lonDeg": 137,
+     "latDeg": -5
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> EARTH SUNSETS: RED",
+     "kind": "fact",
+     "source": "https://spaceplace.nasa.gov/blue-sky/"
+    },
+    {
+     "at": 3.4,
+     "text": "> MARS SUNSETS: BLUE",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars/"
+    }
+   ]
+  },
+  {
+   "id": "curiosity",
+   "title": "Seen by Curiosity",
+   "duration": 11,
+   "mood": "calm",
+   "camera": {
+    "from": {
+     "altitudeKm": 9500,
+     "lonDeg": 137,
+     "latDeg": -5
+    },
+    "to": {
+     "altitudeKm": 7500,
+     "lonDeg": 137,
+     "latDeg": -5
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.8,
+     "text": "> CURIOSITY, GALE CRATER",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/news/nasas-curiosity-rover-views-serene-sundown-on-mars/"
+    },
+    {
+     "at": 3.2,
+     "text": "> APRIL 15, 2015",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/news/nasas-curiosity-rover-views-serene-sundown-on-mars/"
+    },
+    {
+     "at": 5.2,
+     "text": "> SEEN BY ITS MASTCAM",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/news/nasas-curiosity-rover-views-serene-sundown-on-mars/"
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.8,
+     "duration": 9,
+     "asset": "sunset",
+     "label": "GALE CRATER, SOL 956",
+     "kicker": "NASA IMAGE"
+    }
+   ]
+  },
+  {
+   "id": "fine-dust",
+   "title": "Why it is blue",
+   "duration": 13,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 7500,
+     "lonDeg": 137,
+     "latDeg": -5
+    },
+    "to": {
+     "altitudeKm": 6000,
+     "lonDeg": 137,
+     "latDeg": -5
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.8,
+     "text": "> VERY FINE DUST IN THE AIR",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars/"
+    },
+    {
+     "at": 2.8,
+     "text": "> BLUE LIGHT STAYS CLOSE",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars/"
+    },
+    {
+     "at": 4.8,
+     "text": "> TO THE SUN'S DIRECTION",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars/"
+    },
+    {
+     "at": 7,
+     "text": "> THE REST: YELLOW TO ORANGE",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/solar-system/planets/mars/what-does-a-sunrise-sunset-look-like-on-mars/"
+    },
+    {
+     "at": 9.4,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 10.4,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "first-frame",
+   "chapter": "two-sunsets",
+   "at": 0
+  },
+  {
+   "name": "photo",
+   "chapter": "curiosity",
+   "at": 4
+  },
+  {
+   "name": "dust",
+   "chapter": "fine-dust",
+   "at": 5
+  },
+  {
+   "name": "sign-off",
+   "chapter": "fine-dust",
+   "at": 12
+  }
+ ]
+}
