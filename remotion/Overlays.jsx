@@ -3,6 +3,8 @@ import { Img, staticFile } from 'remotion';
 import { bracketHalf } from '../lib/overlays.js';
 import { PALETTE, hudLayout } from '../lib/layout.js';
 import { LensMoon } from './LensMoon.jsx';
+import { DEFAULT_LANGUAGE } from '../lib/language.js';
+import { t } from '../lib/i18n.js';
 
 const GREEN = PALETTE.text.primary;
 const font = '"DejaVu Sans Mono", "Liberation Mono", monospace';
@@ -78,7 +80,7 @@ const LOOK = {
 };
 
 /** The time lens: a square window in the middle of the HUD showing a past state of the Moon. */
-export const TimeLens = ({ lens, textures, anisotropy, width, height, frame }) => {
+export const TimeLens = ({ lens, textures, anisotropy, width, height, frame, language = DEFAULT_LANGUAGE }) => {
   const layout = hudLayout(width, height, 4);
   const FONT = layout.font;
   const size = layout.lens.w;
@@ -91,7 +93,7 @@ export const TimeLens = ({ lens, textures, anisotropy, width, height, frame }) =
   return (
     <div style={{ position: 'absolute', left, top, width: size, height: size, opacity: lens.open, transform: `scale(${0.92 + 0.08 * lens.open})`, fontFamily: font }}>
       <div style={{ position: 'absolute', left: '50%', top: headerTop, transform: 'translateX(-50%)', padding: '6px 18px', background: `rgba(2,16,10,${PALETTE.panelAlpha})`, borderRadius: 6, textAlign: 'center', whiteSpace: 'nowrap', color: look.frame, textShadow: '0 0 6px #000' }}>
-        <div style={{ fontSize: FONT.lensKicker, letterSpacing: 6, lineHeight: 1.2 }}>TIME LENS</div>
+        <div style={{ fontSize: FONT.lensKicker, letterSpacing: 6, lineHeight: 1.2 }}>{t(language, 'hud.timeLens')}</div>
         <div style={{ fontSize: FONT.lensLabel, letterSpacing: 2, lineHeight: 1.2 }}>{lens.label}</div>
       </div>
       <div style={{ position: 'absolute', inset: 0, border: `2px solid ${look.frame}`, background: '#020403', overflow: 'hidden' }}>
@@ -156,7 +158,7 @@ export const PhotoWindow = ({ photo, file, width, height }) => {
 };
 
 /** What the infrared imager adds to the HUD: its badge and faint scanlines. */
-export const InfraredHud = ({ level, width, height, localSeconds }) => {
+export const InfraredHud = ({ level, width, height, localSeconds, language = DEFAULT_LANGUAGE }) => {
   const layout = hudLayout(width, height, 4);
   const b = layout.badge;
 
@@ -164,7 +166,7 @@ export const InfraredHud = ({ level, width, height, localSeconds }) => {
   <>
     <div style={{ position: 'absolute', inset: 0, opacity: level * 0.18, background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.6) 0px, rgba(0,0,0,0.6) 1px, transparent 1px, transparent 4px)' }} />
     <div style={{ position: 'absolute', left: b.x, width: b.w, top: b.y, textAlign: b.align, lineHeight: b.lineHeight ? `${b.lineHeight}px` : undefined, fontFamily: font, fontSize: layout.font.badge, letterSpacing: 6, color: GREEN, opacity: level, textShadow: '0 0 6px #000' }}>
-      <span style={{ opacity: Math.floor(localSeconds * 2) % 2 === 0 ? 1 : 0.35 }}>●</span> IR IMAGER ON
+      <span style={{ opacity: Math.floor(localSeconds * 2) % 2 === 0 ? 1 : 0.35 }}>●</span> {t(language, 'hud.irImagerOn')}
     </div>
   </>
   );

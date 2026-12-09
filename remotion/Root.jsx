@@ -5,7 +5,7 @@ import { Thumbnail } from './Thumbnail.jsx';
 import { compile } from '../lib/timeline.js';
 import { qualityFor } from '../lib/quality.js';
 
-// Props: { episode, chapterIndex, textures: { color: string|null, bump: string|null }, quality }.
+// Props: { episode, chapterIndex, textures: { color: string|null, bump: string|null }, quality, language } (language: the labels of lib/i18n/, en by default).
 // The composition is as long as the chapter it renders; the chapter's own clock starts at 0.
 export const Root = () => (
   <>
@@ -16,7 +16,7 @@ export const Root = () => (
       height={1080}
       fps={30}
       durationInFrames={30}
-      defaultProps={{ episode: null, chapterIndex: 0, textures: { color: null, bump: null }, quality: qualityFor() }}
+      defaultProps={{ episode: null, chapterIndex: 0, textures: { color: null, bump: null }, quality: qualityFor(), language: 'en' }}
       calculateMetadata={({ props }) => {
         const { episode, chapterIndex } = props;
         const timeline = compile(episode);

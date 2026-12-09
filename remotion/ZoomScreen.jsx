@@ -3,6 +3,8 @@ import { ThreeCanvas } from '@remotion/three';
 import { Asteroid } from './Asteroid.jsx';
 import { PALETTE, hudLayout } from '../lib/layout.js';
 import { useColorMap } from './textures.js';
+import { DEFAULT_LANGUAGE } from '../lib/language.js';
+import { t } from '../lib/i18n.js';
 
 const GREEN = PALETTE.text.primary;
 const font = '"DejaVu Sans Mono", "Liberation Mono", monospace';
@@ -52,7 +54,7 @@ const RockZoom = ({ moon, w, h, seconds, light, quality, shape }) => {
  * The zoom screen: a HUD panel with a magnified view of something too small to see in the main picture, joined by a line to where
  * it is in that picture. The camera itself never zooms: it turns like a head, and this screen is the tool for small things.
  */
-export const ZoomScreen = ({ zoom, scene, seconds, light, quality, width, height, textures }) => {
+export const ZoomScreen = ({ zoom, scene, seconds, light, quality, width, height, textures, language = DEFAULT_LANGUAGE }) => {
   const { rect, alpha, from } = zoom;
   const FONT = hudLayout(width, height, 1).font;
   const moon = scene.moons.find((m) => m.id === zoom.object);
@@ -69,7 +71,7 @@ export const ZoomScreen = ({ zoom, scene, seconds, light, quality, width, height
         <rect x={rect.x} y={rect.y} width={rect.w} height={rect.h} fill={PALETTE.panel} fillOpacity={0.88} />
         <rect x={rect.picture.x} y={rect.picture.y} width={rect.picture.w} height={rect.picture.h} fill={BACKGROUND} />
         <rect x={rect.x} y={rect.y} width={rect.w} height={rect.h} fill="none" stroke={GREEN} strokeWidth="2" />
-        <text x={rect.x + 14} y={rect.y + rect.header.h * 0.72} fill={GREEN} fontFamily={font} fontSize={FONT.lensKicker} letterSpacing="3">ZOOM</text>
+        <text x={rect.x + 14} y={rect.y + rect.header.h * 0.72} fill={GREEN} fontFamily={font} fontSize={FONT.lensKicker} letterSpacing="3">{t(language, 'hud.zoom')}</text>
         {length > 60 && <line x1={start.x} y1={start.y} x2={end.x} y2={end.y} stroke={GREEN} strokeWidth="2" strokeDasharray="10 7" opacity="0.8" />}
       </svg>
       <div style={{ position: 'absolute', left: rect.picture.x, top: rect.picture.y, width: rect.picture.w, height: rect.picture.h, overflow: 'hidden' }}>

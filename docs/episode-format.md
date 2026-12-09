@@ -139,3 +139,25 @@ one or `en` passes; any other code (`fr`) fails with `Episode "<slug>" is not av
 is not a language code (`EN`, `en-us`, `english`: a lowercase two-letter code, optionally with an upper-case region such as `pt-BR`). The
 check is in the `plan` job, which every other job needs, so a refused language costs seconds and renders nothing. The language is free
 text, so the workflow passes it through the environment, never in the command line.
+
+### The texts that are not episode text
+
+Everything the viewer reads that does not come from `episode.json` lives in a catalog per language: `lib/i18n/en.js` (the reference) and
+`lib/i18n/es.js`, read with `t(language, key, params)` (`lib/i18n.js`). That is the HUD labels (`REC`, `ALTITUDE`, `DISTANCE TO DESTINATION`,
+`TIME LENS`, `ZOOM`, `IR IMAGER ON`, the default `PHOTO` kicker), the GPS words (`EARTH`, `MOON`, `NEAR SIDE`, `NORTH`, `ASTEROID BELT`...), the
+letters of the coordinates (`N S E W`, `O` for west in Spanish), the number separators (`384,400` and `8.4` in English, `384.400` and `8,4` in
+Spanish) and the frame of the video description (welcome, `This stop:`, call to action, `Chapters`, `Sources of the facts`, credits, disclaimer).
+The name of the project is one of them: `Annotated Sky` in English, `Cielo Anotado` in Spanish (`brand.name`). What stays in the episode and is
+translated with it: the typed log lines, chapter titles, lens and photo labels, the names of a route and of the stops of a journey, `description.stop`
+and the keywords, the thumbnails, and the sign-off lines `> END OF TRANSMISSION` / `> ANNOTATED SKY`.
+
+The Remotion components take a `language` prop (`en` by default; the render props carry it, see `renderFrames` / `renderStill`), the lib functions
+an optional `language` argument, and `buildMetadata(episode, { language })` writes the description in it. `npm test` checks that every language has
+the same keys and placeholders, that nothing is left in English in Spanish (except the words that are the same), that the labels fit their place in
+landscape and in portrait (the IR badge, the line under the coordinates, the distance label) and that no catalog text is written in `lib/`,
+`remotion/` or `scripts/` any more. **Having the texts in a language does not make an episode available in it**: `availableLanguages` stays `en` until an
+episode is translated, so `--language es` still fails.
+
+To add a language: copy `lib/i18n/en.js`, translate the values (keep the `{placeholders}`), register it in `lib/i18n.js`, run `npm test` (it tells which label does
+not fit), then translate the episodes and extend `availableLanguages`.
+

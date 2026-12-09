@@ -1,6 +1,8 @@
 import React from 'react';
 import { clock, cursorOn, logLine, visibleLines } from '../lib/hud.js';
 import { PALETTE, hudLayout } from '../lib/layout.js';
+import { DEFAULT_LANGUAGE } from '../lib/language.js';
+import { t } from '../lib/i18n.js';
 
 const { primary, dim } = PALETTE.text;
 const font = '"DejaVu Sans Mono", "Liberation Mono", monospace';
@@ -11,7 +13,7 @@ const Bracket = ({ size, style }) => <div style={{ position: 'absolute', width: 
 const panelStyle = { background: `rgba(2,16,10,${PALETTE.panelAlpha})`, borderRadius: 6 };
 
 /** Corner brackets, REC clock, chapter title and the typed observation log (the altitude is in the GPS panel). */
-export const Hud = ({ chapter, localSeconds, globalSeconds, chapterTitle, width, height }) => {
+export const Hud = ({ chapter, localSeconds, globalSeconds, chapterTitle, width, height, language = DEFAULT_LANGUAGE }) => {
   const lines = visibleLines(chapter, localSeconds, { maxLines: 4 });
   const layout = hudLayout(width, height, Math.max(1, lines.length));
   const { frame, pad, lineH, font: FONT } = layout;
@@ -27,7 +29,7 @@ export const Hud = ({ chapter, localSeconds, globalSeconds, chapterTitle, width,
       <Bracket size={layout.bracket} style={{ right: edge.right, bottom: edge.bottom, borderLeft: 0, borderTop: 0 }} />
 
       <div style={{ position: 'absolute', left: layout.rec.x, top: layout.rec.y, ...panelStyle, padding: `${pad}px`, fontSize: FONT.rec, letterSpacing: 4, lineHeight: 1.2, whiteSpace: 'nowrap' }}>
-        <span style={{ color: PALETTE.recordDot, opacity: blink ? 1 : 0.25 }}>●</span> REC {clock(globalSeconds)}
+        <span style={{ color: PALETTE.recordDot, opacity: blink ? 1 : 0.25 }}>●</span> {t(language, 'hud.rec')} {clock(globalSeconds)}
       </div>
 
       <div style={{ position: 'absolute', right: width - (layout.title.x + layout.title.w), top: layout.title.y, ...panelStyle, padding: `${pad}px`, fontSize: FONT.title, letterSpacing: 3, color: dim, lineHeight: 1.1, whiteSpace: 'nowrap' }}>

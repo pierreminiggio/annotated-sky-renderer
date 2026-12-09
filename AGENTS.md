@@ -30,6 +30,7 @@ Rules:
 - Node >= 22, ESM (`"type": "module"`).
 - Textures and rendered output are not committed (`public/*.jpg`, `public/*.png`, `out/`, `.cache/`, `node_modules/` are gitignored).
 - Keep `README.md` and `docs/episode-format.md` in sync when behavior or the episode format changes.
+- **No text the viewer reads is written in the code**, unless it is episode text: HUD labels, GPS words, number and coordinate formats and the frame of the description come from `lib/i18n/<language>.js` through `t(language, key)` (a test refuses a catalog text written in `lib/`, `remotion/` or `scripts/`). A new label goes into `en.js` and `es.js` together (the project is called "Annotated Sky" in English and "Cielo Anotado" in Spanish: `brand.name`). Spanish texts must fit where English ones do (the tests measure the IR badge, the coordinates line, the distance label). Texts in a language do not make an episode available in it: see `lib/language.js`.
 
 ## Context: where this project fits
 

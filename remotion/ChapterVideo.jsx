@@ -17,8 +17,9 @@ import { aheadBodyOf, hopRemainingKm } from '../lib/transit.js';
 import { sunInCameraFrame } from '../lib/sky.js';
 import { compile } from '../lib/timeline.js';
 import { trajectorySamples } from '../lib/trajectory.js';
+import { DEFAULT_LANGUAGE } from '../lib/language.js';
 
-export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
+export const ChapterVideo = ({ episode, chapterIndex, textures, quality, language = DEFAULT_LANGUAGE }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const timeline = compile(episode);
@@ -33,12 +34,12 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
   const bodyTextures = texturesOf(textures, body.id); // a journey with several stops has a map (or a model) per body
   const ir = sensorLevel(chapter, local);
   const lens = activeLens(chapter, local);
-  const photo = activePhoto(chapter, local);
+  const photo = activePhoto(chapter, local, language);
   const solar = episode.solarMap ? activeSolarMap(chapter, local) : null;
   // while the ship travels between two worlds the map of the region is its GPS, zoomed on the leg (the route of the two worlds takes over for the approach)
   const belt = solar ? { open: solar.open, cfg: episode.solarMap, leg: legOf(episode, chapterIndex), au: shipAu(episode, chapterIndex, state), distanceKm: beltDistanceKm(episode, chapterIndex, state), seed: episode.slug } : null;
   const destination = aheadBodyOf(episode, chapter); // a chapter that leaves for the next world shows the route of that leg
-  const route = useMemo(() => routeFor({ route: (destination ?? body).route }), [body, destination]);
+  const route = useMemo(() => routeFor({ route: (destination ?? body).route }, language), [body, destination, language]);
   const hop = destination ? { remainingKm: hopRemainingKm(episode, chapter, state), radiusKm: destination.radiusKm } : null;
   const gpsTextures = destination ? texturesOf(textures, destination.id) : bodyTextures; // the far end of the strip is the world ahead
   const fromTextures = route.from.body ? texturesOf(textures, route.from.body) : null;
@@ -58,15 +59,15 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
           ))}
         </Moon>
       </AbsoluteFill>
-      {ir > 0 && <InfraredHud level={ir} width={width} height={height} localSeconds={local} />}
+      {ir > 0 && <InfraredHud level={ir} width={width} height={height} localSeconds={local} language={language} />}
       {planets.length + moonPoints.length + worldDots.length > 0 && <SkyPoints points={[...planets, ...moonPoints, ...worldDots]} width={width} height={height} />}
       <Targets targets={targets} width={width} height={height} localSeconds={local} />
       {scene.zooms.map((zoom) => (
-        <ZoomScreen key={zoom.object} zoom={zoom} scene={scene} seconds={compiled.startSec + local} light={sunInCameraFrame(sun, scene.basis)} quality={quality} width={width} height={height} textures={textures} />
+        <ZoomScreen key={zoom.object} zoom={zoom} scene={scene} seconds={compiled.startSec + local} light={sunInCameraFrame(sun, scene.basis)} quality={quality} width={width} height={height} textures={textures} language={language} />
       ))}
-      {lens && <TimeLens lens={lens} textures={textures} anisotropy={quality.anisotropy} width={width} height={height} frame={frame} />}
+      {lens && <TimeLens lens={lens} textures={textures} anisotropy={quality.anisotropy} width={width} height={height} frame={frame} language={language} />}
       {photo && <PhotoWindow photo={photo} file={textures.files?.[photo.asset] ?? null} width={width} height={height} />}
-      <Gps rect={hudLayout(width, height, 4).gps} font={hudLayout(width, height, 4).font} state={state} radiusKm={radius} texture={bodyTextures.color} textures={gpsTextures} fromTextures={fromTextures} hop={hop} belt={belt} quality={quality} seconds={compiled.startSec + local} path={path} targets={targets} route={route} />
+      <Gps rect={hudLayout(width, height, 4).gps} font={hudLayout(width, height, 4).font} state={state} radiusKm={radius} texture={bodyTextures.color} textures={gpsTextures} fromTextures={fromTextures} hop={hop} belt={belt} quality={quality} seconds={compiled.startSec + local} path={path} targets={targets} route={route} language={language} />
       <Hud
         chapter={chapter}
         chapterTitle={chapter.title}
@@ -74,6 +75,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
         globalSeconds={compiled.startSec + local}
         width={width}
         height={height}
+        language={language}
       />
     </AbsoluteFill>
   );

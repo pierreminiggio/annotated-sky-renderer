@@ -6,7 +6,7 @@ workflow, polls it, downloads the final artifact and deletes the run.
 
 ## Layout
 - `episodes/<slug>/episode.json`: the whole content of an episode (facts with sources, camera moves, assets, metadata). Validated by `lib/episode.js`.
-- `lib/`: pure logic, no dependencies, unit-tested (camera, timeline, HUD typing, audio synthesis, metadata, assets, ffmpeg arguments).
+- `lib/`: pure logic, no dependencies, unit-tested (camera, timeline, HUD typing, audio synthesis, metadata, assets, ffmpeg arguments). `lib/i18n/` holds every text that is not episode text, per language (`en`, `es`): see `docs/episode-format.md`, "The texts that are not episode text".
 - `remotion/`: the picture (Remotion + three.js, one composition = one chapter).
 - `scripts/`: what the workflows run (`plan`, `fetch-assets`, `render-segment`, `bench`, `audio`, `assemble`, `smoke`).
 - `.github/workflows/ci.yml`: runs the tests (unit tests, then a 30-frame real render). Its only purpose.

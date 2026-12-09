@@ -5,6 +5,7 @@ import { spawn } from 'node:child_process';
 import { progressFilter } from '../lib/progress.js';
 import { qualityFor } from '../lib/quality.js';
 import { outputSize } from '../lib/scale.js';
+import { DEFAULT_LANGUAGE } from '../lib/language.js';
 
 /** CHROME_PATH (optional): the Chrome to use instead of the one Remotion downloads (for a machine that cannot download it). */
 const browserArgs = () => (process.env.CHROME_PATH ? [`--browser-executable=${process.env.CHROME_PATH}`] : []);
@@ -58,11 +59,11 @@ export function texturesFor(episode, procedural) {
 }
 
 /** @returns {Promise<number>} seconds spent */
-export function renderFrames({ episode, chapterIndex, from, to, output, textures, qualityName, scale = 1, concurrency = 2, quiet = false }) {
+export function renderFrames({ episode, chapterIndex, from, to, output, textures, qualityName, scale = 1, concurrency = 2, quiet = false, language = DEFAULT_LANGUAGE }) {
   outputSize(episode.video, scale); // refuses a scale that H.264 cannot encode, before Chrome starts
   fs.mkdirSync(path.dirname(output), { recursive: true });
   const propsFile = path.join('out', `props-${path.basename(output, '.mp4')}-${process.pid}.json`);
-  fs.writeFileSync(propsFile, JSON.stringify({ episode, chapterIndex, textures, quality: qualityFor(qualityName) }));
+  fs.writeFileSync(propsFile, JSON.stringify({ episode, chapterIndex, textures, quality: qualityFor(qualityName), language }));
   const cli = ['remotion', 'render', 'remotion/index.js', 'Chapter', output,
     `--props=${propsFile}`, '--gl=swangle', '--codec=h264', '--crf=18', '--pixel-format=yuv420p',
     `--concurrency=${concurrency}`, '--timeout=300000', `--frames=${from}-${to}`, ...browserArgs()];
@@ -108,11 +109,11 @@ export function renderFrames({ episode, chapterIndex, from, to, output, textures
 }
 
 /** One PNG of one frame of a chapter. */
-export function renderStill({ episode, chapterIndex, frame, output, textures, qualityName, scale = 1 }) {
+export function renderStill({ episode, chapterIndex, frame, output, textures, qualityName, scale = 1, language = DEFAULT_LANGUAGE }) {
   outputSize(episode.video, scale);
   fs.mkdirSync(path.dirname(output), { recursive: true });
   const propsFile = path.join('out', `props-still-${path.basename(output, '.png')}-${process.pid}.json`);
-  fs.writeFileSync(propsFile, JSON.stringify({ episode, chapterIndex, textures, quality: qualityFor(qualityName) }));
+  fs.writeFileSync(propsFile, JSON.stringify({ episode, chapterIndex, textures, quality: qualityFor(qualityName), language }));
   const cli = ['remotion', 'still', 'remotion/index.js', 'Chapter', output, `--props=${propsFile}`, '--gl=swangle', `--frame=${frame}`, '--timeout=300000', ...browserArgs()];
 
   if (scale !== 1) {

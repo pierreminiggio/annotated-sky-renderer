@@ -1,15 +1,16 @@
 import React, { useMemo } from 'react';
 import { departureLayout, footprintRects, formatCoords, gpsView, mapTargets, SUN_ANGLE, compassNeedle, routeBlink, routeFor, routeProgress, routeStripLayout, scaleAbout, secondLine, shipBetween, sunMarker, zoomPhases } from '../lib/gps.js';
 import { formatDistance } from '../lib/hud.js';
-import { FONT as LANDSCAPE_FONT, PALETTE, gpsLayout } from '../lib/layout.js';
+import { FONT as LANDSCAPE_FONT, PALETTE, fitLabelFont, gpsLayout } from '../lib/layout.js';
 import { beltLayout, beltShip } from '../lib/solarmap.js';
 import { journeyPhase, trajectoryPaths } from '../lib/trajectory.js';
 import { staticFile } from 'remotion';
 import { RouteGlobes } from './RouteGlobes.jsx';
+import { DEFAULT_LANGUAGE } from '../lib/language.js';
+import { t } from '../lib/i18n.js';
 
 const font = '"DejaVu Sans Mono", "Liberation Mono", monospace';
 const { primary, dim } = PALETTE.text;
-const DISTANCE_LABEL = 'DISTANCE TO DESTINATION';
 
 const iconBack = <circle cx="15" cy="15" r="14.2" fill={`rgba(2,16,10,${PALETTE.panelAlpha})`} stroke={dim} strokeWidth="1.5" />;
 
@@ -176,7 +177,10 @@ const BeltMap = ({ w, h, layout, au, seconds, fontSize, label }) => {
  * Once the closest approach is over the ship is leaving: the far view is then only the Moon and the ship moving away from it.
  * `path` is trajectorySamples(episode); `seconds` the global time; `targets` the targets shown on the Moon right now, which are marked on the map too.
  */
-export const Gps = ({ rect, font: FONT = LANDSCAPE_FONT, state, radiusKm, texture, textures, fromTextures = null, quality, seconds, path, targets = [], route = routeFor({}), hop = null, belt = null }) => {
+export const Gps = ({ rect, font: FONT = LANDSCAPE_FONT, state, radiusKm, texture, textures, fromTextures = null, quality, seconds, path, targets = [], route = null, hop = null, belt = null, language = DEFAULT_LANGUAGE }) => {
+  route = route ?? routeFor({}, language);
+  const distanceLabel = t(language, 'hud.distanceToDestination');
+
   const view = gpsView(state.altitudeKm, radiusKm);
   const phase = zoomPhases(view.moon);
   const g = gpsLayout(rect.w, FONT);
@@ -207,7 +211,7 @@ export const Gps = ({ rect, font: FONT = LANDSCAPE_FONT, state, radiusKm, textur
         )}
         {beltOpen > 0 && (
           <div style={{ position: 'absolute', inset: 0, opacity: beltOpen }}>
-            <BeltMap w={w} h={h} layout={beltView} au={belt.au} seconds={seconds} fontSize={Math.round(FONT.gps * 0.75)} label="ASTEROID BELT" />
+            <BeltMap w={w} h={h} layout={beltView} au={belt.au} seconds={seconds} fontSize={Math.round(FONT.gps * 0.75)} label={t(language, 'gps.asteroidBelt')} />
           </div>
         )}
         {phase.mapOpacity > 0 && (
@@ -225,18 +229,18 @@ export const Gps = ({ rect, font: FONT = LANDSCAPE_FONT, state, radiusKm, textur
         </div>
       </div>
       <div style={{ position: 'absolute', left: g.coords.x, top: g.coords.y, width: g.coords.w, fontSize: FONT.gps, lineHeight: 1.25, whiteSpace: 'nowrap', opacity: phase.mapOpacity }}>
-        <div>{formatCoords(state.latDeg, state.lonDeg)}</div>
-        <div style={{ color: dim }}>{secondLine(route, state.lonDeg, state.latDeg)}</div>
+        <div>{formatCoords(state.latDeg, state.lonDeg, language)}</div>
+        <div style={{ color: dim }}>{secondLine(route, state.lonDeg, state.latDeg, language)}</div>
       </div>
       <div style={{ position: 'absolute', left: g.altitude.x, top: g.altitude.y, width: g.altitude.w, textAlign: 'right', whiteSpace: 'nowrap', lineHeight: 1.25, textShadow: '0 0 6px rgba(0,0,0,0.95)', opacity: 1 - beltShare }}>
-        <div style={{ fontSize: FONT.altitude }}>{formatDistance(state.altitudeKm)} KM</div>
-        <div style={{ fontSize: FONT.altitudeLabel, letterSpacing: 2, color: dim }}>ALTITUDE</div>
+        <div style={{ fontSize: FONT.altitude }}>{formatDistance(state.altitudeKm, language)} {t(language, 'hud.unitKm')}</div>
+        <div style={{ fontSize: FONT.altitudeLabel, letterSpacing: 2, color: dim }}>{t(language, 'hud.altitude')}</div>
       </div>
       {beltShare > 0 && (
         // on the map of the region the number is the distance still to fly: the label is longer, so the row is all for it (the coordinates are not shown)
         <div style={{ position: 'absolute', left: g.pad, top: g.altitude.y, width: g.inner, textAlign: 'right', whiteSpace: 'nowrap', lineHeight: 1.25, textShadow: '0 0 6px rgba(0,0,0,0.95)', opacity: beltShare }}>
-          <div style={{ fontSize: FONT.altitude }}>{formatDistance(belt.distanceKm)} KM</div>
-          <div style={{ fontSize: Math.min(FONT.altitudeLabel, Math.floor((g.inner / DISTANCE_LABEL.length - 1) / 0.602)), letterSpacing: 1, color: dim }}>{DISTANCE_LABEL}</div>
+          <div style={{ fontSize: FONT.altitude }}>{formatDistance(belt.distanceKm, language)} {t(language, 'hud.unitKm')}</div>
+          <div style={{ fontSize: fitLabelFont(g.inner, distanceLabel, FONT.altitudeLabel), letterSpacing: 1, color: dim }}>{distanceLabel}</div>
         </div>
       )}
     </div>
