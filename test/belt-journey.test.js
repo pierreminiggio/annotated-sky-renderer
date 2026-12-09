@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { bodiesOf, bodyOf } from '../lib/bodies.js';
 import { discFraction } from '../lib/gaze.js';
 import { gpsView, routeFor, routeProgress } from '../lib/gps.js';
+import { beltDistanceKm } from '../lib/solarmap.js';
 import { journeyPhase, trajectorySamples } from '../lib/trajectory.js';
 import { visibleLines } from '../lib/hud.js';
 import { hudLayout, intersects } from '../lib/layout.js';
@@ -172,8 +173,8 @@ test('Jupiter is ahead: the ship turns round to face it, it ends up in the middl
   assert.ok(inFrame(sceneAt(belt, i, look.at + look.turn + 0.5).sky[0].screen), 'in the picture as soon as the turn is done');
 
   const zoom = chapter.zooms[0];
-  assert.ok(zoom.at >= look.at && zoom.corner === 'top-left', 'the zoom screen opens as the ship turns, in the corner the map does not use');
-  assert.ok(chapter.solarMap, 'and the map shows where it is');
+  assert.ok(zoom.at >= look.at && zoom.corner === 'top-left', 'the zoom screen opens as the ship turns');
+  assert.ok(chapter.solarMap, 'and the GPS shows the map of the belt with the distance still to fly');
   const texts = chapter.lines.map((l) => l.text).join(' ');
   assert.match(texts, /JUPITER/);
   assert.match(texts, /LUCY/);
@@ -224,4 +225,34 @@ test('every stop says what it is with sourced facts: the belt, Vesta, Ceres and 
       assert.ok(facts.some((l) => l.text.includes(word)), `${id}: ${word}`);
     }
   }
+});
+
+test('the belt map is the GPS of every leg: open from the first frame of a leaving chapter to the last, then through the first seconds of the approach, which ends with the two-world route', () => {
+  for (const id of ['leaving-mars', 'vesta-leaving', 'ceres-leaving', 'trojans']) {
+    const chapter = belt.chapters[index(id)];
+    assert.deepEqual(chapter.solarMap, { at: 0 }, `${id}: open for the whole chapter, so its handover does not blink`);
+  }
+
+  for (const id of ['vesta-approach', 'ceres-approach', 'psyche-approach']) {
+    const chapter = belt.chapters[index(id)];
+    assert.equal(chapter.solarMap.at, 0, `${id}: continues the map of the leaving chapter`);
+    assert.ok(chapter.solarMap.duration >= 8 && chapter.solarMap.duration <= chapter.duration - 10, `${id}: the map ends ${chapter.duration - chapter.solarMap.duration}s before the end, leaving time for the route of the two worlds`);
+    const approaching = chapter.lines.find((l) => /APPROACHING/.test(l.text));
+    assert.ok(chapter.solarMap.duration < approaching.at, `${id}: the route of the two worlds is on before "${approaching.text}" is typed`);
+  }
+
+  assert.equal(belt.solarMap.maxAu, undefined, 'the map is zoomed on the leg: it has no scale for the whole ring');
+});
+
+test('the readout of the map is the distance to the world ahead and carries on as the altitude of the next chapter', () => {
+  for (const [leaving, arriving] of [['leaving-mars', 'vesta-approach'], ['vesta-leaving', 'ceres-approach'], ['ceres-leaving', 'psyche-approach']]) {
+    const i = index(leaving);
+    const end = beltDistanceKm(belt, i, sceneAt(belt, i, belt.chapters[i].duration).state);
+    const j = index(arriving);
+    const start = beltDistanceKm(belt, j, sceneAt(belt, j, 0).state);
+    assert.ok(Math.abs(end - start) / start < 0.002, `${leaving}: ${end} km at the end, ${start} km at the start of ${arriving}`);
+  }
+
+  const i = index('leaving-mars');
+  assert.ok(Math.abs(beltDistanceKm(belt, i, sceneAt(belt, i, 0).state) - 125000000) / 125000000 < 0.01, 'the first frame: the whole leg is still to fly');
 });

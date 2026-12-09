@@ -6,14 +6,13 @@ import { Asteroid } from './Asteroid.jsx';
 import { texturesOf } from '../lib/bodies.js';
 import { Moon } from './Moon.jsx';
 import { InfraredHud, PhotoWindow, SkyPoints, TimeLens, Targets } from './Overlays.jsx';
-import { SolarMap } from './SolarMap.jsx';
 import { Stars } from './Sky.jsx';
 import { ZoomScreen } from './ZoomScreen.jsx';
 import { routeFor } from '../lib/gps.js';
 import { hudLayout } from '../lib/layout.js';
 import { activeLens, activePhoto, ambientFor, infraredFilter, sensorLevel } from '../lib/overlays.js';
 import { sceneAt } from '../lib/scene.js';
-import { activeSolarMap } from '../lib/solarmap.js';
+import { activeSolarMap, beltDistanceKm, legOf, shipAu } from '../lib/solarmap.js';
 import { aheadBodyOf, hopRemainingKm } from '../lib/transit.js';
 import { sunInCameraFrame } from '../lib/sky.js';
 import { compile } from '../lib/timeline.js';
@@ -36,6 +35,8 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
   const lens = activeLens(chapter, local);
   const photo = activePhoto(chapter, local);
   const solar = episode.solarMap ? activeSolarMap(chapter, local) : null;
+  // while the ship travels between two worlds the map of the region is its GPS, zoomed on the leg (the route of the two worlds takes over for the approach)
+  const belt = solar ? { open: solar.open, cfg: episode.solarMap, leg: legOf(episode, chapterIndex), au: shipAu(episode, chapterIndex, state), distanceKm: beltDistanceKm(episode, chapterIndex, state), seed: episode.slug } : null;
   const destination = aheadBodyOf(episode, chapter); // a chapter that leaves for the next world shows the route of that leg
   const route = useMemo(() => routeFor({ route: (destination ?? body).route }), [body, destination]);
   const hop = destination ? { remainingKm: hopRemainingKm(episode, chapter, state), radiusKm: destination.radiusKm } : null;
@@ -62,10 +63,9 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality }) => {
       {scene.zooms.map((zoom) => (
         <ZoomScreen key={zoom.object} zoom={zoom} scene={scene} seconds={compiled.startSec + local} light={sunInCameraFrame(sun, scene.basis)} quality={quality} width={width} height={height} textures={textures} />
       ))}
-      {solar && <SolarMap episode={episode} chapterIndex={chapterIndex} state={state} map={solar} width={width} height={height} seconds={compiled.startSec + local} />}
       {lens && <TimeLens lens={lens} textures={textures} anisotropy={quality.anisotropy} width={width} height={height} frame={frame} />}
       {photo && <PhotoWindow photo={photo} file={textures.files?.[photo.asset] ?? null} width={width} height={height} />}
-      <Gps rect={hudLayout(width, height, 4).gps} font={hudLayout(width, height, 4).font} state={state} radiusKm={radius} texture={bodyTextures.color} textures={gpsTextures} fromTextures={fromTextures} hop={hop} quality={quality} seconds={compiled.startSec + local} path={path} targets={targets} route={route} />
+      <Gps rect={hudLayout(width, height, 4).gps} font={hudLayout(width, height, 4).font} state={state} radiusKm={radius} texture={bodyTextures.color} textures={gpsTextures} fromTextures={fromTextures} hop={hop} belt={belt} quality={quality} seconds={compiled.startSec + local} path={path} targets={targets} route={route} />
       <Hud
         chapter={chapter}
         chapterTitle={chapter.title}

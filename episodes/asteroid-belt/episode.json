@@ -335,6 +335,16 @@
       "convert": {
         "width": 1000
       }
+    },
+    "ahuna": {
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia20/pia20915/PIA20915.jpg",
+      "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+      "credit": "Ahuna Mons: Side View, a simulated perspective view with the elevation exaggerated by a factor of two, made from Dawn images (PIA20915), NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, via NASA Science.",
+      "sha256": "",
+      "file": "ahuna.jpg",
+      "convert": {
+        "width": 1000
+      }
     }
   },
   "chapters": [
@@ -373,7 +383,7 @@
         }
       ],
       "solarMap": {
-        "at": 5
+        "at": 0
       },
       "lines": [
         {
@@ -406,7 +416,8 @@
       "mood": "wonder",
       "body": "vesta",
       "solarMap": {
-        "at": 0
+        "at": 0,
+        "duration": 12
       },
       "camera": {
         "from": {
@@ -552,7 +563,7 @@
         }
       ],
       "solarMap": {
-        "at": 2
+        "at": 0
       },
       "lines": [
         {
@@ -574,7 +585,8 @@
       "mood": "wonder",
       "body": "ceres",
       "solarMap": {
-        "at": 0
+        "at": 0,
+        "duration": 10
       },
       "camera": {
         "from": {
@@ -646,7 +658,7 @@
           "latDeg": -10.5,
           "radiusKm": 40,
           "at": 28,
-          "duration": 8
+          "duration": 3.5
         }
       ],
       "photos": [
@@ -663,6 +675,13 @@
           "asset": "occator",
           "label": "OCCATOR'S BRIGHT SPOTS",
           "kicker": "DAWN IMAGE"
+        },
+        {
+          "at": 32,
+          "duration": 4,
+          "asset": "ahuna",
+          "label": "AHUNA MONS, HEIGHT EXAGGERATED 2X",
+          "kicker": "DAWN 3D VIEW"
         }
       ],
       "lines": [
@@ -734,7 +753,7 @@
         }
       ],
       "solarMap": {
-        "at": 2
+        "at": 0
       },
       "lines": [
         {
@@ -756,7 +775,8 @@
       "mood": "wonder",
       "body": "psyche",
       "solarMap": {
-        "at": 0
+        "at": 0,
+        "duration": 9
       },
       "camera": {
         "from": {
@@ -865,7 +885,7 @@
       "mood": "wonder",
       "body": "psyche",
       "solarMap": {
-        "at": 4
+        "at": 0
       },
       "enlarge": {
         "startDiscFraction": 0.06,
@@ -1078,7 +1098,6 @@
   ],
   "solarMap": {
     "label": "ASTEROID BELT",
-    "maxAu": 5.6,
     "orbits": [
       {
         "name": "MARS",

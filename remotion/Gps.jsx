@@ -1,13 +1,15 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { departureLayout, footprintRects, formatCoords, gpsView, mapTargets, SUN_ANGLE, compassNeedle, routeBlink, routeFor, routeProgress, routeStripLayout, scaleAbout, secondLine, shipBetween, sunMarker, zoomPhases } from '../lib/gps.js';
 import { formatDistance } from '../lib/hud.js';
 import { FONT as LANDSCAPE_FONT, PALETTE, gpsLayout } from '../lib/layout.js';
+import { beltLayout, beltShip } from '../lib/solarmap.js';
 import { journeyPhase, trajectoryPaths } from '../lib/trajectory.js';
 import { staticFile } from 'remotion';
 import { RouteGlobes } from './RouteGlobes.jsx';
 
 const font = '"DejaVu Sans Mono", "Liberation Mono", monospace';
 const { primary, dim } = PALETTE.text;
+const DISTANCE_LABEL = 'DISTANCE TO DESTINATION';
 
 const iconBack = <circle cx="15" cy="15" r="14.2" fill={`rgba(2,16,10,${PALETTE.panelAlpha})`} stroke={dim} strokeWidth="1.5" />;
 
@@ -54,6 +56,8 @@ const Ship = ({ x, y, size, angle }) => (
     <circle cx="0.18" cy="0" r="0.14" fill="#02100a" stroke="none" />
   </g>
 );
+
+const mixShips = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, size: a.size + (b.size - a.size) * t, angle: a.angle + (b.angle - a.angle) * t });
 
 const { covered: coveredColor, remaining: remainingColor, outline } = PALETTE.route;
 
@@ -133,13 +137,46 @@ const MoonMap = ({ w, h, state, radiusKm, texture, paths, seconds, targets }) =>
 };
 
 /**
+ * The map of the region (lib/solarmap.js) zoomed on the leg the ship is flying: the Sun is far off to the left, the arcs of the orbits and
+ * the belt (a band of dots) pass behind, the origin is at the left, the destination at the right, and the line between them is
+ * dark grey behind the ship and light grey ahead of it. The ship itself is drawn by the GPS.
+ */
+const BeltMap = ({ w, h, layout, au, seconds, fontSize, label }) => {
+  const blink = routeBlink(seconds);
+  const ring = (r) => `M ${layout.sun.x - r} ${layout.sun.y} a ${r} ${r} 0 1 0 ${2 * r} 0 a ${r} ${r} 0 1 0 ${-2 * r} 0`;
+  const ship = layout.at(au);
+  const seg = (a, b) => `${a.x},${a.y} ${b.x},${b.y}`;
+  const halo = { paintOrder: 'stroke', stroke: '#000', strokeWidth: 4, strokeLinejoin: 'round' };
+
+  return (
+    <div style={{ position: 'absolute', left: 0, top: 0, width: w, height: h, border: `2px solid ${dim}`, boxSizing: 'border-box', overflow: 'hidden', background: '#030b07' }}>
+      <svg width={w} height={h} style={{ position: 'absolute', left: -2, top: -2 }}>
+        <path d={`${ring(layout.belt.outer)} ${ring(layout.belt.inner)}`} fillRule="evenodd" fill="#a6e6c8" fillOpacity={0.08} />
+        {layout.belt.dots.map((d, i) => <circle key={i} cx={d.x} cy={d.y} r={1.3} fill="#d9d4c7" opacity={0.8} />)}
+        {layout.arcs.map((a) => <circle key={a.au} cx={layout.sun.x} cy={layout.sun.y} r={a.r} fill="none" stroke={dim} strokeWidth="1" strokeDasharray="3 5" opacity={0.6} />)}
+        <Line points={seg(ship, layout.end)} colour={remainingColor} blink={blink} width={4} />
+        <Line points={seg(layout.start, ship)} colour={coveredColor} blink={blink} width={4} />
+        {layout.marks.map((m) => <circle key={m.role} cx={m.x} cy={m.y} r={m.role === 'to' ? 6 : 5} fill="#000" stroke={primary} strokeWidth="2" />)}
+        <g fontFamily={font} fontSize={fontSize} fill={primary} style={halo} textAnchor="middle">
+          {layout.marks.map((m) => <text key={`n${m.role}`} x={Math.min(w - 4 - (m.name.length * fontSize * 0.602) / 2, Math.max(4 + (m.name.length * fontSize * 0.602) / 2, m.x))} y={m.y - 14}>{m.name}</text>)}
+          {layout.flags.map((f) => (
+            <text key={f.name} x={f.x} y={f.up ? f.y + fontSize + 4 : f.y - 8} fill="#ffb27a">{`${f.up ? '▲' : '▼'} ${f.name}`}</text>
+          ))}
+          <text x={w - 8} y={h - 8} textAnchor="end" fill={dim}>{label}</text>
+        </g>
+      </svg>
+    </div>
+  );
+};
+
+/**
  * The ship's GPS, compact: the visual area (with the Sun direction on the route, a compass on the map, in its top left corner), then one row (coordinates left, altitude right). The visual area
  * goes from the Earth-Moon route to the Moon map as a zoom (see zoomPhases): the view zooms onto the Moon, the map comes in
  * over it; going back is the same zoom out. One ship glides between its place on the route and on the trajectory.
  * Once the closest approach is over the ship is leaving: the far view is then only the Moon and the ship moving away from it.
  * `path` is trajectorySamples(episode); `seconds` the global time; `targets` the targets shown on the Moon right now, which are marked on the map too.
  */
-export const Gps = ({ rect, font: FONT = LANDSCAPE_FONT, state, radiusKm, texture, textures, fromTextures = null, quality, seconds, path, targets = [], route = routeFor({}), hop = null }) => {
+export const Gps = ({ rect, font: FONT = LANDSCAPE_FONT, state, radiusKm, texture, textures, fromTextures = null, quality, seconds, path, targets = [], route = routeFor({}), hop = null, belt = null }) => {
   const view = gpsView(state.altitudeKm, radiusKm);
   const phase = zoomPhases(view.moon);
   const g = gpsLayout(rect.w, FONT);
@@ -152,7 +189,11 @@ export const Gps = ({ rect, font: FONT = LANDSCAPE_FONT, state, radiusKm, textur
   const strip = departing ? departureLayout(w, h, state.altitudeKm, radiusKm, phase.zoom, route.sizes.to) : routeStripLayout(w, h, progress, phase.zoom, route.sizes, focus);
   const paths = trajectoryPaths(path, seconds, state, w, h);
   const onMap = { ...scaleAbout(paths.ship, { x: w / 2, y: h / 2 }, phase.mapScale), size: 11 }; // stays on the line of the enlarged map
-  const farShip = departing ? departureLayout(w, h, state.altitudeKm, radiusKm, 0, route.sizes.to).ship : routeStripLayout(w, h, progress, 0, route.sizes, focus).ship;
+  const beltOpen = belt ? belt.open : 0;
+  const beltView = useMemo(() => (belt ? beltLayout(belt.cfg, belt.leg, w, h, belt.seed) : null), [belt?.leg.from.au, belt?.leg.to.au, belt?.seed, w, h]);
+  const stripShip = departing ? departureLayout(w, h, state.altitudeKm, radiusKm, 0, route.sizes.to).ship : routeStripLayout(w, h, progress, 0, route.sizes, focus).ship;
+  const farShip = beltOpen > 0 ? mixShips(stripShip, beltShip(beltView, belt.au), beltOpen) : stripShip; // on the belt map the ship rides that map
+  const beltShare = beltOpen * (1 - phase.mapOpacity); // how much of the readout is the belt's
   const ship = shipBetween(farShip, onMap, phase.shipT);
 
   return (
@@ -164,6 +205,11 @@ export const Gps = ({ rect, font: FONT = LANDSCAPE_FONT, state, radiusKm, textur
             <Route w={w} h={h} strip={strip} seconds={seconds} textures={textures} fromTextures={fromTextures} quality={quality} lineOpacity={phase.lineOpacity} captionOpacity={phase.captionOpacity} route={route} fontSize={FONT.gps} />
           </div>
         )}
+        {beltOpen > 0 && (
+          <div style={{ position: 'absolute', inset: 0, opacity: beltOpen }}>
+            <BeltMap w={w} h={h} layout={beltView} au={belt.au} seconds={seconds} fontSize={Math.round(FONT.gps * 0.75)} label="ASTEROID BELT" />
+          </div>
+        )}
         {phase.mapOpacity > 0 && (
           <div style={{ position: 'absolute', inset: 0, opacity: phase.mapOpacity, transform: `scale(${phase.mapScale})`, transformOrigin: '50% 50%' }}>
             <MoonMap w={w} h={h} state={state} radiusKm={radiusKm} texture={texture} paths={paths} seconds={seconds} targets={targets} />
@@ -173,7 +219,8 @@ export const Gps = ({ rect, font: FONT = LANDSCAPE_FONT, state, radiusKm, textur
           <Ship x={ship.x} y={ship.y} size={ship.size} angle={ship.angle} />
         </svg>
         <div style={{ position: 'absolute', left: g.icon.x - g.visual.x, top: g.icon.y - g.visual.y, width: g.icon.w, height: g.icon.h }}>
-          <div style={{ position: 'absolute', inset: 0, opacity: 1 - phase.mapOpacity }}><SunDirection /></div>
+          <div style={{ position: 'absolute', inset: 0, opacity: (1 - phase.mapOpacity) * (1 - beltOpen) }}><SunDirection /></div>
+          {beltOpen > 0 && <div style={{ position: 'absolute', inset: 0, opacity: (1 - phase.mapOpacity) * beltOpen }}><SunDirection sunAngle={Math.PI} /></div>}
           <div style={{ position: 'absolute', inset: 0, opacity: phase.mapOpacity }}><Compass /></div>
         </div>
       </div>
@@ -181,10 +228,17 @@ export const Gps = ({ rect, font: FONT = LANDSCAPE_FONT, state, radiusKm, textur
         <div>{formatCoords(state.latDeg, state.lonDeg)}</div>
         <div style={{ color: dim }}>{secondLine(route, state.lonDeg, state.latDeg)}</div>
       </div>
-      <div style={{ position: 'absolute', left: g.altitude.x, top: g.altitude.y, width: g.altitude.w, textAlign: 'right', whiteSpace: 'nowrap', lineHeight: 1.25, textShadow: '0 0 6px rgba(0,0,0,0.95)' }}>
+      <div style={{ position: 'absolute', left: g.altitude.x, top: g.altitude.y, width: g.altitude.w, textAlign: 'right', whiteSpace: 'nowrap', lineHeight: 1.25, textShadow: '0 0 6px rgba(0,0,0,0.95)', opacity: 1 - beltShare }}>
         <div style={{ fontSize: FONT.altitude }}>{formatDistance(state.altitudeKm)} KM</div>
         <div style={{ fontSize: FONT.altitudeLabel, letterSpacing: 2, color: dim }}>ALTITUDE</div>
       </div>
+      {beltShare > 0 && (
+        // on the map of the region the number is the distance still to fly: the label is longer, so the row is all for it (the coordinates are not shown)
+        <div style={{ position: 'absolute', left: g.pad, top: g.altitude.y, width: g.inner, textAlign: 'right', whiteSpace: 'nowrap', lineHeight: 1.25, textShadow: '0 0 6px rgba(0,0,0,0.95)', opacity: beltShare }}>
+          <div style={{ fontSize: FONT.altitude }}>{formatDistance(belt.distanceKm)} KM</div>
+          <div style={{ fontSize: Math.min(FONT.altitudeLabel, Math.floor((g.inner / DISTANCE_LABEL.length - 1) / 0.602)), letterSpacing: 1, color: dim }}>{DISTANCE_LABEL}</div>
+        </div>
+      )}
     </div>
   );
 };
