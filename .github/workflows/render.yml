@@ -24,7 +24,7 @@ on:
         required: false
         default: '450'
       language:
-        description: Language code of the episode (en, fr...); the run fails at once when the episode does not exist in it
+        description: Language code of the episode (en, es...); the run fails at once when the episode does not exist in it
         required: false
         default: en
 
@@ -56,6 +56,8 @@ jobs:
     needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    env:
+      EPISODE_LANGUAGE: ${{ inputs.language }} # free text: through the environment, never into a command line
     strategy:
       fail-fast: true
       max-parallel: 20
@@ -78,7 +80,7 @@ jobs:
           # sometimes time out, and every parallel job would otherwise ask them again)
           restore-keys: assets-${{ inputs.episode }}-
       - run: node scripts/fetch-assets.mjs --episode "${{ inputs.episode }}"
-      - run: node scripts/render-segment.mjs --episode "${{ inputs.episode }}" --segment ${{ matrix.index }} --segment-frames "${{ inputs.segment_frames }}" --quality "${{ inputs.quality }}" --scale "${{ inputs.scale }}"
+      - run: node scripts/render-segment.mjs --episode "${{ inputs.episode }}" --segment ${{ matrix.index }} --segment-frames "${{ inputs.segment_frames }}" --quality "${{ inputs.quality }}" --scale "${{ inputs.scale }}" --language "$EPISODE_LANGUAGE"
       - uses: actions/upload-artifact@v4
         with:
           name: segment-${{ matrix.index }}
@@ -90,6 +92,8 @@ jobs:
     needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      EPISODE_LANGUAGE: ${{ inputs.language }} # free text: through the environment, never into a command line
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -108,7 +112,7 @@ jobs:
           # sometimes time out, and every parallel job would otherwise ask them again)
           restore-keys: assets-${{ inputs.episode }}-
       - run: node scripts/fetch-assets.mjs --episode "${{ inputs.episode }}"
-      - run: node scripts/thumbnails.mjs --episode "${{ inputs.episode }}"
+      - run: node scripts/thumbnails.mjs --episode "${{ inputs.episode }}" --language "$EPISODE_LANGUAGE"
       - uses: actions/upload-artifact@v4
         with:
           name: thumbnails-${{ inputs.episode }}
@@ -120,6 +124,8 @@ jobs:
     needs: [segment, thumbnails]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      EPISODE_LANGUAGE: ${{ inputs.language }} # free text: through the environment, never into a command line
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -145,8 +151,8 @@ jobs:
           mkdir -p out/segments
           find segments-download -name '*.mp4' -exec cp {} out/segments/ \;
           ls out/segments
-      - run: node scripts/audio.mjs --episode "${{ inputs.episode }}"
-      - run: node scripts/assemble.mjs --episode "${{ inputs.episode }}" --segment-frames "${{ inputs.segment_frames }}"
+      - run: node scripts/audio.mjs --episode "${{ inputs.episode }}" --language "$EPISODE_LANGUAGE"
+      - run: node scripts/assemble.mjs --episode "${{ inputs.episode }}" --segment-frames "${{ inputs.segment_frames }}" --language "$EPISODE_LANGUAGE"
       - uses: actions/upload-artifact@v4
         with:
           name: episode-${{ inputs.episode }}

@@ -23,6 +23,10 @@ on:
           - thumbnails
           - both
         default: stills
+      language:
+        description: Language code of the episode (en, es...); fails at once when the episode does not exist in it
+        required: false
+        default: en
 
 permissions:
   contents: read
@@ -50,7 +54,9 @@ jobs:
           restore-keys: assets-${{ inputs.episode }}-
       - run: node scripts/fetch-assets.mjs --episode "${{ inputs.episode }}"
       - if: inputs.kind != 'thumbnails'
-        run: node scripts/stills.mjs --episode "${{ inputs.episode }}" ${{ inputs.only != '' && format('--only "{0}"', inputs.only) || '' }}
+        env:
+          EPISODE_LANGUAGE: ${{ inputs.language }}
+        run: node scripts/stills.mjs --episode "${{ inputs.episode }}" --language "$EPISODE_LANGUAGE" ${{ inputs.only != '' && format('--only "{0}"', inputs.only) || '' }}
       - uses: actions/upload-artifact@v4
         if: always() && inputs.kind != 'thumbnails'
         with:
@@ -58,7 +64,9 @@ jobs:
           path: out/stills/*.png
           retention-days: 3
       - if: inputs.kind != 'stills'
-        run: node scripts/thumbnails.mjs --episode "${{ inputs.episode }}"
+        env:
+          EPISODE_LANGUAGE: ${{ inputs.language }}
+        run: node scripts/thumbnails.mjs --episode "${{ inputs.episode }}" --language "$EPISODE_LANGUAGE"
       - uses: actions/upload-artifact@v4
         if: always() && inputs.kind != 'stills'
         with:

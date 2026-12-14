@@ -11,7 +11,7 @@ import { soundtrackStems } from '../lib/audio/soundtrack.js';
 import { WavWriter } from '../lib/audio/wav.js';
 import { measureArgs, mixArgs } from '../lib/ffmpeg.js';
 import { compile } from '../lib/timeline.js';
-import { loadEpisode, parseArgs } from './_args.mjs';
+import { loadLocalizedEpisode, parseArgs } from './_args.mjs';
 
 const ffmpeg = (args) => {
   const result = spawnSync('ffmpeg', args, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
@@ -71,7 +71,7 @@ export async function buildSoundtrack({ episode, outDir = 'out', output = `${out
 
 if (process.argv[1]?.endsWith('audio.mjs')) {
   const args = parseArgs(process.argv.slice(2));
-  const episode = await loadEpisode(args.episode);
+  const { episode } = await loadLocalizedEpisode(args); // --language <code>: one tick per typed character, so the sound depends on the text
   console.log('spectrum of the interface sounds (share of energy per octave band):');
 
   for (const [name, shape] of Object.entries(waveforms())) {

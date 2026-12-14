@@ -132,10 +132,11 @@ manager can give an episode already on YouTube a description that points to the 
 
 ## Language
 
-An episode is rendered in one language. Every episode is written in English and none is translated yet, so `en` is the only language
-available (`availableLanguages` in `lib/language.js`; a translation will extend it). `node scripts/plan.mjs --episode <slug> [--language <code>]`
-and the `language` input of the `Render episode` workflow (optional, default `en`) check it before anything renders: no language, an empty
-one or `en` passes; any other code (`fr`) fails with `Episode "<slug>" is not available in "fr" (available: en).`, and so does a value that
+An episode is rendered in one language. Every episode is written in English; it is also available in a language when its `episode.json` holds a
+translation into it (`translations`, below). Today that is the Moon, in Spanish (`availableLanguages` in `lib/language.js`).
+`node scripts/plan.mjs --episode <slug> [--language <code>]` and the `language` input of the `Render episode` workflow (optional, default `en`) check
+it before anything renders: no language, an empty one or `en` passes; a language the episode has passes; any other code (`fr`, or `es` for Mars) fails with
+`Episode "<slug>" is not available in "fr" (available: en, es).`, and so does a value that
 is not a language code (`EN`, `en-us`, `english`: a lowercase two-letter code, optionally with an upper-case region such as `pt-BR`). The
 check is in the `plan` job, which every other job needs, so a refused language costs seconds and renders nothing. The language is free
 text, so the workflow passes it through the environment, never in the command line.
@@ -148,16 +149,46 @@ Everything the viewer reads that does not come from `episode.json` lives in a ca
 letters of the coordinates (`N S E W`, `O` for west in Spanish), the number separators (`384,400` and `8.4` in English, `384.400` and `8,4` in
 Spanish) and the frame of the video description (welcome, `This stop:`, call to action, `Chapters`, `Sources of the facts`, credits, disclaimer).
 The name of the project is one of them: `Annotated Sky` in English, `Cielo Anotado` in Spanish (`brand.name`). What stays in the episode and is
-translated with it: the typed log lines, chapter titles, lens and photo labels, the names of a route and of the stops of a journey, `description.stop`
-and the keywords, the thumbnails, and the sign-off lines `> END OF TRANSMISSION` / `> ANNOTATED SKY`.
+translated with it (see below): the typed log lines, chapter titles, lens and photo labels, `description.stop` and the keywords, the credits, the
+thumbnails, and the sign-off lines `> END OF TRANSMISSION` / `> ANNOTATED SKY` (the names of a route and of the stops of a journey: not yet).
 
 The Remotion components take a `language` prop (`en` by default; the render props carry it, see `renderFrames` / `renderStill`), the lib functions
 an optional `language` argument, and `buildMetadata(episode, { language })` writes the description in it. `npm test` checks that every language has
 the same keys and placeholders, that nothing is left in English in Spanish (except the words that are the same), that the labels fit their place in
 landscape and in portrait (the IR badge, the line under the coordinates, the distance label) and that no catalog text is written in `lib/`,
-`remotion/` or `scripts/` any more. **Having the texts in a language does not make an episode available in it**: `availableLanguages` stays `en` until an
-episode is translated, so `--language es` still fails.
+`remotion/` or `scripts/` any more. **Having the texts in a language does not make an episode available in it**: an episode is available in a language only
+when it has a translation (next section), so `--language es` fails for every episode but the Moon.
 
 To add a language: copy `lib/i18n/en.js`, translate the values (keep the `{placeholders}`), register it in `lib/i18n.js`, run `npm test` (it tells which label does
-not fit), then translate the episodes and extend `availableLanguages`.
+not fit), then translate the episodes.
+
+### Translating an episode
+
+The translation is part of `episode.json` (`translations.<language>`, so that the file stays the whole content of the episode and the asset cache key
+still follows it). It holds texts only: the timings, kinds, sources, cameras and targets are the English episode's, so every language has the same
+frames. Texts are matched by chapter id and by position (line 3 of a chapter is line 3 of its translation):
+
+```json
+"translations": { "es": {
+  "title": "...",
+  "description": { "stop": "...", "note": "...", "keywordsParagraph": "...", "hashtags": ["#luna"], "tags": ["..."] },
+  "assets": { "color": { "credit": "..." } },
+  "thumbnails": [ { "text": { "lines": ["..."] } }, null ],
+  "chapters": { "departure": { "title": "...", "lines": ["> ...", "> ..."], "lens": ["label"], "photos": [{ "label": "...", "kicker": "..." }] } }
+} }
+```
+
+`thumbnails` has one entry per thumbnail (`null` for one without text), `lens` and `photos` one per lens or photo of the chapter (omit them when it has none).
+`validateEpisode` checks the whole translation, then the episode **in that language** as any episode (a Spanish line that is typed past the start of the
+next one, a thumbnail over five words...). `lib/translation.js` also refuses: a missing or extra chapter, line, lens, photo, credit or thumbnail; any key that is
+not a text; **a number that is not the English one** (separators aside: `1,737.4` is `1.737,4`), because a fact keeps the number its source gives. Not covered
+yet, and refused for an episode that has them: `route`, `bodies` and `solarMap` (the names of the stops of a journey).
+
+Rules a translation has to respect, because the layout is the same: a log line is at most 55 characters with its `> ` in landscape (31 in portrait: Shorts);
+a chapter title about 30; a lens label 44; a thumbnail 3 lines, 5 words, 28 characters and a longest line that keeps the text at 9% of the height
+(`INFRARROJO` is too long for that: the Moon says `VISTA EN IR`). Write the sign-off in the language, under the name of the project in that language
+(`> FIN DE LA TRANSMISIÓN`, `> CIELO ANOTADO`). In Spanish, "billion" is `MIL MILLONES` (a `billón` is a million million). Every script that renders or describes an
+episode (`plan`, `render-segment`, `stills`, `thumbnails`, `audio`, `assemble`, `metadata`) takes `--language`, and so do the workflows (`Render episode`,
+`Preview stills`, `Episode metadata`: input `language`, `en` by default, passed through the environment); check the look of a language with `Preview stills`
+before a full render.
 

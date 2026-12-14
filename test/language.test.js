@@ -36,12 +36,15 @@ test('a well formed code is resolved as it is (whether we have it is another que
   }
 });
 
-test('every episode is available in English only, for now (nothing is translated)', () => {
+test('an episode is available in English, and in the languages it has a translation for (today only the Moon, in Spanish)', () => {
   assert.ok(slugs.length >= 10);
 
   for (const slug of slugs) {
-    assert.deepEqual(availableLanguages(load(slug)), ['en'], slug);
+    assert.deepEqual(availableLanguages(load(slug)), slug === 'moon' ? ['en', 'es'] : ['en'], slug);
   }
+
+  assert.deepEqual(availableLanguages({ slug: 'x', translations: { de: {}, fr: {} } }), ['en', 'de', 'fr']);
+  assert.deepEqual(availableLanguages({ slug: 'x', translations: { en: {} } }), ['en'], 'English is the episode itself');
 });
 
 test('checkLanguage accepts English, or no language, for every episode', () => {
@@ -51,9 +54,9 @@ test('checkLanguage accepts English, or no language, for every episode', () => {
   }
 });
 
-test('checkLanguage fails for any other language, and names the episode, the language and what exists', () => {
+test('checkLanguage fails for a language the episode does not have, and names the episode, the language and what exists', () => {
   for (const slug of slugs) {
-    for (const language of ['fr', 'de', 'es', 'zh', 'pt-BR']) {
+    for (const language of ['fr', 'de', 'es', 'zh', 'pt-BR'].filter((l) => !(slug === 'moon' && l === 'es'))) {
       const result = checkLanguage(load(slug), language);
       assert.equal(result.ok, false, `${slug} ${language}`);
       assert.ok(result.error.includes(`"${slug}"`), result.error);
@@ -61,6 +64,11 @@ test('checkLanguage fails for any other language, and names the episode, the lan
       assert.match(result.error, /available.*\ben\b/i);
     }
   }
+});
+
+test('checkLanguage accepts Spanish for the Moon, and for it only', () => {
+  assert.deepEqual(checkLanguage(load('moon'), 'es'), { ok: true, language: 'es' });
+  assert.equal(checkLanguage(load('mars'), 'es').ok, false);
 });
 
 test('checkLanguage fails on a malformed language the same way resolveLanguage does', () => {

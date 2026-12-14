@@ -1,6 +1,7 @@
 // Draws the YouTube thumbnails of an episode (see "thumbnails" in episode.json): a PNG still of each, then the JPEG that YouTube gets,
 // at the best quality that stays under its 2 MB. Files go to out/thumbnails/ (thumbnail-a.png, thumbnail-a.jpg, ...).
 //   --only a,b      only these letters       --procedural   no textures (a stand-in Moon)
+//   --language es   the texts of the thumbnails in that language (default en)
 //   --quality NAME  rendering quality (default baseline: a few stills can afford it)       --scale 0.5   half-size (tests)
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -8,10 +9,10 @@ import { jpegArgs } from '../lib/ffmpeg.js';
 import { qualityFor } from '../lib/quality.js';
 import { fitJpeg, textOf, thumbnailPlan } from '../lib/thumbnails.js';
 import { renderThumbnail, texturesFor } from './_render.mjs';
-import { loadEpisode, parseArgs } from './_args.mjs';
+import { loadLocalizedEpisode, parseArgs } from './_args.mjs';
 
 const args = parseArgs(process.argv.slice(2));
-const episode = await loadEpisode(args.episode);
+const { episode } = await loadLocalizedEpisode(args); // --language <code> (default en): the text of the thumbnails in that language
 const plan = thumbnailPlan(episode);
 const only = typeof args.only === 'string' ? args.only.split(',') : null;
 const dir = 'out/thumbnails';

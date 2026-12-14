@@ -8,10 +8,10 @@ import { missingThumbnails, thumbnailPlan } from '../lib/thumbnails.js';
 import { frameCountArgs, frameProblems, parseFrameCount } from '../lib/verify.js';
 import { segmentFile, splitSegments } from '../lib/segments.js';
 import { compile } from '../lib/timeline.js';
-import { loadEpisode, parseArgs } from './_args.mjs';
+import { loadLocalizedEpisode, parseArgs } from './_args.mjs';
 
 const args = parseArgs(process.argv.slice(2));
-const episode = await loadEpisode(args.episode);
+const { episode, language } = await loadLocalizedEpisode(args); // --language <code> (default en): title and description in that language
 const timeline = compile(episode);
 const dir = args.segments ?? 'out/segments';
 const segments = splitSegments(timeline, Number(args['segment-frames'] ?? 450));
@@ -73,7 +73,7 @@ if (total !== timeline.totalFrames) {
   process.exit(1);
 }
 
-const metadata = metadataDocument(episode);
+const metadata = metadataDocument(episode, { language });
 run('ffmpeg', thumbnailArgs({ video: `${final}/episode.mp4`, atSeconds: metadata.thumbnailAtSeconds, output: `${final}/thumbnail.jpg` }));
 for (const { file } of thumbnailPlan(episode)) {
   fs.copyFileSync(path.join(thumbnailsDir, file), `${final}/${file}`);

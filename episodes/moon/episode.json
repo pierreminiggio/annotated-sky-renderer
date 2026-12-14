@@ -635,5 +635,137 @@
       "chapter": "near-side",
       "at": 20
     }
-  ]
+  ],
+  "translations": {
+    "es": {
+      "title": "Acercándonos a la Luna",
+      "description": {
+        "stop": "la Luna",
+        "keywordsParagraph": "Viaje a la Luna: datos de la Luna, la superficie lunar, la cara oculta de la Luna, la cuenca Polo Sur-Aitken, el cráter Tycho y el hielo de agua en los polos lunares.",
+        "hashtags": [
+          "#luna",
+          "#espacio",
+          "#astronomía"
+        ],
+        "tags": [
+          "Luna",
+          "viaje a la Luna",
+          "datos de la Luna",
+          "viaje espacial",
+          "superficie lunar",
+          "cara oculta de la Luna",
+          "cuenca Polo Sur-Aitken",
+          "cráter Tycho",
+          "NASA LRO",
+          "música ambiental espacial",
+          "documental espacial"
+        ]
+      },
+      "assets": {
+        "color": {
+          "credit": "Mapa de color de la Luna: Scientific Visualization Studio de la NASA, CGI Moon Kit; mosaico de color LROC WAC, NASA/GSFC/Arizona State University."
+        },
+        "elevation": {
+          "credit": "Mapa de elevación de la Luna: Scientific Visualization Studio de la NASA, CGI Moon Kit; datos LRO LOLA, NASA/GSFC."
+        }
+      },
+      "thumbnails": [
+        {
+          "text": {
+            "lines": [
+              "LA CARA",
+              "OCULTA:",
+              "¿QUÉ HAY?"
+            ]
+          }
+        },
+        null,
+        {
+          "text": {
+            "lines": [
+              "VISTA EN",
+              "IR"
+            ]
+          }
+        }
+      ],
+      "chapters": {
+        "departure": {
+          "title": "Dejando la Tierra",
+          "lines": [
+            "> SECUENCIA DE APROXIMACIÓN INICIADA",
+            "> OBJETIVO: LA LUNA",
+            "> DISTANCIA MEDIA A LA TIERRA: 384.400 KM",
+            "> MASA: ALREDEDOR DEL 1,2 % DE LA TERRESTRE"
+          ]
+        },
+        "size": {
+          "title": "Midiendo la Luna",
+          "lines": [
+            "> RADIO MEDIO: 1.737,4 KM",
+            "> DIÁMETRO: 3.474,8 KM",
+            "> GRAVEDAD SUPERFICIAL: 1,62 M/S2"
+          ]
+        },
+        "near-side": {
+          "title": "La cara que conocemos",
+          "lines": [
+            "> EL MISMO HEMISFERIO MIRA SIEMPRE A LA TIERRA",
+            "> UNA ROTACIÓN Y UNA ÓRBITA: 27,3 DÍAS CADA UNA",
+            "> LLANURAS OSCURAS: CUENCAS DE IMPACTO CON LAVA",
+            "> LA LAVA FLUYÓ HACE 4,2 A 1,2 MIL MILLONES DE AÑOS"
+          ],
+          "lens": [
+            "HACE 4,2 A 1,2 MIL MILLONES DE AÑOS"
+          ]
+        },
+        "craters": {
+          "title": "Una superficie de impactos",
+          "lines": [
+            "> UNA LLUVIA CONSTANTE DE ASTEROIDES Y COMETAS",
+            "> Y DEJA NUMEROSOS CRÁTERES A SU PASO",
+            "> CRÁTER TYCHO: MÁS DE 85 KM DE ANCHO"
+          ]
+        },
+        "temperature": {
+          "title": "Entre la noche y el día",
+          "lines": [
+            "> SUPERFICIE EN EL ECUADOR: DE 95 K A 390 K",
+            "> ES DECIR, UNOS -178 °C A +117 °C",
+            "> EXOSFERA TENUE, NO RESPIRABLE"
+          ]
+        },
+        "far-side": {
+          "title": "La cara que nunca vemos",
+          "lines": [
+            "> CARA OCULTA VISTA EN 1959 POR UNA SONDA SOVIÉTICA",
+            "> CORTEZA: UNOS 40 KM (VISIBLE), HASTA 60 KM (OCULTA)",
+            "> SENSOR DE POCA LUZ: IMAGEN INFRARROJA ACTIVA",
+            "> CUENCA POLO SUR-AITKEN: MÁS DE 2.500 KM DE ANCHO",
+            "> UNOS 10 KM DE PROFUNDIDAD Y 4 MIL MILLONES DE AÑOS"
+          ],
+          "lens": [
+            "1959 - SONDA SOVIÉTICA",
+            "RECONSTRUCCIÓN - ~4 MIL MILLONES DE AÑOS"
+          ]
+        },
+        "poles": {
+          "title": "Hielo en la oscuridad",
+          "lines": [
+            "> ESCANEANDO LA REGIÓN POLAR SUR",
+            "> SOMBRAS POLARES: ALTA CONCENTRACIÓN DE HIELO",
+            "> DETECTADO POR PRIMERA VEZ EN 2008 POR CHANDRAYAAN-1"
+          ]
+        },
+        "drifting-away": {
+          "title": "Aún se sigue alejando",
+          "lines": [
+            "> LA LUNA SE ALEJA DE LA TIERRA 3,8 CM AL AÑO",
+            "> FIN DE LA TRANSMISIÓN",
+            "> CIELO ANOTADO"
+          ]
+        }
+      }
+    }
+  }
 }
