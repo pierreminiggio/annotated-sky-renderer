@@ -1,0 +1,350 @@
+{
+ "schema": 1,
+ "slug": "olympus-mons-size",
+ "title": "Olympus Mons is almost 22 km tall",
+ "description": {
+  "stop": "Mars",
+  "keywordsParagraph": "How big is Olympus Mons, the largest known volcano? About 21.9 km tall, 2.5 times the height of Mount Everest above sea level, over 600 km wide at its base, with a summit caldera of about 65 by 80 km.",
+  "hashtags": [
+   "#mars",
+   "#space",
+   "#astronomy",
+   "#Shorts"
+  ],
+  "tags": [
+   "Olympus Mons",
+   "Mars",
+   "largest volcano",
+   "Mount Everest",
+   "Mars facts",
+   "space",
+   "NASA"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Mars",
+  "radiusKm": 3389.5,
+  "palette": "mars",
+  "sun": [
+   -5.9,
+   1.5,
+   -1.0
+  ]
+ },
+ "route": {
+  "from": {
+   "name": "HIGH ORBIT",
+   "kind": "mars"
+  },
+  "to": {
+   "name": "MARS"
+  },
+  "distanceKm": 11000
+ },
+ "thumbnailAtSeconds": 12,
+ "assets": {
+  "color": {
+   "url": "https://planetarymaps.usgs.gov/mosaic/Mars_Viking_ClrMosaic_global_925m.tif",
+   "license": "Public domain (USGS Astrogeology Science Center)",
+   "credit": "Mars colour map: Viking Orbiter Global Color Mosaic (925 m), NASA/JPL/USGS Astrogeology Science Center.",
+   "sha256": "",
+   "file": "mars-color.jpg",
+   "convert": {
+    "tool": "vips",
+    "width": 8192,
+    "height": 4096
+   }
+  },
+  "slopes": {
+   "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA01476.jpg",
+   "license": "NASA/JPL image, free to use with credit (JPL image use policy)",
+   "credit": "Olympus Mons, color view (PIA01476): NASA/JPL/Malin Space Science Systems.",
+   "sha256": "",
+   "file": "olympus-mons.jpg",
+   "convert": {
+    "width": 600
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "the-giant",
+   "title": "The giant",
+   "duration": 10,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 11000,
+     "lonDeg": -134,
+     "latDeg": 8
+    },
+    "to": {
+     "altitudeKm": 9000,
+     "lonDeg": -134,
+     "latDeg": 8
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> OLYMPUS MONS, MARS",
+     "kind": "fact",
+     "source": "https://www.nasa.gov/wp-content/uploads/2015/04/how_big_is_it_022616.pdf"
+    },
+    {
+     "at": 2.4,
+     "text": "> LARGEST KNOWN VOLCANO",
+     "kind": "fact",
+     "source": "https://www.nasa.gov/wp-content/uploads/2015/04/how_big_is_it_022616.pdf"
+    },
+    {
+     "at": 5,
+     "text": "> 21.9 KM TALL",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/photojournal/pj-olympus-mons-26/"
+    }
+   ],
+   "targets": [
+    {
+     "at": 0.6,
+     "lonDeg": -133.8,
+     "latDeg": 18.7,
+     "radiusKm": 300,
+     "duration": 8.5
+    }
+   ]
+  },
+  {
+   "id": "versus-everest",
+   "title": "Versus Everest",
+   "duration": 11,
+   "mood": "calm",
+   "camera": {
+    "from": {
+     "altitudeKm": 9000,
+     "lonDeg": -134,
+     "latDeg": 8
+    },
+    "to": {
+     "altitudeKm": 7000,
+     "lonDeg": -134,
+     "latDeg": 8
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.8,
+     "text": "> EVEREST: 8,849 M",
+     "kind": "fact",
+     "source": "https://www.earthdate.org/episodes/how-tall-can-earths-mountains-get"
+    },
+    {
+     "at": 3.4,
+     "text": "> OLYMPUS MONS: 21.9 KM",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/photojournal/pj-olympus-mons-26/"
+    },
+    {
+     "at": 6.4,
+     "text": "> 2.5 TIMES THE HEIGHT",
+     "kind": "fact",
+     "source": "https://www.earthdate.org/episodes/how-tall-can-earths-mountains-get"
+    }
+   ],
+   "targets": [
+    {
+     "at": 0.8,
+     "lonDeg": -133.8,
+     "latDeg": 18.7,
+     "radiusKm": 300,
+     "duration": 9
+    }
+   ]
+  },
+  {
+   "id": "gentle-slopes",
+   "title": "A gentle giant",
+   "duration": 14,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 7000,
+     "lonDeg": -134,
+     "latDeg": 8
+    },
+    "to": {
+     "altitudeKm": 5000,
+     "lonDeg": -134,
+     "latDeg": 8
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> FLANKS TYPICALLY SLOPE",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/images/pia01476-olympus-mons-1998-color"
+    },
+    {
+     "at": 2.2,
+     "text": "> ONLY 2 TO 5 DEGREES",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/images/pia01476-olympus-mons-1998-color"
+    },
+    {
+     "at": 3.9,
+     "text": "> OVER 600 KM AT THE BASE",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/image-detail/amf-pia00300/"
+    },
+    {
+     "at": 7,
+     "text": "> CALDERA: ~65 X ~80 KM",
+     "kind": "fact",
+     "source": "https://www.usgs.gov/media/images/usgs-sim-3470-geologic-map-olympus-mons-caldera-mars"
+    },
+    {
+     "at": 10,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 11.2,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.6,
+     "duration": 6,
+     "asset": "slopes",
+     "label": "OLYMPUS MONS, FROM ORBIT",
+     "kicker": "NASA IMAGE"
+    }
+   ],
+   "targets": [
+    {
+     "at": 7,
+     "lonDeg": -133.8,
+     "latDeg": 18.65,
+     "radiusKm": 40,
+     "duration": 3
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "first-frame",
+   "chapter": "the-giant",
+   "at": 0
+  },
+  {
+   "name": "everest",
+   "chapter": "versus-everest",
+   "at": 5
+  },
+  {
+   "name": "slopes-photo",
+   "chapter": "gentle-slopes",
+   "at": 3
+  },
+  {
+   "name": "caldera",
+   "chapter": "gentle-slopes",
+   "at": 8.5
+  },
+  {
+   "name": "sign-off",
+   "chapter": "gentle-slopes",
+   "at": 12.5
+  }
+ ],
+ "translations": {
+  "es": {
+   "title": "Olympus Mons mide casi 22 km",
+   "description": {
+    "stop": "Marte",
+    "keywordsParagraph": "¿Qué tamaño tiene Olympus Mons, el mayor volcán conocido? Unos 21,9 km de altura, 2,5 veces la altura del Everest sobre el nivel del mar, más de 600 km de ancho en su base y una caldera en la cima de unos 65 por 80 km.",
+    "hashtags": [
+     "#marte",
+     "#espacio",
+     "#astronomía",
+     "#Shorts"
+    ],
+    "tags": [
+     "Olympus Mons",
+     "Marte",
+     "volcán más grande",
+     "Monte Everest",
+     "datos de Marte",
+     "espacio",
+     "NASA"
+    ]
+   },
+   "assets": {
+    "color": {
+     "credit": "Mapa de color de Marte: Viking Orbiter Global Color Mosaic (925 m), NASA/JPL/USGS Astrogeology Science Center."
+    },
+    "slopes": {
+     "credit": "Olympus Mons, vista en color (PIA01476): NASA/JPL/Malin Space Science Systems."
+    }
+   },
+   "chapters": {
+    "the-giant": {
+     "title": "El gigante",
+     "lines": [
+      "> OLYMPUS MONS, MARTE",
+      "> MAYOR VOLCÁN CONOCIDO",
+      "> 21,9 KM DE ALTURA"
+     ]
+    },
+    "versus-everest": {
+     "title": "Frente al Everest",
+     "lines": [
+      "> EVEREST: 8.849 M",
+      "> OLYMPUS MONS: 21,9 KM",
+      "> 2,5 VECES SU ALTURA"
+     ]
+    },
+    "gentle-slopes": {
+     "title": "Un gigante suave",
+     "lines": [
+      "> LAS LADERAS SUELEN TENER",
+      "> SOLO 2 A 5 GRADOS",
+      "> MÁS DE 600 KM EN LA BASE",
+      "> CALDERA: ~65 X ~80 KM",
+      "> FIN DE LA TRANSMISIÓN",
+      "> CIELO ANOTADO"
+     ],
+     "photos": [
+      {
+       "label": "OLYMPUS MONS, DESDE LA ÓRBITA",
+       "kicker": "IMAGEN NASA"
+      }
+     ]
+    }
+   },
+   "body": {
+    "name": "Marte"
+   },
+   "route": {
+    "from": {
+     "name": "ÓRB. ALTA"
+    },
+    "to": {
+     "name": "MARTE"
+    }
+   }
+  }
+ }
+}
