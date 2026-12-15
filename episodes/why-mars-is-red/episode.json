@@ -1,0 +1,316 @@
+{
+ "schema": 1,
+ "slug": "why-mars-is-red",
+ "title": "Why is Mars red?",
+ "description": {
+  "stop": "Mars",
+  "keywordsParagraph": "Why is Mars red? Iron in its soil rusted into iron oxide, and wind spread the dust across the planet. Up close much of Mars looks butterscotch, and the dust turns its sky pink. A 2025 study suggests the red needed cool water, which was abundant billions of years ago.",
+  "hashtags": [
+   "#mars",
+   "#space",
+   "#astronomy",
+   "#Shorts"
+  ],
+  "tags": [
+   "Mars",
+   "why is Mars red",
+   "iron oxide",
+   "Mars dust",
+   "Mars facts",
+   "space",
+   "NASA"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Mars",
+  "radiusKm": 3389.5,
+  "palette": "mars",
+  "sun": [
+   5.0,
+   0.8,
+   -0.45
+  ]
+ },
+ "route": {
+  "from": {
+   "name": "HIGH ORBIT",
+   "kind": "mars"
+  },
+  "to": {
+   "name": "MARS"
+  },
+  "distanceKm": 12000
+ },
+ "assets": {
+  "color": {
+   "url": "https://planetarymaps.usgs.gov/mosaic/Mars_Viking_ClrMosaic_global_925m.tif",
+   "license": "Public domain (USGS Astrogeology Science Center)",
+   "credit": "Mars colour map: Viking Orbiter Global Color Mosaic (925 m), NASA/JPL/USGS Astrogeology Science Center.",
+   "sha256": "",
+   "file": "mars-color.jpg",
+   "convert": {
+    "tool": "vips",
+    "width": 8192,
+    "height": 4096
+   }
+  },
+  "surface": {
+   "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/PIA26816_low_res.jpg",
+   "license": "NASA/JPL image, free to use with credit (JPL image use policy)",
+   "credit": "Neretva Vallis, Jezero Crater, Perseverance rover Mastcam-Z, sol 1,155 (May 20, 2024), enhanced color (color bands processed to improve contrast) (PIA26816): NASA/JPL-Caltech/ASU/MSSS.",
+   "sha256": "",
+   "file": "mars-surface.jpg",
+   "convert": {
+    "width": 600
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "red-planet",
+   "title": "The Red Planet",
+   "duration": 10,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 12000,
+     "lonDeg": 70,
+     "latDeg": 5
+    },
+    "to": {
+     "altitudeKm": 9500,
+     "lonDeg": 70,
+     "latDeg": 5
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> WHY IS MARS RED?",
+     "kind": "title"
+    },
+    {
+     "at": 2.6,
+     "text": "> IRON IN ITS SOIL RUSTED",
+     "kind": "fact",
+     "source": "https://www.esa.int/ESA_Multimedia/Images/2025/02/Why_is_Mars_red"
+    },
+    {
+     "at": 5.4,
+     "text": "> THE DUST IS IRON OXIDE",
+     "kind": "fact",
+     "source": "https://www.esa.int/ESA_Multimedia/Images/2025/02/Why_is_Mars_red"
+    }
+   ]
+  },
+  {
+   "id": "up-close",
+   "title": "Up close",
+   "duration": 11,
+   "mood": "calm",
+   "camera": {
+    "from": {
+     "altitudeKm": 9500,
+     "lonDeg": 70,
+     "latDeg": 5
+    },
+    "to": {
+     "altitudeKm": 7500,
+     "lonDeg": 70,
+     "latDeg": 5
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.8,
+     "text": "> FROM FAR AWAY: REDDISH",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/videos/mars-in-a-minute-is-mars-really-red/"
+    },
+    {
+     "at": 3.2,
+     "text": "> UP CLOSE: MORE BUTTERSCOTCH",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/videos/mars-in-a-minute-is-mars-really-red/"
+    },
+    {
+     "at": 6,
+     "text": "> DUST MAKES THE SKY PINK",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/videos/mars-in-a-minute-is-mars-really-red/"
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.8,
+     "duration": 9,
+     "asset": "surface",
+     "label": "JEZERO CRATER, ENHANCED COLOR",
+     "kicker": "NASA IMAGE"
+    }
+   ]
+  },
+  {
+   "id": "cool-water",
+   "title": "Born in water",
+   "duration": 13,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 7500,
+     "lonDeg": 70,
+     "latDeg": 5
+    },
+    "to": {
+     "altitudeKm": 6000,
+     "lonDeg": 70,
+     "latDeg": 5
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> A 2025 STUDY SUGGESTS:",
+     "kind": "fact",
+     "source": "https://www.nasa.gov/centres-and-facilities/goddard/nasa-new-study-on-why-mars-is-red-supports-potentially-habitable-past/"
+    },
+    {
+     "at": 2.4,
+     "text": "> THE RED NEEDED COOL WATER",
+     "kind": "fact",
+     "source": "https://www.nasa.gov/centres-and-facilities/goddard/nasa-new-study-on-why-mars-is-red-supports-potentially-habitable-past/"
+    },
+    {
+     "at": 4.8,
+     "text": "> WATER WAS ABUNDANT",
+     "kind": "fact",
+     "source": "https://www.nasa.gov/centres-and-facilities/goddard/nasa-new-study-on-why-mars-is-red-supports-potentially-habitable-past/"
+    },
+    {
+     "at": 6.4,
+     "text": "> BILLIONS OF YEARS AGO",
+     "kind": "fact",
+     "source": "https://www.nasa.gov/centres-and-facilities/goddard/nasa-new-study-on-why-mars-is-red-supports-potentially-habitable-past/"
+    },
+    {
+     "at": 9.4,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 10.4,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "first-frame",
+   "chapter": "red-planet",
+   "at": 0
+  },
+  {
+   "name": "photo",
+   "chapter": "up-close",
+   "at": 4
+  },
+  {
+   "name": "water",
+   "chapter": "cool-water",
+   "at": 5
+  },
+  {
+   "name": "sign-off",
+   "chapter": "cool-water",
+   "at": 12
+  }
+ ],
+ "translations": {
+  "es": {
+   "title": "¿Por qué Marte es rojo?",
+   "description": {
+    "stop": "Marte",
+    "keywordsParagraph": "¿Por qué Marte es rojo? El hierro de su suelo se oxidó hasta formar óxido de hierro, y el viento esparció el polvo por todo el planeta. De cerca, gran parte de Marte se ve color caramelo, y el polvo vuelve rosa su cielo. Un estudio de 2025 sugiere que el rojo necesitó agua fresca, que era abundante hace miles de millones de años.",
+    "hashtags": [
+     "#marte",
+     "#espacio",
+     "#astronomía",
+     "#Shorts"
+    ],
+    "tags": [
+     "Marte",
+     "por qué Marte es rojo",
+     "óxido de hierro",
+     "polvo de Marte",
+     "datos de Marte",
+     "espacio",
+     "NASA"
+    ]
+   },
+   "assets": {
+    "color": {
+     "credit": "Mapa de color de Marte: Viking Orbiter Global Color Mosaic (925 m), NASA/JPL/USGS Astrogeology Science Center."
+    },
+    "surface": {
+     "credit": "Neretva Vallis, cráter Jezero, cámara Mastcam-Z del rover Perseverance, sol 1.155 (20 de mayo de 2024), color realzado (bandas de color procesadas para mejorar el contraste) (PIA26816): NASA/JPL-Caltech/ASU/MSSS."
+    }
+   },
+   "chapters": {
+    "red-planet": {
+     "title": "El planeta rojo",
+     "lines": [
+      "> ¿POR QUÉ MARTE ES ROJO?",
+      "> SU SUELO DE HIERRO SE OXIDÓ",
+      "> EL POLVO ES ÓXIDO DE HIERRO"
+     ]
+    },
+    "up-close": {
+     "title": "De cerca",
+     "lines": [
+      "> DE LEJOS: ROJIZO",
+      "> DE CERCA: MÁS CARAMELO",
+      "> EL POLVO PONE EL CIELO ROSA"
+     ],
+     "photos": [
+      {
+       "label": "CRÁTER JEZERO, COLOR REALZADO",
+       "kicker": "IMAGEN NASA"
+      }
+     ]
+    },
+    "cool-water": {
+     "title": "Nacido en el agua",
+     "lines": [
+      "> UN ESTUDIO DE 2025 SUGIERE:",
+      "> ROJO NACIDO DEL AGUA FRESCA",
+      "> EL AGUA ABUNDÓ HACE",
+      "> MILES DE MILLONES DE AÑOS",
+      "> FIN DE LA TRANSMISIÓN",
+      "> CIELO ANOTADO"
+     ]
+    }
+   },
+   "body": {
+    "name": "Marte"
+   },
+   "route": {
+    "from": {
+     "name": "ÓRB. ALTA"
+    },
+    "to": {
+     "name": "MARTE"
+    }
+   }
+  }
+ }
+}
