@@ -1,0 +1,345 @@
+{
+ "schema": 1,
+ "slug": "valles-marineris",
+ "title": "Valles Marineris: the canyon of Mars",
+ "description": {
+  "stop": "Mars",
+  "keywordsParagraph": "Valles Marineris is 4,000 km long, 200 km wide and up to 7 km deep: almost 10 times longer than the Grand Canyon (447 km), 20 times wider and 5 times deeper. Laid out in Europe, it would span the distance from the northern tip of Norway to the southern tip of Sicily.",
+  "hashtags": [
+   "#mars",
+   "#space",
+   "#astronomy",
+   "#Shorts"
+  ],
+  "tags": [
+   "Valles Marineris",
+   "Mars",
+   "Grand Canyon",
+   "Mars canyon",
+   "Mars facts",
+   "space",
+   "NASA",
+   "ESA"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Mars",
+  "radiusKm": 3389.5,
+  "palette": "mars",
+  "sun": [
+   -3.2,
+   0.6,
+   3.8
+  ]
+ },
+ "route": {
+  "from": {
+   "name": "HIGH ORBIT",
+   "kind": "mars"
+  },
+  "to": {
+   "name": "MARS"
+  },
+  "distanceKm": 12000
+ },
+ "assets": {
+  "color": {
+   "url": "https://planetarymaps.usgs.gov/mosaic/Mars_Viking_ClrMosaic_global_925m.tif",
+   "license": "Public domain (USGS Astrogeology Science Center)",
+   "credit": "Mars colour map: Viking Orbiter Global Color Mosaic (925 m), NASA/JPL/USGS Astrogeology Science Center.",
+   "sha256": "",
+   "file": "mars-color.jpg",
+   "convert": {
+    "tool": "vips",
+    "width": 8192,
+    "height": 4096
+   }
+  },
+  "viking": {
+   "url": "https://www.nasa.gov/wp-content/uploads/2023/03/marsglobe1.jpg",
+   "license": "NASA image, free to use with credit (NASA media usage guidelines)",
+   "credit": "Valles Marineris, Grand Canyon of Mars: mosaic of over 100 Viking Orbiter images: NASA.",
+   "sha256": "",
+   "file": "valles-marineris.jpg",
+   "convert": {
+    "width": 600
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "the-canyon",
+   "title": "The great canyon",
+   "duration": 10,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 12000,
+     "lonDeg": -65,
+     "latDeg": -22
+    },
+    "to": {
+     "altitudeKm": 9500,
+     "lonDeg": -65,
+     "latDeg": -22
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> VALLES MARINERIS",
+     "kind": "title"
+    },
+    {
+     "at": 2.4,
+     "text": "> 4,000 KM LONG",
+     "kind": "fact",
+     "source": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Mars_Express_peers_into_Mars_Grand_Canyon"
+    },
+    {
+     "at": 4.2,
+     "text": "> 200 KM WIDE",
+     "kind": "fact",
+     "source": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Mars_Express_peers_into_Mars_Grand_Canyon"
+    },
+    {
+     "at": 5.8,
+     "text": "> UP TO 7 KM DEEP",
+     "kind": "fact",
+     "source": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Mars_Express_peers_into_Mars_Grand_Canyon"
+    }
+   ],
+   "targets": [
+    {
+     "at": 2.4,
+     "lonDeg": -65,
+     "latDeg": -12,
+     "radiusKm": 600,
+     "duration": 7
+    }
+   ]
+  },
+  {
+   "id": "versus-grand-canyon",
+   "title": "Versus the Grand Canyon",
+   "duration": 12,
+   "mood": "calm",
+   "camera": {
+    "from": {
+     "altitudeKm": 9500,
+     "lonDeg": -65,
+     "latDeg": -22
+    },
+    "to": {
+     "altitudeKm": 7500,
+     "lonDeg": -65,
+     "latDeg": -22
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.8,
+     "text": "> GRAND CANYON: 447 KM",
+     "kind": "fact",
+     "source": "https://www.nps.gov/grca/learn/management/statistics.htm"
+    },
+    {
+     "at": 2.8,
+     "text": "> ALMOST 10 TIMES LONGER",
+     "kind": "fact",
+     "source": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Mars_Express_peers_into_Mars_Grand_Canyon"
+    },
+    {
+     "at": 5,
+     "text": "> 20 TIMES WIDER",
+     "kind": "fact",
+     "source": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Mars_Express_peers_into_Mars_Grand_Canyon"
+    },
+    {
+     "at": 6.8,
+     "text": "> 5 TIMES DEEPER",
+     "kind": "fact",
+     "source": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Mars_Express_peers_into_Mars_Grand_Canyon"
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.8,
+     "duration": 9,
+     "asset": "viking",
+     "label": "VALLES MARINERIS, VIKING",
+     "kicker": "NASA IMAGE"
+    }
+   ]
+  },
+  {
+   "id": "across-europe",
+   "title": "Across Europe",
+   "duration": 13,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 7500,
+     "lonDeg": -65,
+     "latDeg": -22
+    },
+    "to": {
+     "altitudeKm": 6000,
+     "lonDeg": -65,
+     "latDeg": -22
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> IT WOULD SPAN THE DISTANCE",
+     "kind": "fact",
+     "source": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Mars_Express_peers_into_Mars_Grand_Canyon"
+    },
+    {
+     "at": 2.6,
+     "text": "> FROM NORWAY'S NORTH TIP",
+     "kind": "fact",
+     "source": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Mars_Express_peers_into_Mars_Grand_Canyon"
+    },
+    {
+     "at": 4.6,
+     "text": "> TO SICILY'S SOUTHERN TIP",
+     "kind": "fact",
+     "source": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Mars_Express_peers_into_Mars_Grand_Canyon"
+    },
+    {
+     "at": 7,
+     "text": "> WOULD YOU EXPLORE IT?",
+     "kind": "status"
+    },
+    {
+     "at": 9.4,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 10.4,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "first-frame",
+   "chapter": "the-canyon",
+   "at": 0
+  },
+  {
+   "name": "canyon",
+   "chapter": "the-canyon",
+   "at": 5
+  },
+  {
+   "name": "photo",
+   "chapter": "versus-grand-canyon",
+   "at": 4
+  },
+  {
+   "name": "europe",
+   "chapter": "across-europe",
+   "at": 5
+  },
+  {
+   "name": "sign-off",
+   "chapter": "across-europe",
+   "at": 12
+  }
+ ],
+ "translations": {
+  "es": {
+   "title": "Valles Marineris: el cañón de Marte",
+   "description": {
+    "stop": "Marte",
+    "keywordsParagraph": "Valles Marineris mide 4.000 km de largo, 200 km de ancho y hasta 7 km de profundidad: casi 10 veces más largo que el Gran Cañón (447 km), 20 veces más ancho y 5 veces más profundo. Puesto sobre Europa, abarcaría la distancia desde el extremo norte de Noruega hasta el extremo sur de Sicilia.",
+    "hashtags": [
+     "#marte",
+     "#espacio",
+     "#astronomía",
+     "#Shorts"
+    ],
+    "tags": [
+     "Valles Marineris",
+     "Marte",
+     "Gran Cañón",
+     "cañón de Marte",
+     "datos de Marte",
+     "espacio",
+     "NASA",
+     "ESA"
+    ]
+   },
+   "assets": {
+    "color": {
+     "credit": "Mapa de color de Marte: Viking Orbiter Global Color Mosaic (925 m), NASA/JPL/USGS Astrogeology Science Center."
+    },
+    "viking": {
+     "credit": "Valles Marineris, el Gran Cañón de Marte: mosaico de más de 100 imágenes del Viking Orbiter: NASA."
+    }
+   },
+   "chapters": {
+    "the-canyon": {
+     "title": "El gran cañón",
+     "lines": [
+      "> VALLES MARINERIS",
+      "> 4.000 KM DE LARGO",
+      "> 200 KM DE ANCHO",
+      "> HASTA 7 KM DE PROFUNDIDAD"
+     ]
+    },
+    "versus-grand-canyon": {
+     "title": "Frente al Gran Cañón",
+     "lines": [
+      "> GRAN CAÑÓN: 447 KM",
+      "> CASI 10 VECES MÁS LARGO",
+      "> 20 VECES MÁS ANCHO",
+      "> 5 VECES MÁS PROFUNDO"
+     ],
+     "photos": [
+      {
+       "label": "VALLES MARINERIS, VIKING",
+       "kicker": "IMAGEN NASA"
+      }
+     ]
+    },
+    "across-europe": {
+     "title": "A través de Europa",
+     "lines": [
+      "> ABARCARÍA LA DISTANCIA",
+      "> DEL NORTE DE NORUEGA",
+      "> AL SUR DE SICILIA",
+      "> ¿LO EXPLORARÍAS?",
+      "> FIN DE LA TRANSMISIÓN",
+      "> CIELO ANOTADO"
+     ]
+    }
+   },
+   "body": {
+    "name": "Marte"
+   },
+   "route": {
+    "from": {
+     "name": "ÓRB. ALTA"
+    },
+    "to": {
+     "name": "MARTE"
+    }
+   }
+  }
+ }
+}
