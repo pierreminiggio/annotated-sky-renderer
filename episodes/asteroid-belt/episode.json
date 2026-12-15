@@ -1110,5 +1110,285 @@
         "angleDeg": -60
       }
     ]
+  },
+  "translations": {
+    "es": {
+      "title": "Cruzando el cinturón de asteroides",
+      "description": {
+        "stop": "el cinturón de asteroides",
+        "note": "Vesta y Ceres se dibujan a partir de los mosaicos de Dawn de la NASA, envueltos en una esfera achatada con sus ejes publicados (no una malla 3D); 16 Psique, a partir de un modelo de forma convexo escalado a su tamaño publicado y pintado de gris liso porque no existe un mapa suyo; Marte, a partir de un mapa de Viking y Júpiter, de uno de la Voyager. Cada mundo se dibuja a su tamaño y distancia reales (un mundo demasiado lejano para mostrar un disco es un punto de luz); la nave vuela de una parada a la siguiente, rápido por el vacío central y despacio cerca de cada mundo, y gira para mirar al siguiente mundo. El mapa del cinturón dibuja las paradas en una línea hacia fuera desde el Sol, a las distancias de sus órbitas: las posiciones reales de los cuerpos en sus órbitas no se muestran. Los enjambres de troyanos del mapa son esquemáticos y los asteroides troyanos no se muestran de cerca: la sonda Lucy de la NASA hará su primer sobrevuelo de troyanos en agosto de 2027. Las imágenes de las misiones (Dawn, Psyche, Lucy) se marcan en pantalla como fotografías o ilustraciones.",
+        "keywordsParagraph": "Cruzando el cinturón de asteroides: el trayecto de Marte hacia Júpiter, el cinturón principal de asteroides, Vesta y su gigantesca cuenca Rheasilvia, el planeta enano Ceres y las manchas brillantes del cráter Occator, el asteroide metálico 16 Psique y los troyanos de Júpiter.",
+        "hashtags": [
+          "#cinturóndeasteroides",
+          "#espacio",
+          "#astronomía"
+        ],
+        "tags": [
+          "cinturón de asteroides",
+          "viaje por el cinturón de asteroides",
+          "Vesta",
+          "Ceres",
+          "16 Psique",
+          "cráter Occator",
+          "Rheasilvia",
+          "misión Dawn",
+          "misión Psyche",
+          "troyanos de Júpiter",
+          "misión Lucy",
+          "de Marte a Júpiter",
+          "viaje espacial",
+          "documental espacial",
+          "música espacial ambiental"
+        ]
+      },
+      "assets": {
+        "color": {
+          "credit": "Mapa de color de Marte: Viking Orbiter Global Color Mosaic (925 m), NASA/JPL/USGS Astrogeology Science Center."
+        },
+        "jupiter": {
+          "credit": "Mapa de Júpiter: a partir de imágenes de la Voyager, JPL y Caltech (NASA 3D Resources)."
+        },
+        "vesta-color": {
+          "credit": "Mapa de Vesta: mosaico global HAMO de la cámara Framing Camera de Dawn (unos 60 m por píxel), NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, USGS Astrogeology Science Center."
+        },
+        "ceres-color": {
+          "credit": "Mapa de Ceres: mosaico global de la cámara Framing Camera de Dawn (400 m por píxel), NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, USGS Astrogeology Science Center."
+        },
+        "psyche-shape": {
+          "credit": "Modelo de forma de 16 Psique (modelo convexo por inversión de curvas de luz): DAMIT, Database of Asteroid Models from Inversion Techniques (Durech, Sidorin y Kaasalainen 2010), CC BY 4.0."
+        },
+        "dawn-vesta": {
+          "credit": "Concepto artístico de la nave Dawn de la NASA en órbita de Vesta (PIA15174), NASA/JPL-Caltech, vía NASA Science."
+        },
+        "dawn-ceres": {
+          "credit": "Concepto artístico de la nave Dawn en órbita de Ceres (PIA12031), NASA/JPL, vía NASA Science."
+        },
+        "occator": {
+          "credit": "El cráter Occator y las manchas más brillantes de Ceres, captados por la nave Dawn de la NASA (PIA20350), NASA/JPL-Caltech/UCLA/MPS/DLR/IDA/PSI, vía NASA Science."
+        },
+        "psyche-launch": {
+          "credit": "Un cohete Falcon Heavy de SpaceX lanza la nave Psyche el 13 de octubre de 2023: NASA/Aubrey Gemignani, vía NASA."
+        },
+        "psyche-craft": {
+          "credit": "Ilustración de la nave Psyche de la NASA en el asteroide Psique (PIA24834), NASA/JPL-Caltech/ASU, vía NASA Science."
+        },
+        "lucy-launch": {
+          "credit": "La nave Lucy despega a bordo de un cohete Atlas V de United Launch Alliance el 16 de octubre de 2021: NASA/Bill Ingalls, vía NASA."
+        },
+        "ahuna": {
+          "credit": "Ahuna Mons: vista lateral, una perspectiva simulada con el relieve exagerado el doble, hecha con imágenes de Dawn (PIA20915), NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, vía NASA Science."
+        }
+      },
+      "thumbnails": [
+        {
+          "text": {
+            "lines": [
+              "¿QUÉ",
+              "BRILLA EN",
+              "CERES?"
+            ]
+          }
+        },
+        null,
+        {
+          "text": {
+            "lines": [
+              "LA GRAN",
+              "CUENCA",
+              "DE VESTA"
+            ]
+          }
+        }
+      ],
+      "chapters": {
+        "leaving-mars": {
+          "title": "Dejando Marte",
+          "lines": [
+            "> DEJANDO MARTE",
+            "> PRÓXIMA PARADA: EL CINTURÓN DE ASTEROIDES",
+            "> EL CINTURÓN: ENTRE MARTE Y JÚPITER",
+            "> PRIMERA PARADA: VESTA"
+          ]
+        },
+        "vesta-approach": {
+          "title": "El cinturón de asteroides",
+          "lines": [
+            "> VESTA AL FRENTE, AÚN UN PUNTO DE LUZ",
+            "> DE 1,1 A 1,9 MILLONES DE ASTEROIDES DE 1 KM",
+            "> JUNTOS PESAN MENOS QUE NUESTRA LUNA",
+            "> LOS VECINOS ESTÁN A VARIOS 100.000 KM",
+            "> APROXIMACIÓN A VESTA"
+          ]
+        },
+        "vesta": {
+          "title": "Vesta",
+          "lines": [
+            "> VESTA: 525 KM DE DIÁMETRO MEDIO",
+            "> CUENCA RHEASILVIA: 500 KM DE ANCHO",
+            "> PICO CENTRAL: 23 KM SOBRE EL FONDO",
+            "> DAWN ORBITÓ VESTA DE 2011 A 2012"
+          ],
+          "photos": [
+            {
+              "label": "DAWN EN VESTA",
+              "kicker": "ARTE NASA"
+            }
+          ]
+        },
+        "vesta-leaving": {
+          "title": "Dejando Vesta",
+          "lines": [
+            "> DEJANDO VESTA",
+            "> PRÓXIMA PARADA: CERES"
+          ]
+        },
+        "ceres-approach": {
+          "title": "Aproximación a Ceres",
+          "lines": [
+            "> CERES AL FRENTE, AÚN UN PUNTO DE LUZ",
+            "> CERES: EL MAYOR OBJETO DEL CINTURÓN",
+            "> UN AÑO ALLÍ DURA 4,6 AÑOS TERRESTRES",
+            "> APROXIMACIÓN A CERES"
+          ]
+        },
+        "ceres": {
+          "title": "Ceres",
+          "lines": [
+            "> DAWN: PRIMERA EN VISITAR UN PLANETA ENANO",
+            "> CRÁTER OCCATOR: 92 KM DE ANCHO",
+            "> MANCHAS BRILLANTES: CARBONATO DE SODIO",
+            "> UN 25 % DE CERES ES HIELO EN MASA",
+            "> AHUNA MONS MIDE UNOS 4 KM DE ALTO"
+          ],
+          "photos": [
+            {
+              "label": "DAWN EN CERES",
+              "kicker": "ARTE NASA"
+            },
+            {
+              "label": "MANCHAS BRILLANTES DE OCCATOR",
+              "kicker": "IMAGEN DAWN"
+            },
+            {
+              "label": "AHUNA MONS, ALTURA EXAGERADA 2X",
+              "kicker": "VISTA 3D DAWN"
+            }
+          ]
+        },
+        "ceres-leaving": {
+          "title": "Dejando Ceres",
+          "lines": [
+            "> DEJANDO CERES",
+            "> PRÓXIMA PARADA: 16 PSIQUE"
+          ]
+        },
+        "psyche-approach": {
+          "title": "Aproximación a Psique",
+          "lines": [
+            "> PSIQUE AL FRENTE, AÚN UN PUNTO DE LUZ",
+            "> 16 PSIQUE: 280 KM EN SU PARTE MÁS ANCHA",
+            "> ÓRBITA: 2,5 A 3,3 VECES LA DE LA TIERRA",
+            "> APROXIMACIÓN"
+          ]
+        },
+        "psyche": {
+          "title": "Un mundo metálico",
+          "lines": [
+            "> EL METAL PODRÍA SER 30 % A 60 % DE SU VOLUMEN",
+            "> GIRA UNA VEZ EN POCO MÁS DE 4 HORAS",
+            "> LA SONDA PSYCHE DE LA NASA SE LANZÓ EN OCT 2023",
+            "> LLEGARÁ EN AGOSTO DE 2029"
+          ],
+          "photos": [
+            {
+              "label": "LANZAMIENTO DE PSYCHE, 2023",
+              "kicker": "IMAGEN NASA"
+            },
+            {
+              "label": "LLEGADA EN 2029",
+              "kicker": "ARTE NASA"
+            }
+          ]
+        },
+        "trojans": {
+          "title": "Los troyanos de Júpiter",
+          "lines": [
+            "> DEJANDO PSIQUE",
+            "> AL FRENTE, EL PUNTO BRILLANTE: JÚPITER",
+            "> UN ENJAMBRE DELANTE DE JÚPITER, OTRO DETRÁS",
+            "> CÁPSULAS DEL TIEMPO DEL NACIMIENTO SOLAR",
+            "> LUCY DE LA NASA SE LANZÓ EN OCTUBRE DE 2021",
+            "> FIN DE LA TRANSMISIÓN",
+            "> CIELO ANOTADO"
+          ],
+          "photos": [
+            {
+              "label": "LANZAMIENTO DE LUCY, 2021",
+              "kicker": "IMAGEN NASA"
+            }
+          ]
+        }
+      },
+      "body": {
+        "name": "Marte"
+      },
+      "route": {
+        "from": {
+          "name": "LUNA"
+        },
+        "to": {
+          "name": "MARTE"
+        }
+      },
+      "bodies": {
+        "vesta": {
+          "name": "Vesta",
+          "route": {
+            "from": {
+              "name": "MARTE"
+            },
+            "to": {
+              "name": "VESTA"
+            }
+          }
+        },
+        "ceres": {
+          "name": "Ceres",
+          "route": {
+            "from": {
+              "name": "VESTA"
+            },
+            "to": {
+              "name": "CERES"
+            }
+          }
+        },
+        "psyche": {
+          "name": "Psique",
+          "route": {
+            "from": {
+              "name": "CERES"
+            },
+            "to": {
+              "name": "PSIQUE"
+            }
+          }
+        }
+      },
+      "solarMap": {
+        "label": "CINTURÓN DE ASTEROIDES",
+        "orbits": [
+          "MARTE",
+          "JÚPITER"
+        ],
+        "belt": {
+          "name": "CINTURÓN"
+        },
+        "swarms": [
+          "TROYANOS",
+          null
+        ]
+      }
+    }
   }
 }

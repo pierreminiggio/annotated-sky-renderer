@@ -181,8 +181,10 @@ frames. Texts are matched by chapter id and by position (line 3 of a chapter is 
 `thumbnails` has one entry per thumbnail (`null` for one without text), `lens` and `photos` one per lens or photo of the chapter (omit them when it has none).
 `validateEpisode` checks the whole translation, then the episode **in that language** as any episode (a Spanish line that is typed past the start of the
 next one, a thumbnail over five words...). `lib/translation.js` also refuses: a missing or extra chapter, line, lens, photo, credit or thumbnail; any key that is
-not a text; **a number that is not the English one** (separators aside: `1,737.4` is `1.737,4`), because a fact keeps the number its source gives. Not covered
-yet, and refused for an episode that has them: `route`, `bodies` and `solarMap` (the names of the stops of a journey).
+not a text; **a number that is not the English one** (separators aside: `1,737.4` is `1.737,4`), because a fact keeps the number its source gives. The names of a journey
+are translated too, when the episode has them: `body: {name}`, `route: {from: {name}, to: {name}}`, `bodies: {id: {name, route?}}` and
+`solarMap: {label, orbits: [names], belt: {name}, swarms: [name | null]}` (a swarm that has no name in English stays `null`); a map caption is at most
+10 characters (`HIGH ORBIT` is `ÓRB. ALTA`).
 
 Rules a translation has to respect, because the layout is the same: a log line is at most 55 characters with its `> ` in landscape (31 in portrait: Shorts);
 a chapter title about 30; a lens label 44; a thumbnail 3 lines, 5 words, 28 characters and a longest line that keeps the text at 9% of the height

@@ -817,5 +817,164 @@
   "enlarge": {
     "startDiscFraction": 0.26,
     "naturalBelowKm": 12000
+  },
+  "translations": {
+    "es": {
+      "title": "Viaje a Marte",
+      "description": {
+        "stop": "Marte",
+        "note": "Marte se muestra agrandado mientras está lejos (el GPS mantiene la distancia real). El asteroide se dibuja a partir del modelo de forma real de 433 Eros, construido con imágenes de NEAR Shoemaker, y Júpiter con un mapa de la NASA hecho a partir de imágenes de la Voyager; las formas de Fobos y Deimos son modelos estilizados con sus tamaños publicados, no datos de una sonda.",
+        "keywordsParagraph": "Viaje a Marte: datos sobre Marte, el trayecto de la Luna a Marte, el Monte Olimpo, Valles Marineris, el asteroide 433 Eros y Júpiter visto desde Marte.",
+        "hashtags": [
+          "#marte",
+          "#espacio",
+          "#astronomía"
+        ],
+        "tags": [
+          "Marte",
+          "viaje a Marte",
+          "datos sobre Marte",
+          "viaje espacial",
+          "de la Luna a Marte",
+          "Monte Olimpo",
+          "Valles Marineris",
+          "433 Eros",
+          "Júpiter desde Marte",
+          "música espacial ambiental",
+          "documental espacial",
+          "Fobos",
+          "Deimos",
+          "lunas de Marte"
+        ]
+      },
+      "assets": {
+        "color": {
+          "credit": "Mapa de color de Marte: Viking Orbiter Global Color Mosaic (925 m), NASA/JPL/USGS Astrogeology Science Center."
+        },
+        "jupiter": {
+          "credit": "Mapa de Júpiter: a partir de imágenes de la Voyager, JPL y Caltech (NASA 3D Resources)."
+        },
+        "eros-shape": {
+          "credit": "Modelo de forma del asteroide 433 Eros: R. Gaskell, a partir de imágenes MSI de NEAR Shoemaker, NASA Planetary Data System."
+        }
+      },
+      "thumbnails": [
+        {
+          "text": {
+            "lines": [
+              "¿POR QUÉ",
+              "MARTE",
+              "ES ROJO?"
+            ]
+          }
+        },
+        null,
+        {
+          "text": {
+            "lines": [
+              "VOLCANES",
+              "GIGANTES"
+            ]
+          }
+        }
+      ],
+      "chapters": {
+        "departure": {
+          "title": "Dejando la Luna",
+          "lines": [
+            "> DEJANDO LA ÓRBITA LUNAR",
+            "> DESTINO: MARTE",
+            "> MARTE AMPLIADO EN LA PANTALLA PRINCIPAL",
+            "> TIERRA-MARTE: 54,6 A 401,4 MILLONES DE KM",
+            "> DISTANCIA MEDIA EN OPOSICIÓN: 78,3 M. DE KM"
+          ]
+        },
+        "crossing": {
+          "title": "La larga travesía",
+          "lines": [
+            "> CRUCERO. MARTE CRECE POCO A POCO",
+            "> LA LUZ TARDA 13 MINUTOS EN LLEGAR A MARTE",
+            "> EL GPS MUESTRA LA DISTANCIA REAL"
+          ]
+        },
+        "asteroid": {
+          "title": "Un asteroide en el camino",
+          "lines": [
+            "> OBJETO CERCA DE NUESTRA RUTA: UN ASTEROIDE",
+            "> 433 EROS: ASTEROIDE CERCANO, 34 KM DE LARGO",
+            "> SU ÓRBITA CRUZA LA DE MARTE",
+            "> NEAR SHOEMAKER ATERRIZÓ EN ÉL EN 2001",
+            "> EL CINTURÓN PRINCIPAL ESTÁ MÁS ALLÁ DE MARTE",
+            "> VOLVIENDO A MARTE"
+          ]
+        },
+        "jupiter": {
+          "title": "Un vistazo a Júpiter",
+          "lines": [
+            "> BARRIENDO EL CIELO JUNTO A LA RUTA",
+            "> EL PUNTO BRILLANTE ES JÚPITER",
+            "> LA MGS FOTOGRAFIÓ JÚPITER DESDE MARTE",
+            "> SU BRILLO ALLÍ: MAGNITUD -1,8",
+            "> A VECES VISIBLE, LEJOS DEL SOL",
+            "> DE VUELTA A MARTE"
+          ]
+        },
+        "arrival": {
+          "title": "Llegada a Marte",
+          "lines": [
+            "> MARTE: EL PLANETA ROJO",
+            "> SU RADIO ES EL 53 % DEL TERRESTRE",
+            "> EL POLVO OXIDADO LO ENROJECE A DISTANCIA"
+          ]
+        },
+        "moons": {
+          "title": "Las lunas de Marte",
+          "lines": [
+            "> MARTE TIENE DOS LUNAS: FOBOS Y DEIMOS",
+            "> FOBOS: 25 X 22 X 18 KM",
+            "> FOBOS ORBITA MARTE CADA 8 HORAS",
+            "> DEIMOS: 16 X 12 X 10 KM",
+            "> DEIMOS ORBITA MARTE CADA 30 HORAS",
+            "> DE VUELTA A LA SUPERFICIE"
+          ]
+        },
+        "tharsis": {
+          "title": "Los gigantes de Tharsis",
+          "lines": [
+            "> LA REGIÓN DE THARSIS: VOLCANES",
+            "> EL MONTE OLIMPO MIDE UNOS 22 KM",
+            "> TRES GIGANTES MÁS A SU LADO"
+          ]
+        },
+        "canyon": {
+          "title": "El gran cañón",
+          "lines": [
+            "> VALLES MARINERIS",
+            "> EL CAÑÓN MIDE 4.000 KM DE LARGO",
+            "> HASTA 600 KM DE ANCHO Y 7 KM DE PROFUNDIDAD"
+          ]
+        },
+        "drifting-away": {
+          "title": "Dejando Marte",
+          "lines": [
+            "> UN DÍA EN MARTE: 24 H 37 MIN",
+            "> UN AÑO EN MARTE: 687 DÍAS TERRESTRES",
+            "> FIN DE LA TRANSMISIÓN",
+            "> CIELO ANOTADO"
+          ]
+        }
+      },
+      "body": {
+        "name": "Marte"
+      },
+      "route": {
+        "from": {
+          "name": "LUNA"
+        },
+        "to": {
+          "name": "MARTE"
+        }
+      }
+    }
   }
 }
