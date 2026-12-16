@@ -10,10 +10,14 @@ import { DEFAULT_LANGUAGE } from '../lib/language.js';
 /** CHROME_PATH (optional): the Chrome to use instead of the one Remotion downloads (for a machine that cannot download it). */
 const browserArgs = () => (process.env.CHROME_PATH ? [`--browser-executable=${process.env.CHROME_PATH}`] : []);
 
-export function texturesFor(episode, procedural) {
+export function texturesFor(episode, procedural, exists = fs.existsSync) {
   // `files`: the other assets (shape models, the maps of other worlds) by name, when the real ones are there
-  const textures = { color: null, bump: null, palette: episode.body.palette ?? 'moon', files: {}, bodies: {} };
+  const textures = { color: null, bump: null, model: null, palette: episode.body.palette ?? 'moon', files: {}, bodies: {} };
   const own = new Set(['color', 'elevation']); // the maps of bodies (the default body's are named color and elevation)
+
+  if (episode.body.model) {
+    own.add(episode.body.model); // a main body with a shape model (Psyche): it goes in `textures.model`, not in `files`
+  }
 
   for (const body of Object.values(episode.bodies ?? {})) {
     [body.color, body.elevation, body.model].filter(Boolean).forEach((name) => own.add(name));
@@ -30,7 +34,7 @@ export function texturesFor(episode, procedural) {
   const installed = (name) => {
     const file = episode.assets[name].file;
 
-    if (!fs.existsSync(path.join('public', file))) {
+    if (!exists(path.join('public', file))) {
       throw new Error(`Missing public/${file}: run scripts/fetch-assets.mjs first (or pass --procedural).`);
     }
 
@@ -43,8 +47,12 @@ export function texturesFor(episode, procedural) {
     }
   }
 
+  if (episode.body.model) {
+    textures.model = installed(episode.body.model);
+  }
+
   for (const [name, key] of [['color', 'color'], ['elevation', 'bump']]) {
-    if (!episode.assets[name] && name === 'elevation') {
+    if (!episode.assets[name] && (name === 'elevation' || (name === 'color' && episode.body.model))) {
       continue; // a body without an elevation map is drawn without relief (the colour map carries its shading)
     }
 

@@ -1,0 +1,342 @@
+{
+ "schema": 1,
+ "slug": "asteroid-belt-empty",
+ "title": "The asteroid belt is almost empty",
+ "description": {
+  "stop": "the asteroid belt",
+  "note": "Ceres is drawn from the NASA Dawn mosaic at its true size. The sky around it shows only stars: no other asteroid is drawn, because the typical gap between asteroids is hundreds of thousands of kilometres (NASA and Southwest Research Institute give the average as about 1 million km); this is the typical belt, not a claim about one particular view.",
+  "keywordsParagraph": "Is the asteroid belt crowded like in the movies? On average the rocks of the main belt are about 1 million km apart, roughly 2.5 times the distance from Earth to the Moon, and about 15 missions have flown into or past it.",
+  "hashtags": [
+   "#asteroidbelt",
+   "#space",
+   "#astronomy",
+   "#Shorts"
+  ],
+  "tags": [
+   "asteroid belt",
+   "asteroids",
+   "Ceres",
+   "space facts",
+   "solar system",
+   "NASA"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Ceres",
+  "radiusKm": 470,
+  "axesKm": [
+   481.5,
+   445.5,
+   481.5
+  ],
+  "palette": "rock",
+  "sun": [
+   -4,
+   1.5,
+   0.5
+  ]
+ },
+ "route": {
+  "from": {
+   "name": "HIGH ORBIT",
+   "kind": "rock"
+  },
+  "to": {
+   "name": "CERES"
+  },
+  "distanceKm": 3000
+ },
+ "thumbnailAtSeconds": 12,
+ "assets": {
+  "color": {
+   "url": "https://planetarymaps.usgs.gov/mosaic/Ceres_Dawn_FC_DLR_global_20ppd_Oct2015.tif",
+   "license": "Public domain (NASA, USGS Astrogeology Science Center)",
+   "credit": "Ceres map: Dawn Framing Camera global mosaic (400 m per pixel), NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, USGS Astrogeology Science Center.",
+   "sha256": "",
+   "file": "ceres-color.jpg",
+   "convert": {
+    "tool": "vips",
+    "width": 8192,
+    "height": 4096
+   }
+  },
+  "dawn-ceres": {
+   "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia12/pia12031/PIA12031.jpg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "Artist's concept of the Dawn spacecraft orbiting Ceres (PIA12031), NASA/JPL, via NASA Science.",
+   "sha256": "",
+   "file": "dawn-ceres.jpg",
+   "convert": {
+    "width": 1000
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "not-the-film",
+   "title": "Not the film version",
+   "duration": 11,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 1300,
+     "lonDeg": -100,
+     "latDeg": 10
+    },
+    "to": {
+     "altitudeKm": 1450,
+     "lonDeg": -100,
+     "latDeg": 10
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> FILMS SHOW BELT CHASES",
+     "kind": "fact",
+     "source": "https://lucy.swri.edu/MainBeltDensity.html"
+    },
+    {
+     "at": 2.9,
+     "text": "> THE REAL BELT IS SPARSE",
+     "kind": "fact",
+     "source": "https://lucy.swri.edu/MainBeltDensity.html"
+    }
+   ]
+  },
+  {
+   "id": "look-around",
+   "title": "Look around",
+   "duration": 13,
+   "mood": "calm",
+   "camera": {
+    "from": {
+     "altitudeKm": 1450,
+     "lonDeg": -100,
+     "latDeg": 10
+    },
+    "to": {
+     "altitudeKm": 1700,
+     "lonDeg": -100,
+     "latDeg": 10
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> ~1 MILLION KM BETWEEN",
+     "kind": "fact",
+     "source": "https://www.astronomy.com/science/how-do-spacecraft-avoid-collisions-in-the-asteroid-belt/"
+    },
+    {
+     "at": 1.8,
+     "text": "> ROCKS, ON AVERAGE",
+     "kind": "fact",
+     "source": "https://www.astronomy.com/science/how-do-spacecraft-avoid-collisions-in-the-asteroid-belt/"
+    },
+    {
+     "at": 4.7,
+     "text": "> EARTH TO MOON: 384,400 KM",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/moon/facts/"
+    },
+    {
+     "at": 6.5,
+     "text": "> THE GAP: ~2.5 EARTH-MOONS",
+     "kind": "fact",
+     "source": "https://www.astronomy.com/science/how-do-spacecraft-avoid-collisions-in-the-asteroid-belt/"
+    }
+   ],
+   "looks": [
+    {
+     "at": 3.5,
+     "turn": 2.5,
+     "hold": 3.5,
+     "yawDeg": 180
+    }
+   ]
+  },
+  {
+   "id": "easy-to-cross",
+   "title": "Easy to cross",
+   "duration": 14,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 1700,
+     "lonDeg": -100,
+     "latDeg": 10
+    },
+    "to": {
+     "altitudeKm": 1100,
+     "lonDeg": -100,
+     "latDeg": 10
+    },
+    "ease": "inOutSine"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> ~15 MISSIONS FLEW INTO",
+     "kind": "fact",
+     "source": "https://lucy.swri.edu/MainBeltDensity.html"
+    },
+    {
+     "at": 1.9,
+     "text": "> OR PAST THE BELT",
+     "kind": "fact",
+     "source": "https://lucy.swri.edu/MainBeltDensity.html"
+    },
+    {
+     "at": 3.7,
+     "text": "> VOYAGERS, PIONEERS, CASSINI",
+     "kind": "fact",
+     "source": "https://www.astronomy.com/science/how-do-spacecraft-avoid-collisions-in-the-asteroid-belt/"
+    },
+    {
+     "at": 5.2,
+     "text": "> THEY CROSSED UNSCATHED",
+     "kind": "fact",
+     "source": "https://www.astronomy.com/science/how-do-spacecraft-avoid-collisions-in-the-asteroid-belt/"
+    },
+    {
+     "at": 7.2,
+     "text": "> THOUGHT IT WAS DENSER?",
+     "kind": "status"
+    },
+    {
+     "at": 9.3,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 11.1,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.6,
+     "duration": 6.5,
+     "asset": "dawn-ceres",
+     "label": "DAWN AT CERES",
+     "kicker": "NASA ARTWORK"
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "first-frame",
+   "chapter": "not-the-film",
+   "at": 0
+  },
+  {
+   "name": "gap",
+   "chapter": "look-around",
+   "at": 1.5
+  },
+  {
+   "name": "empty-sky",
+   "chapter": "look-around",
+   "at": 8
+  },
+  {
+   "name": "missions-photo",
+   "chapter": "easy-to-cross",
+   "at": 3
+  },
+  {
+   "name": "sign-off",
+   "chapter": "easy-to-cross",
+   "at": 11.5
+  }
+ ],
+ "translations": {
+  "es": {
+   "title": "El cinturón de asteroides está casi vacío",
+   "description": {
+    "stop": "el cinturón de asteroides",
+    "note": "Ceres se dibuja a partir del mosaico de Dawn de la NASA, a su tamaño real. El cielo a su alrededor solo muestra estrellas: no se dibuja ningún otro asteroide, porque la distancia típica entre asteroides es de cientos de miles de kilómetros (la NASA y el Southwest Research Institute dan un promedio de unos 1 millón de km); es el cinturón típico, no una afirmación sobre una vista concreta.",
+    "keywordsParagraph": "¿Está el cinturón de asteroides tan lleno como en las películas? En promedio, las rocas del cinturón principal están a unos 1 millón de km unas de otras, unas 2,5 veces la distancia de la Tierra a la Luna, y unas 15 misiones lo han atravesado o pasado cerca.",
+    "hashtags": [
+     "#cinturóndeasteroides",
+     "#espacio",
+     "#astronomía",
+     "#Shorts"
+    ],
+    "tags": [
+     "cinturón de asteroides",
+     "asteroides",
+     "Ceres",
+     "datos del espacio",
+     "sistema solar",
+     "NASA"
+    ]
+   },
+   "assets": {
+    "color": {
+     "credit": "Mapa de Ceres: mosaico global de la cámara Framing Camera de Dawn (400 m por píxel), NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, USGS Astrogeology Science Center."
+    },
+    "dawn-ceres": {
+     "credit": "Concepto artístico de la nave Dawn en órbita de Ceres (PIA12031), NASA/JPL, vía NASA Science."
+    }
+   },
+   "chapters": {
+    "not-the-film": {
+     "title": "No como en el cine",
+     "lines": [
+      "> EN EL CINE, PERSECUCIONES",
+      "> EL REAL ES POCO DENSO"
+     ]
+    },
+    "look-around": {
+     "title": "Mira alrededor",
+     "lines": [
+      "> ~1 MILLÓN DE KM ENTRE",
+      "> ROCAS, EN PROMEDIO",
+      "> TIERRA-LUNA: 384.400 KM",
+      "> ~2,5 VECES TIERRA-LUNA"
+     ]
+    },
+    "easy-to-cross": {
+     "title": "Fácil de cruzar",
+     "lines": [
+      "> ~15 MISIONES VOLARON POR",
+      "> O JUNTO AL CINTURÓN",
+      "> VOYAGER, PIONEER, CASSINI",
+      "> PASARON SIN DAÑOS",
+      "> ¿LO CREÍAS MÁS DENSO?",
+      "> FIN DE LA TRANSMISIÓN",
+      "> CIELO ANOTADO"
+     ],
+     "photos": [
+      {
+       "label": "DAWN EN CERES",
+       "kicker": "ARTE NASA"
+      }
+     ]
+    }
+   },
+   "body": {
+    "name": "Ceres"
+   },
+   "route": {
+    "from": {
+     "name": "ÓRB. ALTA"
+    },
+    "to": {
+     "name": "CERES"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,354 @@
+{
+ "schema": 1,
+ "slug": "ceres-bright-spots",
+ "title": "The mysterious bright spots of Ceres",
+ "description": {
+  "stop": "Ceres",
+  "note": "Ceres is drawn from the NASA Dawn global mosaic on a flattened sphere with its published axes, at its true size. The position of Occator crater on the map comes from the project, not from a NASA page: check it against the Dawn mosaic.",
+  "keywordsParagraph": "What are the bright spots of Occator crater on the dwarf planet Ceres? NASA says they are deposits made mostly of sodium carbonate, left by salty water (brine) that rose from a deep reservoir about 40 km down, in a crater 92 km wide.",
+  "hashtags": [
+   "#ceres",
+   "#space",
+   "#astronomy",
+   "#Shorts"
+  ],
+  "tags": [
+   "Ceres",
+   "Occator Crater",
+   "bright spots",
+   "Dawn mission",
+   "dwarf planet",
+   "NASA"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Ceres",
+  "radiusKm": 470,
+  "axesKm": [
+   481.5,
+   445.5,
+   481.5
+  ],
+  "palette": "rock",
+  "sun": [
+   -4,
+   1.5,
+   0.5
+  ]
+ },
+ "route": {
+  "from": {
+   "name": "HIGH ORBIT",
+   "kind": "rock"
+  },
+  "to": {
+   "name": "CERES"
+  },
+  "distanceKm": 2000
+ },
+ "thumbnailAtSeconds": 6,
+ "assets": {
+  "color": {
+   "url": "https://planetarymaps.usgs.gov/mosaic/Ceres_Dawn_FC_DLR_global_20ppd_Oct2015.tif",
+   "license": "Public domain (NASA, USGS Astrogeology Science Center)",
+   "credit": "Ceres map: Dawn Framing Camera global mosaic (400 m per pixel), NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, USGS Astrogeology Science Center.",
+   "sha256": "",
+   "file": "ceres-color.jpg",
+   "convert": {
+    "tool": "vips",
+    "width": 8192,
+    "height": 4096
+   }
+  },
+  "occator": {
+   "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia20/pia20350/PIA20350.jpg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "Occator Crater and Ceres' brightest spots, captured by NASA's Dawn spacecraft (PIA20350), NASA/JPL-Caltech/UCLA/MPS/DLR/IDA/PSI, via NASA Science.",
+   "sha256": "",
+   "file": "occator.jpg",
+   "convert": {
+    "width": 1000
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "the-spots",
+   "title": "The bright spots",
+   "duration": 11,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 260,
+     "lonDeg": -115.7,
+     "latDeg": 10
+    },
+    "to": {
+     "altitudeKm": 420,
+     "lonDeg": -115.7,
+     "latDeg": 10
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> BRIGHT SPOTS ON CERES",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/news/mystery-solved-bright-areas-on-ceres-come-from-salty-water-below/"
+    },
+    {
+     "at": 2.9,
+     "text": "> A MYSTERY, NOW SOLVED",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/news/mystery-solved-bright-areas-on-ceres-come-from-salty-water-below/"
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.6,
+     "duration": 6.5,
+     "asset": "occator",
+     "label": "OCCATOR'S BRIGHT SPOTS",
+     "kicker": "DAWN IMAGE"
+    }
+   ],
+   "targets": [
+    {
+     "at": 7.4,
+     "lonDeg": -120.7,
+     "latDeg": 19.8,
+     "radiusKm": 46,
+     "duration": 3.4
+    }
+   ]
+  },
+  {
+   "id": "zooming-out",
+   "title": "Zooming out",
+   "duration": 13,
+   "mood": "calm",
+   "camera": {
+    "from": {
+     "altitudeKm": 420,
+     "lonDeg": -115.7,
+     "latDeg": 10
+    },
+    "to": {
+     "altitudeKm": 1300,
+     "lonDeg": -115.7,
+     "latDeg": 10
+    },
+    "ease": "outCubic"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> THE DWARF PLANET CERES",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/dwarf-planets/ceres"
+    },
+    {
+     "at": 2.5,
+     "text": "> OCCATOR: 92 KM WIDE",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/news/mystery-solved-bright-areas-on-ceres-come-from-salty-water-below/"
+    },
+    {
+     "at": 4.3,
+     "text": "> CERES: 940 KM ACROSS",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/dawn/science/ceres"
+    }
+   ],
+   "targets": [
+    {
+     "at": 0.6,
+     "lonDeg": -120.7,
+     "latDeg": 19.8,
+     "radiusKm": 46,
+     "duration": 11
+    }
+   ]
+  },
+  {
+   "id": "salt-from-below",
+   "title": "Salt from below",
+   "duration": 14,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 1300,
+     "lonDeg": -115.7,
+     "latDeg": 10
+    },
+    "to": {
+     "altitudeKm": 520,
+     "lonDeg": -115.7,
+     "latDeg": 10
+    },
+    "ease": "inOutSine"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> MOSTLY SODIUM CARBONATE",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/news/mystery-solved-bright-areas-on-ceres-come-from-salty-water-below/"
+    },
+    {
+     "at": 2.2,
+     "text": "> LEFT BY BRINE FROM A",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/news/mystery-solved-bright-areas-on-ceres-come-from-salty-water-below/"
+    },
+    {
+     "at": 3.8,
+     "text": "> RESERVOIR (~40 KM DEEP)",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/news/mystery-solved-bright-areas-on-ceres-come-from-salty-water-below/"
+    },
+    {
+     "at": 5.5,
+     "text": "> CERES: A WATER-RICH WORLD",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/news/mystery-solved-bright-areas-on-ceres-come-from-salty-water-below/"
+    },
+    {
+     "at": 7.3,
+     "text": "> WOULD YOU LAND THERE?",
+     "kind": "status"
+    },
+    {
+     "at": 9.4,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 11.2,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
+    }
+   ],
+   "targets": [
+    {
+     "at": 0.6,
+     "lonDeg": -120.7,
+     "latDeg": 19.8,
+     "radiusKm": 46,
+     "duration": 8
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "first-frame",
+   "chapter": "the-spots",
+   "at": 0
+  },
+  {
+   "name": "occator-photo",
+   "chapter": "the-spots",
+   "at": 3
+  },
+  {
+   "name": "ceres-whole",
+   "chapter": "zooming-out",
+   "at": 11
+  },
+  {
+   "name": "brine",
+   "chapter": "salt-from-below",
+   "at": 6
+  },
+  {
+   "name": "sign-off",
+   "chapter": "salt-from-below",
+   "at": 12
+  }
+ ],
+ "translations": {
+  "es": {
+   "title": "Las misteriosas manchas brillantes de Ceres",
+   "description": {
+    "stop": "Ceres",
+    "note": "Ceres se dibuja a partir del mosaico global de Dawn de la NASA sobre una esfera achatada con sus ejes publicados, a su tamaño real. La posición del cráter Occator en el mapa procede del proyecto, no de una página de la NASA: conviene comprobarla con el mosaico de Dawn.",
+    "keywordsParagraph": "¿Qué son las manchas brillantes del cráter Occator, en el planeta enano Ceres? Según la NASA, son depósitos formados sobre todo por carbonato de sodio, dejados por agua salada (salmuera) que ascendió desde un depósito profundo a unos 40 km, en un cráter de 92 km de ancho.",
+    "hashtags": [
+     "#ceres",
+     "#espacio",
+     "#astronomía",
+     "#Shorts"
+    ],
+    "tags": [
+     "Ceres",
+     "cráter Occator",
+     "manchas brillantes",
+     "misión Dawn",
+     "planeta enano",
+     "NASA"
+    ]
+   },
+   "assets": {
+    "color": {
+     "credit": "Mapa de Ceres: mosaico global de la cámara Framing Camera de Dawn (400 m por píxel), NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, USGS Astrogeology Science Center."
+    },
+    "occator": {
+     "credit": "El cráter Occator y las manchas más brillantes de Ceres, captados por la nave Dawn de la NASA (PIA20350), NASA/JPL-Caltech/UCLA/MPS/DLR/IDA/PSI, vía NASA Science."
+    }
+   },
+   "chapters": {
+    "the-spots": {
+     "title": "Las manchas",
+     "lines": [
+      "> MANCHAS BRILLANTES EN CERES",
+      "> UN MISTERIO YA RESUELTO"
+     ],
+     "photos": [
+      {
+       "label": "MANCHAS BRILLANTES DE OCCATOR",
+       "kicker": "IMAGEN DAWN"
+      }
+     ]
+    },
+    "zooming-out": {
+     "title": "Alejándonos",
+     "lines": [
+      "> EL PLANETA ENANO CERES",
+      "> OCCATOR: 92 KM DE ANCHO",
+      "> CERES: 940 KM DE ANCHO"
+     ]
+    },
+    "salt-from-below": {
+     "title": "Sal desde abajo",
+     "lines": [
+      "> SOBRE TODO CARBONATO SÓDICO",
+      "> DEJADO POR SALMUERA DE UN",
+      "> DEPÓSITO PROFUNDO (~40 KM)",
+      "> CERES: MUNDO RICO EN AGUA",
+      "> ¿ATERRIZARÍAS ALLÍ?",
+      "> FIN DE LA TRANSMISIÓN",
+      "> CIELO ANOTADO"
+     ]
+    }
+   },
+   "body": {
+    "name": "Ceres"
+   },
+   "route": {
+    "from": {
+     "name": "ÓRB. ALTA"
+    },
+    "to": {
+     "name": "CERES"
+    }
+   }
+  }
+ }
+}

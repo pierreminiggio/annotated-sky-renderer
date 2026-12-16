@@ -96,7 +96,7 @@ All of these are optional; an episode without them is the Moon episode, unchange
 - **`moons`** (per chapter) `{id, orbitKm, sizeKm: [l, w, h], phaseDeg, degPerSecond, brightness?}`: a moon on a circular orbit in the equatorial plane of the body (Phobos, Deimos). It is drawn as a small dot (it is far too small to show a shape), hidden when the body is in front of it. `degPerSecond` is video time, not real time: keep the real ratio between moons. Sizes and orbits are published values; the shape is stylised.
 - **`zooms`** (per chapter) `{object, at, duration?, corner: top-left|top-right}`: the tool for what is too small to see. A HUD screen under the REC / title panels (in a portrait Short: in the slot of the time lens and of the photo window, `corner` ignored, one window at a time) shows a magnified view of a sky object, an asteroid or a moon (a planet disc with its moons for Jupiter, a tumbling rock for a moon), joined by a dashed line to where the object is in the main picture. It is shown only while the object is in the picture and visible; choose the corner on the object's side so the line does not cross the body. Say so in the description: the magnified views are stylised, not spacecraft imagery.
 - **Targets on objects**: `{object: <sky object or flyby id>, at, duration?}` puts the brackets on Jupiter, the asteroid or a moon (no `lonDeg`/`latDeg`/`radiusKm`).
-- **Real models and maps for every object.** Beyond `color` (the body's map), `assets` can hold other files, named freely: a **shape model** (a PDS vertex-facet table, `.tab`: first line vertices and plates, then `x y z` per vertex in km and three vertex numbers per plate; ids and 0/1-based numbering are tolerated, see `lib/shape.js`) or a **map** of another world. An asteroid or a moon points at its shape with `"model": "<asset name>"` (`flybys[]`, `moons[]`), a sky object at its map with `"texture": "<asset name>"` (`sky.objects[]`). A file that is not an image has no `convert` and is installed as it is; a `.tab` is parsed when it is downloaded, so a wrong file fails there with a clear message. With `--procedural`, or for an object without `model`/`texture`, a stylised stand-in is drawn: use that only when no real data exists, and say so in the description.
+- **Real models and maps for every object.** Beyond `color` (the body's map), `assets` can hold other files, named freely: a **shape model** (a PDS vertex-facet table, `.tab`: first line vertices and plates, then `x y z` per vertex in km and three vertex numbers per plate; ids and 0/1-based numbering are tolerated, see `lib/shape.js`) or a **map** of another world. An asteroid or a moon points at its shape with `"model": "<asset name>"` (`flybys[]`, `moons[]`, and the main `body` of an episode: `body.sizeKm` then gives the three extents, as in `psyche-metal-world`), a sky object at its map with `"texture": "<asset name>"` (`sky.objects[]`). A file that is not an image has no `convert` and is installed as it is; a `.tab` is parsed when it is downloaded, so a wrong file fails there with a clear message. With `--procedural`, or for an object without `model`/`texture`, a stylised stand-in is drawn: use that only when no real data exists, and say so in the description.
 - **`assets.<name>.convert.tool`** (`ffmpeg`, default, or `vips`): use `vips` (package `libvips-tools`, installed by the workflows) for maps too big or too oddly stored for ffmpeg. The Mars colour map (USGS Viking mosaic, 23,059 x 11,530) uses it. `elevation` is optional: a body without it is drawn without relief.
 
 Everything on screen that depends on the camera (drawn altitude, gaze, asteroid, moons, sky, targets, zoom screens) is computed once in `lib/scene.js` (`sceneAt`), used by the renderer and by the tests.
@@ -133,9 +133,14 @@ manager can give an episode already on YouTube a description that points to the 
 ## Language
 
 An episode is rendered in one language. Every episode is written in English; it is also available in a language when its `episode.json` holds a
-translation into it (`translations`, below). Today that is the Moon, in Spanish (`availableLanguages` in `lib/language.js`).
+translation into it (`translations`, below; `availableLanguages` in `lib/language.js`).
+
+**Rule: every new episode, long or short, is made in every available language.** The available languages are the ones with a catalog in `lib/i18n/`
+(today English and Spanish). A new episode (a long landscape episode or a portrait Short) is finished only when it holds `translations.es` as well as
+its English text, in the same change; a language is never left "for later". Today every episode in `episodes/` is available in `en` and `es`, and
+`npm test` fails for an episode that is missing one. When a language is added to the project, all the existing episodes are translated in the same change.
 `node scripts/plan.mjs --episode <slug> [--language <code>]` and the `language` input of the `Render episode` workflow (optional, default `en`) check
-it before anything renders: no language, an empty one or `en` passes; a language the episode has passes; any other code (`fr`, or `es` for Mars) fails with
+it before anything renders: no language, an empty one or `en` passes; a language the episode has passes; any other code (`fr`, or any language the episode has no translation for) fails with
 `Episode "<slug>" is not available in "fr" (available: en, es).`, and so does a value that
 is not a language code (`EN`, `en-us`, `english`: a lowercase two-letter code, optionally with an upper-case region such as `pt-BR`). The
 check is in the `plan` job, which every other job needs, so a refused language costs seconds and renders nothing. The language is free
@@ -157,10 +162,10 @@ an optional `language` argument, and `buildMetadata(episode, { language })` writ
 the same keys and placeholders, that nothing is left in English in Spanish (except the words that are the same), that the labels fit their place in
 landscape and in portrait (the IR badge, the line under the coordinates, the distance label) and that no catalog text is written in `lib/`,
 `remotion/` or `scripts/` any more. **Having the texts in a language does not make an episode available in it**: an episode is available in a language only
-when it has a translation (next section), so `--language es` fails for every episode but the Moon.
+when it has a translation (next section). Every episode has its Spanish one, and a new episode must be made with it (rule above).
 
 To add a language: copy `lib/i18n/en.js`, translate the values (keep the `{placeholders}`), register it in `lib/i18n.js`, run `npm test` (it tells which label does
-not fit), then translate the episodes.
+not fit), then translate **every** episode (long and Shorts) into it: `npm test` refuses an episode that is not available in every language.
 
 ### Translating an episode
 

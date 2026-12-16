@@ -1,0 +1,315 @@
+{
+ "schema": 1,
+ "slug": "asteroid-belt-mass",
+ "title": "The whole asteroid belt weighs 3-4% of the Moon",
+ "description": {
+  "stop": "the Moon",
+  "keywordsParagraph": "What if we put every asteroid of the main belt together? NASA mission scientists put the total mass of the belt at just 3-4% of the mass of the Moon, and Ceres alone makes up 35% of it.",
+  "hashtags": [
+   "#asteroidbelt",
+   "#moon",
+   "#space",
+   "#Shorts"
+  ],
+  "tags": [
+   "asteroid belt",
+   "asteroid mass",
+   "Ceres",
+   "Moon",
+   "space facts",
+   "NASA"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Moon",
+  "radiusKm": 1737.4
+ },
+ "route": {
+  "from": {
+   "name": "HIGH ORBIT",
+   "kind": "moon"
+  },
+  "to": {
+   "name": "MOON"
+  },
+  "distanceKm": 6500
+ },
+ "thumbnailAtSeconds": 12,
+ "assets": {
+  "color": {
+   "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/lroc_color_16bit_srgb_8k.tif",
+   "license": "NASA, public domain (credit requested)",
+   "credit": "Moon colour map: NASA's Scientific Visualization Studio, CGI Moon Kit; LROC WAC colour mosaic, NASA/GSFC/Arizona State University.",
+   "sha256": "",
+   "file": "moon-color.jpg",
+   "convert": {
+    "width": 8192,
+    "height": 4096
+   }
+  },
+  "elevation": {
+   "url": "https://svs.gsfc.nasa.gov/vis/a000000/a004700/a004720/ldem_16_uint.tif",
+   "license": "NASA, public domain (credit requested)",
+   "credit": "Moon elevation map: NASA's Scientific Visualization Studio, CGI Moon Kit; LRO LOLA data, NASA/GSFC.",
+   "sha256": "",
+   "file": "moon-bump.png",
+   "convert": {
+    "width": 4096,
+    "height": 2048,
+    "gray": true
+   }
+  },
+  "dawn-ceres": {
+   "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia12/pia12031/PIA12031.jpg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "Artist's concept of the Dawn spacecraft orbiting Ceres (PIA12031), NASA/JPL, via NASA Science.",
+   "sha256": "",
+   "file": "dawn-ceres.jpg",
+   "convert": {
+    "width": 1000
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "all-together",
+   "title": "All together",
+   "duration": 12,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 5200,
+     "lonDeg": 56,
+     "latDeg": 10
+    },
+    "to": {
+     "altitudeKm": 4700,
+     "lonDeg": 56,
+     "latDeg": 10
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> THE WHOLE ASTEROID BELT",
+     "kind": "fact",
+     "source": "https://lucy.swri.edu/MainBeltDensity.html"
+    },
+    {
+     "at": 2.5,
+     "text": "> WEIGHS JUST 3-4% OF",
+     "kind": "fact",
+     "source": "https://lucy.swri.edu/MainBeltDensity.html"
+    },
+    {
+     "at": 4.4,
+     "text": "> THE MOON'S MASS",
+     "kind": "fact",
+     "source": "https://lucy.swri.edu/MainBeltDensity.html"
+    }
+   ]
+  },
+  {
+   "id": "ceres-leads",
+   "title": "Ceres leads",
+   "duration": 13,
+   "mood": "calm",
+   "camera": {
+    "from": {
+     "altitudeKm": 4700,
+     "lonDeg": 56,
+     "latDeg": 10
+    },
+    "to": {
+     "altitudeKm": 4000,
+     "lonDeg": 56,
+     "latDeg": 10
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> CERES ALONE HOLDS 35%",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/dawn/science/ceres"
+    },
+    {
+     "at": 2.1,
+     "text": "> OF THE BELT'S TOTAL MASS",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/dawn/science/ceres"
+    },
+    {
+     "at": 4.4,
+     "text": "> CERES: 940 KM ACROSS",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/dawn/science/ceres"
+    }
+   ],
+   "photos": [
+    {
+     "at": 4.5,
+     "duration": 7,
+     "asset": "dawn-ceres",
+     "label": "DAWN AT CERES",
+     "kicker": "NASA ARTWORK"
+    }
+   ]
+  },
+  {
+   "id": "less-than-you-think",
+   "title": "Less than you think",
+   "duration": 11,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 4000,
+     "lonDeg": 56,
+     "latDeg": 10
+    },
+    "to": {
+     "altitudeKm": 3600,
+     "lonDeg": 56,
+     "latDeg": 10
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> JUST 3-4% OF THE MOON",
+     "kind": "fact",
+     "source": "https://lucy.swri.edu/MainBeltDensity.html"
+    },
+    {
+     "at": 2.3,
+     "text": "> LESS MASS THAN YOU THINK",
+     "kind": "status"
+    },
+    {
+     "at": 4,
+     "text": "> SURPRISING, RIGHT?",
+     "kind": "status"
+    },
+    {
+     "at": 6,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 7.8,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "first-frame",
+   "chapter": "all-together",
+   "at": 0
+  },
+  {
+   "name": "mass",
+   "chapter": "all-together",
+   "at": 6
+  },
+  {
+   "name": "ceres-photo",
+   "chapter": "ceres-leads",
+   "at": 6
+  },
+  {
+   "name": "sign-off",
+   "chapter": "less-than-you-think",
+   "at": 8.5
+  }
+ ],
+ "translations": {
+  "es": {
+   "title": "Todo el cinturón de asteroides pesa un 3-4% de la Luna",
+   "description": {
+    "stop": "la Luna",
+    "keywordsParagraph": "¿Y si juntáramos todos los asteroides del cinturón principal? Los científicos de las misiones de la NASA estiman que la masa total del cinturón es solo el 3-4% de la masa de la Luna, y Ceres por sí sola aporta el 35%.",
+    "hashtags": [
+     "#cinturóndeasteroides",
+     "#luna",
+     "#espacio",
+     "#Shorts"
+    ],
+    "tags": [
+     "cinturón de asteroides",
+     "masa de los asteroides",
+     "Ceres",
+     "Luna",
+     "datos del espacio",
+     "NASA"
+    ]
+   },
+   "assets": {
+    "color": {
+     "credit": "Mapa de color de la Luna: Scientific Visualization Studio de la NASA, CGI Moon Kit; mosaico de color LROC WAC, NASA/GSFC/Arizona State University."
+    },
+    "elevation": {
+     "credit": "Mapa de elevación de la Luna: Scientific Visualization Studio de la NASA, CGI Moon Kit; datos LRO LOLA, NASA/GSFC."
+    },
+    "dawn-ceres": {
+     "credit": "Concepto artístico de la nave Dawn en órbita de Ceres (PIA12031), NASA/JPL, vía NASA Science."
+    }
+   },
+   "chapters": {
+    "all-together": {
+     "title": "Todos juntos",
+     "lines": [
+      "> TODO EL CINTURÓN PESA",
+      "> SOLO EL 3-4% DE LA MASA",
+      "> DE LA LUNA"
+     ]
+    },
+    "ceres-leads": {
+     "title": "Ceres lidera",
+     "lines": [
+      "> SOLO CERES TIENE EL 35%",
+      "> DE LA MASA TOTAL",
+      "> CERES: 940 KM DE ANCHO"
+     ],
+     "photos": [
+      {
+       "label": "DAWN EN CERES",
+       "kicker": "ARTE NASA"
+      }
+     ]
+    },
+    "less-than-you-think": {
+     "title": "Menos de lo que crees",
+     "lines": [
+      "> SOLO EL 3-4% DE LA LUNA",
+      "> MENOS MASA DE LO QUE CREES",
+      "> ¿SORPRENDENTE, NO?",
+      "> FIN DE LA TRANSMISIÓN",
+      "> CIELO ANOTADO"
+     ]
+    }
+   },
+   "body": {
+    "name": "Luna"
+   },
+   "route": {
+    "from": {
+     "name": "ÓRB. ALTA"
+    },
+    "to": {
+     "name": "LUNA"
+    }
+   }
+  }
+ }
+}

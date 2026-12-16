@@ -1,0 +1,377 @@
+{
+ "schema": 1,
+ "slug": "jupiter-trojans",
+ "title": "Jupiter's two hidden asteroid swarms",
+ "description": {
+  "stop": "Jupiter",
+  "note": "Jupiter is drawn from a NASA Voyager map at its true size. The map in the corner is schematic: the Trojan swarms are drawn 60 degrees ahead of and behind Jupiter on its orbit, as NASA's Lucy pages describe, with randomly placed dots (no count and no close-up: no spacecraft has visited a Trojan yet; Lucy's first flyby, Eurybates, is on 11 August 2027).",
+  "keywordsParagraph": "Jupiter has two swarms of Trojan asteroids, one leading and one following it, sharing its orbit around the Sun. NASA's Lucy spacecraft launched on 16 October 2021 and will fly by eight Trojans, starting with Eurybates on 11 August 2027.",
+  "hashtags": [
+   "#jupiter",
+   "#trojans",
+   "#space",
+   "#Shorts"
+  ],
+  "tags": [
+   "Jupiter Trojans",
+   "Trojan asteroids",
+   "Lucy mission",
+   "Jupiter",
+   "asteroids",
+   "NASA"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Jupiter",
+  "radiusKm": 69911,
+  "palette": "rock",
+  "sun": [
+   2.6,
+   0.4,
+   3
+  ]
+ },
+ "bodies": {
+  "belt": {
+   "name": "Main belt",
+   "radiusKm": 470,
+   "palette": "rock",
+   "sun": [
+    -4,
+    1.5,
+    0.5
+   ]
+  }
+ },
+ "solarMap": {
+  "label": "JUPITER'S TROJANS",
+  "orbits": [
+   {
+    "name": "MARS",
+    "au": 1.524
+   },
+   {
+    "name": "JUPITER",
+    "au": 5.2
+   }
+  ],
+  "belt": {
+   "name": "MAIN BELT",
+   "innerAu": 2.1,
+   "outerAu": 3.2
+  },
+  "stops": [
+   {
+    "body": "belt",
+    "au": 2.65
+   },
+   {
+    "body": "main",
+    "au": 5.2
+   }
+  ],
+  "swarms": [
+   {
+    "name": "TROJANS",
+    "au": 5.2,
+    "angleDeg": 60
+   },
+   {
+    "au": 5.2,
+    "angleDeg": -60
+   }
+  ]
+ },
+ "thumbnailAtSeconds": 6,
+ "assets": {
+  "color": {
+   "url": "https://assets.science.nasa.gov/content/dam/science/cds/3d/resources/image/jupiter/Jupiter.jpg",
+   "license": "Public domain (NASA, JPL/Caltech)",
+   "credit": "Jupiter map: from Voyager images, JPL & Caltech (NASA 3D Resources).",
+   "sha256": "",
+   "file": "jupiter-color.jpg",
+   "convert": {
+    "width": 2048,
+    "height": 1024
+   }
+  },
+  "lucy-launch": {
+   "url": "https://www.nasa.gov/wp-content/uploads/2023/03/51595406363_d663634a74_o.jpeg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "The Lucy spacecraft launches aboard a United Launch Alliance Atlas V rocket on 16 October 2021: NASA/Bill Ingalls, via NASA.",
+   "sha256": "",
+   "file": "lucy-launch.jpg",
+   "convert": {
+    "width": 1000
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "two-swarms",
+   "title": "Two swarms",
+   "duration": 12,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 300000,
+     "lonDeg": 40,
+     "latDeg": 5
+    },
+    "to": {
+     "altitudeKm": 230000,
+     "lonDeg": 40,
+     "latDeg": 5
+    },
+    "ease": "outCubic"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> JUPITER HAS TWO SWARMS",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/lucy/frequently-asked-questions/"
+    },
+    {
+     "at": 2.7,
+     "text": "> OF TROJAN ASTEROIDS",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/lucy/frequently-asked-questions/"
+    }
+   ],
+   "solarMap": {
+    "at": 0
+   }
+  },
+  {
+   "id": "sharing-an-orbit",
+   "title": "Sharing an orbit",
+   "duration": 13,
+   "mood": "calm",
+   "camera": {
+    "from": {
+     "altitudeKm": 230000,
+     "lonDeg": 40,
+     "latDeg": 5
+    },
+    "to": {
+     "altitudeKm": 175000,
+     "lonDeg": 40,
+     "latDeg": 5
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> ONE SWARM LEADS JUPITER",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/lucy/frequently-asked-questions/"
+    },
+    {
+     "at": 2.3,
+     "text": "> ONE FOLLOWS BEHIND IT",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/lucy/frequently-asked-questions/"
+    },
+    {
+     "at": 4.6,
+     "text": "> BOTH SHARE ITS ORBIT",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/lucy/frequently-asked-questions/"
+    }
+   ],
+   "solarMap": {
+    "at": 0
+   }
+  },
+  {
+   "id": "lucy-on-its-way",
+   "title": "Lucy is on its way",
+   "duration": 14,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 175000,
+     "lonDeg": 40,
+     "latDeg": 5
+    },
+    "to": {
+     "altitudeKm": 145000,
+     "lonDeg": 40,
+     "latDeg": 5
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> NASA'S LUCY LAUNCHED",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/lucy/frequently-asked-questions/"
+    },
+    {
+     "at": 1.7,
+     "text": "> OCT 16, 2021",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/lucy/frequently-asked-questions/"
+    },
+    {
+     "at": 3.2,
+     "text": "> IT WILL VISIT 8 TROJANS",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/lucy/frequently-asked-questions/"
+    },
+    {
+     "at": 4.9,
+     "text": "> EURYBATES: AUG 11, 2027",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/lucy/frequently-asked-questions/"
+    },
+    {
+     "at": 6.6,
+     "text": "> DID YOU KNOW ABOUT THEM?",
+     "kind": "status"
+    },
+    {
+     "at": 8.8,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 10.6,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
+    }
+   ],
+   "solarMap": {
+    "at": 0
+   },
+   "photos": [
+    {
+     "at": 0.6,
+     "duration": 6.5,
+     "asset": "lucy-launch",
+     "label": "LUCY LAUNCH, 2021",
+     "kicker": "NASA IMAGE"
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "first-frame",
+   "chapter": "two-swarms",
+   "at": 0
+  },
+  {
+   "name": "map",
+   "chapter": "sharing-an-orbit",
+   "at": 6
+  },
+  {
+   "name": "lucy-photo",
+   "chapter": "lucy-on-its-way",
+   "at": 3
+  },
+  {
+   "name": "sign-off",
+   "chapter": "lucy-on-its-way",
+   "at": 11
+  }
+ ],
+ "translations": {
+  "es": {
+   "title": "Los dos enjambres ocultos de asteroides de Júpiter",
+   "description": {
+    "stop": "Júpiter",
+    "note": "Júpiter se dibuja a partir de un mapa de la Voyager de la NASA, a su tamaño real. El mapa de la esquina es esquemático: los enjambres de troyanos se dibujan 60 grados por delante y por detrás de Júpiter en su órbita, como describen las páginas de Lucy de la NASA, con puntos colocados al azar (sin cifras ni primeros planos: ninguna nave ha visitado aún un troyano; el primer sobrevuelo de Lucy, Eurybates, es el 11 de agosto de 2027).",
+    "keywordsParagraph": "Júpiter tiene dos enjambres de asteroides troyanos, uno que lo precede y otro que lo sigue, y que comparten su órbita alrededor del Sol. La nave Lucy de la NASA se lanzó el 16 de octubre de 2021 y sobrevolará ocho troyanos, empezando por Eurybates el 11 de agosto de 2027.",
+    "hashtags": [
+     "#júpiter",
+     "#troyanos",
+     "#espacio",
+     "#Shorts"
+    ],
+    "tags": [
+     "troyanos de Júpiter",
+     "asteroides troyanos",
+     "misión Lucy",
+     "Júpiter",
+     "asteroides",
+     "NASA"
+    ]
+   },
+   "assets": {
+    "color": {
+     "credit": "Mapa de Júpiter: a partir de imágenes de la Voyager, JPL y Caltech (NASA 3D Resources)."
+    },
+    "lucy-launch": {
+     "credit": "La nave Lucy despega a bordo de un cohete Atlas V de United Launch Alliance el 16 de octubre de 2021: NASA/Bill Ingalls, vía NASA."
+    }
+   },
+   "chapters": {
+    "two-swarms": {
+     "title": "Dos enjambres",
+     "lines": [
+      "> JÚPITER TIENE DOS ENJAMBRES",
+      "> DE ASTEROIDES TROYANOS"
+     ]
+    },
+    "sharing-an-orbit": {
+     "title": "Una órbita común",
+     "lines": [
+      "> UNO VA DELANTE DE JÚPITER",
+      "> OTRO LO SIGUE DETRÁS",
+      "> COMPARTEN SU ÓRBITA"
+     ]
+    },
+    "lucy-on-its-way": {
+     "title": "Lucy va hacia allí",
+     "lines": [
+      "> LUCY, DE LA NASA, DESPEGÓ",
+      "> EL 16 OCT 2021",
+      "> VISITARÁ 8 TROYANOS",
+      "> EURYBATES: 11 AGO 2027",
+      "> ¿CONOCÍAS A LOS TROYANOS?",
+      "> FIN DE LA TRANSMISIÓN",
+      "> CIELO ANOTADO"
+     ],
+     "photos": [
+      {
+       "label": "LANZAMIENTO DE LUCY, 2021",
+       "kicker": "IMAGEN NASA"
+      }
+     ]
+    }
+   },
+   "body": {
+    "name": "Júpiter"
+   },
+   "bodies": {
+    "belt": {
+     "name": "Cinturón"
+    }
+   },
+   "solarMap": {
+    "label": "TROYANOS DE JÚPITER",
+    "orbits": [
+     "MARTE",
+     "JÚPITER"
+    ],
+    "belt": {
+     "name": "CINTURÓN"
+    },
+    "swarms": [
+     "TROYANOS",
+     null
+    ]
+   }
+  }
+ }
+}

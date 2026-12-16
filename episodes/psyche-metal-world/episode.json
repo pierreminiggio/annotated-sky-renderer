@@ -1,0 +1,354 @@
+{
+ "schema": 1,
+ "slug": "psyche-metal-world",
+ "title": "16 Psyche, the metal-rich asteroid",
+ "description": {
+  "stop": "16 Psyche",
+  "note": "16 Psyche is drawn from a convex shape model made from lightcurves (DAMIT, CC BY 4.0), scaled to the size NASA publishes and painted plain grey because no map of its surface exists. The NASA radar shape would be more accurate. NASA says Psyche may be the remains of a core; it is a science mission, not a mining one.",
+  "keywordsParagraph": "Is 16 Psyche a metal world? NASA says this asteroid in the main belt has a high metal content, 30% to 60% of its volume, and may be the solidified remains of the core of a bygone world. NASA's Psyche spacecraft launched on 13 October 2023 and starts its prime mission in August 2029.",
+  "hashtags": [
+   "#psyche",
+   "#asteroid",
+   "#space",
+   "#Shorts"
+  ],
+  "tags": [
+   "16 Psyche",
+   "Psyche mission",
+   "metal asteroid",
+   "asteroid belt",
+   "planetary core",
+   "NASA"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Psyche",
+  "radiusKm": 110,
+  "sizeKm": [
+   280,
+   232,
+   189
+  ],
+  "palette": "rock",
+  "sun": [
+   1,
+   1,
+   4
+  ],
+  "model": "psyche-shape"
+ },
+ "route": {
+  "from": {
+   "name": "HIGH ORBIT",
+   "kind": "rock"
+  },
+  "to": {
+   "name": "PSYCHE"
+  },
+  "distanceKm": 1000
+ },
+ "thumbnailAtSeconds": 6,
+ "assets": {
+  "psyche-shape": {
+   "url": "https://damit.cuni.cz/projects/damit/stored_files/open/103/shape.txt",
+   "license": "CC BY 4.0 (DAMIT)",
+   "credit": "16 Psyche shape model (convex model from lightcurve inversion): DAMIT, Database of Asteroid Models from Inversion Techniques (Durech, Sidorin and Kaasalainen 2010), CC BY 4.0.",
+   "sha256": "",
+   "file": "psyche-shape.tab"
+  },
+  "psyche-launch": {
+   "url": "https://www.nasa.gov/wp-content/uploads/2023/10/53254580042-ee95174bd7-o-1.jpg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "A SpaceX Falcon Heavy rocket launches with the Psyche spacecraft on 13 October 2023: NASA/Aubrey Gemignani, via NASA.",
+   "sha256": "",
+   "file": "psyche-launch.jpg",
+   "convert": {
+    "width": 1000
+   }
+  },
+  "psyche-craft": {
+   "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/1-PIA24834.jpg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "Illustration of NASA's Psyche spacecraft at the asteroid Psyche (PIA24834), NASA/JPL-Caltech/ASU, via NASA Science.",
+   "sha256": "",
+   "file": "psyche-craft.jpg",
+   "convert": {
+    "width": 1000
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "metal-rich",
+   "title": "A metal-rich world",
+   "duration": 11,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 340,
+     "lonDeg": 40,
+     "latDeg": 10
+    },
+    "to": {
+     "altitudeKm": 380,
+     "lonDeg": 40,
+     "latDeg": 10
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> 16 PSYCHE, IN THE BELT",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/psyche/"
+    },
+    {
+     "at": 2.3,
+     "text": "> A METAL-RICH ASTEROID",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/psyche/"
+    },
+    {
+     "at": 4,
+     "text": "> 30-60% METAL BY VOLUME",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/press-kits/psyche/mission-overview/science/"
+    }
+   ]
+  },
+  {
+   "id": "bygone-core",
+   "title": "A bygone world's core?",
+   "duration": 13,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 380,
+     "lonDeg": 40,
+     "latDeg": 10
+    },
+    "to": {
+     "altitudeKm": 420,
+     "lonDeg": 40,
+     "latDeg": 10
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> MAY BE THE SOLIDIFIED",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/press-kits/psyche/mission-overview/science/"
+    },
+    {
+     "at": 2.2,
+     "text": "> REMAINS OF THE CORE OF",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/press-kits/psyche/mission-overview/science/"
+    },
+    {
+     "at": 3.8,
+     "text": "> A BYGONE WORLD",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/press-kits/psyche/mission-overview/science/"
+    },
+    {
+     "at": 5.9,
+     "text": "> 280 KM AT ITS WIDEST",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/press-kits/psyche/mission-overview/science/"
+    }
+   ]
+  },
+  {
+   "id": "the-mission",
+   "title": "NASA's Psyche mission",
+   "duration": 13,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 420,
+     "lonDeg": 40,
+     "latDeg": 10
+    },
+    "to": {
+     "altitudeKm": 360,
+     "lonDeg": 40,
+     "latDeg": 10
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> LAUNCHED 13 OCT 2023",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/psyche/"
+    },
+    {
+     "at": 2.4,
+     "text": "> PRIME MISSION: AUG 2029",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/psyche/"
+    },
+    {
+     "at": 4.6,
+     "text": "> NASA: SCIENCE, NOT MINING",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/press-kits/psyche/mission-overview/science/"
+    },
+    {
+     "at": 6.6,
+     "text": "> WOULD YOU MINE IT?",
+     "kind": "status"
+    },
+    {
+     "at": 8.6,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 10.4,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.6,
+     "duration": 5.5,
+     "asset": "psyche-launch",
+     "label": "PSYCHE LAUNCH, 2023",
+     "kicker": "NASA IMAGE"
+    },
+    {
+     "at": 6.6,
+     "duration": 5,
+     "asset": "psyche-craft",
+     "label": "AT PSYCHE, FROM 2029",
+     "kicker": "NASA ARTWORK"
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "first-frame",
+   "chapter": "metal-rich",
+   "at": 0
+  },
+  {
+   "name": "core",
+   "chapter": "bygone-core",
+   "at": 5
+  },
+  {
+   "name": "launch-photo",
+   "chapter": "the-mission",
+   "at": 3
+  },
+  {
+   "name": "craft-photo",
+   "chapter": "the-mission",
+   "at": 8
+  },
+  {
+   "name": "sign-off",
+   "chapter": "the-mission",
+   "at": 11
+  }
+ ],
+ "translations": {
+  "es": {
+   "title": "16 Psique, el asteroide rico en metal",
+   "description": {
+    "stop": "16 Psique",
+    "note": "16 Psique se dibuja a partir de un modelo de forma convexo obtenido de curvas de luz (DAMIT, CC BY 4.0), escalado al tamaño que publica la NASA y pintado de gris liso porque no existe un mapa de su superficie. La forma por radar de la NASA sería más precisa. Según la NASA, Psique podría ser lo que queda de un núcleo; es una misión científica, no minera.",
+    "keywordsParagraph": "¿Es 16 Psique un mundo de metal? Según la NASA, este asteroide del cinturón principal tiene un alto contenido de metal, del 30% al 60% de su volumen, y podría ser lo que queda solidificado del núcleo de un mundo desaparecido. La nave Psyche de la NASA se lanzó el 13 de octubre de 2023 y empezará su misión principal en agosto de 2029.",
+    "hashtags": [
+     "#psique",
+     "#asteroide",
+     "#espacio",
+     "#Shorts"
+    ],
+    "tags": [
+     "16 Psique",
+     "misión Psyche",
+     "asteroide metálico",
+     "cinturón de asteroides",
+     "núcleo planetario",
+     "NASA"
+    ]
+   },
+   "assets": {
+    "psyche-shape": {
+     "credit": "Modelo de forma de 16 Psique (modelo convexo por inversión de curvas de luz): DAMIT, Database of Asteroid Models from Inversion Techniques (Durech, Sidorin y Kaasalainen 2010), CC BY 4.0."
+    },
+    "psyche-launch": {
+     "credit": "Un cohete Falcon Heavy de SpaceX lanza la nave Psyche el 13 de octubre de 2023: NASA/Aubrey Gemignani, vía NASA."
+    },
+    "psyche-craft": {
+     "credit": "Ilustración de la nave Psyche de la NASA en el asteroide Psique (PIA24834), NASA/JPL-Caltech/ASU, vía NASA Science."
+    }
+   },
+   "chapters": {
+    "metal-rich": {
+     "title": "Un mundo metálico",
+     "lines": [
+      "> 16 PSIQUE, EN EL CINTURÓN",
+      "> UN ASTEROIDE RICO EN METAL",
+      "> 30-60% DE METAL EN VOLUMEN"
+     ]
+    },
+    "bygone-core": {
+     "title": "¿Núcleo de un mundo?",
+     "lines": [
+      "> PODRÍA SER EL NÚCLEO",
+      "> SOLIDIFICADO DE UN",
+      "> MUNDO DESAPARECIDO",
+      "> 280 KM EN LO MÁS ANCHO"
+     ]
+    },
+    "the-mission": {
+     "title": "La misión Psyche",
+     "lines": [
+      "> LANZADA EL 13 OCT 2023",
+      "> MISIÓN PRINCIPAL: AGO 2029",
+      "> NASA: CIENCIA, NO MINERÍA",
+      "> ¿LA MINARÍAS TÚ?",
+      "> FIN DE LA TRANSMISIÓN",
+      "> CIELO ANOTADO"
+     ],
+     "photos": [
+      {
+       "label": "LANZAMIENTO DE PSYCHE, 2023",
+       "kicker": "IMAGEN NASA"
+      },
+      {
+       "label": "EN PSIQUE, DESDE 2029",
+       "kicker": "ARTE NASA"
+      }
+     ]
+    }
+   },
+   "body": {
+    "name": "Psique"
+   },
+   "route": {
+    "from": {
+     "name": "ÓRB. ALTA"
+    },
+    "to": {
+     "name": "PSIQUE"
+    }
+   }
+  }
+ }
+}
