@@ -1,0 +1,1554 @@
+{
+  "schema": 1,
+  "slug": "jupiter",
+  "title": "Exploring Jupiter and Its Moons",
+  "description": {
+    "stop": "Jupiter",
+    "note": "Jupiter is drawn from a NASA map made from Voyager images on a flattened sphere with the radii of NASA's fact sheet, and Io, Europa, Ganymede and Callisto from USGS global mosaics (grey for the last three: they show no colour). Jupiter has no solid surface: the altitude counts from its 1-bar cloud level. Every world is drawn at its true size and true distance; the ship flies from one stop to the next along one line outward from Jupiter, at the distances of the moons' orbit radii (the real positions of the moons on their orbits are not shown). The rings, the auroras and the radiation belts are not drawn: they are shown on screen in NASA photographs and artwork, marked as such. The Great Red Spot is shown in a Juno photograph.",
+    "keywordsParagraph": "Exploring Jupiter and its moons: the giant planet with no solid surface, the Great Red Spot, Jupiter's auroras, radiation belts and rings, and the four Galilean moons: volcanic Io, icy Europa with its hidden ocean, giant Ganymede and ancient, cratered Callisto.",
+    "hashtags": [
+      "#jupiter",
+      "#space",
+      "#astronomy"
+    ],
+    "tags": [
+      "Jupiter",
+      "Jupiter moons",
+      "Galilean moons",
+      "Great Red Spot",
+      "Io volcanoes",
+      "Europa ocean",
+      "Ganymede",
+      "Callisto",
+      "Jupiter auroras",
+      "Jupiter rings",
+      "Juno mission",
+      "Europa Clipper",
+      "space journey",
+      "space documentary",
+      "ambient space music"
+    ]
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "body": {
+    "name": "Jupiter",
+    "radiusKm": 69911,
+    "axesKm": [
+      71492,
+      66854,
+      71492
+    ],
+    "palette": "jupiter",
+    "sun": [
+      1.7,
+      1.2,
+      4.7
+    ]
+  },
+  "route": {
+    "from": {
+      "name": "HIGH ORBIT",
+      "kind": "jupiter"
+    },
+    "to": {
+      "name": "JUPITER"
+    },
+    "distanceKm": 400000
+  },
+  "bodies": {
+    "io": {
+      "name": "Io",
+      "radiusKm": 1821.6,
+      "palette": "rock",
+      "sun": [
+        -0.9,
+        1.2,
+        -4.9
+      ],
+      "color": "io-color",
+      "route": {
+        "from": {
+          "name": "JUPITER",
+          "kind": "jupiter",
+          "body": "main"
+        },
+        "to": {
+          "name": "IO"
+        },
+        "distanceKm": 422000
+      }
+    },
+    "europa": {
+      "name": "Europa",
+      "radiusKm": 1560.8,
+      "palette": "rock",
+      "sun": [
+        2.9,
+        1.2,
+        4.1
+      ],
+      "color": "europa-color",
+      "route": {
+        "from": {
+          "name": "IO",
+          "kind": "rock",
+          "body": "io"
+        },
+        "to": {
+          "name": "EUROPA"
+        },
+        "distanceKm": 249000
+      }
+    },
+    "ganymede": {
+      "name": "Ganymede",
+      "radiusKm": 2634.1,
+      "palette": "rock",
+      "sun": [
+        -4.5,
+        1.2,
+        -2.1
+      ],
+      "color": "ganymede-color",
+      "route": {
+        "from": {
+          "name": "EUROPA",
+          "kind": "rock",
+          "body": "europa"
+        },
+        "to": {
+          "name": "GANYMEDE"
+        },
+        "distanceKm": 399000
+      }
+    },
+    "callisto": {
+      "name": "Callisto",
+      "radiusKm": 2410.3,
+      "palette": "rock",
+      "sun": [
+        5.0,
+        1.2,
+        0.0
+      ],
+      "color": "callisto-color",
+      "route": {
+        "from": {
+          "name": "GANYMEDE",
+          "kind": "rock",
+          "body": "ganymede"
+        },
+        "to": {
+          "name": "CALLISTO"
+        },
+        "distanceKm": 813000
+      }
+    }
+  },
+  "sky": {
+    "stars": 1800
+  },
+  "thumbnailAtSeconds": 20,
+  "thumbnails": [
+    {
+      "name": "no-ground-question",
+      "camera": {
+        "altitudeKm": 120000,
+        "lonDeg": 20,
+        "latDeg": 5
+      },
+      "shift": {
+        "x": -0.2,
+        "y": 0
+      },
+      "text": {
+        "lines": [
+          "A PLANET",
+          "WITH NO",
+          "GROUND"
+        ],
+        "side": "right",
+        "vertical": "middle"
+      }
+    },
+    {
+      "name": "jupiter-plain",
+      "camera": {
+        "altitudeKm": 120000,
+        "lonDeg": 20,
+        "latDeg": 5
+      },
+      "shift": {
+        "x": -0.2,
+        "y": 0
+      }
+    },
+    {
+      "name": "volcano-world",
+      "body": "io",
+      "camera": {
+        "altitudeKm": 3200,
+        "lonDeg": 190,
+        "latDeg": 5
+      },
+      "shift": {
+        "x": -0.2,
+        "y": 0
+      },
+      "text": {
+        "lines": [
+          "WORLD OF",
+          "VOLCANOES"
+        ],
+        "side": "right",
+        "vertical": "middle"
+      }
+    }
+  ],
+  "assets": {
+    "color": {
+      "url": "https://assets.science.nasa.gov/content/dam/science/cds/3d/resources/image/jupiter/Jupiter.jpg",
+      "license": "Public domain (NASA, JPL/Caltech)",
+      "credit": "Jupiter map: from Voyager images, JPL & Caltech (NASA 3D Resources).",
+      "sha256": "",
+      "file": "jupiter-color.jpg",
+      "convert": {
+        "width": 2048,
+        "height": 1024
+      }
+    },
+    "io-color": {
+      "url": "https://planetarymaps.usgs.gov/mosaic/Io_GalileoSSI-Voyager_Global_Mosaic_ClrMerge_1km.tif",
+      "license": "Public domain (USGS Astrogeology Science Center)",
+      "credit": "Io colour map: Galileo SSI and Voyager global colour mosaic (1 km per pixel), NASA/JPL/USGS Astrogeology Science Center.",
+      "sha256": "",
+      "file": "io-color.jpg",
+      "convert": {
+        "tool": "vips",
+        "width": 4096,
+        "height": 2048
+      }
+    },
+    "europa-color": {
+      "url": "https://planetarymaps.usgs.gov/mosaic/Europa_Voyager_GalileoSSI_global_mosaic_500m.tif",
+      "license": "USGS Astrogeology Science Center (PDS data, no use constraints listed)",
+      "credit": "Europa map: Voyager and Galileo SSI global mosaic (500 m per pixel, grey), NASA/JPL/USGS Astrogeology Science Center.",
+      "sha256": "",
+      "file": "europa-color.jpg",
+      "convert": {
+        "tool": "vips",
+        "width": 4096,
+        "height": 2048
+      }
+    },
+    "ganymede-color": {
+      "url": "https://astropedia.astrogeology.usgs.gov/download/Ganymede/Voyager-Galileo/gany_simp_2km.jpg",
+      "license": "USGS Astrogeology Science Center (no licence stated on the page)",
+      "credit": "Ganymede map: Voyager and Galileo global mosaic (2 km per pixel, grey), NASA/JPL/USGS Astrogeology Science Center.",
+      "sha256": "",
+      "file": "ganymede-color.jpg",
+      "convert": {
+        "width": 4096,
+        "height": 2048
+      }
+    },
+    "callisto-color": {
+      "url": "https://planetarymaps.usgs.gov/mosaic/Callisto_Voyager_GalileoSSI_global_mosaic_1km.tif",
+      "license": "Public domain (USGS Astrogeology Science Center)",
+      "credit": "Callisto map: Voyager and Galileo SSI global mosaic (1 km per pixel, grey), NASA/JPL/USGS Astrogeology Science Center.",
+      "sha256": "",
+      "file": "callisto-color.jpg",
+      "convert": {
+        "tool": "vips",
+        "width": 4096,
+        "height": 2048
+      }
+    },
+    "juno-spot": {
+      "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA23606.jpg",
+      "license": "NASA image data; processing by Kevin M. Gill, licensed CC BY",
+      "credit": "The Great Red Spot seen by NASA's Juno (PIA23606). Image data: NASA/JPL-Caltech/SwRI/MSSS; image processing by Kevin M. Gill, CC BY.",
+      "sha256": "",
+      "file": "pia23606.jpg",
+      "convert": {
+        "width": 1000
+      }
+    },
+    "hubble-aurora": {
+      "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA01257.jpg",
+      "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+      "credit": "Hubble Space Telescope images of Jupiter's auroras (PIA01257), JPL/NASA/STScI.",
+      "sha256": "",
+      "file": "pia01257.jpg",
+      "convert": {
+        "width": 1000
+      }
+    },
+    "juno-art": {
+      "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA20704.jpg",
+      "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+      "credit": "Artist's concept of NASA's Juno spacecraft in orbit above Jupiter (PIA20704), NASA/JPL-Caltech.",
+      "sha256": "",
+      "file": "pia20704.jpg",
+      "convert": {
+        "width": 1000
+      }
+    },
+    "galileo-rings": {
+      "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA01622.jpg",
+      "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+      "credit": "Jupiter's main ring and halo, mosaic of Galileo images (PIA01622), NASA/JPL/Cornell University.",
+      "sha256": "",
+      "file": "pia01622.jpg",
+      "convert": {
+        "width": 1000
+      }
+    },
+    "io-plumes": {
+      "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00703.jpg",
+      "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+      "credit": "Active volcanic plumes on Io seen by Galileo (PIA00703), NASA/JPL.",
+      "sha256": "",
+      "file": "pia00703.jpg",
+      "convert": {
+        "width": 1000
+      }
+    },
+    "europa-galileo": {
+      "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00502.jpg",
+      "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+      "credit": "Natural and false colour views of Europa, Galileo (PIA00502), NASA/JPL/DLR.",
+      "sha256": "",
+      "file": "pia00502.jpg",
+      "convert": {
+        "width": 1000
+      }
+    },
+    "ganymede-galileo": {
+      "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00716.jpg",
+      "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+      "credit": "Ganymede in natural colour, Galileo (PIA00716), NASA/JPL.",
+      "sha256": "",
+      "file": "pia00716.jpg",
+      "convert": {
+        "width": 1000
+      }
+    },
+    "callisto-voyager": {
+      "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00080.jpg",
+      "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+      "credit": "Callisto mosaic from Voyager 1 images (PIA00080), NASA/JPL.",
+      "sha256": "",
+      "file": "pia00080.jpg",
+      "convert": {
+        "width": 1000
+      }
+    },
+    "amalthea": {
+      "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA01074.jpg",
+      "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+      "credit": "Four Galileo views of Amalthea (PIA01074), NASA/JPL/Cornell University.",
+      "sha256": "",
+      "file": "pia01074.jpg",
+      "convert": {
+        "width": 1000
+      }
+    }
+  },
+  "chapters": [
+    {
+      "id": "jupiter-approach",
+      "title": "Jupiter",
+      "duration": 28,
+      "mood": "wonder",
+      "camera": {
+        "from": {
+          "altitudeKm": 300000,
+          "lonDeg": -30,
+          "latDeg": 8
+        },
+        "to": {
+          "altitudeKm": 45000,
+          "lonDeg": 25,
+          "latDeg": 10
+        },
+        "ease": "outCubic"
+      },
+      "lines": [
+        {
+          "at": 1,
+          "text": "> APPROACHING JUPITER",
+          "kind": "title"
+        },
+        {
+          "at": 5,
+          "text": "> JUPITER: 11 TIMES WIDER THAN EARTH",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/facts/"
+        },
+        {
+          "at": 9.5,
+          "text": "> ABOUT 143,000 KM ACROSS",
+          "kind": "fact",
+          "source": "https://www.jpl.nasa.gov/news/galileo-finds-jupiters-rings-formed-by-dust-blasted-off-small-moons/"
+        },
+        {
+          "at": 14,
+          "text": "> A HOLLOW JUPITER WOULD HOLD 1,000 EARTHS",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/facts/"
+        },
+        {
+          "at": 18.5,
+          "text": "> NO SOLID SURFACE TO LAND ON",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/facts/"
+        },
+        {
+          "at": 23,
+          "text": "> ONE DAY LASTS ONLY 9.9 HOURS",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/facts/"
+        }
+      ]
+    },
+    {
+      "id": "great-red-spot",
+      "title": "The Great Red Spot",
+      "duration": 30,
+      "mood": "deep",
+      "camera": {
+        "from": {
+          "altitudeKm": 45000,
+          "lonDeg": 25,
+          "latDeg": 10
+        },
+        "to": {
+          "altitudeKm": 20000,
+          "lonDeg": -35,
+          "latDeg": -20
+        },
+        "ease": "inOutSine"
+      },
+      "photos": [
+        {
+          "at": 18,
+          "duration": 9,
+          "asset": "juno-spot",
+          "label": "THE GREAT RED SPOT, SEEN BY JUNO",
+          "kicker": "NASA IMAGE"
+        }
+      ],
+      "lines": [
+        {
+          "at": 2,
+          "text": "> THE GREAT RED SPOT",
+          "kind": "title"
+        },
+        {
+          "at": 7,
+          "text": "> OBSERVED FOR MORE THAN 300 YEARS",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/facts/"
+        },
+        {
+          "at": 13,
+          "text": "> ABOUT 2X EARTH'S SIZE IN 1979, 1.3X NOW",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/mission/juno/"
+        },
+        {
+          "at": 19.5,
+          "text": "> ROOTS REACH ABOUT 320 KM DEEP",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/mission/juno/"
+        },
+        {
+          "at": 25.5,
+          "text": "> IT HAS BEEN SLOWLY SHRINKING",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/mission/juno/"
+        }
+      ]
+    },
+    {
+      "id": "auroras",
+      "title": "Jupiter's auroras",
+      "duration": 24,
+      "mood": "wonder",
+      "camera": {
+        "from": {
+          "altitudeKm": 20000,
+          "lonDeg": -35,
+          "latDeg": -20
+        },
+        "to": {
+          "altitudeKm": 30000,
+          "lonDeg": 10,
+          "latDeg": 62
+        },
+        "ease": "inOutSine"
+      },
+      "photos": [
+        {
+          "at": 11,
+          "duration": 9,
+          "asset": "hubble-aurora",
+          "label": "HUBBLE VIEWS OF THE AURORAS",
+          "kicker": "NASA IMAGE"
+        }
+      ],
+      "lines": [
+        {
+          "at": 1.5,
+          "text": "> JUPITER'S AURORAS",
+          "kind": "title"
+        },
+        {
+          "at": 5.5,
+          "text": "> THE BRIGHTEST AURORAS IN THE SOLAR SYSTEM",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/missions/juno/juno-detected-the-final-missing-auroral-signature-from-jupiters-four-largest-moons"
+        },
+        {
+          "at": 11.5,
+          "text": "> IO'S PARTICLES STREAM TO THE POLES",
+          "kind": "fact",
+          "source": "https://www.jpl.nasa.gov/images/pia01257-hubble-images-reveal-jupiters-auroras/"
+        },
+        {
+          "at": 17.5,
+          "text": "> HUBBLE'S ULTRAVIOLET IMAGES REVEAL THEM",
+          "kind": "fact",
+          "source": "https://www.jpl.nasa.gov/images/pia01257-hubble-images-reveal-jupiters-auroras/"
+        }
+      ]
+    },
+    {
+      "id": "radiation",
+      "title": "Radiation belts",
+      "duration": 24,
+      "mood": "deep",
+      "camera": {
+        "from": {
+          "altitudeKm": 30000,
+          "lonDeg": 10,
+          "latDeg": 62
+        },
+        "to": {
+          "altitudeKm": 26000,
+          "lonDeg": 20,
+          "latDeg": 35
+        },
+        "ease": "inOutSine"
+      },
+      "photos": [
+        {
+          "at": 6,
+          "duration": 9,
+          "asset": "juno-art",
+          "label": "JUNO ABOVE JUPITER",
+          "kicker": "NASA ARTWORK"
+        }
+      ],
+      "lines": [
+        {
+          "at": 1.5,
+          "text": "> WARNING: INTENSE RADIATION BELTS",
+          "kind": "status"
+        },
+        {
+          "at": 6,
+          "text": "> MAGNETIC FIELD: 16 TO 54 TIMES EARTH'S",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/facts/"
+        },
+        {
+          "at": 12,
+          "text": "> JUNO'S ELECTRONICS SIT IN A TITANIUM VAULT",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/mission/juno/"
+        },
+        {
+          "at": 18,
+          "text": "> JUNO SKIMS 3,500 KM ABOVE THE CLOUD TOPS",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/mission/juno/"
+        }
+      ]
+    },
+    {
+      "id": "rings",
+      "title": "Jupiter's rings",
+      "duration": 26,
+      "mood": "calm",
+      "ahead": {
+        "body": "io"
+      },
+      "camera": {
+        "from": {
+          "altitudeKm": 26000,
+          "lonDeg": 20,
+          "latDeg": 35
+        },
+        "to": {
+          "altitudeKm": 290267.4,
+          "lonDeg": 0,
+          "latDeg": 0
+        },
+        "ease": "inOutSine"
+      },
+      "looks": [
+        {
+          "at": 14,
+          "turn": 8,
+          "yawDeg": 180,
+          "stay": true
+        }
+      ],
+      "photos": [
+        {
+          "at": 3,
+          "duration": 9,
+          "asset": "galileo-rings",
+          "label": "THE MAIN RING AND HALO, GALILEO",
+          "kicker": "NASA IMAGE"
+        }
+      ],
+      "lines": [
+        {
+          "at": 1.5,
+          "text": "> JUPITER'S RINGS",
+          "kind": "title"
+        },
+        {
+          "at": 5,
+          "text": "> DISCOVERED IN 1979 BY VOYAGER 1",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/facts/"
+        },
+        {
+          "at": 10,
+          "text": "> MAIN RING, HALO AND TWO GOSSAMER RINGS",
+          "kind": "fact",
+          "source": "https://www.jpl.nasa.gov/news/galileo-finds-jupiters-rings-formed-by-dust-blasted-off-small-moons/"
+        },
+        {
+          "at": 15.5,
+          "text": "> DUST KNOCKED OFF SMALL INNER MOONS",
+          "kind": "fact",
+          "source": "https://www.jpl.nasa.gov/news/galileo-finds-jupiters-rings-formed-by-dust-blasted-off-small-moons/"
+        },
+        {
+          "at": 21.5,
+          "text": "> NEXT STOP: IO",
+          "kind": "status"
+        }
+      ]
+    },
+    {
+      "id": "io-approach",
+      "title": "Approaching Io",
+      "duration": 11,
+      "mood": "wonder",
+      "body": "io",
+      "camera": {
+        "from": {
+          "altitudeKm": 60000,
+          "lonDeg": 180,
+          "latDeg": 0
+        },
+        "to": {
+          "altitudeKm": 2500,
+          "lonDeg": 150,
+          "latDeg": 15
+        },
+        "ease": "outCubic"
+      },
+      "lines": [
+        {
+          "at": 1.2,
+          "text": "> APPROACHING IO",
+          "kind": "status"
+        },
+        {
+          "at": 5.5,
+          "text": "> IO: 422,000 KM FROM JUPITER",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/moons/io/facts"
+        }
+      ]
+    },
+    {
+      "id": "io",
+      "title": "Io",
+      "duration": 26,
+      "mood": "deep",
+      "body": "io",
+      "ahead": {
+        "body": "europa"
+      },
+      "camera": {
+        "from": {
+          "altitudeKm": 2500,
+          "lonDeg": 150,
+          "latDeg": 15
+        },
+        "to": {
+          "altitudeKm": 205617.6,
+          "lonDeg": 200,
+          "latDeg": 0
+        },
+        "ease": "inOutSine"
+      },
+      "looks": [
+        {
+          "at": 15,
+          "turn": 7,
+          "yawDeg": 180,
+          "stay": true
+        }
+      ],
+      "photos": [
+        {
+          "at": 12,
+          "duration": 8,
+          "asset": "io-plumes",
+          "label": "VOLCANIC PLUMES ON IO, GALILEO",
+          "kicker": "NASA IMAGE"
+        }
+      ],
+      "lines": [
+        {
+          "at": 1.5,
+          "text": "> MOST VOLCANICALLY ACTIVE WORLD IN THE SOLAR SYSTEM",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/moons/io/facts"
+        },
+        {
+          "at": 6,
+          "text": "> HUNDREDS OF VOLCANOES",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/moons/io/facts"
+        },
+        {
+          "at": 10,
+          "text": "> LAVA FOUNTAINS RISE DOZENS OF KM",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/moons/io/facts"
+        },
+        {
+          "at": 14.5,
+          "text": "> THE PILLAN PATERA PLUME ROSE ABOUT 140 KM",
+          "kind": "fact",
+          "source": "https://www.jpl.nasa.gov/images/pia00703-active-volcanic-plumes-on-io/"
+        },
+        {
+          "at": 22,
+          "text": "> NEXT STOP: EUROPA",
+          "kind": "status"
+        }
+      ]
+    },
+    {
+      "id": "europa-approach",
+      "title": "Approaching Europa",
+      "duration": 11,
+      "mood": "wonder",
+      "body": "europa",
+      "camera": {
+        "from": {
+          "altitudeKm": 40000,
+          "lonDeg": 20,
+          "latDeg": 0
+        },
+        "to": {
+          "altitudeKm": 2500,
+          "lonDeg": 100,
+          "latDeg": -15
+        },
+        "ease": "outCubic"
+      },
+      "lines": [
+        {
+          "at": 1.2,
+          "text": "> APPROACHING EUROPA",
+          "kind": "status"
+        },
+        {
+          "at": 5.5,
+          "text": "> EUROPA: 671,000 KM FROM JUPITER",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts"
+        }
+      ]
+    },
+    {
+      "id": "europa",
+      "title": "Europa",
+      "duration": 26,
+      "mood": "deep",
+      "body": "europa",
+      "ahead": {
+        "body": "ganymede"
+      },
+      "camera": {
+        "from": {
+          "altitudeKm": 2500,
+          "lonDeg": 100,
+          "latDeg": -15
+        },
+        "to": {
+          "altitudeKm": 344805.1,
+          "lonDeg": 50,
+          "latDeg": 0
+        },
+        "ease": "inOutSine"
+      },
+      "looks": [
+        {
+          "at": 15,
+          "turn": 7,
+          "yawDeg": 180,
+          "stay": true
+        }
+      ],
+      "photos": [
+        {
+          "at": 7,
+          "duration": 8,
+          "asset": "europa-galileo",
+          "label": "EUROPA IN NATURAL AND FALSE COLOUR",
+          "kicker": "NASA IMAGE"
+        }
+      ],
+      "lines": [
+        {
+          "at": 1.5,
+          "text": "> EUROPA: ABOUT 3,100 KM ACROSS",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts"
+        },
+        {
+          "at": 5.5,
+          "text": "> AN ICE SHELL 15 TO 25 KM THICK",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts"
+        },
+        {
+          "at": 9.5,
+          "text": "> A HIDDEN OCEAN 60 TO 150 KM DEEP",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts"
+        },
+        {
+          "at": 13.5,
+          "text": "> MAYBE TWICE THE WATER OF EARTH'S OCEAN",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts"
+        },
+        {
+          "at": 17.5,
+          "text": "> EUROPA CLIPPER: DOZENS OF FLYBYS PLANNED",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts"
+        },
+        {
+          "at": 22,
+          "text": "> NEXT STOP: GANYMEDE",
+          "kind": "status"
+        }
+      ]
+    },
+    {
+      "id": "ganymede-approach",
+      "title": "Approaching Ganymede",
+      "duration": 11,
+      "mood": "wonder",
+      "body": "ganymede",
+      "camera": {
+        "from": {
+          "altitudeKm": 50000,
+          "lonDeg": 230,
+          "latDeg": 0
+        },
+        "to": {
+          "altitudeKm": 2500,
+          "lonDeg": 300,
+          "latDeg": 12
+        },
+        "ease": "outCubic"
+      },
+      "lines": [
+        {
+          "at": 1.2,
+          "text": "> APPROACHING GANYMEDE",
+          "kind": "status"
+        },
+        {
+          "at": 5.5,
+          "text": "> GANYMEDE: 1,070,000 KM FROM JUPITER",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/"
+        }
+      ]
+    },
+    {
+      "id": "ganymede",
+      "title": "Ganymede",
+      "duration": 26,
+      "mood": "deep",
+      "body": "ganymede",
+      "ahead": {
+        "body": "callisto"
+      },
+      "camera": {
+        "from": {
+          "altitudeKm": 2500,
+          "lonDeg": 300,
+          "latDeg": 12
+        },
+        "to": {
+          "altitudeKm": 747955.6,
+          "lonDeg": 255,
+          "latDeg": 0
+        },
+        "ease": "inOutSine"
+      },
+      "looks": [
+        {
+          "at": 15,
+          "turn": 7,
+          "yawDeg": 180,
+          "stay": true
+        }
+      ],
+      "photos": [
+        {
+          "at": 6,
+          "duration": 8,
+          "asset": "ganymede-galileo",
+          "label": "GANYMEDE, SEEN BY GALILEO",
+          "kicker": "NASA IMAGE"
+        }
+      ],
+      "lines": [
+        {
+          "at": 1.5,
+          "text": "> THE LARGEST MOON IN THE SOLAR SYSTEM",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/"
+        },
+        {
+          "at": 5.5,
+          "text": "> BIGGER THAN MERCURY: 5,260 KM ACROSS",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/"
+        },
+        {
+          "at": 9.5,
+          "text": "> THE ONLY MOON WITH ITS OWN MAGNETIC FIELD",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/"
+        },
+        {
+          "at": 13.5,
+          "text": "> AURORAS GLOW AT ITS POLES",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/"
+        },
+        {
+          "at": 17.5,
+          "text": "> A BURIED OCEAN, ABOUT 100 KM THICK",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/"
+        },
+        {
+          "at": 22,
+          "text": "> NEXT STOP: CALLISTO",
+          "kind": "status"
+        }
+      ]
+    },
+    {
+      "id": "callisto-approach",
+      "title": "Approaching Callisto",
+      "duration": 11,
+      "mood": "wonder",
+      "body": "callisto",
+      "camera": {
+        "from": {
+          "altitudeKm": 60000,
+          "lonDeg": 75,
+          "latDeg": 0
+        },
+        "to": {
+          "altitudeKm": 2500,
+          "lonDeg": 110,
+          "latDeg": -12
+        },
+        "ease": "outCubic"
+      },
+      "lines": [
+        {
+          "at": 1.2,
+          "text": "> APPROACHING CALLISTO",
+          "kind": "status"
+        },
+        {
+          "at": 5.5,
+          "text": "> CALLISTO: 1,883,000 KM FROM JUPITER",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/moons/callisto/facts"
+        }
+      ]
+    },
+    {
+      "id": "callisto",
+      "title": "Callisto",
+      "duration": 26,
+      "mood": "deep",
+      "body": "callisto",
+      "camera": {
+        "from": {
+          "altitudeKm": 2500,
+          "lonDeg": 110,
+          "latDeg": -12
+        },
+        "to": {
+          "altitudeKm": 25000,
+          "lonDeg": 60,
+          "latDeg": 15
+        },
+        "ease": "inOutSine"
+      },
+      "photos": [
+        {
+          "at": 9,
+          "duration": 8,
+          "asset": "callisto-voyager",
+          "label": "CALLISTO, SEEN BY VOYAGER 1",
+          "kicker": "NASA IMAGE"
+        }
+      ],
+      "lines": [
+        {
+          "at": 1.5,
+          "text": "> MOST HEAVILY CRATERED OBJECT IN THE SOLAR SYSTEM",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/moons/callisto/facts"
+        },
+        {
+          "at": 6,
+          "text": "> A SURFACE ABOUT 4 BILLION YEARS OLD",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/moons/callisto/facts"
+        },
+        {
+          "at": 10.5,
+          "text": "> VALHALLA: A BRIGHT CENTRE ABOUT 600 KM WIDE",
+          "kind": "fact",
+          "source": "https://www.jpl.nasa.gov/images/pia00080-callisto-mosaic/"
+        },
+        {
+          "at": 15,
+          "text": "> ITS RINGS REACH ABOUT 1,500 KM OUT",
+          "kind": "fact",
+          "source": "https://www.jpl.nasa.gov/images/pia00080-callisto-mosaic/"
+        },
+        {
+          "at": 19.5,
+          "text": "> POSSIBLY AN OCEAN, ABOUT 250 KM DOWN",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/moons/callisto/facts"
+        }
+      ]
+    },
+    {
+      "id": "farewell",
+      "title": "Beyond the big four",
+      "duration": 20,
+      "mood": "calm",
+      "body": "callisto",
+      "camera": {
+        "from": {
+          "altitudeKm": 25000,
+          "lonDeg": 60,
+          "latDeg": 15
+        },
+        "to": {
+          "altitudeKm": 900000,
+          "lonDeg": 40,
+          "latDeg": 5
+        },
+        "ease": "inOutSine"
+      },
+      "photos": [
+        {
+          "at": 6,
+          "duration": 7,
+          "asset": "amalthea",
+          "label": "AMALTHEA, A SMALL INNER MOON",
+          "kicker": "NASA IMAGE"
+        }
+      ],
+      "lines": [
+        {
+          "at": 1.5,
+          "text": "> JUPITER HAS 115 OFFICIALLY RECOGNIZED MOONS",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/jupiter/moons/"
+        },
+        {
+          "at": 6.5,
+          "text": "> AMALTHEA: 247 KM ACROSS AT ITS LONGEST",
+          "kind": "fact",
+          "source": "https://www.jpl.nasa.gov/images/pia01074-four-galileo-views-of-amalthea/"
+        },
+        {
+          "at": 13.5,
+          "text": "> END OF TRANSMISSION",
+          "kind": "status"
+        },
+        {
+          "at": 16.3,
+          "text": "> ANNOTATED SKY",
+          "kind": "title"
+        }
+      ]
+    }
+  ],
+  "previews": [
+    {
+      "name": "first-frame",
+      "chapter": "jupiter-approach",
+      "at": 0
+    },
+    {
+      "name": "jupiter-near",
+      "chapter": "jupiter-approach",
+      "at": 22
+    },
+    {
+      "name": "red-spot-photo",
+      "chapter": "great-red-spot",
+      "at": 22
+    },
+    {
+      "name": "auroras-photo",
+      "chapter": "auroras",
+      "at": 15
+    },
+    {
+      "name": "radiation-photo",
+      "chapter": "radiation",
+      "at": 10
+    },
+    {
+      "name": "rings-photo",
+      "chapter": "rings",
+      "at": 6
+    },
+    {
+      "name": "turning-to-io",
+      "chapter": "rings",
+      "at": 20
+    },
+    {
+      "name": "io-ahead",
+      "chapter": "rings",
+      "at": 25.9
+    },
+    {
+      "name": "io-approach",
+      "chapter": "io-approach",
+      "at": 8
+    },
+    {
+      "name": "io-plumes",
+      "chapter": "io",
+      "at": 16
+    },
+    {
+      "name": "europa-ahead",
+      "chapter": "io",
+      "at": 25.9
+    },
+    {
+      "name": "europa-ice",
+      "chapter": "europa",
+      "at": 10
+    },
+    {
+      "name": "ganymede-ahead",
+      "chapter": "europa",
+      "at": 25.9
+    },
+    {
+      "name": "ganymede-field",
+      "chapter": "ganymede",
+      "at": 11
+    },
+    {
+      "name": "callisto-ahead",
+      "chapter": "ganymede",
+      "at": 25.9
+    },
+    {
+      "name": "callisto-craters",
+      "chapter": "callisto",
+      "at": 12
+    },
+    {
+      "name": "amalthea",
+      "chapter": "farewell",
+      "at": 9
+    },
+    {
+      "name": "end",
+      "chapter": "farewell",
+      "at": 19.5
+    }
+  ],
+  "translations": {
+    "es": {
+      "title": "Explorando Júpiter y sus lunas",
+      "description": {
+        "stop": "Júpiter",
+        "note": "Júpiter se dibuja a partir de un mapa de la NASA hecho con imágenes de la Voyager, sobre una esfera achatada con los radios de la ficha técnica de la NASA, e Ío, Europa, Ganímedes y Calisto, a partir de mosaicos globales del USGS (en gris los tres últimos: no muestran color). Júpiter no tiene superficie sólida: la altitud se cuenta desde su nivel de nubes de 1 bar. Cada mundo se dibuja a su tamaño y distancia reales; la nave vuela de una parada a la siguiente por una línea que sale de Júpiter, a las distancias de los radios orbitales de las lunas (las posiciones reales de las lunas en sus órbitas no se muestran). Los anillos, las auroras y los cinturones de radiación no se dibujan: se muestran en pantalla con fotografías e ilustraciones de la NASA, marcadas como tales. La Gran Mancha Roja se muestra en una fotografía de Juno.",
+        "keywordsParagraph": "Explorando Júpiter y sus lunas: el planeta gigante sin superficie sólida, la Gran Mancha Roja, las auroras, los cinturones de radiación y los anillos de Júpiter, y las cuatro lunas galileanas: la volcánica Ío, la helada Europa con su océano oculto, la gigante Ganímedes y la antigua y craterizada Calisto.",
+        "hashtags": [
+          "#jupiter",
+          "#espacio",
+          "#astronomia"
+        ],
+        "tags": [
+          "Júpiter",
+          "lunas de Júpiter",
+          "lunas galileanas",
+          "Gran Mancha Roja",
+          "volcanes de Ío",
+          "océano de Europa",
+          "Ganímedes",
+          "Calisto",
+          "auroras de Júpiter",
+          "anillos de Júpiter",
+          "misión Juno",
+          "Europa Clipper",
+          "viaje espacial",
+          "documental espacial",
+          "música espacial ambiental"
+        ]
+      },
+      "assets": {
+        "color": {
+          "credit": "Mapa de Júpiter: a partir de imágenes de la Voyager, JPL y Caltech (NASA 3D Resources)."
+        },
+        "io-color": {
+          "credit": "Mapa de color de Ío: mosaico global de color de Galileo SSI y Voyager (1 km por píxel), NASA/JPL/USGS Astrogeology Science Center."
+        },
+        "europa-color": {
+          "credit": "Mapa de Europa: mosaico global de Voyager y Galileo SSI (500 m por píxel, en gris), NASA/JPL/USGS Astrogeology Science Center."
+        },
+        "ganymede-color": {
+          "credit": "Mapa de Ganímedes: mosaico global de Voyager y Galileo (2 km por píxel, en gris), NASA/JPL/USGS Astrogeology Science Center."
+        },
+        "callisto-color": {
+          "credit": "Mapa de Calisto: mosaico global de Voyager y Galileo SSI (1 km por píxel, en gris), NASA/JPL/USGS Astrogeology Science Center."
+        },
+        "juno-spot": {
+          "credit": "La Gran Mancha Roja vista por Juno de la NASA (PIA23606). Datos de imagen: NASA/JPL-Caltech/SwRI/MSSS; procesado de imagen de Kevin M. Gill, CC BY."
+        },
+        "hubble-aurora": {
+          "credit": "Imágenes del telescopio espacial Hubble de las auroras de Júpiter (PIA01257), JPL/NASA/STScI."
+        },
+        "juno-art": {
+          "credit": "Ilustración de la sonda Juno de la NASA en órbita sobre Júpiter (PIA20704), NASA/JPL-Caltech."
+        },
+        "galileo-rings": {
+          "credit": "Anillo principal y halo de Júpiter, mosaico de imágenes de Galileo (PIA01622), NASA/JPL/Cornell University."
+        },
+        "io-plumes": {
+          "credit": "Columnas volcánicas activas en Ío vistas por Galileo (PIA00703), NASA/JPL."
+        },
+        "europa-galileo": {
+          "credit": "Vistas de Europa en color natural y falso color, Galileo (PIA00502), NASA/JPL/DLR."
+        },
+        "ganymede-galileo": {
+          "credit": "Ganímedes en color natural, Galileo (PIA00716), NASA/JPL."
+        },
+        "callisto-voyager": {
+          "credit": "Mosaico de Calisto con imágenes de la Voyager 1 (PIA00080), NASA/JPL."
+        },
+        "amalthea": {
+          "credit": "Cuatro vistas de Amaltea por Galileo (PIA01074), NASA/JPL/Cornell University."
+        }
+      },
+      "thumbnails": [
+        {
+          "text": {
+            "lines": [
+              "PLANETA",
+              "SIN",
+              "SUELO"
+            ]
+          }
+        },
+        null,
+        {
+          "text": {
+            "lines": [
+              "MUNDO DE",
+              "VOLCANES"
+            ]
+          }
+        }
+      ],
+      "chapters": {
+        "jupiter-approach": {
+          "title": "Júpiter",
+          "lines": [
+            "> APROXIMACIÓN A JÚPITER",
+            "> JÚPITER: 11 VECES MÁS ANCHO QUE LA TIERRA",
+            "> UNOS 143.000 KM DE DIÁMETRO",
+            "> HUECO, CABRÍAN 1.000 TIERRAS EN JÚPITER",
+            "> SIN SUPERFICIE SÓLIDA DONDE ATERRIZAR",
+            "> UN DÍA DURA SOLO 9,9 HORAS"
+          ]
+        },
+        "great-red-spot": {
+          "title": "La Gran Mancha Roja",
+          "lines": [
+            "> LA GRAN MANCHA ROJA",
+            "> OBSERVADA DESDE HACE MÁS DE 300 AÑOS",
+            "> UNAS 2 VECES LA TIERRA EN 1979, 1,3 AHORA",
+            "> SUS RAÍCES LLEGAN A UNOS 320 KM",
+            "> SE ESTÁ ENCOGIENDO LENTAMENTE"
+          ],
+          "photos": [
+            {
+              "label": "LA GRAN MANCHA ROJA, VISTA POR JUNO",
+              "kicker": "IMAGEN NASA"
+            }
+          ]
+        },
+        "auroras": {
+          "title": "Auroras de Júpiter",
+          "lines": [
+            "> AURORAS DE JÚPITER",
+            "> LAS AURORAS MÁS BRILLANTES DEL SISTEMA SOLAR",
+            "> LAS PARTÍCULAS DE ÍO FLUYEN A LOS POLOS",
+            "> LAS IMÁGENES ULTRAVIOLETA DE HUBBLE LAS REVELAN"
+          ],
+          "photos": [
+            {
+              "label": "VISTAS DE HUBBLE DE LAS AURORAS",
+              "kicker": "IMAGEN NASA"
+            }
+          ]
+        },
+        "radiation": {
+          "title": "Cinturones de radiación",
+          "lines": [
+            "> ALERTA: INTENSOS CINTURONES DE RADIACIÓN",
+            "> CAMPO MAGNÉTICO: DE 16 A 54 VECES EL TERRESTRE",
+            "> LA ELECTRÓNICA DE JUNO VA EN UNA CÁMARA DE TITANIO",
+            "> JUNO ROZA A 3.500 KM SOBRE LAS NUBES"
+          ],
+          "photos": [
+            {
+              "label": "JUNO SOBRE JÚPITER",
+              "kicker": "ARTE NASA"
+            }
+          ]
+        },
+        "rings": {
+          "title": "Anillos de Júpiter",
+          "lines": [
+            "> ANILLOS DE JÚPITER",
+            "> DESCUBIERTOS EN 1979 POR LA VOYAGER 1",
+            "> ANILLO PRINCIPAL, HALO Y DOS ANILLOS TENUES",
+            "> POLVO ARRANCADO A LUNAS INTERIORES PEQUEÑAS",
+            "> PRÓXIMA PARADA: ÍO"
+          ],
+          "photos": [
+            {
+              "label": "ANILLO PRINCIPAL Y HALO, GALILEO",
+              "kicker": "IMAGEN NASA"
+            }
+          ]
+        },
+        "io-approach": {
+          "title": "Aproximación a Ío",
+          "lines": [
+            "> APROXIMACIÓN A ÍO",
+            "> ÍO: A 422.000 KM DE JÚPITER"
+          ]
+        },
+        "io": {
+          "title": "Ío",
+          "lines": [
+            "> EL MUNDO MÁS VOLCÁNICO DEL SISTEMA SOLAR",
+            "> CIENTOS DE VOLCANES",
+            "> FUENTES DE LAVA DE DECENAS DE KM",
+            "> LA COLUMNA DE PILLAN PATERA SUBIÓ UNOS 140 KM",
+            "> PRÓXIMA PARADA: EUROPA"
+          ],
+          "photos": [
+            {
+              "label": "COLUMNAS VOLCÁNICAS EN ÍO, GALILEO",
+              "kicker": "IMAGEN NASA"
+            }
+          ]
+        },
+        "europa-approach": {
+          "title": "Aproximación a Europa",
+          "lines": [
+            "> APROXIMACIÓN A EUROPA",
+            "> EUROPA: A 671.000 KM DE JÚPITER"
+          ]
+        },
+        "europa": {
+          "title": "Europa",
+          "lines": [
+            "> EUROPA: UNOS 3.100 KM DE DIÁMETRO",
+            "> UNA CAPA DE HIELO DE 15 A 25 KM",
+            "> UN OCÉANO OCULTO DE 60 A 150 KM DE FONDO",
+            "> QUIZÁ EL DOBLE DE AGUA QUE EL OCÉANO TERRESTRE",
+            "> EUROPA CLIPPER: DECENAS DE SOBREVUELOS",
+            "> PRÓXIMA PARADA: GANÍMEDES"
+          ],
+          "photos": [
+            {
+              "label": "EUROPA EN COLOR NATURAL Y FALSO COLOR",
+              "kicker": "IMAGEN NASA"
+            }
+          ]
+        },
+        "ganymede-approach": {
+          "title": "Aproximación a Ganímedes",
+          "lines": [
+            "> APROXIMACIÓN A GANÍMEDES",
+            "> GANÍMEDES: A 1.070.000 KM DE JÚPITER"
+          ]
+        },
+        "ganymede": {
+          "title": "Ganímedes",
+          "lines": [
+            "> LA LUNA MÁS GRANDE DEL SISTEMA SOLAR",
+            "> MAYOR QUE MERCURIO: 5.260 KM DE DIÁMETRO",
+            "> LA ÚNICA LUNA CON CAMPO MAGNÉTICO PROPIO",
+            "> AURORAS BRILLAN EN SUS POLOS",
+            "> UN OCÉANO ENTERRADO, DE UNOS 100 KM",
+            "> PRÓXIMA PARADA: CALISTO"
+          ],
+          "photos": [
+            {
+              "label": "GANÍMEDES, VISTO POR GALILEO",
+              "kicker": "IMAGEN NASA"
+            }
+          ]
+        },
+        "callisto-approach": {
+          "title": "Aproximación a Calisto",
+          "lines": [
+            "> APROXIMACIÓN A CALISTO",
+            "> CALISTO: A 1.883.000 KM DE JÚPITER"
+          ]
+        },
+        "callisto": {
+          "title": "Calisto",
+          "lines": [
+            "> EL OBJETO MÁS CRATERIZADO DEL SISTEMA SOLAR",
+            "> UNA SUPERFICIE DE UNOS 4 MIL MILLONES DE AÑOS",
+            "> VALHALLA: CENTRO BRILLANTE DE UNOS 600 KM",
+            "> SUS ANILLOS LLEGAN A UNOS 1.500 KM",
+            "> QUIZÁ UN OCÉANO A UNOS 250 KM DE PROFUNDIDAD"
+          ],
+          "photos": [
+            {
+              "label": "CALISTO, VISTO POR LA VOYAGER 1",
+              "kicker": "IMAGEN NASA"
+            }
+          ]
+        },
+        "farewell": {
+          "title": "Más allá de las grandes",
+          "lines": [
+            "> JÚPITER TIENE 115 LUNAS RECONOCIDAS OFICIALMENTE",
+            "> AMALTEA: 247 KM DE LARGO COMO MÁXIMO",
+            "> FIN DE LA TRANSMISIÓN",
+            "> CIELO ANOTADO"
+          ],
+          "photos": [
+            {
+              "label": "AMALTEA, UNA PEQUEÑA LUNA INTERIOR",
+              "kicker": "IMAGEN NASA"
+            }
+          ]
+        }
+      },
+      "body": {
+        "name": "Júpiter"
+      },
+      "route": {
+        "from": {
+          "name": "ÓRB. ALTA"
+        },
+        "to": {
+          "name": "JÚPITER"
+        }
+      },
+      "bodies": {
+        "io": {
+          "name": "Ío",
+          "route": {
+            "from": {
+              "name": "JÚPITER"
+            },
+            "to": {
+              "name": "ÍO"
+            }
+          }
+        },
+        "europa": {
+          "name": "Europa",
+          "route": {
+            "from": {
+              "name": "ÍO"
+            },
+            "to": {
+              "name": "EUROPA"
+            }
+          }
+        },
+        "ganymede": {
+          "name": "Ganímedes",
+          "route": {
+            "from": {
+              "name": "EUROPA"
+            },
+            "to": {
+              "name": "GANÍMEDES"
+            }
+          }
+        },
+        "callisto": {
+          "name": "Calisto",
+          "route": {
+            "from": {
+              "name": "GANÍMEDES"
+            },
+            "to": {
+              "name": "CALISTO"
+            }
+          }
+        }
+      }
+    }
+  }
+}
