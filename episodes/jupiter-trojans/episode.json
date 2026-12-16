@@ -4,7 +4,7 @@
  "title": "Jupiter's two hidden asteroid swarms",
  "description": {
   "stop": "Jupiter",
-  "note": "Jupiter is drawn from a NASA Voyager map at its true size. The map in the corner is schematic: the Trojan swarms are drawn 60 degrees ahead of and behind Jupiter on its orbit, as NASA's Lucy pages describe, with randomly placed dots (no count and no close-up: no spacecraft has visited a Trojan yet; Lucy's first flyby, Eurybates, is on 11 August 2027).",
+  "note": "The asteroids are stylised stand-ins, not spacecraft imagery: no spacecraft has visited a Trojan yet (Lucy's first flyby, Eurybates, is on 11 August 2027), so their shape and size are only examples inside the range NASA gives, and the rocks that pass the ship are placed far closer together than real Trojans are. Jupiter is a point of light in the background, as small as it really looks from that distance. The map in the corner is schematic: the Trojan swarms are drawn 60 degrees ahead of and behind Jupiter on its orbit, as NASA's Lucy pages describe, with randomly placed dots (no count).",
   "keywordsParagraph": "Jupiter has two swarms of Trojan asteroids, one leading and one following it, sharing its orbit around the Sun. NASA's Lucy spacecraft launched on 16 October 2021 and will fly by eight Trojans, starting with Eurybates on 11 August 2027.",
   "hashtags": [
    "#jupiter",
@@ -27,13 +27,19 @@
   "fps": 30
  },
  "body": {
-  "name": "Jupiter",
-  "radiusKm": 69911,
+  "name": "Trojan",
+  "radiusKm": 60,
+  "sizeKm": [
+   120,
+   90,
+   80
+  ],
+  "stylised": true,
   "palette": "rock",
   "sun": [
-   2.6,
-   0.4,
-   3
+   3,
+   0.8,
+   1.2
   ]
  },
  "bodies": {
@@ -89,17 +95,6 @@
  },
  "thumbnailAtSeconds": 6,
  "assets": {
-  "color": {
-   "url": "https://assets.science.nasa.gov/content/dam/science/cds/3d/resources/image/jupiter/Jupiter.jpg",
-   "license": "Public domain (NASA, JPL/Caltech)",
-   "credit": "Jupiter map: from Voyager images, JPL & Caltech (NASA 3D Resources).",
-   "sha256": "",
-   "file": "jupiter-color.jpg",
-   "convert": {
-    "width": 2048,
-    "height": 1024
-   }
-  },
   "lucy-launch": {
    "url": "https://www.nasa.gov/wp-content/uploads/2023/03/51595406363_d663634a74_o.jpeg",
    "license": "NASA content, free to use with credit (NASA media usage guidelines)",
@@ -119,12 +114,12 @@
    "mood": "wonder",
    "camera": {
     "from": {
-     "altitudeKm": 300000,
+     "altitudeKm": 300,
      "lonDeg": 40,
      "latDeg": 5
     },
     "to": {
-     "altitudeKm": 230000,
+     "altitudeKm": 260,
      "lonDeg": 40,
      "latDeg": 5
     },
@@ -146,7 +141,29 @@
    ],
    "solarMap": {
     "at": 0
-   }
+   },
+   "targets": [
+    {
+     "object": "jupiter",
+     "at": 1,
+     "duration": 5
+    }
+   ],
+   "flybys": [
+    {
+     "id": "rock-a",
+     "closestAt": 8,
+     "closestKm": 120,
+     "speedKmS": 60,
+     "side": "left",
+     "sizeKm": [
+      34,
+      22,
+      20
+     ],
+     "heightKm": 40
+    }
+   ]
   },
   {
    "id": "sharing-an-orbit",
@@ -155,12 +172,12 @@
    "mood": "calm",
    "camera": {
     "from": {
-     "altitudeKm": 230000,
+     "altitudeKm": 260,
      "lonDeg": 40,
      "latDeg": 5
     },
     "to": {
-     "altitudeKm": 175000,
+     "altitudeKm": 230,
      "lonDeg": 40,
      "latDeg": 5
     },
@@ -188,7 +205,22 @@
    ],
    "solarMap": {
     "at": 0
-   }
+   },
+   "flybys": [
+    {
+     "id": "rock-b",
+     "closestAt": 6,
+     "closestKm": 120,
+     "speedKmS": 60,
+     "side": "right",
+     "sizeKm": [
+      24,
+      18,
+      16
+     ],
+     "heightKm": -40
+    }
+   ]
   },
   {
    "id": "lucy-on-its-way",
@@ -197,12 +229,12 @@
    "mood": "deep",
    "camera": {
     "from": {
-     "altitudeKm": 175000,
+     "altitudeKm": 230,
      "lonDeg": 40,
      "latDeg": 5
     },
     "to": {
-     "altitudeKm": 145000,
+     "altitudeKm": 210,
      "lonDeg": 40,
      "latDeg": 5
     },
@@ -270,6 +302,21 @@
    "at": 0
   },
   {
+   "name": "jupiter-mark",
+   "chapter": "two-swarms",
+   "at": 3
+  },
+  {
+   "name": "rock-a",
+   "chapter": "two-swarms",
+   "at": 6
+  },
+  {
+   "name": "rock-b",
+   "chapter": "sharing-an-orbit",
+   "at": 4
+  },
+  {
    "name": "map",
    "chapter": "sharing-an-orbit",
    "at": 6
@@ -290,7 +337,7 @@
    "title": "Los dos enjambres ocultos de asteroides de Júpiter",
    "description": {
     "stop": "Júpiter",
-    "note": "Júpiter se dibuja a partir de un mapa de la Voyager de la NASA, a su tamaño real. El mapa de la esquina es esquemático: los enjambres de troyanos se dibujan 60 grados por delante y por detrás de Júpiter en su órbita, como describen las páginas de Lucy de la NASA, con puntos colocados al azar (sin cifras ni primeros planos: ninguna nave ha visitado aún un troyano; el primer sobrevuelo de Lucy, Eurybates, es el 11 de agosto de 2027).",
+    "note": "Los asteroides son figuras estilizadas, no imágenes de una nave: ninguna nave ha visitado aún un troyano (el primer sobrevuelo de Lucy, Eurybates, es el 11 de agosto de 2027), así que su forma y su tamaño son solo ejemplos dentro del rango que da la NASA, y las rocas que pasan junto a la nave están mucho más juntas de lo que están los troyanos reales. Júpiter es un punto de luz al fondo, tan pequeño como se ve de verdad desde esa distancia. El mapa de la esquina es esquemático: los enjambres de troyanos se dibujan 60 grados por delante y por detrás de Júpiter en su órbita, como describen las páginas de Lucy de la NASA, con puntos colocados al azar (sin cifras).",
     "keywordsParagraph": "Júpiter tiene dos enjambres de asteroides troyanos, uno que lo precede y otro que lo sigue, y que comparten su órbita alrededor del Sol. La nave Lucy de la NASA se lanzó el 16 de octubre de 2021 y sobrevolará ocho troyanos, empezando por Eurybates el 11 de agosto de 2027.",
     "hashtags": [
      "#júpiter",
@@ -308,9 +355,6 @@
     ]
    },
    "assets": {
-    "color": {
-     "credit": "Mapa de Júpiter: a partir de imágenes de la Voyager, JPL y Caltech (NASA 3D Resources)."
-    },
     "lucy-launch": {
      "credit": "La nave Lucy despega a bordo de un cohete Atlas V de United Launch Alliance el 16 de octubre de 2021: NASA/Bill Ingalls, vía NASA."
     }
@@ -351,7 +395,7 @@
     }
    },
    "body": {
-    "name": "Júpiter"
+    "name": "Troyano"
    },
    "bodies": {
     "belt": {
@@ -373,5 +417,16 @@
     ]
    }
   }
+ },
+ "sky": {
+  "stars": 1800,
+  "objects": [
+   {
+    "id": "jupiter",
+    "lonDeg": -132.14,
+    "latDeg": 9.05,
+    "magnitude": -2
+   }
+  ]
  }
 }

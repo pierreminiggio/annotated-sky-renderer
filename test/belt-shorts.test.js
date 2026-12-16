@@ -18,7 +18,7 @@ const SOURCES = /^https:\/\/(science\.nasa\.gov|www\.nasa\.gov|www\.jpl\.nasa\.g
 
 test('every asteroid Short is a valid portrait Short of 30 to 40 s at true size, available in English and Spanish', () => {
   for (const [slug, short] of Object.entries(shorts)) {
-    assert.doesNotThrow(() => validateEpisode(short), slug);
+    assert.deepEqual(validateEpisode(short).errors, [], slug);
     assert.deepEqual([short.video.width, short.video.height], [1080, 1920], slug);
     assert.ok(total(short) >= 30 && total(short) <= 40, `${slug}: ${total(short)}s`);
     assert.ok(short.chapters.length >= 3 && short.chapters.every((c) => c.duration >= 10), slug);
@@ -132,7 +132,7 @@ test('vesta-rheasilvia: "almost fatal" (NASA), ~500 km, 95% of 525 km, 19 km dee
   assert.ok(Math.abs(target.latDeg + 71.95) < 0.5 && Math.abs(target.lonDeg - 86.3) < 0.5, 'the gazetteer centre of Rheasilvia');
 });
 
-test('jupiter-trojans: two swarms, one ahead and one behind, on the map; Lucy dates are NASA\'s; no count of Trojans and no close-up', () => {
+test('jupiter-trojans: the asteroids are the picture and Jupiter is a point in the background; Lucy dates are NASA\'s; no count of Trojans', () => {
   const short = shorts['jupiter-trojans'];
   const all = textOf(short);
   assert.match(all, /TWO SWARMS/);
@@ -143,7 +143,38 @@ test('jupiter-trojans: two swarms, one ahead and one behind, on the map; Lucy da
   assert.deepEqual(short.solarMap.swarms.map((s) => s.angleDeg).sort((a, b) => a - b), [-60, 60]);
   assert.ok(short.chapters.some((c) => c.solarMap), 'the map is the diagram');
   assert.match(short.description.note, /schematic/i);
-  assert.equal(short.body.name, 'Jupiter');
+  assert.match(short.description.note, /stylised|stylized/i, 'the rocks are stand-ins, not spacecraft imagery: the description says so');
+
+  // the asteroid is the body (a stylised stand-in at a size inside the range NASA states, 1 km to about 250 km); Jupiter is not
+  assert.notEqual(short.body.name, 'Jupiter');
+  assert.equal(short.body.stylised, true);
+  assert.ok(Math.max(...short.body.sizeKm) <= 250 && Math.min(...short.body.sizeKm) >= 1);
+  assert.ok(short.chapters.some((c) => (c.flybys ?? []).length > 0), 'more than one asteroid is shown');
+
+  // Jupiter sits in the background at its true size: a point, found in the picture from the first frame, with no disc map on the body
+  const jupiter = short.sky.objects.find((o) => o.id === 'jupiter');
+  assert.ok(jupiter, 'Jupiter is a sky object');
+  assert.equal(short.assets.color, undefined, 'no Jupiter map is wrapped on the body');
+  assert.equal(jupiter.texture, undefined, 'and none is drawn at all: at that distance Jupiter is a point');
+  assert.ok(short.chapters[0].targets.some((t) => t.object === 'jupiter'), 'the point is marked');
+
+  for (const t of [0, 6, 11]) {
+    const screen = sceneAt(short, 0, t).sky.find((o) => o.id === 'jupiter').screen;
+    assert.ok(screen.visible && screen.x > 0 && screen.x < 1080 && screen.y > 0 && screen.y < 1920, `Jupiter is in the picture at ${t}s: ${JSON.stringify(screen)}`);
+  }
+});
+
+test('a stylised main body (a rock with no real model yet) is valid with its size, and only then', () => {
+  const short = structuredClone(shorts['jupiter-trojans']);
+  assert.deepEqual(validateEpisode(short).errors, []);
+  short.body.stylised = 'yes';
+  assert.match(validateEpisode(short).errors.join('\n'), /stylised/);
+  short.body.stylised = true;
+  delete short.body.sizeKm;
+  assert.match(validateEpisode(short).errors.join('\n'), /sizeKm/);
+  const textures = texturesFor(shorts['jupiter-trojans'], false, () => true);
+  assert.equal(textures.model, null, 'a stylised body has no model file');
+  assert.equal(textures.color, null, 'and no map to wrap');
 });
 
 test('a main body with a shape model gets it in its textures (Psyche), and the file is not listed twice', () => {
