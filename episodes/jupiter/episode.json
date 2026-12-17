@@ -457,7 +457,7 @@
           "latDeg": 10
         },
         "to": {
-          "altitudeKm": 20000,
+          "altitudeKm": 32000,
           "lonDeg": -35,
           "latDeg": -20
         },
@@ -511,12 +511,12 @@
       "mood": "wonder",
       "camera": {
         "from": {
-          "altitudeKm": 20000,
+          "altitudeKm": 32000,
           "lonDeg": -35,
           "latDeg": -20
         },
         "to": {
-          "altitudeKm": 30000,
+          "altitudeKm": 36000,
           "lonDeg": 10,
           "latDeg": 62
         },
@@ -564,12 +564,12 @@
       "mood": "deep",
       "camera": {
         "from": {
-          "altitudeKm": 30000,
+          "altitudeKm": 36000,
           "lonDeg": 10,
           "latDeg": 62
         },
         "to": {
-          "altitudeKm": 26000,
+          "altitudeKm": 32000,
           "lonDeg": 20,
           "latDeg": 35
         },
@@ -620,7 +620,7 @@
       },
       "camera": {
         "from": {
-          "altitudeKm": 26000,
+          "altitudeKm": 32000,
           "lonDeg": 20,
           "latDeg": 35
         },

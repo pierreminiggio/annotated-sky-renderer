@@ -56,26 +56,45 @@ function bodyGeometry(quality, body) {
   return geometry;
 }
 
-/** The fine cloud layer of a gas giant: multiplies the map's colour by a streaky noise (east-west), so close views are not a smooth blur. */
+/**
+ * The fine cloud layers of a gas giant: the map is sharpened on screen (unsharp mask, taps one and a half screen pixels away) and its colour is
+ * multiplied by two streaky noise layers, a coarse and a fine one (east-west), so close views are not a smooth blur.
+ */
 function useDetail(body) {
   const detail = detailOf(body);
+  const key = detail ? Object.values(detail).join(',') : '';
 
   return useMemo(() => {
     if (!detail) {
       return null;
     }
 
-    const uniforms = { detailMap: { value: detailTexture() }, detailParams: { value: new THREE.Vector3(detail.amount, detail.repeatU, detail.repeatV) } };
+    const uniforms = {
+      detailMap: { value: detailTexture() },
+      detailParams: { value: new THREE.Vector4(detail.amount, detail.repeatU, detail.repeatV, detail.sharpen) },
+      detailFine: { value: new THREE.Vector3(detail.fineAmount, detail.fineRepeatU, detail.fineRepeatV) },
+    };
     const onBeforeCompile = (shader) => {
-      shader.uniforms.detailMap = uniforms.detailMap;
-      shader.uniforms.detailParams = uniforms.detailParams;
+      Object.assign(shader.uniforms, uniforms);
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\nuniform sampler2D detailMap;\nuniform vec3 detailParams;')
-        .replace('#include <map_fragment>', '#include <map_fragment>\n#ifdef USE_MAP\n  float cloudStreak = texture2D(detailMap, vec2(vMapUv.x * detailParams.y, vMapUv.y * detailParams.z)).g - 0.5;\n  diffuseColor.rgb *= max(0.0, 1.0 + detailParams.x * 4.0 * cloudStreak);\n#endif');
+        .replace('#include <common>', '#include <common>\nuniform sampler2D detailMap;\nuniform vec4 detailParams;\nuniform vec3 detailFine;')
+        .replace(
+          '#include <map_fragment>',
+          `#ifdef USE_MAP
+  vec2 texel = clamp(fwidth(vMapUv) * 1.5, vec2(0.00001), vec2(0.003));
+  vec4 sampledDiffuseColor = texture2D(map, vMapUv);
+  vec4 blurred = 0.25 * (texture2D(map, vMapUv + vec2(texel.x, 0.0)) + texture2D(map, vMapUv - vec2(texel.x, 0.0)) + texture2D(map, vMapUv + vec2(0.0, texel.y)) + texture2D(map, vMapUv - vec2(0.0, texel.y)));
+  sampledDiffuseColor.rgb = max(vec3(0.0), sampledDiffuseColor.rgb + detailParams.w * (sampledDiffuseColor.rgb - blurred.rgb));
+  diffuseColor *= sampledDiffuseColor;
+  float coarse = texture2D(detailMap, vec2(vMapUv.x * detailParams.y, vMapUv.y * detailParams.z)).g - 0.5;
+  float fine = texture2D(detailMap, vec2(vMapUv.x * detailFine.y + 0.37, vMapUv.y * detailFine.z + 0.61)).g - 0.5;
+  diffuseColor.rgb *= max(0.0, 1.0 + 4.0 * (detailParams.x * coarse + detailFine.x * fine));
+#endif`,
+        );
     };
 
-    return { onBeforeCompile, customProgramCacheKey: () => 'cloud-detail' };
-  }, [detail?.amount, detail?.repeatU, detail?.repeatV]);
+    return { onBeforeCompile, customProgramCacheKey: () => 'cloud-detail-v2' };
+  }, [key]);
 }
 
 /**

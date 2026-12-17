@@ -106,15 +106,18 @@ function procedural(seed, gray) {
   return canvas;
 }
 
-// Fine cloud streaks for a gas giant, laid over its map (see detailOf in lib/bodies.js): value noise in four octaves, stretched east-west,
-// seamless in both directions, grey around the middle (mean 0.5) so that far away the mip levels average it out and the map is unchanged.
+// Fine cloud streaks for a gas giant, laid over its map (see detailOf in lib/bodies.js): domain-warped value noise in five octaves plus a ridged
+// part for thin filaments, stretched east-west, seamless in both directions, grey around the middle (mean 0.5) so that far away the mip levels average
+// it out and the map is unchanged. One tile; the renderer tiles it twice at different scales (coarse and fine).
 export function detailTexture(seed = 'cloud-detail') {
   return remember(`detail:${seed}`, () => {
-    const W = 1024;
-    const H = 512;
+    const W = 2048;
+    const H = 1024;
     const random = mulberry32(hashSeed(seed));
-    const octaves = [[11, 44], [22, 88], [44, 176], [88, 352]].map(([cx, cy]) => ({ cx, cy, grid: Float32Array.from({ length: cx * cy }, () => random()), weight: 1 }));
-    octaves.forEach((o, i) => (o.weight = 0.55 ** i));
+    const makeGrid = (cx, cy) => ({ cx, cy, grid: Float32Array.from({ length: cx * cy }, () => random()) });
+    const octaves = [[16, 48], [32, 96], [64, 192], [128, 384]].map(([cx, cy], i) => ({ ...makeGrid(cx, cy), weight: 0.5 ** i }));
+    const warpX = makeGrid(8, 32);
+    const warpY = makeGrid(8, 32);
     const smooth = (t) => t * t * (3 - 2 * t);
     const sample = (o, x, y) => {
       const fx = x * o.cx;
@@ -132,10 +135,27 @@ export function detailTexture(seed = 'cloud-detail') {
 
     for (let y = 0; y < H; y++) {
       for (let x = 0; x < W; x++) {
-        const n = octaves.reduce((sum, o) => sum + o.weight * sample(o, x / W, y / H), 0) / total; // about 0.5 +- 0.12
-        const v = Math.max(0, Math.min(255, Math.round((0.5 + (n - 0.5) * 2.2) * 255)));
+        // warp the position along the streaks (more along x than y) so the filaments swirl instead of being straight noise
+        const u = x / W + (sample(warpX, x / W, y / H) - 0.5) * 0.2;
+        const v = y / H + (sample(warpY, x / W, y / H) - 0.5) * 0.07;
+        let fbm = 0;
+        let ridge = 0;
+
+        octaves.forEach((o, k) => {
+          const n = sample(o, u, v);
+          fbm += o.weight * n;
+
+          if (k >= 1) {
+            ridge += o.weight * (1 - Math.abs(2 * n - 1));
+          }
+        });
+
+        fbm = fbm / total;
+        ridge = ridge / (total - 1);
+        const value = 0.5 + (fbm - 0.5) * 2.2 + (ridge - 0.68) * 0.5;
+        const g = Math.max(0, Math.min(255, Math.round(value * 255)));
         const i = (y * W + x) * 4;
-        data[i] = data[i + 1] = data[i + 2] = v;
+        data[i] = data[i + 1] = data[i + 2] = g;
         data[i + 3] = 255;
       }
     }

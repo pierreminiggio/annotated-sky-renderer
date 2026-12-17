@@ -104,14 +104,30 @@ test('Jupiter is drawn from NASA/JPL/SSI Cassini global map (PIA07782), sharp en
   assert.match(jupiter.description.note, /Cassini/);
 });
 
-test('a gas giant gets a fine cloud-detail layer on top of its map; no other body does', () => {
+test('a gas giant gets two fine cloud-detail layers on top of its map (a coarse and a fine one); no other body does', () => {
   const detail = detailOf(main);
   assert.ok(detail.amount > 0 && detail.amount <= 0.25, 'subtle: it sharpens the map, it does not repaint it');
+  assert.ok(detail.fineAmount > 0 && detail.fineAmount <= 0.25);
   assert.ok(detail.repeatU >= 2 && detail.repeatV >= 1);
   assert.ok(detail.repeatU > detail.repeatV, 'streaks run along the bands (east-west), so the pattern is stretched that way');
+  assert.ok(Number.isInteger(detail.fineRepeatU), 'whole repeats around the planet, or the seam shows');
+  assert.ok(detail.fineRepeatU >= 3 * detail.repeatU && detail.fineRepeatV >= 3 * detail.repeatV, 'the fine layer is much finer');
+  assert.notEqual(detail.fineRepeatU % detail.repeatU, 0, 'not a multiple of the coarse repeat, or the two layers line up in a grid');
+  assert.notEqual(detail.fineRepeatV % detail.repeatV, 0);
+  assert.ok(detail.sharpen > 0 && detail.sharpen <= 1.5, 'the map is sharpened on screen (unsharp mask)');
   assert.equal(detailOf(bodiesOf(jupiter).find((b) => b.id === 'io')), null);
   assert.equal(detailOf({ palette: 'moon' }), null);
   assert.match(jupiter.description.note, /procedural/i, 'the description says the fine cloud texture is procedural');
+});
+
+test('the ship stays high enough over Jupiter for the map to hold: the best global maps are about 120 km a pixel', () => {
+  // at 20,000 km the picture showed 17 km a pixel, a map stretched seven times and blurred: keep it at 32,000 km or more (about 25 km a pixel)
+  const upToRings = jupiter.chapters.slice(0, jupiter.chapters.findIndex((c) => c.id === 'rings') + 1);
+
+  for (const c of upToRings) {
+    assert.ok(c.camera.from.altitudeKm >= 32000, `${c.id} starts at ${c.camera.from.altitudeKm} km`);
+    assert.ok(c.camera.to.altitudeKm >= 32000, `${c.id} ends at ${c.camera.to.altitudeKm} km`);
+  }
 });
 
 test('Ganymede is drawn from a complete mosaic with no printed names, not the labelled PIA03781 map', () => {
