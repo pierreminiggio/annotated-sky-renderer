@@ -246,9 +246,9 @@
       }
     },
     "ganymede-color": {
-      "url": "https://astropedia.astrogeology.usgs.gov/download/Ganymede/Voyager-Galileo/gany_simp_2km.jpg",
-      "license": "USGS Astrogeology Science Center (no licence stated on the page)",
-      "credit": "Ganymede map: Voyager and Galileo global mosaic (2 km per pixel, grey), NASA/JPL/USGS Astrogeology Science Center.",
+      "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA03781.jpg",
+      "license": "NASA/JPL/USGS (PIA03781, NASA Photojournal)",
+      "credit": "Ganymede map: Voyager and Galileo global mosaic (PIA03781), NASA/JPL/USGS.",
       "sha256": "",
       "file": "ganymede-color.jpg",
       "convert": {
@@ -1255,7 +1255,7 @@
           "credit": "Mapa de Europa: mosaico global de Voyager y Galileo SSI (500 m por píxel, en gris), NASA/JPL/USGS Astrogeology Science Center."
         },
         "ganymede-color": {
-          "credit": "Mapa de Ganímedes: mosaico global de Voyager y Galileo (2 km por píxel, en gris), NASA/JPL/USGS Astrogeology Science Center."
+          "credit": "Mapa de Ganímedes: mosaico global de Voyager y Galileo (PIA03781), NASA/JPL/USGS."
         },
         "callisto-color": {
           "credit": "Mapa de Calisto: mosaico global de Voyager y Galileo SSI (1 km por píxel, en gris), NASA/JPL/USGS Astrogeology Science Center."
