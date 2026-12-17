@@ -4,7 +4,7 @@
   "title": "Exploring Jupiter and Its Moons",
   "description": {
     "stop": "Jupiter",
-    "note": "Jupiter is drawn from a NASA map made from Voyager images on a flattened sphere with the radii of NASA's fact sheet, and Io, Europa, Ganymede and Callisto from USGS global mosaics (grey for the last three: they show no colour). Jupiter has no solid surface: the altitude counts from its 1-bar cloud level. Every world is drawn at its true size and true distance; the ship flies from one stop to the next along one line outward from Jupiter, at the distances of the moons' orbit radii (the real positions of the moons on their orbits are not shown). The rings, the auroras and the radiation belts are not drawn: they are shown on screen in NASA photographs and artwork, marked as such. The Great Red Spot is shown in a Juno photograph.",
+    "note": "Jupiter is drawn on a flattened sphere with the radii of NASA's fact sheet, from NASA's Cassini global map (made from images taken in December 2000). That map shows features down to about 120 km, so a fine layer of cloud streaks is laid over it for the close views: that layer is procedural, not data. Io, Europa, Ganymede and Callisto come from global mosaics of Voyager and Galileo images (grey for the last three: they show no colour). Jupiter has no solid surface: the altitude counts from its 1-bar cloud level. Every world is drawn at its true size and true distance; the ship flies from one stop to the next along one line outward from Jupiter, at the distances of the moons' orbit radii (the real positions of the moons on their orbits are not shown). The rings are drawn at the radii NASA's ring fact sheet gives, but brighter than they are: Jupiter's rings are so faint that at their true brightness they would not show on screen. The auroras and the radiation belts are not drawn: they are shown on screen in NASA photographs and artwork, marked as such. The Great Red Spot is shown in a Juno photograph.",
     "keywordsParagraph": "Exploring Jupiter and its moons: the giant planet with no solid surface, the Great Red Spot, Jupiter's auroras, radiation belts and rings, and the four Galilean moons: volcanic Io, icy Europa with its hidden ocean, giant Ganymede and ancient, cratered Callisto.",
     "hashtags": [
       "#jupiter",
@@ -47,7 +47,36 @@
       1.7,
       1.2,
       4.7
-    ]
+    ],
+    "rings": {
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupringfact.html",
+      "bands": [
+        {
+          "id": "halo",
+          "innerKm": 89400,
+          "outerKm": 123000,
+          "opacity": 0.14
+        },
+        {
+          "id": "main",
+          "innerKm": 123000,
+          "outerKm": 128940,
+          "opacity": 0.5
+        },
+        {
+          "id": "amalthea",
+          "innerKm": 128940,
+          "outerKm": 181350,
+          "opacity": 0.09
+        },
+        {
+          "id": "thebe",
+          "innerKm": 181350,
+          "outerKm": 221900,
+          "opacity": 0.06
+        }
+      ]
+    }
   },
   "route": {
     "from": {
@@ -211,14 +240,14 @@
   ],
   "assets": {
     "color": {
-      "url": "https://assets.science.nasa.gov/content/dam/science/cds/3d/resources/image/jupiter/Jupiter.jpg",
-      "license": "Public domain (NASA, JPL/Caltech)",
-      "credit": "Jupiter map: from Voyager images, JPL & Caltech (NASA 3D Resources).",
+      "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA07782.jpg",
+      "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+      "credit": "Jupiter map: global cylindrical map made from Cassini images of 11-12 December 2000 (PIA07782), NASA/JPL/Space Science Institute.",
       "sha256": "",
       "file": "jupiter-color.jpg",
       "convert": {
-        "width": 2048,
-        "height": 1024
+        "width": 4096,
+        "height": 2048
       }
     },
     "io-color": {
@@ -246,14 +275,14 @@
       }
     },
     "ganymede-color": {
-      "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA03781.jpg",
-      "license": "NASA/JPL/USGS (PIA03781, NASA Photojournal)",
-      "credit": "Ganymede map: Voyager and Galileo global mosaic (PIA03781), NASA/JPL/USGS.",
+      "url": "https://assets.science.nasa.gov/content/dam/science/cds/3d/resources/image/jupiter---ganymede/Jupiter%20-%20Ganymede.jpg",
+      "license": "NASA 3D Resources (the page states no licence; NASA media usage guidelines apply)",
+      "credit": "Ganymede map: global mosaic of Voyager and Galileo images, USGS, JPL and Caltech (NASA 3D Resources).",
       "sha256": "",
       "file": "ganymede-color.jpg",
       "convert": {
-        "width": 4096,
-        "height": 2048
+        "width": 2048,
+        "height": 1024
       }
     },
     "callisto-color": {
@@ -642,6 +671,11 @@
           "text": "> DUST KNOCKED OFF SMALL INNER MOONS",
           "kind": "fact",
           "source": "https://www.jpl.nasa.gov/news/galileo-finds-jupiters-rings-formed-by-dust-blasted-off-small-moons/"
+        },
+        {
+          "at": 18,
+          "text": "> RINGS DRAWN BRIGHTER THAN REAL LIFE",
+          "kind": "status"
         },
         {
           "at": 21.5,
@@ -1139,6 +1173,11 @@
       "at": 22
     },
     {
+      "name": "jupiter-closest",
+      "chapter": "great-red-spot",
+      "at": 29
+    },
+    {
       "name": "auroras-photo",
       "chapter": "auroras",
       "at": 15
@@ -1152,6 +1191,16 @@
       "name": "rings-photo",
       "chapter": "rings",
       "at": 6
+    },
+    {
+      "name": "rings-view",
+      "chapter": "rings",
+      "at": 13
+    },
+    {
+      "name": "rings-wide",
+      "chapter": "rings",
+      "at": 16
     },
     {
       "name": "turning-to-io",
@@ -1219,7 +1268,7 @@
       "title": "Explorando Júpiter y sus lunas",
       "description": {
         "stop": "Júpiter",
-        "note": "Júpiter se dibuja a partir de un mapa de la NASA hecho con imágenes de la Voyager, sobre una esfera achatada con los radios de la ficha técnica de la NASA, e Ío, Europa, Ganímedes y Calisto, a partir de mosaicos globales del USGS (en gris los tres últimos: no muestran color). Júpiter no tiene superficie sólida: la altitud se cuenta desde su nivel de nubes de 1 bar. Cada mundo se dibuja a su tamaño y distancia reales; la nave vuela de una parada a la siguiente por una línea que sale de Júpiter, a las distancias de los radios orbitales de las lunas (las posiciones reales de las lunas en sus órbitas no se muestran). Los anillos, las auroras y los cinturones de radiación no se dibujan: se muestran en pantalla con fotografías e ilustraciones de la NASA, marcadas como tales. La Gran Mancha Roja se muestra en una fotografía de Juno.",
+        "note": "Júpiter se dibuja sobre una esfera achatada con los radios de la ficha técnica de la NASA, a partir del mapa global de la Cassini de la NASA (hecho con imágenes de diciembre de 2000). Ese mapa muestra detalles de hasta unos 120 km, así que sobre él se superpone una capa fina de vetas de nubes para las vistas cercanas: esa capa es procedural, no son datos. Ío, Europa, Ganímedes y Calisto, a partir de mosaicos globales de imágenes de la Voyager y la Galileo (en gris los tres últimos: no muestran color). Júpiter no tiene superficie sólida: la altitud se cuenta desde su nivel de nubes de 1 bar. Cada mundo se dibuja a su tamaño y distancia reales; la nave vuela de una parada a la siguiente por una línea que sale de Júpiter, a las distancias de los radios orbitales de las lunas (las posiciones reales de las lunas en sus órbitas no se muestran). Los anillos se dibujan en los radios que da la ficha de anillos de la NASA, pero más brillantes de lo que son: los anillos de Júpiter son tan tenues que, con su brillo real, no se verían en pantalla. Las auroras y los cinturones de radiación no se dibujan: se muestran en pantalla con fotografías e ilustraciones de la NASA, marcadas como tales. La Gran Mancha Roja se muestra en una fotografía de Juno.",
         "keywordsParagraph": "Explorando Júpiter y sus lunas: el planeta gigante sin superficie sólida, la Gran Mancha Roja, las auroras, los cinturones de radiación y los anillos de Júpiter, y las cuatro lunas galileanas: la volcánica Ío, la helada Europa con su océano oculto, la gigante Ganímedes y la antigua y craterizada Calisto.",
         "hashtags": [
           "#jupiter",
@@ -1246,7 +1295,7 @@
       },
       "assets": {
         "color": {
-          "credit": "Mapa de Júpiter: a partir de imágenes de la Voyager, JPL y Caltech (NASA 3D Resources)."
+          "credit": "Mapa de Júpiter: mapa cilíndrico global hecho con imágenes de la Cassini del 11 y 12 de diciembre de 2000 (PIA07782), NASA/JPL/Space Science Institute."
         },
         "io-color": {
           "credit": "Mapa de color de Ío: mosaico global de color de Galileo SSI y Voyager (1 km por píxel), NASA/JPL/USGS Astrogeology Science Center."
@@ -1255,7 +1304,7 @@
           "credit": "Mapa de Europa: mosaico global de Voyager y Galileo SSI (500 m por píxel, en gris), NASA/JPL/USGS Astrogeology Science Center."
         },
         "ganymede-color": {
-          "credit": "Mapa de Ganímedes: mosaico global de Voyager y Galileo (PIA03781), NASA/JPL/USGS."
+          "credit": "Mapa de Ganímedes: mosaico global de imágenes de la Voyager y la Galileo, USGS, JPL y Caltech (NASA 3D Resources)."
         },
         "callisto-color": {
           "credit": "Mapa de Calisto: mosaico global de Voyager y Galileo SSI (1 km por píxel, en gris), NASA/JPL/USGS Astrogeology Science Center."
@@ -1373,6 +1422,7 @@
             "> DESCUBIERTOS EN 1979 POR LA VOYAGER 1",
             "> ANILLO PRINCIPAL, HALO Y DOS ANILLOS TENUES",
             "> POLVO ARRANCADO A LUNAS INTERIORES PEQUEÑAS",
+            "> ANILLOS MÁS BRILLANTES QUE EN LA REALIDAD",
             "> PRÓXIMA PARADA: ÍO"
           ],
           "photos": [

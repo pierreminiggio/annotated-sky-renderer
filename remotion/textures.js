@@ -106,6 +106,54 @@ function procedural(seed, gray) {
   return canvas;
 }
 
+// Fine cloud streaks for a gas giant, laid over its map (see detailOf in lib/bodies.js): value noise in four octaves, stretched east-west,
+// seamless in both directions, grey around the middle (mean 0.5) so that far away the mip levels average it out and the map is unchanged.
+export function detailTexture(seed = 'cloud-detail') {
+  return remember(`detail:${seed}`, () => {
+    const W = 1024;
+    const H = 512;
+    const random = mulberry32(hashSeed(seed));
+    const octaves = [[11, 44], [22, 88], [44, 176], [88, 352]].map(([cx, cy]) => ({ cx, cy, grid: Float32Array.from({ length: cx * cy }, () => random()), weight: 1 }));
+    octaves.forEach((o, i) => (o.weight = 0.55 ** i));
+    const smooth = (t) => t * t * (3 - 2 * t);
+    const sample = (o, x, y) => {
+      const fx = x * o.cx;
+      const fy = y * o.cy;
+      const x0 = Math.floor(fx);
+      const y0 = Math.floor(fy);
+      const tx = smooth(fx - x0);
+      const ty = smooth(fy - y0);
+      const at = (i, j) => o.grid[(((j % o.cy) + o.cy) % o.cy) * o.cx + (((i % o.cx) + o.cx) % o.cx)];
+
+      return (at(x0, y0) * (1 - tx) + at(x0 + 1, y0) * tx) * (1 - ty) + (at(x0, y0 + 1) * (1 - tx) + at(x0 + 1, y0 + 1) * tx) * ty;
+    };
+    const total = octaves.reduce((sum, o) => sum + o.weight, 0);
+    const data = new Uint8Array(W * H * 4);
+
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const n = octaves.reduce((sum, o) => sum + o.weight * sample(o, x / W, y / H), 0) / total; // about 0.5 +- 0.12
+        const v = Math.max(0, Math.min(255, Math.round((0.5 + (n - 0.5) * 2.2) * 255)));
+        const i = (y * W + x) * 4;
+        data[i] = data[i + 1] = data[i + 2] = v;
+        data[i + 3] = 255;
+      }
+    }
+
+    const texture = new THREE.DataTexture(data, W, H, THREE.RGBAFormat);
+    texture.colorSpace = THREE.NoColorSpace;
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.RepeatWrapping;
+    texture.magFilter = THREE.LinearFilter;
+    texture.minFilter = THREE.LinearMipmapLinearFilter;
+    texture.generateMipmaps = true;
+    texture.anisotropy = 4;
+    texture.needsUpdate = true;
+
+    return texture;
+  });
+}
+
 function finish(texture, colorSpace, anisotropy) {
   texture.colorSpace = colorSpace;
   texture.anisotropy = anisotropy;
