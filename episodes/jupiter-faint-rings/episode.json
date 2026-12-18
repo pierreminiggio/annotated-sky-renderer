@@ -1,0 +1,352 @@
+{
+ "schema": 1,
+ "slug": "jupiter-faint-rings",
+ "title": "Jupiter has rings too",
+ "description": {
+  "stop": "Jupiter",
+  "note": "The rings are drawn at the radii NASA's ring fact sheet gives, but brighter than they are: Jupiter's rings are so faint that at their true brightness they would not show on screen.",
+  "keywordsParagraph": "Jupiter has rings too: discovered in 1979 by Voyager 1, not bright like Saturn's, hard to see unless backlit by the Sun, and made of fine dust blasted off small inner moons.",
+  "hashtags": [
+   "#space",
+   "#astronomy",
+   "#jupiter",
+   "#rings",
+   "#Shorts"
+  ],
+  "tags": [
+   "Jupiter's rings",
+   "Jupiter has rings",
+   "faint rings",
+   "Jupiter facts",
+   "Voyager",
+   "Galileo",
+   "space",
+   "NASA"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Jupiter",
+  "radiusKm": 69911,
+  "axesKm": [
+   71492,
+   66854,
+   71492
+  ],
+  "palette": "jupiter",
+  "sun": [
+   1.7,
+   1.2,
+   4.7
+  ],
+  "rings": {
+   "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupringfact.html",
+   "bands": [
+    {
+     "id": "halo",
+     "innerKm": 89400,
+     "outerKm": 123000,
+     "opacity": 0.14
+    },
+    {
+     "id": "main",
+     "innerKm": 123000,
+     "outerKm": 128940,
+     "opacity": 0.5
+    },
+    {
+     "id": "amalthea",
+     "innerKm": 128940,
+     "outerKm": 181350,
+     "opacity": 0.09
+    },
+    {
+     "id": "thebe",
+     "innerKm": 181350,
+     "outerKm": 221900,
+     "opacity": 0.06
+    }
+   ]
+  }
+ },
+ "route": {
+  "from": {
+   "name": "HIGH ORBIT",
+   "kind": "jupiter"
+  },
+  "to": {
+   "name": "JUPITER"
+  },
+  "distanceKm": 330000
+ },
+ "thumbnailAtSeconds": 12,
+ "assets": {
+  "color": {
+   "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA07782.jpg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "Jupiter map: global cylindrical map made from Cassini images of 11-12 December 2000 (PIA07782), NASA/JPL/Space Science Institute.",
+   "sha256": "",
+   "file": "jupiter-color.jpg",
+   "convert": {
+    "width": 4096,
+    "height": 2048
+   }
+  },
+  "galileo-rings": {
+   "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA01622.jpg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "Jupiter's main ring and halo, mosaic of Galileo images (PIA01622), NASA/JPL/Cornell University.",
+   "sha256": "",
+   "file": "pia01622.jpg",
+   "convert": {
+    "width": 1000
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "rings-too",
+   "title": "Rings too",
+   "duration": 10,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 330000,
+     "lonDeg": 0,
+     "latDeg": 12
+    },
+    "to": {
+     "altitudeKm": 290000,
+     "lonDeg": 0,
+     "latDeg": 12
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> JUPITER'S RINGS",
+     "kind": "title"
+    },
+    {
+     "at": 2.6,
+     "text": "> YES, JUPITER HAS RINGS",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/facts/"
+    },
+    {
+     "at": 5.4,
+     "text": "> FOUND IN 1979 BY VOYAGER 1",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/image-article/apod-1995-august-02-jupiters-rings/"
+    }
+   ]
+  },
+  {
+   "id": "not-like-saturn",
+   "title": "Not like Saturn",
+   "duration": 12,
+   "mood": "calm",
+   "camera": {
+    "from": {
+     "altitudeKm": 290000,
+     "lonDeg": 0,
+     "latDeg": 12
+    },
+    "to": {
+     "altitudeKm": 230000,
+     "lonDeg": 0,
+     "latDeg": 12
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.8,
+     "text": "> NOT BRIGHT LIKE SATURN'S",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/image-article/apod-1995-august-02-jupiters-rings/"
+    },
+    {
+     "at": 3.4,
+     "text": "> HARD TO SEE UNLESS BACKLIT",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/facts/"
+    },
+    {
+     "at": 6.2,
+     "text": "> SHOWN BRIGHTER THAN REAL",
+     "kind": "status"
+    }
+   ]
+  },
+  {
+   "id": "made-of-dust",
+   "title": "Made of dust",
+   "duration": 13,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 230000,
+     "lonDeg": 0,
+     "latDeg": 12
+    },
+    "to": {
+     "altitudeKm": 160000,
+     "lonDeg": 0,
+     "latDeg": 10
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> MADE OF FINE DUST",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/image-article/apod-1995-august-02-jupiters-rings/"
+    },
+    {
+     "at": 2.8,
+     "text": "> BLASTED OFF SMALL MOONS",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/news/galileo-finds-jupiters-rings-formed-by-dust-blasted-off-small-moons/"
+    },
+    {
+     "at": 6,
+     "text": "> DID YOU KNOW ABOUT THEM?",
+     "kind": "status"
+    },
+    {
+     "at": 8.4,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 9.6,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.6,
+     "duration": 6,
+     "asset": "galileo-rings",
+     "label": "MAIN RING AND HALO, GALILEO",
+     "kicker": "NASA IMAGE"
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "first-frame",
+   "chapter": "rings-too",
+   "at": 0
+  },
+  {
+   "name": "rings",
+   "chapter": "not-like-saturn",
+   "at": 6
+  },
+  {
+   "name": "photo",
+   "chapter": "made-of-dust",
+   "at": 3
+  },
+  {
+   "name": "question",
+   "chapter": "made-of-dust",
+   "at": 7
+  },
+  {
+   "name": "sign-off",
+   "chapter": "made-of-dust",
+   "at": 11.5
+  }
+ ],
+ "translations": {
+  "es": {
+   "title": "Júpiter también tiene anillos",
+   "description": {
+    "stop": "Júpiter",
+    "note": "Los anillos se dibujan en los radios que da la ficha de anillos de la NASA, pero más brillantes de lo que son: los anillos de Júpiter son tan tenues que, con su brillo real, no se verían en pantalla.",
+    "keywordsParagraph": "Júpiter también tiene anillos: los descubrió la Voyager 1 en 1979, no son brillantes como los de Saturno, son difíciles de ver si no están a contraluz del Sol y están hechos de polvo fino arrancado a pequeñas lunas interiores.",
+    "hashtags": [
+     "#espacio",
+     "#astronomía",
+     "#júpiter",
+     "#anillos",
+     "#Shorts"
+    ],
+    "tags": [
+     "anillos de Júpiter",
+     "Júpiter tiene anillos",
+     "anillos tenues",
+     "datos de Júpiter",
+     "Voyager",
+     "Galileo",
+     "espacio",
+     "NASA"
+    ]
+   },
+   "assets": {
+    "color": {
+     "credit": "Mapa de Júpiter: mapa cilíndrico global hecho con imágenes de Cassini del 11 y 12 de diciembre de 2000 (PIA07782), NASA/JPL/Space Science Institute."
+    },
+    "galileo-rings": {
+     "credit": "Anillo principal y halo de Júpiter, mosaico de imágenes de Galileo (PIA01622), NASA/JPL/Cornell University."
+    }
+   },
+   "chapters": {
+    "rings-too": {
+     "title": "Anillos también",
+     "lines": [
+      "> LOS ANILLOS DE JÚPITER",
+      "> SÍ, JÚPITER TIENE ANILLOS",
+      "> HALLADOS EN 1979, VOYAGER 1"
+     ]
+    },
+    "not-like-saturn": {
+     "title": "No como Saturno",
+     "lines": [
+      "> NO COMO LOS DE SATURNO",
+      "> DIFÍCILES SALVO A CONTRALUZ",
+      "> BRILLO MAYOR QUE EL REAL"
+     ]
+    },
+    "made-of-dust": {
+     "title": "Hechos de polvo",
+     "lines": [
+      "> HECHOS DE POLVO FINO",
+      "> ARRANCADO A PEQUEÑAS LUNAS",
+      "> ¿CONOCÍAS ESTOS ANILLOS?",
+      "> FIN DE LA TRANSMISIÓN",
+      "> CIELO ANOTADO"
+     ],
+     "photos": [
+      {
+       "label": "ANILLO PRINCIPAL Y HALO",
+       "kicker": "IMAGEN NASA"
+      }
+     ]
+    }
+   },
+   "body": {
+    "name": "Júpiter"
+   },
+   "route": {
+    "from": {
+     "name": "ÓRB. ALTA"
+    },
+    "to": {
+     "name": "JÚPITER"
+    }
+   }
+  }
+ }
+}

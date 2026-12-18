@@ -1,0 +1,311 @@
+{
+ "schema": 1,
+ "slug": "europa-hidden-ocean",
+ "title": "Europa hides an ocean under its ice",
+ "description": {
+  "stop": "Europa",
+  "keywordsParagraph": "Europa, Jupiter's moon, has an ice shell about 15 to 25 km thick over an ocean 60 to 150 km deep that may hold twice as much water as Earth's global ocean. NASA considers it one of the most promising places in the solar system to look for life beyond Earth.",
+  "hashtags": [
+   "#space",
+   "#astronomy",
+   "#europa",
+   "#jupiter",
+   "#Shorts"
+  ],
+  "tags": [
+   "Europa",
+   "Europa ocean",
+   "Jupiter moons",
+   "life beyond Earth",
+   "Europa Clipper",
+   "Galilean moons",
+   "space",
+   "NASA"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Europa",
+  "radiusKm": 1560.8,
+  "palette": "rock",
+  "sun": [
+   2.9,
+   1.2,
+   4.1
+  ]
+ },
+ "route": {
+  "from": {
+   "name": "HIGH ORBIT",
+   "kind": "rock"
+  },
+  "to": {
+   "name": "EUROPA"
+  },
+  "distanceKm": 2800
+ },
+ "thumbnailAtSeconds": 12,
+ "assets": {
+  "color": {
+   "url": "https://planetarymaps.usgs.gov/mosaic/Europa_Voyager_GalileoSSI_global_mosaic_500m.tif",
+   "license": "USGS Astrogeology Science Center (PDS data, no use constraints listed)",
+   "credit": "Europa map: Voyager and Galileo SSI global mosaic (500 m per pixel, grey), NASA/JPL/USGS Astrogeology Science Center.",
+   "sha256": "",
+   "file": "europa-color.jpg",
+   "convert": {
+    "tool": "vips",
+    "width": 4096,
+    "height": 2048
+   }
+  },
+  "europa-galileo": {
+   "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00502.jpg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "Natural and false colour views of Europa, Galileo (PIA00502), NASA/JPL/DLR.",
+   "sha256": "",
+   "file": "pia00502.jpg",
+   "convert": {
+    "width": 1000
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "icy-world",
+   "title": "An icy world",
+   "duration": 10,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 2800,
+     "lonDeg": 60,
+     "latDeg": -15
+    },
+    "to": {
+     "altitudeKm": 2400,
+     "lonDeg": 68,
+     "latDeg": -15
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> EUROPA, JUPITER'S MOON",
+     "kind": "title"
+    },
+    {
+     "at": 2.8,
+     "text": "> AN OCEAN UNDER THE ICE",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts"
+    },
+    {
+     "at": 5.4,
+     "text": "> ICE SHELL: 15 TO 25 KM",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts"
+    }
+   ]
+  },
+  {
+   "id": "the-ocean",
+   "title": "The hidden ocean",
+   "duration": 12,
+   "mood": "calm",
+   "camera": {
+    "from": {
+     "altitudeKm": 2400,
+     "lonDeg": 68,
+     "latDeg": -15
+    },
+    "to": {
+     "altitudeKm": 1900,
+     "lonDeg": 78,
+     "latDeg": -15
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.8,
+     "text": "> OCEAN: 60 TO 150 KM DEEP",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts"
+    },
+    {
+     "at": 3.8,
+     "text": "> MAYBE 2X EARTH'S WATER",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts"
+    }
+   ]
+  },
+  {
+   "id": "life",
+   "title": "A place for life?",
+   "duration": 13,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 1900,
+     "lonDeg": 78,
+     "latDeg": -15
+    },
+    "to": {
+     "altitudeKm": 1500,
+     "lonDeg": 90,
+     "latDeg": -15
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> A TOP PLACE TO LOOK FOR",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts"
+    },
+    {
+     "at": 2.6,
+     "text": "> LIFE BEYOND EARTH",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts"
+    },
+    {
+     "at": 5.8,
+     "text": "> IS THERE LIFE THERE?",
+     "kind": "status"
+    },
+    {
+     "at": 8.4,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 9.6,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.6,
+     "duration": 6,
+     "asset": "europa-galileo",
+     "label": "EUROPA, SEEN BY GALILEO",
+     "kicker": "NASA IMAGE"
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "first-frame",
+   "chapter": "icy-world",
+   "at": 0
+  },
+  {
+   "name": "ocean",
+   "chapter": "the-ocean",
+   "at": 5
+  },
+  {
+   "name": "photo",
+   "chapter": "life",
+   "at": 3
+  },
+  {
+   "name": "question",
+   "chapter": "life",
+   "at": 7
+  },
+  {
+   "name": "sign-off",
+   "chapter": "life",
+   "at": 11.5
+  }
+ ],
+ "translations": {
+  "es": {
+   "title": "Europa esconde un océano bajo el hielo",
+   "description": {
+    "stop": "Europa",
+    "keywordsParagraph": "Europa, la luna de Júpiter, tiene una capa de hielo de unos 15 a 25 km de grosor sobre un océano de 60 a 150 km de profundidad que podría contener el doble de agua que el océano global de la Tierra. La NASA lo considera uno de los lugares más prometedores del sistema solar para buscar vida más allá de la Tierra.",
+    "hashtags": [
+     "#espacio",
+     "#astronomía",
+     "#europa",
+     "#júpiter",
+     "#Shorts"
+    ],
+    "tags": [
+     "Europa",
+     "océano de Europa",
+     "lunas de Júpiter",
+     "vida más allá de la Tierra",
+     "Europa Clipper",
+     "lunas galileanas",
+     "espacio",
+     "NASA"
+    ]
+   },
+   "assets": {
+    "color": {
+     "credit": "Mapa de Europa: mosaico global de Voyager y Galileo SSI (500 m por píxel, gris), NASA/JPL/USGS Astrogeology Science Center."
+    },
+    "europa-galileo": {
+     "credit": "Vistas de Europa en color natural y falso color, Galileo (PIA00502), NASA/JPL/DLR."
+    }
+   },
+   "chapters": {
+    "icy-world": {
+     "title": "Un mundo de hielo",
+     "lines": [
+      "> EUROPA, LUNA DE JÚPITER",
+      "> UN OCÉANO BAJO EL HIELO",
+      "> CAPA DE HIELO: 15 A 25 KM"
+     ]
+    },
+    "the-ocean": {
+     "title": "El océano oculto",
+     "lines": [
+      "> OCÉANO: 60 A 150 KM",
+      "> QUIZÁ 2X EL AGUA TERRESTRE"
+     ]
+    },
+    "life": {
+     "title": "¿Un lugar para la vida?",
+     "lines": [
+      "> LUGAR CLAVE PARA BUSCAR",
+      "> VIDA MÁS ALLÁ DE LA TIERRA",
+      "> ¿HAY VIDA ALLÍ?",
+      "> FIN DE LA TRANSMISIÓN",
+      "> CIELO ANOTADO"
+     ],
+     "photos": [
+      {
+       "label": "EUROPA, VISTA POR GALILEO",
+       "kicker": "IMAGEN NASA"
+      }
+     ]
+    }
+   },
+   "body": {
+    "name": "Europa"
+   },
+   "route": {
+    "from": {
+     "name": "ÓRB. ALTA"
+    },
+    "to": {
+     "name": "EUROPA"
+    }
+   }
+  }
+ }
+}

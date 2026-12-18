@@ -1,0 +1,312 @@
+{
+ "schema": 1,
+ "slug": "ganymede-bigger-than-mercury",
+ "title": "Ganymede is a moon bigger than Mercury",
+ "description": {
+  "stop": "Ganymede",
+  "note": "Mercury is not drawn: its size comes from NASA's Mercury fact sheet (radius 2,440 km, so about 4,880 km across).",
+  "keywordsParagraph": "Ganymede, Jupiter's moon, is the largest moon in the solar system: 5,260 km across, bigger than Mercury (about 4,880 km, twice NASA's radius of 2,440 km). It is also the only moon with its own magnetic field.",
+  "hashtags": [
+   "#space",
+   "#astronomy",
+   "#ganymede",
+   "#jupiter",
+   "#Shorts"
+  ],
+  "tags": [
+   "Ganymede",
+   "largest moon",
+   "bigger than Mercury",
+   "Jupiter moons",
+   "Galilean moons",
+   "moon with magnetic field",
+   "space",
+   "NASA"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Ganymede",
+  "radiusKm": 2634.1,
+  "palette": "rock",
+  "sun": [
+   -4.5,
+   1.2,
+   -2.1
+  ]
+ },
+ "route": {
+  "from": {
+   "name": "HIGH ORBIT",
+   "kind": "rock"
+  },
+  "to": {
+   "name": "GANYMEDE"
+  },
+  "distanceKm": 4700
+ },
+ "thumbnailAtSeconds": 12,
+ "assets": {
+  "color": {
+   "url": "https://assets.science.nasa.gov/content/dam/science/cds/3d/resources/image/jupiter---ganymede/Jupiter%20-%20Ganymede.jpg",
+   "license": "NASA 3D Resources (the page states no licence; NASA media usage guidelines apply)",
+   "credit": "Ganymede map: global mosaic of Voyager and Galileo images, USGS, JPL and Caltech (NASA 3D Resources).",
+   "sha256": "",
+   "file": "ganymede-color.jpg",
+   "convert": {
+    "width": 2048,
+    "height": 1024
+   }
+  },
+  "ganymede-galileo": {
+   "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00716.jpg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "Ganymede in natural colour, Galileo (PIA00716), NASA/JPL.",
+   "sha256": "",
+   "file": "pia00716.jpg",
+   "convert": {
+    "width": 1000
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "giant-moon",
+   "title": "A giant moon",
+   "duration": 10,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 4700,
+     "lonDeg": 255,
+     "latDeg": 12
+    },
+    "to": {
+     "altitudeKm": 4000,
+     "lonDeg": 262,
+     "latDeg": 12
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> GANYMEDE, JUPITER'S MOON",
+     "kind": "title"
+    },
+    {
+     "at": 2.8,
+     "text": "> LARGEST MOON, SOLAR SYSTEM",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/"
+    },
+    {
+     "at": 5.6,
+     "text": "> 5,260 KM ACROSS",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/"
+    }
+   ]
+  },
+  {
+   "id": "versus-mercury",
+   "title": "Versus Mercury",
+   "duration": 12,
+   "mood": "calm",
+   "camera": {
+    "from": {
+     "altitudeKm": 4000,
+     "lonDeg": 262,
+     "latDeg": 12
+    },
+    "to": {
+     "altitudeKm": 3300,
+     "lonDeg": 272,
+     "latDeg": 12
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.8,
+     "text": "> MERCURY: 4,880 KM ACROSS",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mercury/facts"
+    },
+    {
+     "at": 3.8,
+     "text": "> BIGGER THAN MERCURY",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/"
+    }
+   ]
+  },
+  {
+   "id": "magnetic-moon",
+   "title": "A magnetic moon",
+   "duration": 12,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 3300,
+     "lonDeg": 272,
+     "latDeg": 12
+    },
+    "to": {
+     "altitudeKm": 2700,
+     "lonDeg": 284,
+     "latDeg": 12
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> ITS OWN MAGNETIC FIELD",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/"
+    },
+    {
+     "at": 2.8,
+     "text": "> THE ONLY MOON WITH ONE",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/"
+    },
+    {
+     "at": 5.4,
+     "text": "> A MOON THIS BIG?",
+     "kind": "status"
+    },
+    {
+     "at": 7.8,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 9,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.6,
+     "duration": 6,
+     "asset": "ganymede-galileo",
+     "label": "GANYMEDE, SEEN BY GALILEO",
+     "kicker": "NASA IMAGE"
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "first-frame",
+   "chapter": "giant-moon",
+   "at": 0
+  },
+  {
+   "name": "mercury",
+   "chapter": "versus-mercury",
+   "at": 5
+  },
+  {
+   "name": "photo",
+   "chapter": "magnetic-moon",
+   "at": 3
+  },
+  {
+   "name": "question",
+   "chapter": "magnetic-moon",
+   "at": 6.5
+  },
+  {
+   "name": "sign-off",
+   "chapter": "magnetic-moon",
+   "at": 10.5
+  }
+ ],
+ "translations": {
+  "es": {
+   "title": "Ganímedes es una luna mayor que Mercurio",
+   "description": {
+    "stop": "Ganímedes",
+    "note": "Mercurio no se dibuja: su tamaño sale de la ficha de Mercurio de la NASA (radio de 2.440 km, es decir, unos 4.880 km de diámetro).",
+    "keywordsParagraph": "Ganímedes, la luna de Júpiter, es la mayor luna del sistema solar: 5.260 km de diámetro, mayor que Mercurio (unos 4.880 km, el doble del radio de 2.440 km que da la NASA). Es además la única luna con campo magnético propio.",
+    "hashtags": [
+     "#espacio",
+     "#astronomía",
+     "#ganímedes",
+     "#júpiter",
+     "#Shorts"
+    ],
+    "tags": [
+     "Ganímedes",
+     "luna más grande",
+     "mayor que Mercurio",
+     "lunas de Júpiter",
+     "lunas galileanas",
+     "luna con campo magnético",
+     "espacio",
+     "NASA"
+    ]
+   },
+   "assets": {
+    "color": {
+     "credit": "Mapa de Ganímedes: mosaico global de imágenes de Voyager y Galileo, USGS, JPL y Caltech (NASA 3D Resources)."
+    },
+    "ganymede-galileo": {
+     "credit": "Ganímedes en color natural, Galileo (PIA00716), NASA/JPL."
+    }
+   },
+   "chapters": {
+    "giant-moon": {
+     "title": "Una luna gigante",
+     "lines": [
+      "> GANÍMEDES, LUNA DE JÚPITER",
+      "> MAYOR LUNA DEL SISTEMA",
+      "> 5.260 KM DE DIÁMETRO"
+     ]
+    },
+    "versus-mercury": {
+     "title": "Frente a Mercurio",
+     "lines": [
+      "> MERCURIO: 4.880 KM",
+      "> MAYOR QUE MERCURIO"
+     ]
+    },
+    "magnetic-moon": {
+     "title": "Una luna magnética",
+     "lines": [
+      "> CAMPO MAGNÉTICO PROPIO",
+      "> LA ÚNICA LUNA QUE LO TIENE",
+      "> ¿UNA LUNA TAN GRANDE?",
+      "> FIN DE LA TRANSMISIÓN",
+      "> CIELO ANOTADO"
+     ],
+     "photos": [
+      {
+       "label": "GANÍMEDES, VISTA POR GALILEO",
+       "kicker": "IMAGEN NASA"
+      }
+     ]
+    }
+   },
+   "body": {
+    "name": "Ganímedes"
+   },
+   "route": {
+    "from": {
+     "name": "ÓRB. ALTA"
+    },
+    "to": {
+     "name": "GANÍMEDES"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,311 @@
+{
+ "schema": 1,
+ "slug": "io-most-volcanic-world",
+ "title": "Io is the most volcanically active world",
+ "description": {
+  "stop": "Io",
+  "keywordsParagraph": "Io, Jupiter's moon, is the most volcanically active world in the solar system: hundreds of volcanoes, lava fountains that rise dozens of kilometres, and a plume that Galileo saw rise about 140 km.",
+  "hashtags": [
+   "#space",
+   "#astronomy",
+   "#io",
+   "#jupiter",
+   "#Shorts"
+  ],
+  "tags": [
+   "Io",
+   "Io volcanoes",
+   "Jupiter moons",
+   "most volcanic world",
+   "Galilean moons",
+   "Galileo",
+   "space",
+   "NASA"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Io",
+  "radiusKm": 1821.6,
+  "palette": "rock",
+  "sun": [
+   -0.9,
+   1.2,
+   -4.9
+  ]
+ },
+ "route": {
+  "from": {
+   "name": "HIGH ORBIT",
+   "kind": "rock"
+  },
+  "to": {
+   "name": "IO"
+  },
+  "distanceKm": 3300
+ },
+ "thumbnailAtSeconds": 12,
+ "assets": {
+  "color": {
+   "url": "https://planetarymaps.usgs.gov/mosaic/Io_GalileoSSI-Voyager_Global_Mosaic_ClrMerge_1km.tif",
+   "license": "Public domain (USGS Astrogeology Science Center)",
+   "credit": "Io colour map: Galileo SSI and Voyager global colour mosaic (1 km per pixel), NASA/JPL/USGS Astrogeology Science Center.",
+   "sha256": "",
+   "file": "io-color.jpg",
+   "convert": {
+    "tool": "vips",
+    "width": 4096,
+    "height": 2048
+   }
+  },
+  "io-plumes": {
+   "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA00703.jpg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "Active volcanic plumes on Io seen by Galileo (PIA00703), NASA/JPL.",
+   "sha256": "",
+   "file": "pia00703.jpg",
+   "convert": {
+    "width": 1000
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "volcanic-world",
+   "title": "A volcanic world",
+   "duration": 10,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 3300,
+     "lonDeg": 150,
+     "latDeg": 15
+    },
+    "to": {
+     "altitudeKm": 2700,
+     "lonDeg": 158,
+     "latDeg": 15
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> IO, JUPITER'S MOON",
+     "kind": "title"
+    },
+    {
+     "at": 2.8,
+     "text": "> MOST VOLCANICALLY ACTIVE",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/moons/io/facts"
+    },
+    {
+     "at": 5.4,
+     "text": "> WORLD IN THE SOLAR SYSTEM",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/moons/io/facts"
+    }
+   ]
+  },
+  {
+   "id": "lava-fountains",
+   "title": "Lava everywhere",
+   "duration": 12,
+   "mood": "calm",
+   "camera": {
+    "from": {
+     "altitudeKm": 2700,
+     "lonDeg": 158,
+     "latDeg": 15
+    },
+    "to": {
+     "altitudeKm": 2000,
+     "lonDeg": 168,
+     "latDeg": 15
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.8,
+     "text": "> HUNDREDS OF VOLCANOES",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/moons/io/facts"
+    },
+    {
+     "at": 3.8,
+     "text": "> LAVA FOUNTAINS RISE",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/moons/io/facts"
+    },
+    {
+     "at": 5.8,
+     "text": "> DOZENS OF KM HIGH",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/moons/io/facts"
+    }
+   ]
+  },
+  {
+   "id": "plumes",
+   "title": "Plumes",
+   "duration": 12,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 2000,
+     "lonDeg": 168,
+     "latDeg": 15
+    },
+    "to": {
+     "altitudeKm": 1500,
+     "lonDeg": 178,
+     "latDeg": 15
+    },
+    "ease": "linear"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> A PLUME ROSE ~140 KM",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/images/pia00703-active-volcanic-plumes-on-io/"
+    },
+    {
+     "at": 4.6,
+     "text": "> WOULD YOU LAND HERE?",
+     "kind": "status"
+    },
+    {
+     "at": 7.2,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 8.4,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.6,
+     "duration": 6,
+     "asset": "io-plumes",
+     "label": "VOLCANIC PLUMES ON IO, GALILEO",
+     "kicker": "NASA IMAGE"
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "first-frame",
+   "chapter": "volcanic-world",
+   "at": 0
+  },
+  {
+   "name": "volcanoes",
+   "chapter": "lava-fountains",
+   "at": 5
+  },
+  {
+   "name": "photo",
+   "chapter": "plumes",
+   "at": 3
+  },
+  {
+   "name": "question",
+   "chapter": "plumes",
+   "at": 6
+  },
+  {
+   "name": "sign-off",
+   "chapter": "plumes",
+   "at": 10.5
+  }
+ ],
+ "translations": {
+  "es": {
+   "title": "Ío es el mundo más volcánico",
+   "description": {
+    "stop": "Ío",
+    "keywordsParagraph": "Ío, la luna de Júpiter, es el mundo con más actividad volcánica del sistema solar: cientos de volcanes, fuentes de lava que se elevan decenas de kilómetros y una columna que Galileo vio subir unos 140 km.",
+    "hashtags": [
+     "#espacio",
+     "#astronomía",
+     "#ío",
+     "#júpiter",
+     "#Shorts"
+    ],
+    "tags": [
+     "Ío",
+     "volcanes de Ío",
+     "lunas de Júpiter",
+     "mundo más volcánico",
+     "lunas galileanas",
+     "Galileo",
+     "espacio",
+     "NASA"
+    ]
+   },
+   "assets": {
+    "color": {
+     "credit": "Mapa de color de Ío: mosaico global de Galileo SSI y Voyager (1 km por píxel), NASA/JPL/USGS Astrogeology Science Center."
+    },
+    "io-plumes": {
+     "credit": "Columnas volcánicas activas en Ío vistas por Galileo (PIA00703), NASA/JPL."
+    }
+   },
+   "chapters": {
+    "volcanic-world": {
+     "title": "Un mundo volcánico",
+     "lines": [
+      "> ÍO, LUNA DE JÚPITER",
+      "> MAYOR ACTIVIDAD VOLCÁNICA",
+      "> DEL SISTEMA SOLAR"
+     ]
+    },
+    "lava-fountains": {
+     "title": "Lava por todas partes",
+     "lines": [
+      "> CIENTOS DE VOLCANES",
+      "> FUENTES DE LAVA DE",
+      "> DECENAS DE KM"
+     ]
+    },
+    "plumes": {
+     "title": "Columnas",
+     "lines": [
+      "> UNA COLUMNA SUBIÓ ~140 KM",
+      "> ¿ATERRIZARÍAS AQUÍ?",
+      "> FIN DE LA TRANSMISIÓN",
+      "> CIELO ANOTADO"
+     ],
+     "photos": [
+      {
+       "label": "COLUMNAS VOLCÁNICAS, GALILEO",
+       "kicker": "IMAGEN NASA"
+      }
+     ]
+    }
+   },
+   "body": {
+    "name": "Ío"
+   },
+   "route": {
+    "from": {
+     "name": "ÓRB. ALTA"
+    },
+    "to": {
+     "name": "ÍO"
+    }
+   }
+  }
+ }
+}

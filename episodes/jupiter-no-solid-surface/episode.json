@@ -1,0 +1,315 @@
+{
+ "schema": 1,
+ "slug": "jupiter-no-solid-surface",
+ "title": "You can't land on Jupiter",
+ "description": {
+  "stop": "Jupiter",
+  "keywordsParagraph": "Jupiter has no true surface. It is a gas giant: its cloud layers span about 71 km, its bands reach about 3,000 km below the cloud tops, and deeper still lies liquid metallic hydrogen around a partly dissolved core.",
+  "hashtags": [
+   "#space",
+   "#astronomy",
+   "#jupiter",
+   "#gasgiant",
+   "#Shorts"
+  ],
+  "tags": [
+   "You can't land on Jupiter",
+   "Jupiter",
+   "gas giant",
+   "liquid metallic hydrogen",
+   "Jupiter facts",
+   "Juno",
+   "space",
+   "NASA"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Jupiter",
+  "radiusKm": 69911,
+  "axesKm": [
+   71492,
+   66854,
+   71492
+  ],
+  "palette": "jupiter",
+  "sun": [
+   1.7,
+   1.2,
+   4.7
+  ]
+ },
+ "route": {
+  "from": {
+   "name": "HIGH ORBIT",
+   "kind": "jupiter"
+  },
+  "to": {
+   "name": "JUPITER"
+  },
+  "distanceKm": 250000
+ },
+ "thumbnailAtSeconds": 14,
+ "assets": {
+  "color": {
+   "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA07782.jpg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "Jupiter map: global cylindrical map made from Cassini images of 11-12 December 2000 (PIA07782), NASA/JPL/Space Science Institute.",
+   "sha256": "",
+   "file": "jupiter-color.jpg",
+   "convert": {
+    "width": 4096,
+    "height": 2048
+   }
+  },
+  "interior": {
+   "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA25062.jpg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "A model of the interior of Jupiter compared with that of Earth, to scale (PIA25062), NASA/JPL-Caltech/SwRI/John E. Connerney.",
+   "sha256": "",
+   "file": "pia25062.jpg",
+   "convert": {
+    "width": 1000
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "nowhere-to-land",
+   "title": "Nowhere to land",
+   "duration": 10,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 250000,
+     "lonDeg": -30,
+     "latDeg": 8
+    },
+    "to": {
+     "altitudeKm": 120000,
+     "lonDeg": 0,
+     "latDeg": 9
+    },
+    "ease": "outCubic"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> LANDING ON JUPITER",
+     "kind": "title"
+    },
+    {
+     "at": 2.8,
+     "text": "> A GAS GIANT",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/facts/"
+    },
+    {
+     "at": 5,
+     "text": "> NO TRUE SURFACE TO LAND ON",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/facts/"
+    }
+   ]
+  },
+  {
+   "id": "into-the-clouds",
+   "title": "Into the clouds",
+   "duration": 12,
+   "mood": "calm",
+   "camera": {
+    "from": {
+     "altitudeKm": 120000,
+     "lonDeg": 0,
+     "latDeg": 9
+    },
+    "to": {
+     "altitudeKm": 60000,
+     "lonDeg": 25,
+     "latDeg": 10
+    },
+    "ease": "inOutSine"
+   },
+   "lines": [
+    {
+     "at": 0.8,
+     "text": "> CLOUDS SPAN ABOUT 71 KM",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/facts/"
+    },
+    {
+     "at": 3.8,
+     "text": "> BANDS REACH 3,000 KM DOWN",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/juno/"
+    }
+   ]
+  },
+  {
+   "id": "deeper-still",
+   "title": "Deeper still",
+   "duration": 14,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 60000,
+     "lonDeg": 25,
+     "latDeg": 10
+    },
+    "to": {
+     "altitudeKm": 40000,
+     "lonDeg": 25,
+     "latDeg": 10
+    },
+    "ease": "inOutSine"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> LIQUID METALLIC HYDROGEN",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/juno/"
+    },
+    {
+     "at": 3,
+     "text": "> CORE: PARTLY DISSOLVED",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/juno/"
+    },
+    {
+     "at": 6.6,
+     "text": "> WOULD YOU STILL VISIT?",
+     "kind": "status"
+    },
+    {
+     "at": 9.2,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 10.4,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.6,
+     "duration": 6,
+     "asset": "interior",
+     "label": "INSIDE JUPITER, TO SCALE",
+     "kicker": "NASA ARTWORK"
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "first-frame",
+   "chapter": "nowhere-to-land",
+   "at": 0
+  },
+  {
+   "name": "clouds",
+   "chapter": "into-the-clouds",
+   "at": 6
+  },
+  {
+   "name": "photo",
+   "chapter": "deeper-still",
+   "at": 3
+  },
+  {
+   "name": "question",
+   "chapter": "deeper-still",
+   "at": 8.5
+  },
+  {
+   "name": "sign-off",
+   "chapter": "deeper-still",
+   "at": 12.5
+  }
+ ],
+ "translations": {
+  "es": {
+   "title": "No se puede aterrizar en Júpiter",
+   "description": {
+    "stop": "Júpiter",
+    "keywordsParagraph": "Júpiter no tiene una superficie verdadera. Es un gigante gaseoso: sus capas de nubes abarcan unos 71 km, sus bandas llegan a unos 3.000 km bajo las nubes y, más adentro, hay hidrógeno metálico líquido alrededor de un núcleo parcialmente disuelto.",
+    "hashtags": [
+     "#espacio",
+     "#astronomía",
+     "#júpiter",
+     "#gigantegaseoso",
+     "#Shorts"
+    ],
+    "tags": [
+     "No se puede aterrizar en Júpiter",
+     "Júpiter",
+     "gigante gaseoso",
+     "hidrógeno metálico líquido",
+     "datos de Júpiter",
+     "Juno",
+     "espacio",
+     "NASA"
+    ]
+   },
+   "assets": {
+    "color": {
+     "credit": "Mapa de Júpiter: mapa cilíndrico global hecho con imágenes de Cassini del 11 y 12 de diciembre de 2000 (PIA07782), NASA/JPL/Space Science Institute."
+    },
+    "interior": {
+     "credit": "Modelo del interior de Júpiter comparado con el de la Tierra, a escala (PIA25062), NASA/JPL-Caltech/SwRI/John E. Connerney."
+    }
+   },
+   "chapters": {
+    "nowhere-to-land": {
+     "title": "Sin dónde aterrizar",
+     "lines": [
+      "> ATERRIZAR EN JÚPITER",
+      "> UN GIGANTE GASEOSO",
+      "> SIN SUPERFICIE VERDADERA"
+     ]
+    },
+    "into-the-clouds": {
+     "title": "Entre las nubes",
+     "lines": [
+      "> NUBES DE UNOS 71 KM",
+      "> BANDAS: 3.000 KM ABAJO"
+     ]
+    },
+    "deeper-still": {
+     "title": "Más adentro",
+     "lines": [
+      "> HIDRÓGENO METÁLICO LÍQUIDO",
+      "> NÚCLEO DISUELTO EN PARTE",
+      "> ¿AÚN QUERRÍAS VISITARLO?",
+      "> FIN DE LA TRANSMISIÓN",
+      "> CIELO ANOTADO"
+     ],
+     "photos": [
+      {
+       "label": "DENTRO DE JÚPITER, A ESCALA",
+       "kicker": "ARTE NASA"
+      }
+     ]
+    }
+   },
+   "body": {
+    "name": "Júpiter"
+   },
+   "route": {
+    "from": {
+     "name": "ÓRB. ALTA"
+    },
+    "to": {
+     "name": "JÚPITER"
+    }
+   }
+  }
+ }
+}

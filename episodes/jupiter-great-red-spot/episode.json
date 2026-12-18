@@ -1,0 +1,320 @@
+{
+ "schema": 1,
+ "slug": "jupiter-great-red-spot",
+ "title": "The Great Red Spot: a storm bigger than Earth",
+ "description": {
+  "stop": "Jupiter",
+  "keywordsParagraph": "The Great Red Spot, the giant storm on Jupiter, has been swirling for centuries and has been observed for more than 300 years. It was about twice the size of Earth in 1979 and is about 1.3 times Earth now, with roots about 320 km deep.",
+  "hashtags": [
+   "#space",
+   "#astronomy",
+   "#jupiter",
+   "#greatredspot",
+   "#Shorts"
+  ],
+  "tags": [
+   "Great Red Spot",
+   "Jupiter",
+   "Jupiter storm",
+   "Jupiter facts",
+   "Juno",
+   "space",
+   "NASA"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Jupiter",
+  "radiusKm": 69911,
+  "axesKm": [
+   71492,
+   66854,
+   71492
+  ],
+  "palette": "jupiter",
+  "sun": [
+   1.7,
+   1.2,
+   4.7
+  ]
+ },
+ "route": {
+  "from": {
+   "name": "HIGH ORBIT",
+   "kind": "jupiter"
+  },
+  "to": {
+   "name": "JUPITER"
+  },
+  "distanceKm": 170000
+ },
+ "thumbnailAtSeconds": 12,
+ "assets": {
+  "color": {
+   "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA07782.jpg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "Jupiter map: global cylindrical map made from Cassini images of 11-12 December 2000 (PIA07782), NASA/JPL/Space Science Institute.",
+   "sha256": "",
+   "file": "jupiter-color.jpg",
+   "convert": {
+    "width": 4096,
+    "height": 2048
+   }
+  },
+  "juno-spot": {
+   "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA23606.jpg",
+   "license": "NASA image data; processing by Kevin M. Gill, licensed CC BY",
+   "credit": "The Great Red Spot seen by NASA's Juno (PIA23606). Image data: NASA/JPL-Caltech/SwRI/MSSS; image processing by Kevin M. Gill, CC BY.",
+   "sha256": "",
+   "file": "pia23606.jpg",
+   "convert": {
+    "width": 1000
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "the-storm",
+   "title": "The giant storm",
+   "duration": 10,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 170000,
+     "lonDeg": -35,
+     "latDeg": -20
+    },
+    "to": {
+     "altitudeKm": 100000,
+     "lonDeg": -35,
+     "latDeg": -20
+    },
+    "ease": "outCubic"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> THE GREAT RED SPOT",
+     "kind": "title"
+    },
+    {
+     "at": 2.8,
+     "text": "> A STORM BIGGER THAN EARTH",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/juno/"
+    },
+    {
+     "at": 6,
+     "text": "> SWIRLING FOR CENTURIES",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/juno/"
+    }
+   ]
+  },
+  {
+   "id": "how-big",
+   "title": "How big",
+   "duration": 12,
+   "mood": "calm",
+   "camera": {
+    "from": {
+     "altitudeKm": 100000,
+     "lonDeg": -35,
+     "latDeg": -20
+    },
+    "to": {
+     "altitudeKm": 60000,
+     "lonDeg": -35,
+     "latDeg": -20
+    },
+    "ease": "inOutSine"
+   },
+   "lines": [
+    {
+     "at": 0.8,
+     "text": "> SEEN FOR 300+ YEARS",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/facts/"
+    },
+    {
+     "at": 3.4,
+     "text": "> 2X EARTH'S SIZE IN 1979",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/juno/"
+    },
+    {
+     "at": 6.2,
+     "text": "> 1.3X EARTH'S SIZE NOW",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/juno/"
+    }
+   ]
+  },
+  {
+   "id": "inside-it",
+   "title": "Inside the storm",
+   "duration": 14,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 60000,
+     "lonDeg": -35,
+     "latDeg": -20
+    },
+    "to": {
+     "altitudeKm": 36000,
+     "lonDeg": -35,
+     "latDeg": -20
+    },
+    "ease": "inOutSine"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> ROOTS ~320 KM DEEP",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/juno/"
+    },
+    {
+     "at": 3,
+     "text": "> SLOWLY SHRINKING",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/juno/"
+    },
+    {
+     "at": 6.4,
+     "text": "> COULD YOU FLY INTO IT?",
+     "kind": "status"
+    },
+    {
+     "at": 9,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 10.2,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.6,
+     "duration": 6,
+     "asset": "juno-spot",
+     "label": "THE GREAT RED SPOT, JUNO",
+     "kicker": "NASA IMAGE"
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "first-frame",
+   "chapter": "the-storm",
+   "at": 0
+  },
+  {
+   "name": "size",
+   "chapter": "how-big",
+   "at": 6
+  },
+  {
+   "name": "photo",
+   "chapter": "inside-it",
+   "at": 3
+  },
+  {
+   "name": "question",
+   "chapter": "inside-it",
+   "at": 8
+  },
+  {
+   "name": "sign-off",
+   "chapter": "inside-it",
+   "at": 12.5
+  }
+ ],
+ "translations": {
+  "es": {
+   "title": "La Gran Mancha Roja: una tormenta mayor que la Tierra",
+   "description": {
+    "stop": "Júpiter",
+    "keywordsParagraph": "La Gran Mancha Roja, la tormenta gigante de Júpiter, gira desde hace siglos y se observa desde hace más de 300 años. Tenía casi 2 veces el tamaño de la Tierra en 1979 y hoy tiene unas 1,3 veces, con raíces de unos 320 km de profundidad.",
+    "hashtags": [
+     "#espacio",
+     "#astronomía",
+     "#júpiter",
+     "#grammancharoja",
+     "#Shorts"
+    ],
+    "tags": [
+     "Gran Mancha Roja",
+     "Júpiter",
+     "tormenta de Júpiter",
+     "datos de Júpiter",
+     "Juno",
+     "espacio",
+     "NASA"
+    ]
+   },
+   "assets": {
+    "color": {
+     "credit": "Mapa de Júpiter: mapa cilíndrico global hecho con imágenes de Cassini del 11 y 12 de diciembre de 2000 (PIA07782), NASA/JPL/Space Science Institute."
+    },
+    "juno-spot": {
+     "credit": "La Gran Mancha Roja vista por Juno de la NASA (PIA23606). Datos de imagen: NASA/JPL-Caltech/SwRI/MSSS; procesado de imagen: Kevin M. Gill, CC BY."
+    }
+   },
+   "chapters": {
+    "the-storm": {
+     "title": "La tormenta gigante",
+     "lines": [
+      "> LA GRAN MANCHA ROJA",
+      "> MAYOR QUE LA TIERRA",
+      "> GIRA DESDE HACE SIGLOS"
+     ]
+    },
+    "how-big": {
+     "title": "Qué tamaño tiene",
+     "lines": [
+      "> OBSERVADA HACE 300+ AÑOS",
+      "> 2X LA TIERRA EN 1979",
+      "> 1,3X LA TIERRA HOY"
+     ]
+    },
+    "inside-it": {
+     "title": "Dentro de la tormenta",
+     "lines": [
+      "> RAÍCES: ~320 KM",
+      "> SE ENCOGE LENTAMENTE",
+      "> ¿VOLARÍAS HACIA ELLA?",
+      "> FIN DE LA TRANSMISIÓN",
+      "> CIELO ANOTADO"
+     ],
+     "photos": [
+      {
+       "label": "LA GRAN MANCHA ROJA, JUNO",
+       "kicker": "IMAGEN NASA"
+      }
+     ]
+    }
+   },
+   "body": {
+    "name": "Júpiter"
+   },
+   "route": {
+    "from": {
+     "name": "ÓRB. ALTA"
+    },
+    "to": {
+     "name": "JÚPITER"
+    }
+   }
+  }
+ }
+}

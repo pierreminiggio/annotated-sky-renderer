@@ -1,0 +1,331 @@
+{
+ "schema": 1,
+ "slug": "jupiter-radiation-belts",
+ "title": "Jupiter's harsh radiation belts",
+ "description": {
+  "stop": "Jupiter",
+  "note": "The radiation belts are not drawn: Jupiter is shown as it looks, and the titanium vault is shown in a NASA photograph, marked as such.",
+  "keywordsParagraph": "Jupiter's radiation belts are the harshest radiation environment in the solar system. Its magnetic field is 16 to 54 times as powerful as Earth's, and NASA's Juno carries its electronics in a titanium vault that cuts the exposure by 800 times, for a mission dose equal to over 100 million dental X-rays.",
+  "hashtags": [
+   "#space",
+   "#astronomy",
+   "#jupiter",
+   "#juno",
+   "#Shorts"
+  ],
+  "tags": [
+   "Jupiter radiation",
+   "radiation belts",
+   "Jupiter magnetic field",
+   "Juno",
+   "Juno vault",
+   "Jupiter facts",
+   "space",
+   "NASA"
+  ]
+ },
+ "video": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "body": {
+  "name": "Jupiter",
+  "radiusKm": 69911,
+  "axesKm": [
+   71492,
+   66854,
+   71492
+  ],
+  "palette": "jupiter",
+  "sun": [
+   1.7,
+   1.2,
+   4.7
+  ]
+ },
+ "route": {
+  "from": {
+   "name": "HIGH ORBIT",
+   "kind": "jupiter"
+  },
+  "to": {
+   "name": "JUPITER"
+  },
+  "distanceKm": 200000
+ },
+ "thumbnailAtSeconds": 14,
+ "assets": {
+  "color": {
+   "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA07782.jpg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "Jupiter map: global cylindrical map made from Cassini images of 11-12 December 2000 (PIA07782), NASA/JPL/Space Science Institute.",
+   "sha256": "",
+   "file": "jupiter-color.jpg",
+   "convert": {
+    "width": 4096,
+    "height": 2048
+   }
+  },
+  "juno-vault": {
+   "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA13258.jpg",
+   "license": "NASA content, free to use with credit (NASA media usage guidelines)",
+   "credit": "Technicians installing the radiation vault onto the propulsion module of NASA's Juno spacecraft (PIA13258), NASA/JPL-Caltech/LMSS.",
+   "sha256": "",
+   "file": "pia13258.jpg",
+   "convert": {
+    "width": 1000
+   }
+  }
+ },
+ "chapters": [
+  {
+   "id": "danger-zone",
+   "title": "The danger zone",
+   "duration": 10,
+   "mood": "wonder",
+   "camera": {
+    "from": {
+     "altitudeKm": 200000,
+     "lonDeg": 10,
+     "latDeg": 40
+    },
+    "to": {
+     "altitudeKm": 120000,
+     "lonDeg": 12,
+     "latDeg": 40
+    },
+    "ease": "outCubic"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> WARNING: INTENSE RADIATION",
+     "kind": "status"
+    },
+    {
+     "at": 2.8,
+     "text": "> THE SOLAR SYSTEM'S HARSHEST",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/news/nasas-juno-spacecraft-to-risk-jupiters-fireworks-for-science/"
+    },
+    {
+     "at": 5,
+     "text": "> RADIATION ENVIRONMENT",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/news/nasas-juno-spacecraft-to-risk-jupiters-fireworks-for-science/"
+    }
+   ]
+  },
+  {
+   "id": "magnetic-field",
+   "title": "A giant magnetic field",
+   "duration": 12,
+   "mood": "calm",
+   "camera": {
+    "from": {
+     "altitudeKm": 120000,
+     "lonDeg": 12,
+     "latDeg": 40
+    },
+    "to": {
+     "altitudeKm": 70000,
+     "lonDeg": 15,
+     "latDeg": 38
+    },
+    "ease": "inOutSine"
+   },
+   "lines": [
+    {
+     "at": 0.8,
+     "text": "> 16 TO 54X EARTH'S FIELD",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/facts/"
+    },
+    {
+     "at": 3.8,
+     "text": "> IT CAN DAMAGE SPACECRAFT",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/jupiter/facts/"
+    }
+   ]
+  },
+  {
+   "id": "the-vault",
+   "title": "Juno's vault",
+   "duration": 15,
+   "mood": "deep",
+   "camera": {
+    "from": {
+     "altitudeKm": 70000,
+     "lonDeg": 15,
+     "latDeg": 38
+    },
+    "to": {
+     "altitudeKm": 40000,
+     "lonDeg": 20,
+     "latDeg": 35
+    },
+    "ease": "inOutSine"
+   },
+   "lines": [
+    {
+     "at": 0.6,
+     "text": "> JUNO'S TITANIUM VAULT",
+     "kind": "fact",
+     "source": "https://science.nasa.gov/mission/juno/"
+    },
+    {
+     "at": 3,
+     "text": "> CUTS RADIATION 800X",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/news/nasas-juno-spacecraft-to-risk-jupiters-fireworks-for-science/"
+    },
+    {
+     "at": 5,
+     "text": "> JUNO'S TOTAL DOSE EQUALS",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/news/nasas-juno-spacecraft-to-risk-jupiters-fireworks-for-science/"
+    },
+    {
+     "at": 6.8,
+     "text": "> 100M+ DENTAL X-RAYS",
+     "kind": "fact",
+     "source": "https://www.jpl.nasa.gov/news/nasas-juno-spacecraft-to-risk-jupiters-fireworks-for-science/"
+    },
+    {
+     "at": 8.8,
+     "text": "> WOULD YOU GET CLOSE?",
+     "kind": "status"
+    },
+    {
+     "at": 11.2,
+     "text": "> END OF TRANSMISSION",
+     "kind": "status"
+    },
+    {
+     "at": 12.4,
+     "text": "> ANNOTATED SKY",
+     "kind": "title"
+    }
+   ],
+   "photos": [
+    {
+     "at": 0.6,
+     "duration": 7,
+     "asset": "juno-vault",
+     "label": "JUNO'S TITANIUM VAULT",
+     "kicker": "NASA IMAGE"
+    }
+   ]
+  }
+ ],
+ "previews": [
+  {
+   "name": "first-frame",
+   "chapter": "danger-zone",
+   "at": 0
+  },
+  {
+   "name": "field",
+   "chapter": "magnetic-field",
+   "at": 5
+  },
+  {
+   "name": "photo",
+   "chapter": "the-vault",
+   "at": 3
+  },
+  {
+   "name": "question",
+   "chapter": "the-vault",
+   "at": 10
+  },
+  {
+   "name": "sign-off",
+   "chapter": "the-vault",
+   "at": 13.5
+  }
+ ],
+ "translations": {
+  "es": {
+   "title": "Los duros cinturones de radiación de Júpiter",
+   "description": {
+    "stop": "Júpiter",
+    "note": "Los cinturones de radiación no se dibujan: Júpiter se muestra como se ve y la bóveda de titanio aparece en una fotografía de la NASA, marcada como tal.",
+    "keywordsParagraph": "Los cinturones de radiación de Júpiter son el entorno de radiación más duro del sistema solar. Su campo magnético es de 16 a 54 veces más potente que el de la Tierra y Juno, de la NASA, lleva su electrónica en una bóveda de titanio que reduce la exposición 800 veces, para una dosis de misión equivalente a más de 100 millones de radiografías dentales.",
+    "hashtags": [
+     "#espacio",
+     "#astronomía",
+     "#júpiter",
+     "#juno",
+     "#Shorts"
+    ],
+    "tags": [
+     "radiación de Júpiter",
+     "cinturones de radiación",
+     "campo magnético de Júpiter",
+     "Juno",
+     "bóveda de Juno",
+     "datos de Júpiter",
+     "espacio",
+     "NASA"
+    ]
+   },
+   "assets": {
+    "color": {
+     "credit": "Mapa de Júpiter: mapa cilíndrico global hecho con imágenes de Cassini del 11 y 12 de diciembre de 2000 (PIA07782), NASA/JPL/Space Science Institute."
+    },
+    "juno-vault": {
+     "credit": "Técnicos instalan la bóveda de radiación en el módulo de propulsión de Juno de la NASA (PIA13258), NASA/JPL-Caltech/LMSS."
+    }
+   },
+   "chapters": {
+    "danger-zone": {
+     "title": "La zona de peligro",
+     "lines": [
+      "> AVISO: RADIACIÓN INTENSA",
+      "> EL ENTORNO DE RADIACIÓN",
+      "> MÁS DURO DEL SISTEMA SOLAR"
+     ]
+    },
+    "magnetic-field": {
+     "title": "Un campo magnético enorme",
+     "lines": [
+      "> CAMPO: 16 A 54X LA TIERRA",
+      "> PUEDE DAÑAR LAS NAVES"
+     ]
+    },
+    "the-vault": {
+     "title": "La bóveda de Juno",
+     "lines": [
+      "> BÓVEDA DE TITANIO DE JUNO",
+      "> REDUCE LA RADIACIÓN 800X",
+      "> LA DOSIS TOTAL DE JUNO ES",
+      "> 100M+ RADIOGRAFÍAS DENTALES",
+      "> ¿TE ACERCARÍAS?",
+      "> FIN DE LA TRANSMISIÓN",
+      "> CIELO ANOTADO"
+     ],
+     "photos": [
+      {
+       "label": "BÓVEDA DE TITANIO DE JUNO",
+       "kicker": "IMAGEN NASA"
+      }
+     ]
+    }
+   },
+   "body": {
+    "name": "Júpiter"
+   },
+   "route": {
+    "from": {
+     "name": "ÓRB. ALTA"
+    },
+    "to": {
+     "name": "JÚPITER"
+    }
+   }
+  }
+ }
+}
