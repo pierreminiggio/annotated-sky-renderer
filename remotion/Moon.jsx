@@ -124,7 +124,7 @@ function RingsMesh({ rings, sun }) {
     alphaMap.needsUpdate = true;
 
     const sunDir = new THREE.Vector3(...sun).normalize();
-    const material = new THREE.MeshBasicMaterial({ color: '#f2b98a', alphaMap, transparent: true, depthWrite: false, side: THREE.DoubleSide });
+    const material = new THREE.MeshBasicMaterial({ color: rings.color ?? '#f2b98a', alphaMap, transparent: true, depthWrite: false, side: THREE.DoubleSide });
     material.onBeforeCompile = (shader) => {
       shader.uniforms.sunDir = { value: sunDir };
       shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRingPos;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRingPos = position;');
@@ -135,7 +135,7 @@ function RingsMesh({ rings, sun }) {
     material.customProgramCacheKey = () => 'planet-rings';
 
     return { geometry, alphaMap, material };
-  }, [rings, sun[0], sun[1], sun[2]]);
+  }, [rings, rings.color, sun[0], sun[1], sun[2]]);
 
   return <mesh geometry={geometry} material={material} renderOrder={2} />;
 }

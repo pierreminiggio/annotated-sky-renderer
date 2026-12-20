@@ -7,7 +7,7 @@ import { earthTexture, useMoonTextures } from './textures.js';
 
 // Orthographic camera in pixels: a sphere of radius r at pixel (x, y) of the canvas is a disc of radius r there,
 // so the globes line up exactly with the SVG line and ship drawn over them.
-const ORIGIN_PALETTE = { moon: 'moon', mars: 'mars', rock: 'rock', jupiter: 'jupiter' }; // the stand-in painting of the world the route starts from (earth has its own)
+const ORIGIN_PALETTE = { moon: 'moon', mars: 'mars', rock: 'rock', jupiter: 'jupiter', saturn: 'saturn' }; // the stand-in painting of the world the route starts from (earth has its own)
 const toScene = (x, y, w, h) => [x - w / 2, h / 2 - y, 0];
 
 /**

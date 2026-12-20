@@ -82,6 +82,40 @@ function proceduralJupiter(seed) {
   return canvas;
 }
 
+// Saturn's cloud bands drawn procedurally (pale gold, much calmer than Jupiter's, no spot): the stand-in, since NASA has published no global cloud map.
+function proceduralSaturn(seed) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 512;
+  const ctx = canvas.getContext('2d');
+  const random = mulberry32(hashSeed(seed));
+  const bands = ['#cdbb94', '#d9c8a0', '#e8d9b4', '#d2bf96', '#ecdcb8', '#dccaa2', '#efe1be', '#d6c49c', '#e6d6b0', '#d0bd94', '#dccba4', '#cbb88f'];
+  const h = canvas.height;
+  const bandH = h / bands.length;
+  bands.forEach((color, i) => {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, i * bandH);
+
+    for (let x = 0; x <= canvas.width; x += 8) {
+      ctx.lineTo(x, i * bandH + Math.sin(x * 0.02 + i * 1.7) * 1.5);
+    }
+
+    ctx.lineTo(canvas.width, (i + 1) * bandH + 4);
+    ctx.lineTo(0, (i + 1) * bandH + 4);
+    ctx.fill();
+  });
+
+  for (let i = 0; i < 160; i++) {
+    ctx.fillStyle = `rgba(${random() < 0.5 ? '150,120,80' : '250,240,215'},0.06)`;
+    ctx.beginPath();
+    ctx.ellipse(random() * canvas.width, random() * h, 10 + random() * 60, 1.5 + random() * 3, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  return canvas;
+}
+
 // A cratered grey texture drawn procedurally: used when the real maps are not there (smoke test, local studio).
 function procedural(seed, gray) {
   const canvas = document.createElement('canvas');
@@ -185,7 +219,7 @@ function finish(texture, colorSpace, anisotropy) {
 
 function load(url, seed, gray, colorSpace, anisotropy, palette = 'moon') {
   if (!url) {
-    const canvas = palette === 'jupiter' && !gray ? proceduralJupiter(`${palette}-${seed}`) : palette === 'mars' && !gray ? proceduralMars(`${palette}-${seed}`) : palette === 'earth' && !gray ? earthCanvas() : procedural(seed, gray);
+    const canvas = palette === 'jupiter' && !gray ? proceduralJupiter(`${palette}-${seed}`) : palette === 'saturn' && !gray ? proceduralSaturn(`${palette}-${seed}`) : palette === 'mars' && !gray ? proceduralMars(`${palette}-${seed}`) : palette === 'earth' && !gray ? earthCanvas() : procedural(seed, gray);
 
     return Promise.resolve(finish(new THREE.CanvasTexture(canvas), colorSpace, anisotropy));
   }
