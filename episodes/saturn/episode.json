@@ -297,6 +297,7 @@
       "sha256": "",
       "file": "titan-color.jpg",
       "convert": {
+        "tool": "vips",
         "width": 4096,
         "height": 2048,
         "longitude": {
@@ -312,6 +313,7 @@
       "sha256": "",
       "file": "enceladus-color.jpg",
       "convert": {
+        "tool": "vips",
         "width": 8192,
         "height": 4096,
         "longitude": {
@@ -338,6 +340,7 @@
       "sha256": "",
       "file": "tethys-color.jpg",
       "convert": {
+        "tool": "vips",
         "width": 4096,
         "height": 2048,
         "longitude": {
@@ -353,6 +356,7 @@
       "sha256": "",
       "file": "iapetus-color.jpg",
       "convert": {
+        "tool": "vips",
         "width": 4096,
         "height": 2048,
         "longitude": {

@@ -67,8 +67,7 @@ test('a grey map keeps format=gray after the roll', () => {
   assert.ok(args[args.indexOf('-vf') + 1].endsWith('hstack,format=gray'));
 });
 
-test('a roll needs a known height proportion only through ffmpeg: vips is refused, and the shape of longitude is validated', () => {
-  assert.throws(() => conversionFor({ convert: { tool: 'vips', width: 4, height: 2, longitude: { positive: 'west', leftEdgeDeg: 0 } } }, 'a.tif', 'a.jpg'), /longitude/);
+test('the shape of convert.longitude is validated', () => {
 
   const check = (longitude) => {
     const e = episode();

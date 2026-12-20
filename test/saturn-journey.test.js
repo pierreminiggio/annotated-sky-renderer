@@ -197,3 +197,12 @@ test('Spanish: the same episode, with the same numbers, in its own words', () =>
   assert.equal(es.bodies.mimas.route.from.name, 'SATURNO');
   assert.deepEqual(Object.keys(es.chapters), saturn.chapters.map((c) => c.id));
 });
+
+test('the USGS TIFF maps are 8-bit grey files ffmpeg cannot decode: they go through vips', async () => {
+  const { default: fs } = await import('node:fs');
+  const e = JSON.parse(fs.readFileSync(new URL('../episodes/saturn/episode.json', import.meta.url), 'utf8'));
+
+  for (const name of ['titan-color', 'enceladus-color', 'tethys-color', 'iapetus-color']) {
+    assert.equal(e.assets[name].convert.tool, 'vips', name);
+  }
+});

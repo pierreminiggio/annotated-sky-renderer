@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fetchAsset } from '../lib/assets.js';
-import { conversionFor } from '../lib/convert.js';
+import { conversionSteps } from '../lib/convert.js';
 import { describeShape } from '../lib/shape.js';
 import { loadEpisode, parseArgs } from './_args.mjs';
 
@@ -16,7 +16,8 @@ for (const [name, asset] of Object.entries(episode.assets)) {
   const got = await fetchAsset(asset, raw, { log: console.log });
   console.log(`${name}: sha256 ${got.sha256}${got.pinned ? '' : '  (not pinned yet: put it in episode.json to pin it)'}`);
   const output = path.join('public', asset.file);
-  const { command, args: commandArgs } = conversionFor(asset, raw, output);
+  const { steps, temps } = conversionSteps(asset, raw, output);
+  const { command, args: commandArgs } = steps[0];
 
   if (command === 'copy') {
     fs.copyFileSync(raw, output);
@@ -33,10 +34,16 @@ for (const [name, asset] of Object.entries(episode.assets)) {
     continue;
   }
 
-  const converted = spawnSync(command, commandArgs, { stdio: 'inherit' });
+  for (const step of steps) {
+    const converted = spawnSync(step.command, step.args, { stdio: 'inherit' });
 
-  if (converted.status !== 0) {
-    console.error(`${command} failed on ${raw}${converted.error ? `: ${converted.error.message} (is ${command} installed?)` : ''}`);
-    process.exit(1);
+    if (converted.status !== 0) {
+      console.error(`${step.command} failed on ${raw}${converted.error ? `: ${converted.error.message} (is ${step.command} installed?)` : ''}`);
+      process.exit(1);
+    }
+  }
+
+  for (const temp of temps) {
+    fs.rmSync(temp, { force: true });
   }
 }
