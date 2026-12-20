@@ -4,7 +4,7 @@
   "title": "Exploring Saturn and Its Moons",
   "description": {
     "stop": "Saturn",
-    "note": "Saturn is drawn on a flattened sphere with the radii of NASA's fact sheet, wearing a painted stand-in: NASA has published no global cloud map of Saturn, so its pale bands are a procedural drawing, not data. The rings use the radii of NASA's ring fact sheet (the C, B and A rings and the Cassini Division); how opaque each band is has been judged by eye from Cassini pictures. The D, F, G and E rings are not drawn. Titan, Iapetus and Tethys come from USGS global mosaics of Cassini images (grey; Titan's is made at 938 nm, through the haze, so it shows the surface, not the orange haze that hides it from view), Enceladus from a Cassini mosaic whose brightness was filtered to show relief, and Mimas from an enhanced-colour Cassini map. Hyperion is a stylised stand-in rock at the three sizes NASA gives for it, not a spacecraft shape model. Saturn has no solid surface: the altitude counts from its 1-bar cloud level. Every world is drawn at its true size and true distance; the ship flies from one stop to the next along one line outward from Saturn, at the distances of the moons' orbit radii (the real positions of the moons on their orbits are not shown). Rhea, Dione and Phoebe are shown in NASA photographs, marked as such. Brackets sit on features at the coordinates of the IAU Gazetteer of Planetary Nomenclature.",
+    "note": "Saturn is a flattened sphere at the radii of NASA's fact sheet, with a painted stand-in for its clouds: NASA has published no global cloud map, so the pale bands are a drawing, not data. The rings use NASA's radii (C, B, A and the Cassini Division); each band's opacity was judged by eye from Cassini pictures, and the D, F, G and E rings are not drawn. Titan, Iapetus and Tethys come from USGS Cassini mosaics (Titan's at 938 nm, through the haze), Enceladus from a Cassini mosaic filtered to show relief, Mimas from an enhanced-colour Cassini map. Hyperion is a stylised stand-in rock at NASA's three sizes, not a shape model. Worlds are at true size and distance, in a line outward from Saturn at the moons' orbit radii (their real positions on their orbits are not shown). Rhea, Dione and Phoebe are NASA photographs. Brackets sit at IAU Gazetteer coordinates.",
     "keywordsParagraph": "Exploring Saturn and its moons: the ringed giant, its rings and the Cassini Division, and the moons Mimas with its giant crater, Enceladus and its water jets, Tethys, Titan with its methane seas, sponge-like Hyperion and two-faced Iapetus.",
     "hashtags": [
       "#saturn",
@@ -293,7 +293,7 @@
     "titan-color": {
       "url": "https://planetarymaps.usgs.gov/mosaic/Titan_ISS_P19658_Mosaic_Global_4km.tif",
       "license": "USGS Astrogeology Science Center (published with a request to cite the authors; no use constraints listed)",
-      "credit": "Titan map: Cassini ISS global mosaic at 938 nm, grey (PIA19658, 4 km per pixel), NASA/JPL-Caltech/Space Science Institute, published by the USGS Astrogeology Science Center.",
+      "credit": "Titan map: Cassini mosaic at 938 nm (PIA19658), NASA/JPL-Caltech/Space Science Institute, USGS.",
       "sha256": "",
       "file": "titan-color.jpg",
       "convert": {
@@ -309,7 +309,7 @@
     "enceladus-color": {
       "url": "https://planetarymaps.usgs.gov/mosaic/Enceladus/Cassini/Enceladus_Cassini_ISS_Global_Mosaic_100m_HPF.tif",
       "license": "USGS Astrogeology Science Center (published with a request to cite the authors; no use constraints listed)",
-      "credit": "Enceladus map: Cassini ISS global mosaic (about 100 m per pixel, high-pass filtered, grey), Bland et al. 2018, NASA/JPL-Caltech/Space Science Institute, published by the USGS Astrogeology Science Center.",
+      "credit": "Enceladus map: Cassini mosaic, high-pass filtered, Bland et al. 2018, NASA/JPL-Caltech/Space Science Institute, USGS.",
       "sha256": "",
       "file": "enceladus-color.jpg",
       "convert": {
@@ -325,7 +325,7 @@
     "mimas-color": {
       "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA18437.jpg",
       "license": "NASA content, free to use with credit (NASA media usage guidelines)",
-      "credit": "Mimas map: global colour mosaic from Cassini images (PIA18437, 200 m per pixel, enhanced colour), Paul Schenk, NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute.",
+      "credit": "Mimas map: Cassini mosaic in enhanced colour (PIA18437), Paul Schenk, NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute.",
       "sha256": "",
       "file": "mimas-color.jpg",
       "convert": {
@@ -336,7 +336,7 @@
     "tethys-color": {
       "url": "https://planetarymaps.usgs.gov/mosaic/Tethys_Cassini_mosaic_global_293m.tif",
       "license": "USGS Astrogeology Science Center (published with a request to cite the authors; no use constraints listed)",
-      "credit": "Tethys map: Cassini ISS global mosaic (293 m per pixel, grey), Roatsch, Kersten, Hoffmeister and Wählisch, NASA/JPL/Space Science Institute, published by the USGS Astrogeology Science Center.",
+      "credit": "Tethys map: Cassini mosaic, Roatsch et al., NASA/JPL/Space Science Institute, USGS.",
       "sha256": "",
       "file": "tethys-color.jpg",
       "convert": {
@@ -352,7 +352,7 @@
     "iapetus-color": {
       "url": "https://planetarymaps.usgs.gov/mosaic/Iapetus_Cassini_Voyager_mosaic_global_783m.tif",
       "license": "USGS Astrogeology Science Center (published with a request to cite the authors; no use constraints listed)",
-      "credit": "Iapetus map: Cassini ISS and Voyager global mosaic (783 m per pixel, grey), SSI/Cassini Team/JPL, published by the USGS Astrogeology Science Center.",
+      "credit": "Iapetus map: Cassini and Voyager mosaic, SSI/Cassini Team/JPL, USGS.",
       "sha256": "",
       "file": "iapetus-color.jpg",
       "convert": {
@@ -1568,8 +1568,8 @@
       "title": "Explorando Saturno y sus lunas",
       "description": {
         "stop": "Saturno",
-        "note": "Saturno se dibuja sobre una esfera achatada con los radios de la ficha técnica de la NASA, vestida con una imagen pintada: la NASA no ha publicado ningún mapa global de nubes de Saturno, así que sus pálidas bandas son un dibujo procedural, no son datos. Los anillos usan los radios de la ficha de anillos de la NASA (los anillos C, B y A y la División Cassini); la opacidad de cada banda se ha ajustado a ojo con imágenes de Cassini. Los anillos D, F, G y E no se dibujan. Titán, Japeto y Tetis salen de mosaicos globales del USGS hechos con imágenes de Cassini (en gris; el de Titán se hizo a 938 nm, a través de la bruma, así que muestra la superficie y no la bruma naranja que la oculta a la vista), Encélado de un mosaico de Cassini cuyo brillo se filtró para mostrar el relieve, y Mimas de un mapa de Cassini en color realzado. Hiperión es una roca estilizada con los tres tamaños que da la NASA, no un modelo de forma de una sonda. Saturno no tiene superficie sólida: la altitud se cuenta desde su nivel de nubes de 1 bar. Cada mundo se dibuja a su tamaño y distancia reales; la nave vuela de una parada a la siguiente por una línea que sale de Saturno, a las distancias de los radios orbitales de las lunas (las posiciones reales de las lunas en sus órbitas no se muestran). Rea, Dione y Febe se muestran en fotografías de la NASA, marcadas como tales. Los recuadros se colocan sobre accidentes en las coordenadas del Gazetteer of Planetary Nomenclature de la UAI.",
-        "keywordsParagraph": "Explorando Saturno y sus lunas: el gigante de los anillos, sus anillos y la División Cassini, y las lunas Mimas con su cráter gigante, Encélado y sus chorros de agua, Tetis, Titán con sus mares de metano, la esponjosa Hiperión y Japeto, de dos caras.",
+        "note": "Saturno es una esfera achatada con los radios de la ficha técnica de la NASA, con nubes pintadas: la NASA no ha publicado un mapa global de sus nubes, así que las bandas pálidas son un dibujo, no datos. Los anillos usan los radios de la NASA (C, B, A y la División Cassini); la opacidad de cada banda se ajustó a ojo con fotos de Cassini, y los anillos D, F, G y E no se dibujan. Titán, Japeto y Tetis salen de mosaicos de Cassini del USGS (el de Titán a 938 nm, a través de la bruma), Encélado de un mosaico filtrado para mostrar el relieve y Mimas de un mapa en color realzado. Hiperión es una roca estilizada con los tres tamaños de la NASA, no un modelo de forma. Mundos a tamaño y distancia reales, en línea desde Saturno, a los radios orbitales de las lunas (no se muestran sus posiciones reales). Rea, Dione y Febe: fotos de la NASA. Recuadros en coordenadas del Gazetteer de la UAI.",
+        "keywordsParagraph": "Explorando Saturno y sus lunas: sus anillos y la División Cassini, y las lunas Mimas con su cráter gigante, Encélado y sus chorros de agua, Tetis, Titán con sus mares de metano, la esponjosa Hiperión y Japeto, de dos caras.",
         "hashtags": [
           "#saturno",
           "#espacio",
@@ -1595,19 +1595,19 @@
       },
       "assets": {
         "titan-color": {
-          "credit": "Mapa de Titán: mosaico global de Cassini ISS a 938 nm, en gris (PIA19658, 4 km por píxel), NASA/JPL-Caltech/Space Science Institute, publicado por el USGS Astrogeology Science Center."
+          "credit": "Mapa de Titán: mosaico de Cassini a 938 nm (PIA19658), NASA/JPL-Caltech/Space Science Institute, USGS."
         },
         "enceladus-color": {
-          "credit": "Mapa de Encélado: mosaico global de Cassini ISS (unos 100 m por píxel, con filtro de paso alto, en gris), Bland et al. 2018, NASA/JPL-Caltech/Space Science Institute, publicado por el USGS Astrogeology Science Center."
+          "credit": "Mapa de Encélado: mosaico de Cassini con filtro de paso alto, Bland et al. 2018, NASA/JPL-Caltech/Space Science Institute, USGS."
         },
         "mimas-color": {
-          "credit": "Mapa de Mimas: mosaico global en color de imágenes de Cassini (PIA18437, 200 m por píxel, color realzado), Paul Schenk, NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute."
+          "credit": "Mapa de Mimas: mosaico de Cassini en color realzado (PIA18437), Paul Schenk, NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute."
         },
         "tethys-color": {
-          "credit": "Mapa de Tetis: mosaico global de Cassini ISS (293 m por píxel, en gris), Roatsch, Kersten, Hoffmeister y Wählisch, NASA/JPL/Space Science Institute, publicado por el USGS Astrogeology Science Center."
+          "credit": "Mapa de Tetis: mosaico de Cassini, Roatsch et al., NASA/JPL/Space Science Institute, USGS."
         },
         "iapetus-color": {
-          "credit": "Mapa de Japeto: mosaico global de Cassini ISS y Voyager (783 m por píxel, en gris), SSI/Cassini Team/JPL, publicado por el USGS Astrogeology Science Center."
+          "credit": "Mapa de Japeto: mosaico de Cassini y Voyager, SSI/Cassini Team/JPL, USGS."
         },
         "rings-mosaic": {
           "credit": "Un barrido completo de los anillos de Saturno en color natural, mosaico de 45 imágenes de Cassini (PIA11142), NASA/JPL/Space Science Institute."

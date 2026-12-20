@@ -206,3 +206,15 @@ test('the USGS TIFF maps are 8-bit grey files ffmpeg cannot decode: they go thro
     assert.equal(e.assets[name].convert.tool, 'vips', name);
   }
 });
+
+test('the YouTube description fits in both languages (18 photo credits and sources make it long)', async () => {
+  const { default: fs } = await import('node:fs');
+  const { buildMetadata } = await import('../lib/metadata.js');
+  const { localize } = await import('../lib/translation.js');
+  const e = JSON.parse(fs.readFileSync(new URL('../episodes/saturn/episode.json', import.meta.url), 'utf8'));
+
+  for (const language of ['en', 'es']) {
+    const { description } = buildMetadata(language === 'en' ? e : localize(e, language), { language });
+    assert.ok(Buffer.byteLength(description) <= 5000, `${language}: ${Buffer.byteLength(description)} bytes`);
+  }
+});
