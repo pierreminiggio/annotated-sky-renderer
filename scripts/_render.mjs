@@ -52,7 +52,7 @@ export function texturesFor(episode, procedural, exists = fs.existsSync) {
   }
 
   for (const [name, key] of [['color', 'color'], ['elevation', 'bump']]) {
-    if (!episode.assets[name] && (name === 'elevation' || (name === 'color' && (episode.body.model || episode.body.stylised)))) {
+    if (!episode.assets[name] && (name === 'elevation' || (name === 'color' && (episode.body.model || episode.body.stylised || episode.body.palette === 'saturn')))) {
       continue; // a body without an elevation map is drawn without relief (the colour map carries its shading)
     }
 
