@@ -199,3 +199,10 @@ episode (`plan`, `render-segment`, `stills`, `thumbnails`, `audio`, `assemble`, 
 `Preview stills`, `Episode metadata`: input `language`, `en` by default, passed through the environment); check the look of a language with `Preview stills`
 before a full render.
 
+
+
+### Haze, unlisted chapters and gaps between ring bands
+
+- `body.haze` `{color, opacity, limb?}` veils the surface from the eye (Titan); `chapter.haze` `{from?, to, at?, duration?}` lifts or restores it with a smooth step (`lib/haze.js`, `scene.haze`). A chapter without `haze` keeps the full haze.
+- `chapter.inChapterList: false` leaves a chapter out of the description's chapter list (it belongs to the listed chapter before it) and lowers its minimum duration from 10 to 4 seconds.
+- `rings.measured` rings may leave a gap between two bands (e.g. the Roche Division); bands may never overlap.

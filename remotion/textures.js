@@ -274,6 +274,22 @@ function load(url, seed, gray, colorSpace, anisotropy, palette = 'moon') {
   });
 }
 
+const standInUrls = new Map();
+
+/** The painted stand-in of a gas giant as an image address (the flat map of the GPS has no asset to point at for a world with no published map). */
+export function standInMapUrl(palette) {
+  if (palette !== 'saturn' && palette !== 'jupiter') {
+    return null;
+  }
+
+  if (!standInUrls.has(palette)) {
+    const canvas = palette === 'saturn' ? proceduralSaturn('saturn-moon-color') : proceduralJupiter('jupiter-moon-color');
+    standInUrls.set(palette, canvas.toDataURL('image/jpeg', 0.9));
+  }
+
+  return standInUrls.get(palette);
+}
+
 export const loadColor = (url, anisotropy, palette = 'moon') => remember(`color:${url}:${anisotropy}:${palette}`, () => load(url, 'moon-color', false, THREE.SRGBColorSpace, anisotropy, palette));
 export const loadBump = (url, anisotropy) => remember(`bump:${url}:${anisotropy}`, () => load(url, 'moon-bump', true, THREE.NoColorSpace, anisotropy));
 

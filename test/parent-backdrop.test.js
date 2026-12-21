@@ -68,3 +68,11 @@ test('a body without a parent has none', () => {
   delete e.bodies.moon.parent;
   assert.equal(sceneAt(e, 0, 0).parent, null);
 });
+
+test('the world ahead is not drawn twice when it is the parent already drawn behind the moon', async () => {
+  const { drawnAhead } = await import('../lib/scene.js');
+  const saturn = { id: 'saturn' };
+  assert.equal(drawnAhead({ ahead: { body: saturn }, parent: { body: saturn } }), null);
+  assert.deepEqual(drawnAhead({ ahead: { body: { id: 'titan' } }, parent: { body: saturn } }).body, { id: 'titan' });
+  assert.equal(drawnAhead({ ahead: null, parent: { body: saturn } }), null);
+});

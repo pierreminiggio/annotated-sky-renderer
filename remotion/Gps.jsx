@@ -6,6 +6,7 @@ import { beltLayout, beltShip } from '../lib/solarmap.js';
 import { journeyPhase, trajectoryPaths } from '../lib/trajectory.js';
 import { staticFile } from 'remotion';
 import { RouteGlobes } from './RouteGlobes.jsx';
+import { standInMapUrl } from './textures.js';
 import { DEFAULT_LANGUAGE } from '../lib/language.js';
 import { t } from '../lib/i18n.js';
 
@@ -104,14 +105,15 @@ const Route = ({ w, h, strip, seconds, textures, fromTextures, quality, lineOpac
 };
 
 /** Close up: a flat map of the Moon, the area the camera sees and the trajectory (dark grey behind the ship, light grey ahead). */
-const MoonMap = ({ w, h, state, radiusKm, texture, paths, seconds, targets }) => {
+const MoonMap = ({ w, h, state, radiusKm, texture, palette, paths, seconds, targets }) => {
+  const standIn = texture ? null : standInMapUrl(palette);
   const marks = mapTargets(targets, w, h, radiusKm);
   const rects = footprintRects(state.lonDeg, state.latDeg, state.altitudeKm, radiusKm, w, h);
   const blink = routeBlink(seconds);
 
   return (
     <div style={{ position: 'absolute', left: 0, top: 0, width: w, height: h, border: `2px solid ${dim}`, boxSizing: 'border-box', overflow: 'hidden', background: '#101412' }}>
-      {texture && <img src={staticFile(texture)} width={w} height={h} style={{ opacity: 0.8, display: 'block', marginLeft: -2, marginTop: -2 }} />}
+      {(texture || standIn) && <img src={texture ? staticFile(texture) : standIn} width={w} height={h} style={{ opacity: 0.8, display: 'block', marginLeft: -2, marginTop: -2 }} />}
       <svg width={w} height={h} style={{ position: 'absolute', left: -2, top: -2 }}>
         <path d={`M ${w / 2} 0 L ${w / 2} ${h} M 0 ${h / 2} L ${w} ${h / 2}`} stroke="rgba(255,255,255,0.45)" strokeWidth="1" fill="none" />
         {rects.map((r, i) => (
@@ -177,7 +179,7 @@ const BeltMap = ({ w, h, layout, au, seconds, fontSize, label }) => {
  * Once the closest approach is over the ship is leaving: the far view is then only the Moon and the ship moving away from it.
  * `path` is trajectorySamples(episode); `seconds` the global time; `targets` the targets shown on the Moon right now, which are marked on the map too.
  */
-export const Gps = ({ rect, font: FONT = LANDSCAPE_FONT, state, radiusKm, texture, textures, fromTextures = null, quality, seconds, path, targets = [], route = null, hop = null, belt = null, language = DEFAULT_LANGUAGE }) => {
+export const Gps = ({ rect, font: FONT = LANDSCAPE_FONT, state, radiusKm, texture, palette = null, textures, fromTextures = null, quality, seconds, path, targets = [], route = null, hop = null, belt = null, language = DEFAULT_LANGUAGE }) => {
   route = route ?? routeFor({}, language);
   const distanceLabel = t(language, 'hud.distanceToDestination');
 
@@ -216,7 +218,7 @@ export const Gps = ({ rect, font: FONT = LANDSCAPE_FONT, state, radiusKm, textur
         )}
         {phase.mapOpacity > 0 && (
           <div style={{ position: 'absolute', inset: 0, opacity: phase.mapOpacity, transform: `scale(${phase.mapScale})`, transformOrigin: '50% 50%' }}>
-            <MoonMap w={w} h={h} state={state} radiusKm={radiusKm} texture={texture} paths={paths} seconds={seconds} targets={targets} />
+            <MoonMap w={w} h={h} state={state} radiusKm={radiusKm} texture={texture} palette={palette} paths={paths} seconds={seconds} targets={targets} />
           </div>
         )}
         <svg width={w} height={h} style={{ position: 'absolute', left: 0, top: 0 }}>

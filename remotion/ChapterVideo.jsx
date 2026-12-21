@@ -11,7 +11,7 @@ import { ZoomScreen } from './ZoomScreen.jsx';
 import { routeFor } from '../lib/gps.js';
 import { hudLayout } from '../lib/layout.js';
 import { activeLens, activePhoto, ambientFor, infraredFilter, sensorLevel } from '../lib/overlays.js';
-import { sceneAt } from '../lib/scene.js';
+import { drawnAhead, sceneAt } from '../lib/scene.js';
 import { activeSolarMap, beltDistanceKm, legOf, shipAu } from '../lib/solarmap.js';
 import { aheadBodyOf, hopRemainingKm } from '../lib/transit.js';
 import { sunInCameraFrame } from '../lib/sky.js';
@@ -44,7 +44,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality, languag
   const gpsTextures = destination ? texturesOf(textures, destination.id) : bodyTextures; // the far end of the strip is the world ahead
   const fromTextures = route.from.body ? texturesOf(textures, route.from.body) : null;
   const sun = scene.sun; // the Sun turns with the ship when it faces its destination (lib/transit.js)
-  const ahead = scene.ahead ? { body: scene.ahead.body, position: scene.ahead.position, textures: texturesOf(textures, scene.ahead.body.id) } : null;
+  const ahead = drawnAhead(scene) ? { body: scene.ahead.body, position: scene.ahead.position, textures: texturesOf(textures, scene.ahead.body.id) } : null;
   const parent = scene.parent ? { body: scene.parent.body, position: scene.parent.position, textures: texturesOf(textures, scene.parent.body.id) } : null;
   const moonPoints = scene.moons.filter((m) => m.screen.visible && m.screen.x > -40 && m.screen.x < width + 40 && m.screen.y > -40 && m.screen.y < height + 40).map((m) => ({ id: m.id, kind: 'moon', ...m.screen }));
   const worldDots = scene.dots.map((d) => ({ id: `world-${d.id}`, kind: 'world', x: d.x, y: d.y, opacity: d.opacity, label: d.name.toUpperCase() }));
@@ -53,7 +53,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality, languag
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <AbsoluteFill style={{ filter: infraredFilter(ir) }}>
-        <Moon textures={bodyTextures} body={body} seconds={compiled.startSec + local} quality={quality} cameraPosition={scene.basis.eye} lookAt={scene.lookAt} near={scene.near} far={scene.far} fovDeg={scene.fovDeg} sun={sun} ambient={ambientFor(ir)} viewOffset={scene.viewOffset} ahead={ahead} parent={parent}>
+        <Moon textures={bodyTextures} body={body} seconds={compiled.startSec + local} quality={quality} cameraPosition={scene.basis.eye} lookAt={scene.lookAt} near={scene.near} far={scene.far} fovDeg={scene.fovDeg} sun={sun} ambient={ambientFor(ir)} viewOffset={scene.viewOffset} ahead={ahead} parent={parent} haze={scene.haze}>
           {episode.sky?.stars > 0 && <Stars seed={episode.slug} count={episode.sky.stars} cameraPosition={scene.basis.eye} near={scene.near} far={scene.far} />}
           {scene.flybys.map((f) => (
             <Asteroid key={f.id} id={f.id} sizeKm={f.flyby.sizeKm} position={f.position} kmToScene={1 / radius} seconds={compiled.startSec + local} shape={textures.files?.[f.flyby.model] ?? null} />
@@ -68,7 +68,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality, languag
       ))}
       {lens && <TimeLens lens={lens} textures={textures} anisotropy={quality.anisotropy} width={width} height={height} frame={frame} language={language} />}
       {photo && <PhotoWindow photo={photo} file={textures.files?.[photo.asset] ?? null} width={width} height={height} />}
-      <Gps rect={hudLayout(width, height, 4).gps} font={hudLayout(width, height, 4).font} state={state} radiusKm={radius} texture={bodyTextures.color} textures={gpsTextures} fromTextures={fromTextures} hop={hop} belt={belt} quality={quality} seconds={compiled.startSec + local} path={path} targets={targets} route={route} language={language} />
+      <Gps rect={hudLayout(width, height, 4).gps} font={hudLayout(width, height, 4).font} state={state} radiusKm={radius} texture={bodyTextures.color} palette={bodyTextures.palette ?? body.palette} textures={gpsTextures} fromTextures={fromTextures} hop={hop} belt={belt} quality={quality} seconds={compiled.startSec + local} path={path} targets={targets} route={route} language={language} />
       <Hud
         chapter={chapter}
         chapterTitle={chapter.title}

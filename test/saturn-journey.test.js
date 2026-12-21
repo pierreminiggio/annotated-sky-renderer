@@ -94,10 +94,10 @@ test('the rings are NASA\'s: bands from the ring fact sheet, drawn at their real
   assert.equal(rings.measured, true, 'Saturn\'s rings are bright: they are not drawn brighter than real');
   assert.deepEqual(
     rings.bands.map((b) => [b.id, b.innerKm, b.outerKm]),
-    [['c', 74658, 91975], ['b', 91975, 117507], ['cassini-division', 117507, 122340], ['a', 122340, 136780]],
+    [['c', 74658, 91975], ['b', 91975, 117507], ['cassini-division', 117507, 122340], ['a', 122340, 136780], ['f', 139826, 140612]],
   );
   // opacity = 1 - exp(-tau) at the middle of the optical depths of the same page (C 0.05-0.35, B 0.4-2.5, Cassini Division 0-0.1, A 0.4-1.0)
-  const tauMid = { c: 0.2, b: 1.45, 'cassini-division': 0.05, a: 0.7 };
+  const tauMid = { c: 0.2, b: 1.45, 'cassini-division': 0.05, a: 0.7, f: 0.105 }; // the F ring: PDS Rings Node, optical depth 0.01-0.2
 
   for (const band of rings.bands) {
     assert.ok(Math.abs(band.opacity - (1 - Math.exp(-tauMid[band.id]))) < 0.03, `${band.id}: ${band.opacity}`);
@@ -105,19 +105,47 @@ test('the rings are NASA\'s: bands from the ring fact sheet, drawn at their real
 
   const division = rings.bands.find((b) => b.id === 'cassini-division');
   assert.ok(division.opacity < 0.2 && rings.bands.find((b) => b.id === 'b').opacity > 0.7, 'the division is a near-empty gap between the dense B ring and the A ring');
-  assert.equal(ringsOf(saturn.body).bands.length, 4);
+  assert.equal(ringsOf(saturn.body).bands.length, 5);
   assert.match(saturn.description.note, /rings/i);
 });
 
-test('Saturn leaves its rings behind: the leaving chapter starts above the ring plane and ends in it', () => {
-  const rings = saturn.chapters[index('saturn')];
-  assert.equal(rings.camera.to.latDeg, 0);
-  assert.ok(rings.camera.from.latDeg > 15, 'it starts above the ring plane so the rings show as an ellipse');
-  const sizes = [0, 0.25, 0.5, 0.75, 1].map((k) => discFraction(sceneAt(saturn, index('saturn'), rings.duration * k).eyeState.altitudeKm, saturn.body.radiusKm, 50));
+test('the episode opens on Saturn, arriving; it leaves only after the rings: the leaving chapter starts above the ring plane and ends in it', () => {
+  const first = saturn.chapters[0];
+  assert.equal(first.id, 'saturn');
+  assert.ok(first.camera.to.altitudeKm < first.camera.from.altitudeKm, 'the opening is an arrival, not a departure');
+
+  const leaving = saturn.chapters[index('saturn-leaving')];
+  assert.equal(leaving.camera.to.latDeg, 0);
+  assert.ok(leaving.camera.from.latDeg > 15, 'it starts above the ring plane so the rings show as an ellipse');
+  const sizes = [0, 0.25, 0.5, 0.75, 1].map((k) => discFraction(sceneAt(saturn, index('saturn-leaving'), leaving.duration * k).eyeState.altitudeKm, saturn.body.radiusKm, 50));
 
   for (let k = 1; k < sizes.length; k++) {
     assert.ok(sizes[k] < sizes[k - 1], `${sizes}`);
   }
+});
+
+test('the ship stays with a world until everything about it is said: only a leaving chapter climbs, and it says nothing but the next stop', () => {
+  for (const chapter of saturn.chapters) {
+    if (chapter.ahead) {
+      assert.ok(chapter.id.endsWith('-leaving'), chapter.id);
+      assert.ok(chapter.lines.every((l) => l.kind === 'status' && /NEXT/.test(l.text)), `${chapter.id}: a leaving chapter holds only its NEXT STOP line`);
+      assert.equal((chapter.photos ?? []).length + (chapter.targets ?? []).length + (chapter.zooms ?? []).length, 0, `${chapter.id}: nothing is shown while leaving`);
+    } else {
+      assert.ok(chapter.camera.to.altitudeKm <= chapter.camera.from.altitudeKm, `${chapter.id}: it does not climb away while it is being talked about`);
+    }
+  }
+
+  // every world that has a next stop has its own leaving chapter, straight after its commentary
+  for (const id of ['saturn', 'iapetus', 'hyperion', 'titan', 'tethys', 'enceladus', 'mimas']) {
+    const leaving = index(`${id}-leaving`);
+    assert.ok(leaving > 0 && saturn.chapters[leaving].ahead, id);
+    assert.ok(saturn.chapters[leaving - 1].lines.length > 0, `${id}: commentary comes right before the leaving`);
+  }
+});
+
+test('the opening is Saturn and the chapter list shows one entry per world (the visits and the leavings are part of it)', () => {
+  const listed = saturn.chapters.filter((c) => c.inChapterList !== false).map((c) => c.id);
+  assert.deepEqual(listed, ['saturn', 'iapetus-approach', 'hyperion-approach', 'titan-approach', 'tethys-approach', 'enceladus-approach', 'mimas-approach', 'saturn-return']);
 });
 
 test('every fact has a NASA, JPL or USGS source, and the numbers are the ones those pages give', () => {
@@ -142,7 +170,7 @@ test('every fact has a NASA, JPL or USGS source, and the numbers are the ones th
 test('what the log mentions is illustrated by a photo window; each stop has its own', () => {
   const photos = saturn.chapters.flatMap((c) => (c.photos ?? []).map((p) => ({ chapter: c.id, asset: p.asset })));
 
-  for (const [chapter, asset] of [['saturn', 'rings-mosaic'], ['saturn', 'ring-spokes'], ['saturn', 'shepherd-moons'], ['mimas', 'mimas-herschel'], ['enceladus', 'enceladus-plumes'], ['tethys', 'tethys-odysseus'], ['titan-leaving', 'titan-lakes'], ['titan-surface', 'titan-haze'], ['hyperion', 'hyperion-sponge'], ['iapetus', 'iapetus-ridge'], ['saturn-return', 'rhea'], ['saturn-return', 'dione'], ['saturn-return', 'phoebe']]) {
+  for (const [chapter, asset] of [['saturn-rings', 'rings-mosaic'], ['saturn-rings', 'ring-spokes'], ['saturn-rings', 'shepherd-moons'], ['mimas', 'mimas-herschel'], ['enceladus', 'enceladus-plumes'], ['tethys', 'tethys-odysseus'], ['titan-surface', 'titan-lakes'], ['titan', 'titan-haze'], ['hyperion', 'hyperion-sponge'], ['iapetus', 'iapetus-ridge'], ['saturn-return', 'rhea'], ['saturn-return', 'dione'], ['saturn-return', 'phoebe']]) {
     assert.ok(photos.some((p) => p.chapter === chapter && p.asset === asset), `${chapter} shows ${asset}`);
   }
 
@@ -178,7 +206,9 @@ test('Hyperion is a stylised rock with NASA\'s three sizes, and the description 
 
 test('the maps are put on the sphere the right way round: the USGS Cassini maps are west positive and are flipped', () => {
   assert.deepEqual(saturn.assets['titan-color'].convert.longitude, { positive: 'west', leftEdgeDeg: 0 });
-  assert.deepEqual(saturn.assets['tethys-color'].convert.longitude, { positive: 'west', leftEdgeDeg: -180 });
+  // the USGS Tethys mosaic is centred on 180 W (Roatsch et al.): its left edge is 0 W (a left edge of -180 put the Odysseus bracket on Ithaca Chasma)
+  assert.deepEqual(saturn.assets['tethys-color'].convert.longitude, { positive: 'west', leftEdgeDeg: 0 });
+  assert.deepEqual(saturn.assets['mimas-color'].convert, { width: 4096, height: 2048, gray: true, longitude: { positive: 'west', leftEdgeDeg: 0 } });
   assert.deepEqual(saturn.assets['iapetus-color'].convert.longitude, { positive: 'west', leftEdgeDeg: -180 });
   assert.deepEqual(saturn.assets['enceladus-color'].convert.longitude, { positive: 'east', leftEdgeDeg: 0 });
 });

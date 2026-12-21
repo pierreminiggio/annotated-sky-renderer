@@ -4,7 +4,7 @@
   "title": "Exploring Saturn and Its Moons",
   "description": {
     "stop": "Saturn",
-    "note": "Saturn is a flattened sphere at the radii of NASA's fact sheet, with a painted stand-in for its clouds: NASA has published no global cloud map, so the pale bands are a drawing, not data. The rings use NASA's radii (C, B, A and the Cassini Division) and their opacity follows NASA's optical depths; the fine ringlets are drawn, not measured, and the D, F, G and E rings are not. Titan, Iapetus and Tethys come from USGS Cassini mosaics (Titan's at 938 nm, through the haze), Enceladus from a Cassini mosaic filtered to show relief, Mimas from an enhanced-colour Cassini map. Hyperion is a stylised stand-in rock at NASA's three sizes, not a shape model. Everything is at true size and distance: the moons are lined up on one side of Saturn at their orbit radii (their real positions are not shown), each keeps one face to Saturn, and each is lit as if at its own point of its orbit. Rhea, Dione and Phoebe are NASA photographs. Brackets sit at IAU Gazetteer coordinates.",
+    "note": "Saturn is a flattened sphere at the radii of NASA's fact sheet, with a painted stand-in for its clouds: NASA has published no global cloud map, so the pale bands are a drawing, not data. The rings use NASA's radii (C, B, A, Cassini Division and F) and their opacity follows optical depths; fine ringlets are drawn, not measured; D, G and E are too faint to show. Titan, Iapetus and Tethys come from USGS Cassini mosaics (Titan's at 938 nm, through the haze, shown first under a drawn orange haze), Enceladus from a filtered Cassini mosaic, Mimas from a Cassini global map. Hyperion is a stylised stand-in rock at NASA's three sizes. True size and distance: the moons are lined up on one side of Saturn at their orbit radii (their real positions are not shown), each keeps one face to Saturn and is lit as if at its own point of its orbit. Rhea, Dione and Phoebe are NASA photographs. Brackets sit at IAU Gazetteer coordinates.",
     "keywordsParagraph": "Exploring Saturn and its moons: the ringed giant, its rings and the Cassini Division, and the moons Iapetus, Hyperion, Titan with its methane seas, Tethys, Enceladus and its water jets and Mimas with its giant crater.",
     "hashtags": [
       "#saturn",
@@ -76,6 +76,12 @@
           "innerKm": 122340,
           "outerKm": 136780,
           "opacity": 0.5
+        },
+        {
+          "id": "f",
+          "innerKm": 139826,
+          "outerKm": 140612,
+          "opacity": 0.1
         }
       ]
     }
@@ -88,7 +94,7 @@
     "to": {
       "name": "SATURN"
     },
-    "distanceKm": 400000
+    "distanceKm": 500000
   },
   "bodies": {
     "iapetus": {
@@ -158,6 +164,10 @@
         0.0
       ],
       "color": "titan-color",
+      "haze": {
+        "color": "#d98a3a",
+        "opacity": 0.92
+      },
       "parent": {
         "body": "saturn",
         "distanceKm": 1221870
@@ -294,6 +304,12 @@
             "innerKm": 122340,
             "outerKm": 136780,
             "opacity": 0.5
+          },
+          {
+            "id": "f",
+            "innerKm": 139826,
+            "outerKm": 140612,
+            "opacity": 0.1
           }
         ]
       },
@@ -404,14 +420,19 @@
       }
     },
     "mimas-color": {
-      "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA18437.jpg",
+      "url": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA17214.jpg",
       "license": "NASA content, free to use with credit (NASA media usage guidelines)",
-      "credit": "Mimas map: Cassini mosaic in enhanced colour (PIA18437), Paul Schenk, NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute.",
+      "credit": "Mimas map: Cassini global map, June 2017 (PIA17214), NASA/JPL-Caltech/Space Science Institute.",
       "sha256": "",
       "file": "mimas-color.jpg",
       "convert": {
         "width": 4096,
-        "height": 2048
+        "height": 2048,
+        "gray": true,
+        "longitude": {
+          "positive": "west",
+          "leftEdgeDeg": 0
+        }
       }
     },
     "tethys-color": {
@@ -426,7 +447,7 @@
         "height": 2048,
         "longitude": {
           "positive": "west",
-          "leftEdgeDeg": -180
+          "leftEdgeDeg": 0
         }
       }
     },
@@ -581,16 +602,142 @@
     {
       "id": "saturn",
       "title": "Saturn",
-      "duration": 44,
+      "duration": 14,
       "mood": "wonder",
+      "camera": {
+        "from": {
+          "altitudeKm": 450000,
+          "lonDeg": -150,
+          "latDeg": 24
+        },
+        "to": {
+          "altitudeKm": 150000,
+          "lonDeg": -150,
+          "latDeg": 24
+        },
+        "ease": "outCubic"
+      },
+      "lines": [
+        {
+          "at": 1,
+          "text": "> SATURN",
+          "kind": "title"
+        },
+        {
+          "at": 4,
+          "text": "> SATURN: 1.4 BILLION KM FROM THE SUN",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/saturn/facts/"
+        },
+        {
+          "at": 7.5,
+          "text": "> ONE DAY LASTS ABOUT 10.7 HOURS",
+          "kind": "fact",
+          "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+        },
+        {
+          "at": 10.5,
+          "text": "> 274 CONFIRMED MOONS AS OF MARCH 2025",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/saturn/facts/"
+        }
+      ]
+    },
+    {
+      "id": "saturn-rings",
+      "title": "Saturn and its rings",
+      "duration": 28,
+      "mood": "wonder",
+      "inChapterList": false,
+      "camera": {
+        "from": {
+          "altitudeKm": 150000,
+          "lonDeg": -150,
+          "latDeg": 24
+        },
+        "to": {
+          "altitudeKm": 60000,
+          "lonDeg": -165,
+          "latDeg": 16
+        },
+        "ease": "inOutSine"
+      },
+      "photos": [
+        {
+          "at": 1.5,
+          "duration": 7,
+          "asset": "rings-mosaic",
+          "label": "SATURN'S RINGS IN NATURAL COLOUR",
+          "kicker": "NASA IMAGE"
+        },
+        {
+          "at": 14.5,
+          "duration": 6.5,
+          "asset": "ring-spokes",
+          "label": "SPOKES IN THE B RING, CASSINI",
+          "kicker": "NASA IMAGE"
+        },
+        {
+          "at": 21.5,
+          "duration": 6.5,
+          "asset": "shepherd-moons",
+          "label": "PROMETHEUS AND PANDORA, CASSINI",
+          "kicker": "NASA IMAGE"
+        }
+      ],
+      "lines": [
+        {
+          "at": 1,
+          "text": "> THE RINGS REACH 282,000 KM FROM SATURN",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/saturn/facts/"
+        },
+        {
+          "at": 4.5,
+          "text": "> MAIN RINGS: TYPICALLY 10 M THICK",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/saturn/facts/"
+        },
+        {
+          "at": 8,
+          "text": "> BILLIONS OF CHUNKS OF ICE AND ROCK",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/saturn/facts/"
+        },
+        {
+          "at": 11.5,
+          "text": "> THE CASSINI DIVISION: A 4,700 KM GAP",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/saturn/facts/"
+        },
+        {
+          "at": 15,
+          "text": "> FAINT SPOKES STREAK THE B RING",
+          "kind": "fact",
+          "source": "https://www.jpl.nasa.gov/images/pia07731-finally-spokes/"
+        },
+        {
+          "at": 21.5,
+          "text": "> PROMETHEUS AND PANDORA FLANK THE F RING",
+          "kind": "fact",
+          "source": "https://www.jpl.nasa.gov/images/pia07653-close-to-the-shepherd-moons/"
+        }
+      ]
+    },
+    {
+      "id": "saturn-leaving",
+      "title": "Leaving Saturn",
+      "duration": 8,
+      "mood": "calm",
+      "inChapterList": false,
       "ahead": {
         "body": "iapetus"
       },
       "camera": {
         "from": {
-          "altitudeKm": 160000,
-          "lonDeg": -150,
-          "latDeg": 24
+          "altitudeKm": 60000,
+          "lonDeg": -165,
+          "latDeg": 16
         },
         "to": {
           "altitudeKm": 3471883.7,
@@ -601,97 +748,15 @@
       },
       "looks": [
         {
-          "at": 33,
-          "turn": 9,
+          "at": 3.5,
+          "turn": 4,
           "yawDeg": 180,
           "stay": true
         }
       ],
-      "photos": [
-        {
-          "at": 14.5,
-          "duration": 8,
-          "asset": "rings-mosaic",
-          "label": "SATURN'S RINGS IN NATURAL COLOUR",
-          "kicker": "NASA IMAGE"
-        },
-        {
-          "at": 22.5,
-          "duration": 8,
-          "asset": "ring-spokes",
-          "label": "SPOKES IN THE B RING, CASSINI",
-          "kicker": "NASA IMAGE"
-        },
-        {
-          "at": 31,
-          "duration": 8,
-          "asset": "shepherd-moons",
-          "label": "PROMETHEUS AND PANDORA, CASSINI",
-          "kicker": "NASA IMAGE"
-        }
-      ],
       "lines": [
         {
-          "at": 1,
-          "text": "> SATURN",
-          "kind": "title"
-        },
-        {
-          "at": 3.5,
-          "text": "> SATURN: 1.4 BILLION KM FROM THE SUN",
-          "kind": "fact",
-          "source": "https://science.nasa.gov/saturn/facts/"
-        },
-        {
-          "at": 7,
-          "text": "> ONE DAY LASTS ABOUT 10.7 HOURS",
-          "kind": "fact",
-          "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
-        },
-        {
-          "at": 10.5,
-          "text": "> 274 CONFIRMED MOONS AS OF MARCH 2025",
-          "kind": "fact",
-          "source": "https://science.nasa.gov/saturn/facts/"
-        },
-        {
-          "at": 14,
-          "text": "> THE RINGS REACH 282,000 KM FROM SATURN",
-          "kind": "fact",
-          "source": "https://science.nasa.gov/saturn/facts/"
-        },
-        {
-          "at": 18,
-          "text": "> MAIN RINGS: TYPICALLY 10 M THICK",
-          "kind": "fact",
-          "source": "https://science.nasa.gov/saturn/facts/"
-        },
-        {
-          "at": 22,
-          "text": "> BILLIONS OF CHUNKS OF ICE AND ROCK",
-          "kind": "fact",
-          "source": "https://science.nasa.gov/saturn/facts/"
-        },
-        {
-          "at": 26,
-          "text": "> THE CASSINI DIVISION: A 4,700 KM GAP",
-          "kind": "fact",
-          "source": "https://science.nasa.gov/saturn/facts/"
-        },
-        {
-          "at": 29.5,
-          "text": "> FAINT SPOKES STREAK THE B RING",
-          "kind": "fact",
-          "source": "https://www.jpl.nasa.gov/images/pia07731-finally-spokes/"
-        },
-        {
-          "at": 33.5,
-          "text": "> PROMETHEUS AND PANDORA FLANK THE F RING",
-          "kind": "fact",
-          "source": "https://www.jpl.nasa.gov/images/pia07653-close-to-the-shepherd-moons/"
-        },
-        {
-          "at": 38,
+          "at": 0.8,
           "text": "> NEXT STOP: IAPETUS",
           "kind": "status"
         }
@@ -733,12 +798,9 @@
     {
       "id": "iapetus",
       "title": "Iapetus",
-      "duration": 30,
+      "duration": 21,
       "mood": "deep",
-      "body": "iapetus",
-      "ahead": {
-        "body": "hyperion"
-      },
+      "inChapterList": false,
       "camera": {
         "from": {
           "altitudeKm": 1100,
@@ -746,20 +808,33 @@
           "latDeg": 5
         },
         "to": {
-          "altitudeKm": 2053050.7,
-          "lonDeg": -360,
-          "latDeg": 0
+          "altitudeKm": 1100,
+          "lonDeg": -120,
+          "latDeg": 5
         },
-        "ease": "inOutCubic"
+        "ease": "inOutSine"
       },
-      "looks": [
+      "lines": [
         {
-          "at": 20,
-          "turn": 8,
-          "yawDeg": 180,
-          "stay": true
+          "at": 1.5,
+          "text": "> ONE HEMISPHERE AS DARK AS COAL",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/saturn/moons/iapetus/"
+        },
+        {
+          "at": 6.5,
+          "text": "> EQUATORIAL RIDGE: ABOUT 20 KM WIDE",
+          "kind": "fact",
+          "source": "https://www.jpl.nasa.gov/images/pia06166-encountering-iapetus/"
+        },
+        {
+          "at": 13,
+          "text": "> THE OTHER HEMISPHERE IS MUCH BRIGHTER",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/saturn/moons/iapetus/"
         }
       ],
+      "body": "iapetus",
       "targets": [
         {
           "at": 2.2,
@@ -784,32 +859,46 @@
           "label": "IAPETUS AND ITS EQUATORIAL RIDGE",
           "kicker": "NASA IMAGE"
         }
+      ]
+    },
+    {
+      "id": "iapetus-leaving",
+      "title": "Leaving Iapetus",
+      "duration": 8,
+      "mood": "calm",
+      "inChapterList": false,
+      "ahead": {
+        "body": "hyperion"
+      },
+      "camera": {
+        "from": {
+          "altitudeKm": 1100,
+          "lonDeg": -120,
+          "latDeg": 5
+        },
+        "to": {
+          "altitudeKm": 2053050.7,
+          "lonDeg": 0,
+          "latDeg": 0
+        },
+        "ease": "inOutSine"
+      },
+      "looks": [
+        {
+          "at": 3.5,
+          "turn": 4,
+          "yawDeg": 180,
+          "stay": true
+        }
       ],
       "lines": [
         {
-          "at": 1.5,
-          "text": "> ONE HEMISPHERE AS DARK AS COAL",
-          "kind": "fact",
-          "source": "https://science.nasa.gov/saturn/moons/iapetus/"
-        },
-        {
-          "at": 6.5,
-          "text": "> EQUATORIAL RIDGE: ABOUT 20 KM WIDE",
-          "kind": "fact",
-          "source": "https://www.jpl.nasa.gov/images/pia06166-encountering-iapetus/"
-        },
-        {
-          "at": 13,
-          "text": "> THE OTHER HEMISPHERE IS MUCH BRIGHTER",
-          "kind": "fact",
-          "source": "https://science.nasa.gov/saturn/moons/iapetus/"
-        },
-        {
-          "at": 24,
+          "at": 0.8,
           "text": "> NEXT STOP: HYPERION",
           "kind": "status"
         }
-      ]
+      ],
+      "body": "iapetus"
     },
     {
       "id": "hyperion-approach",
@@ -847,12 +936,9 @@
     {
       "id": "hyperion",
       "title": "Hyperion",
-      "duration": 22,
+      "duration": 15,
       "mood": "deep",
-      "body": "hyperion",
-      "ahead": {
-        "body": "titan"
-      },
+      "inChapterList": false,
       "camera": {
         "from": {
           "altitudeKm": 320,
@@ -860,29 +946,12 @@
           "latDeg": 12
         },
         "to": {
-          "altitudeKm": 196350.2,
-          "lonDeg": 0,
-          "latDeg": 0
+          "altitudeKm": 320,
+          "lonDeg": -40,
+          "latDeg": 8
         },
         "ease": "inOutSine"
       },
-      "looks": [
-        {
-          "at": 11,
-          "turn": 7,
-          "yawDeg": 180,
-          "stay": true
-        }
-      ],
-      "photos": [
-        {
-          "at": 6.5,
-          "duration": 8,
-          "asset": "hyperion-sponge",
-          "label": "HYPERION, A TUMBLING MOON",
-          "kicker": "NASA IMAGE"
-        }
-      ],
       "lines": [
         {
           "at": 1,
@@ -901,13 +970,57 @@
           "text": "> IT TUMBLES CHAOTICALLY THROUGH SPACE",
           "kind": "fact",
           "source": "https://science.nasa.gov/saturn/moons/hyperion/"
-        },
+        }
+      ],
+      "body": "hyperion",
+      "photos": [
         {
-          "at": 18,
+          "at": 6.5,
+          "duration": 8,
+          "asset": "hyperion-sponge",
+          "label": "HYPERION, A TUMBLING MOON",
+          "kicker": "NASA IMAGE"
+        }
+      ]
+    },
+    {
+      "id": "hyperion-leaving",
+      "title": "Leaving Hyperion",
+      "duration": 8,
+      "mood": "calm",
+      "inChapterList": false,
+      "ahead": {
+        "body": "titan"
+      },
+      "camera": {
+        "from": {
+          "altitudeKm": 320,
+          "lonDeg": -40,
+          "latDeg": 8
+        },
+        "to": {
+          "altitudeKm": 196350.2,
+          "lonDeg": 0,
+          "latDeg": 0
+        },
+        "ease": "inOutSine"
+      },
+      "looks": [
+        {
+          "at": 3.5,
+          "turn": 4,
+          "yawDeg": 180,
+          "stay": true
+        }
+      ],
+      "lines": [
+        {
+          "at": 0.8,
           "text": "> NEXT STOP: TITAN",
           "kind": "status"
         }
-      ]
+      ],
+      "body": "hyperion"
     },
     {
       "id": "titan-approach",
@@ -945,9 +1058,9 @@
     {
       "id": "titan",
       "title": "Titan",
-      "duration": 20,
+      "duration": 24,
       "mood": "wonder",
-      "body": "titan",
+      "inChapterList": false,
       "camera": {
         "from": {
           "altitudeKm": 4000,
@@ -961,62 +1074,83 @@
         },
         "ease": "inOutSine"
       },
-      "targets": [
-        {
-          "at": 9.5,
-          "lonDeg": 50,
-          "latDeg": 68,
-          "radiusKm": 250,
-          "duration": 8
-        },
-        {
-          "at": 9.5,
-          "lonDeg": 112.1,
-          "latDeg": 79.7,
-          "radiusKm": 120,
-          "duration": 8
-        },
-        {
-          "at": 9.5,
-          "lonDeg": 20.3,
-          "latDeg": 85.1,
-          "radiusKm": 90,
-          "duration": 8
-        }
-      ],
       "lines": [
         {
-          "at": 1.5,
+          "at": 1.2,
           "text": "> TITAN: LARGER THAN THE PLANET MERCURY",
           "kind": "fact",
           "source": "https://science.nasa.gov/saturn/moons/titan/facts"
         },
         {
-          "at": 5,
+          "at": 4.5,
           "text": "> THE ONLY MOON WITH A SUBSTANTIAL ATMOSPHERE",
           "kind": "fact",
           "source": "https://science.nasa.gov/saturn/moons/titan/"
         },
         {
-          "at": 9,
+          "at": 8,
+          "text": "> AN ORANGE, SMOG-LIKE HAZE",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/saturn/moons/titan/facts"
+        },
+        {
+          "at": 14.5,
+          "text": "> THE 938 NM IMAGER SEES THROUGH THE HAZE",
+          "kind": "status"
+        },
+        {
+          "at": 17.5,
           "text": "> THE ONLY PLACE BESIDES EARTH WITH SURFACE LIQUIDS",
           "kind": "fact",
           "source": "https://science.nasa.gov/saturn/moons/titan/"
+        }
+      ],
+      "body": "titan",
+      "haze": {
+        "from": 1,
+        "to": 0,
+        "at": 14,
+        "duration": 3
+      },
+      "targets": [
+        {
+          "at": 18.5,
+          "lonDeg": 50,
+          "latDeg": 68,
+          "radiusKm": 250,
+          "duration": 5.5
         },
         {
-          "at": 14,
-          "text": "> RIVERS, LAKES AND SEAS OF METHANE AND ETHANE",
-          "kind": "fact",
-          "source": "https://science.nasa.gov/saturn/moons/titan/"
+          "at": 18.5,
+          "lonDeg": 112.1,
+          "latDeg": 79.7,
+          "radiusKm": 120,
+          "duration": 5.5
+        },
+        {
+          "at": 18.5,
+          "lonDeg": 20.3,
+          "latDeg": 85.1,
+          "radiusKm": 90,
+          "duration": 5.5
+        }
+      ],
+      "photos": [
+        {
+          "at": 7.5,
+          "duration": 7,
+          "asset": "titan-haze",
+          "label": "TITAN'S ORANGE AND BLUE HAZES",
+          "kicker": "NASA IMAGE"
         }
       ]
     },
     {
       "id": "titan-surface",
       "title": "Titan: the surface",
-      "duration": 15,
+      "duration": 18,
       "mood": "wonder",
-      "body": "titan",
+      "inChapterList": false,
       "camera": {
         "from": {
           "altitudeKm": 3900,
@@ -1030,9 +1164,34 @@
         },
         "ease": "outCubic"
       },
+      "lines": [
+        {
+          "at": 1,
+          "text": "> RIVERS, LAKES AND SEAS OF METHANE AND ETHANE",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/saturn/moons/titan/"
+        },
+        {
+          "at": 5,
+          "text": "> DARK DUNES FORM MAINLY AROUND THE EQUATOR",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/saturn/moons/titan/facts"
+        },
+        {
+          "at": 10.5,
+          "text": "> KRAKEN MARE: ABOUT 1,170 KM ACROSS",
+          "kind": "fact",
+          "source": "https://planetarynames.wr.usgs.gov/Feature/14399"
+        }
+      ],
+      "body": "titan",
+      "haze": {
+        "from": 0,
+        "to": 0
+      },
       "targets": [
         {
-          "at": 9,
+          "at": 5,
           "lonDeg": 105,
           "latDeg": -5,
           "radiusKm": 150,
@@ -1041,39 +1200,20 @@
       ],
       "photos": [
         {
-          "at": 0.8,
-          "duration": 7.5,
-          "asset": "titan-haze",
-          "label": "TITAN'S ORANGE AND BLUE HAZES",
+          "at": 10.5,
+          "duration": 7,
+          "asset": "titan-lakes",
+          "label": "KRAKEN AND LIGEIA MARE, CASSINI",
           "kicker": "NASA IMAGE"
-        }
-      ],
-      "lines": [
-        {
-          "at": 1,
-          "text": "> AN ORANGE, SMOG-LIKE HAZE",
-          "kind": "fact",
-          "source": "https://science.nasa.gov/saturn/moons/titan/facts"
-        },
-        {
-          "at": 5,
-          "text": "> THIS MAP SEES THROUGH THE HAZE",
-          "kind": "status"
-        },
-        {
-          "at": 9,
-          "text": "> DARK DUNES FORM MAINLY AROUND THE EQUATOR",
-          "kind": "fact",
-          "source": "https://science.nasa.gov/saturn/moons/titan/facts"
         }
       ]
     },
     {
       "id": "titan-leaving",
       "title": "Leaving Titan",
-      "duration": 14,
+      "duration": 8,
       "mood": "calm",
-      "body": "titan",
+      "inChapterList": false,
       "ahead": {
         "body": "tethys"
       },
@@ -1092,34 +1232,24 @@
       },
       "looks": [
         {
-          "at": 5.5,
-          "turn": 6,
+          "at": 3.5,
+          "turn": 4,
           "yawDeg": 180,
           "stay": true
         }
       ],
-      "photos": [
-        {
-          "at": 1,
-          "duration": 7,
-          "asset": "titan-lakes",
-          "label": "KRAKEN AND LIGEIA MARE, CASSINI",
-          "kicker": "NASA IMAGE"
-        }
-      ],
       "lines": [
         {
-          "at": 1.2,
-          "text": "> KRAKEN MARE: ABOUT 1,170 KM ACROSS",
-          "kind": "fact",
-          "source": "https://planetarynames.wr.usgs.gov/Feature/14399"
-        },
-        {
-          "at": 9.5,
+          "at": 0.8,
           "text": "> NEXT STOP: TETHYS",
           "kind": "status"
         }
-      ]
+      ],
+      "body": "titan",
+      "haze": {
+        "from": 0,
+        "to": 0
+      }
     },
     {
       "id": "tethys-approach",
@@ -1157,12 +1287,9 @@
     {
       "id": "tethys",
       "title": "Tethys",
-      "duration": 22,
+      "duration": 19,
       "mood": "calm",
-      "body": "tethys",
-      "ahead": {
-        "body": "enceladus"
-      },
+      "inChapterList": false,
       "camera": {
         "from": {
           "altitudeKm": 850,
@@ -1170,20 +1297,27 @@
           "latDeg": 30
         },
         "to": {
-          "altitudeKm": 49856.8,
-          "lonDeg": 0,
-          "latDeg": 0
+          "altitudeKm": 850,
+          "lonDeg": -60,
+          "latDeg": 20
         },
-        "ease": "inOutCubic"
+        "ease": "inOutSine"
       },
-      "looks": [
+      "lines": [
         {
-          "at": 12,
-          "turn": 7,
-          "yawDeg": 180,
-          "stay": true
+          "at": 1.2,
+          "text": "> ODYSSEUS CRATER: 400 KM ACROSS",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/saturn/moons/tethys/"
+        },
+        {
+          "at": 5.5,
+          "text": "> THE MOST STRIKING FEATURE OF TETHYS",
+          "kind": "fact",
+          "source": "https://www.jpl.nasa.gov/images/pia21613-mighty-odysseus/"
         }
       ],
+      "body": "tethys",
       "targets": [
         {
           "at": 2.2,
@@ -1201,26 +1335,46 @@
           "label": "ODYSSEUS CRATER, SEEN BY CASSINI",
           "kicker": "NASA IMAGE"
         }
+      ]
+    },
+    {
+      "id": "tethys-leaving",
+      "title": "Leaving Tethys",
+      "duration": 8,
+      "mood": "calm",
+      "inChapterList": false,
+      "ahead": {
+        "body": "enceladus"
+      },
+      "camera": {
+        "from": {
+          "altitudeKm": 850,
+          "lonDeg": -60,
+          "latDeg": 20
+        },
+        "to": {
+          "altitudeKm": 49856.8,
+          "lonDeg": 0,
+          "latDeg": 0
+        },
+        "ease": "inOutSine"
+      },
+      "looks": [
+        {
+          "at": 3.5,
+          "turn": 4,
+          "yawDeg": 180,
+          "stay": true
+        }
       ],
       "lines": [
         {
-          "at": 1.2,
-          "text": "> ODYSSEUS CRATER: 400 KM ACROSS",
-          "kind": "fact",
-          "source": "https://science.nasa.gov/saturn/moons/tethys/"
-        },
-        {
-          "at": 5.5,
-          "text": "> THE MOST STRIKING FEATURE OF TETHYS",
-          "kind": "fact",
-          "source": "https://www.jpl.nasa.gov/images/pia21613-mighty-odysseus/"
-        },
-        {
-          "at": 18,
+          "at": 0.8,
           "text": "> NEXT STOP: ENCELADUS",
           "kind": "status"
         }
-      ]
+      ],
+      "body": "tethys"
     },
     {
       "id": "enceladus-approach",
@@ -1258,12 +1412,9 @@
     {
       "id": "enceladus",
       "title": "Enceladus",
-      "duration": 26,
+      "duration": 22,
       "mood": "deep",
-      "body": "enceladus",
-      "ahead": {
-        "body": "mimas"
-      },
+      "inChapterList": false,
       "camera": {
         "from": {
           "altitudeKm": 400,
@@ -1271,20 +1422,51 @@
           "latDeg": -80
         },
         "to": {
-          "altitudeKm": 44049.7,
-          "lonDeg": 0,
-          "latDeg": 0
+          "altitudeKm": 400,
+          "lonDeg": -20,
+          "latDeg": -75
         },
         "ease": "inOutSine"
       },
-      "looks": [
+      "lines": [
         {
-          "at": 13,
-          "turn": 7,
-          "yawDeg": 180,
-          "stay": true
+          "at": 1,
+          "text": "> ENCELADUS: ONLY ABOUT 500 KM ACROSS",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/saturn/moons/enceladus/"
+        },
+        {
+          "at": 4.5,
+          "text": "> JETS ERUPT FROM FRACTURES NEAR THE SOUTH POLE",
+          "kind": "fact",
+          "source": "https://www.jpl.nasa.gov/images/pia10352-tiger-stripes-on-enceladus-fracture-zones-and-plumes-sources/"
+        },
+        {
+          "at": 8,
+          "text": "> ITS JETS FEED SATURN'S E RING",
+          "kind": "fact",
+          "source": "https://www.jpl.nasa.gov/images/pia08163-the-enceladus-ring/"
+        },
+        {
+          "at": 11.5,
+          "text": "> A SUBSURFACE SALTWATER OCEAN",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/saturn/moons/enceladus/"
+        },
+        {
+          "at": 15,
+          "text": "> PLUME ORGANICS: 20X DENSER THAN EXPECTED",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/saturn/moons/enceladus/"
+        },
+        {
+          "at": 18.5,
+          "text": "> LIKELY VENTS RELEASE HOT WATER TO ITS OCEAN",
+          "kind": "fact",
+          "source": "https://science.nasa.gov/saturn/moons/enceladus/"
         }
       ],
+      "body": "enceladus",
       "targets": [
         {
           "at": 5.2,
@@ -1323,44 +1505,46 @@
           "label": "WATER JETS AT THE SOUTH POLE",
           "kicker": "NASA IMAGE"
         }
+      ]
+    },
+    {
+      "id": "enceladus-leaving",
+      "title": "Leaving Enceladus",
+      "duration": 8,
+      "mood": "calm",
+      "inChapterList": false,
+      "ahead": {
+        "body": "mimas"
+      },
+      "camera": {
+        "from": {
+          "altitudeKm": 400,
+          "lonDeg": -20,
+          "latDeg": -75
+        },
+        "to": {
+          "altitudeKm": 44049.7,
+          "lonDeg": 0,
+          "latDeg": 0
+        },
+        "ease": "inOutSine"
+      },
+      "looks": [
+        {
+          "at": 3.5,
+          "turn": 4,
+          "yawDeg": 180,
+          "stay": true
+        }
       ],
       "lines": [
         {
-          "at": 1,
-          "text": "> ENCELADUS: ONLY ABOUT 500 KM ACROSS",
-          "kind": "fact",
-          "source": "https://science.nasa.gov/saturn/moons/enceladus/"
-        },
-        {
-          "at": 5,
-          "text": "> JETS ERUPT FROM FRACTURES NEAR THE SOUTH POLE",
-          "kind": "fact",
-          "source": "https://www.jpl.nasa.gov/images/pia10352-tiger-stripes-on-enceladus-fracture-zones-and-plumes-sources/"
-        },
-        {
-          "at": 11.5,
-          "text": "> A SUBSURFACE SALTWATER OCEAN",
-          "kind": "fact",
-          "source": "https://science.nasa.gov/saturn/moons/enceladus/"
-        },
-        {
-          "at": 15,
-          "text": "> PLUME ORGANICS: 20X DENSER THAN EXPECTED",
-          "kind": "fact",
-          "source": "https://science.nasa.gov/saturn/moons/enceladus/"
-        },
-        {
-          "at": 19,
-          "text": "> LIKELY VENTS RELEASE HOT WATER TO ITS OCEAN",
-          "kind": "fact",
-          "source": "https://science.nasa.gov/saturn/moons/enceladus/"
-        },
-        {
-          "at": 23.2,
+          "at": 0.8,
           "text": "> NEXT: MIMAS",
           "kind": "status"
         }
-      ]
+      ],
+      "body": "enceladus"
     },
     {
       "id": "mimas-approach",
@@ -1398,12 +1582,9 @@
     {
       "id": "mimas",
       "title": "Mimas",
-      "duration": 22,
+      "duration": 19,
       "mood": "deep",
-      "body": "mimas",
-      "ahead": {
-        "body": "saturn"
-      },
+      "inChapterList": false,
       "camera": {
         "from": {
           "altitudeKm": 330,
@@ -1411,38 +1592,12 @@
           "latDeg": 12
         },
         "to": {
-          "altitudeKm": 27089.8,
-          "lonDeg": 0,
-          "latDeg": 0
+          "altitudeKm": 330,
+          "lonDeg": -60,
+          "latDeg": 5
         },
         "ease": "inOutSine"
       },
-      "looks": [
-        {
-          "at": 11,
-          "turn": 7,
-          "yawDeg": 180,
-          "stay": true
-        }
-      ],
-      "targets": [
-        {
-          "at": 4.2,
-          "lonDeg": -111.76,
-          "latDeg": -1.38,
-          "radiusKm": 65,
-          "duration": 6
-        }
-      ],
-      "photos": [
-        {
-          "at": 11,
-          "duration": 7,
-          "asset": "mimas-herschel",
-          "label": "HERSCHEL CRATER, SEEN BY CASSINI",
-          "kicker": "NASA IMAGE"
-        }
-      ],
       "lines": [
         {
           "at": 1,
@@ -1461,18 +1616,71 @@
           "text": "> IT MAKES MIMAS LOOK LIKE THE DEATH STAR",
           "kind": "fact",
           "source": "https://science.nasa.gov/saturn/moons/mimas/"
-        },
+        }
+      ],
+      "body": "mimas",
+      "targets": [
         {
-          "at": 18,
-          "text": "> NEXT STOP: SATURN",
-          "kind": "status"
+          "at": 4.2,
+          "lonDeg": -111.76,
+          "latDeg": -1.38,
+          "radiusKm": 65,
+          "duration": 6
+        }
+      ],
+      "photos": [
+        {
+          "at": 11,
+          "duration": 7,
+          "asset": "mimas-herschel",
+          "label": "HERSCHEL CRATER, SEEN BY CASSINI",
+          "kicker": "NASA IMAGE"
         }
       ]
     },
     {
+      "id": "mimas-leaving",
+      "title": "Leaving Mimas",
+      "duration": 8,
+      "mood": "calm",
+      "inChapterList": false,
+      "ahead": {
+        "body": "saturn"
+      },
+      "camera": {
+        "from": {
+          "altitudeKm": 330,
+          "lonDeg": -60,
+          "latDeg": 5
+        },
+        "to": {
+          "altitudeKm": 27089.8,
+          "lonDeg": 0,
+          "latDeg": 0
+        },
+        "ease": "inOutSine"
+      },
+      "looks": [
+        {
+          "at": 3.5,
+          "turn": 4,
+          "yawDeg": 180,
+          "stay": true
+        }
+      ],
+      "lines": [
+        {
+          "at": 0.8,
+          "text": "> NEXT STOP: SATURN",
+          "kind": "status"
+        }
+      ],
+      "body": "mimas"
+    },
+    {
       "id": "saturn-return",
       "title": "Back to Saturn",
-      "duration": 34,
+      "duration": 30,
       "mood": "calm",
       "body": "saturn",
       "camera": {
@@ -1490,21 +1698,21 @@
       },
       "photos": [
         {
-          "at": 3,
+          "at": 2.5,
           "duration": 7,
           "asset": "rhea",
           "label": "RHEA IN NATURAL COLOUR",
           "kicker": "NASA IMAGE"
         },
         {
-          "at": 11,
+          "at": 9.5,
           "duration": 7,
           "asset": "dione",
           "label": "THE WISPS OF DIONE",
           "kicker": "NASA IMAGE"
         },
         {
-          "at": 19,
+          "at": 16.5,
           "duration": 7,
           "asset": "phoebe",
           "label": "PHOEBE, SEEN BY CASSINI",
@@ -1513,29 +1721,29 @@
       ],
       "lines": [
         {
-          "at": 1.5,
+          "at": 1.2,
           "text": "> ALSO WORTH A VISIT: RHEA",
           "kind": "status"
         },
         {
-          "at": 10.5,
+          "at": 9,
           "text": "> DIONE: FRESH FRACTURES CALLED WISPS",
           "kind": "fact",
           "source": "https://www.jpl.nasa.gov/images/pia17149-the-wisps-of-dione/"
         },
         {
-          "at": 18.5,
+          "at": 16,
           "text": "> PHOEBE: MOST LIKELY A CAPTURED OBJECT",
           "kind": "fact",
           "source": "https://science.nasa.gov/saturn/moons/phoebe/"
         },
         {
-          "at": 27.2,
+          "at": 24,
           "text": "> END OF TRANSMISSION",
           "kind": "status"
         },
         {
-          "at": 30,
+          "at": 26.5,
           "text": "> ANNOTATED SKY",
           "kind": "title"
         }
@@ -1549,24 +1757,29 @@
       "at": 0
     },
     {
-      "name": "rings-photo",
+      "name": "arriving",
       "chapter": "saturn",
-      "at": 17
+      "at": 9
+    },
+    {
+      "name": "rings-photo",
+      "chapter": "saturn-rings",
+      "at": 4
     },
     {
       "name": "rings-view",
-      "chapter": "saturn",
+      "chapter": "saturn-rings",
       "at": 12
     },
     {
-      "name": "pulling-away",
-      "chapter": "saturn",
-      "at": 30
+      "name": "f-ring",
+      "chapter": "saturn-rings",
+      "at": 24
     },
     {
       "name": "turning-to-iapetus",
-      "chapter": "saturn",
-      "at": 40
+      "chapter": "saturn-leaving",
+      "at": 6.5
     },
     {
       "name": "iapetus-with-saturn",
@@ -1594,19 +1807,29 @@
       "at": 4
     },
     {
-      "name": "seas-brackets",
+      "name": "titan-as-seen",
       "chapter": "titan",
-      "at": 13
+      "at": 5
     },
     {
       "name": "titan-haze-photo",
-      "chapter": "titan-surface",
-      "at": 4
+      "chapter": "titan",
+      "at": 10
+    },
+    {
+      "name": "titan-lifting",
+      "chapter": "titan",
+      "at": 15.5
+    },
+    {
+      "name": "seas-brackets",
+      "chapter": "titan",
+      "at": 21
     },
     {
       "name": "dunes-bracket",
       "chapter": "titan-surface",
-      "at": 11
+      "at": 7
     },
     {
       "name": "odysseus-bracket",
@@ -1635,8 +1858,8 @@
     },
     {
       "name": "turning-to-saturn",
-      "chapter": "mimas",
-      "at": 17
+      "chapter": "mimas-leaving",
+      "at": 6.5
     },
     {
       "name": "saturn-return",
@@ -1646,12 +1869,12 @@
     {
       "name": "phoebe",
       "chapter": "saturn-return",
-      "at": 22
+      "at": 20
     },
     {
       "name": "end",
       "chapter": "saturn-return",
-      "at": 33
+      "at": 29
     }
   ],
   "translations": {
@@ -1659,7 +1882,7 @@
       "title": "Explorando Saturno y sus lunas",
       "description": {
         "stop": "Saturno",
-        "note": "Saturno es una esfera achatada con los radios de la ficha técnica de la NASA, con nubes pintadas: la NASA no ha publicado un mapa global de ellas, así que las bandas pálidas son un dibujo, no datos. Los anillos usan los radios de la NASA (C, B, A y División Cassini) y su opacidad sigue sus profundidades ópticas; los anillitos son dibujados y los anillos D, F, G y E no se dibujan. Titán, Japeto y Tetis salen de mosaicos de Cassini del USGS (el de Titán a 938 nm, a través de la bruma), Encélado de un mosaico filtrado para mostrar el relieve y Mimas de un mapa en color realzado. Hiperión: roca estilizada con los tres tamaños de la NASA, no un modelo de forma. Todo a tamaño y distancia reales: las lunas se alinean a un lado de Saturno (no se muestran sus posiciones reales), cada una da siempre la misma cara a Saturno y está iluminada como si estuviera en su propio punto de la órbita. Recuadros: coordenadas del Gazetteer de la UAI.",
+        "note": "Saturno es una esfera achatada con los radios de la NASA, con nubes pintadas: la NASA no ha publicado un mapa global de ellas, así que las bandas pálidas son un dibujo, no datos. Los anillos usan los radios de la NASA (C, B, A, División Cassini y F) y su opacidad sigue sus profundidades ópticas; los anillitos son dibujados; D, G y E son demasiado tenues. Titán, Japeto y Tetis salen de mosaicos de Cassini del USGS (el de Titán a 938 nm, a través de la bruma, que se muestra antes bajo una bruma naranja dibujada), Encélado de un mosaico filtrado y Mimas de un mapa global de Cassini. Hiperión: roca estilizada con los tres tamaños de la NASA. Tamaño y distancia reales: las lunas se alinean a un lado de Saturno (no se muestran sus posiciones reales), cada una da siempre la misma cara a Saturno y está iluminada como si estuviera en su propio punto de la órbita. Recuadros: coordenadas de la UAI.",
         "keywordsParagraph": "Explorando Saturno y sus lunas: sus anillos y la División Cassini, y las lunas Japeto, de dos caras, la esponjosa Hiperión, Titán con sus mares de metano, Tetis, Encélado y sus chorros de agua y Mimas con su cráter gigante.",
         "hashtags": [
           "#saturno",
@@ -1692,7 +1915,7 @@
           "credit": "Mapa de Encélado: mosaico de Cassini con filtro de paso alto, Bland et al. 2018, NASA/JPL-Caltech/Space Science Institute, USGS."
         },
         "mimas-color": {
-          "credit": "Mapa de Mimas: mosaico de Cassini en color realzado (PIA18437), Paul Schenk, NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute."
+          "credit": "Mapa de Mimas: mapa global de Cassini, junio de 2017 (PIA17214), NASA/JPL-Caltech/Space Science Institute."
         },
         "tethys-color": {
           "credit": "Mapa de Tetis: mosaico de Cassini, Roatsch et al., NASA/JPL/Space Science Institute, USGS."
@@ -1857,14 +2080,18 @@
             "> SATURNO",
             "> SATURNO: A 1,4 MIL MILLONES DE KM DEL SOL",
             "> UN DÍA DURA UNAS 10,7 HORAS",
-            "> 274 LUNAS CONFIRMADAS EN MARZO DE 2025",
+            "> 274 LUNAS CONFIRMADAS EN MARZO DE 2025"
+          ]
+        },
+        "saturn-rings": {
+          "title": "Saturno y sus anillos",
+          "lines": [
             "> LOS ANILLOS LLEGAN A 282.000 KM DE SATURNO",
             "> ANILLOS PRINCIPALES: UNOS 10 M DE GROSOR",
             "> MILES DE MILLONES DE TROZOS DE HIELO Y ROCA",
             "> DIVISIÓN CASSINI: UN HUECO DE 4.700 KM",
             "> TENUES RADIOS RAYAN EL ANILLO B",
-            "> PROMETEO Y PANDORA FLANQUEAN EL ANILLO F",
-            "> PRÓXIMA PARADA: JAPETO"
+            "> PROMETEO Y PANDORA FLANQUEAN EL ANILLO F"
           ],
           "photos": [
             {
@@ -1876,6 +2103,12 @@
             {
               "label": "PROMETEO Y PANDORA, CASSINI"
             }
+          ]
+        },
+        "saturn-leaving": {
+          "title": "Dejando Saturno",
+          "lines": [
+            "> PRÓXIMA PARADA: JAPETO"
           ]
         },
         "iapetus-approach": {
@@ -1890,13 +2123,18 @@
           "lines": [
             "> UN HEMISFERIO TAN OSCURO COMO EL CARBÓN",
             "> CRESTA ECUATORIAL: UNOS 20 KM DE ANCHO",
-            "> EL OTRO HEMISFERIO ES MUCHO MÁS BRILLANTE",
-            "> PRÓXIMA PARADA: HIPERIÓN"
+            "> EL OTRO HEMISFERIO ES MUCHO MÁS BRILLANTE"
           ],
           "photos": [
             {
               "label": "JAPETO Y SU CRESTA ECUATORIAL"
             }
+          ]
+        },
+        "iapetus-leaving": {
+          "title": "Dejando Japeto",
+          "lines": [
+            "> PRÓXIMA PARADA: HIPERIÓN"
           ]
         },
         "hyperion-approach": {
@@ -1911,13 +2149,18 @@
           "lines": [
             "> HIPERIÓN: 410 X 260 X 220 KM",
             "> PARECE UNA ESPONJA O UN AVISPERO",
-            "> GIRA CAÓTICAMENTE POR EL ESPACIO",
-            "> PRÓXIMA PARADA: TITÁN"
+            "> GIRA CAÓTICAMENTE POR EL ESPACIO"
           ],
           "photos": [
             {
               "label": "HIPERIÓN, UNA LUNA QUE GIRA SIN RUMBO"
             }
+          ]
+        },
+        "hyperion-leaving": {
+          "title": "Dejando Hiperión",
+          "lines": [
+            "> PRÓXIMA PARADA: TITÁN"
           ]
         },
         "titan-approach": {
@@ -1932,16 +2175,9 @@
           "lines": [
             "> TITÁN: MÁS GRANDE QUE EL PLANETA MERCURIO",
             "> LA ÚNICA LUNA CON UNA ATMÓSFERA SUSTANCIAL",
-            "> EL ÚNICO LUGAR, ADEMÁS DE LA TIERRA, CON LÍQUIDOS",
-            "> RÍOS, LAGOS Y MARES DE METANO Y ETANO"
-          ]
-        },
-        "titan-surface": {
-          "title": "Titán: la superficie",
-          "lines": [
             "> UNA BRUMA ANARANJADA, COMO EL SMOG",
-            "> ESTE MAPA VE A TRAVÉS DE LA BRUMA",
-            "> DUNAS OSCURAS, SOBRE TODO EN TORNO AL ECUADOR"
+            "> EL OBTURADOR DE 938 NM VE A TRAVÉS DE LA BRUMA",
+            "> EL ÚNICO LUGAR, ADEMÁS DE LA TIERRA, CON LÍQUIDOS"
           ],
           "photos": [
             {
@@ -1949,16 +2185,23 @@
             }
           ]
         },
-        "titan-leaving": {
-          "title": "Dejando Titán",
+        "titan-surface": {
+          "title": "Titán: la superficie",
           "lines": [
-            "> MAR KRAKEN: UNOS 1.170 KM DE LARGO",
-            "> PRÓXIMA PARADA: TETIS"
+            "> RÍOS, LAGOS Y MARES DE METANO Y ETANO",
+            "> DUNAS OSCURAS, SOBRE TODO EN TORNO AL ECUADOR",
+            "> MAR KRAKEN: UNOS 1.170 KM DE LARGO"
           ],
           "photos": [
             {
               "label": "MARES KRAKEN Y LIGEIA, CASSINI"
             }
+          ]
+        },
+        "titan-leaving": {
+          "title": "Dejando Titán",
+          "lines": [
+            "> PRÓXIMA PARADA: TETIS"
           ]
         },
         "tethys-approach": {
@@ -1972,13 +2215,18 @@
           "title": "Tetis",
           "lines": [
             "> CRÁTER ODISEO: 400 KM DE DIÁMETRO",
-            "> LO MÁS LLAMATIVO DE TETIS",
-            "> PRÓXIMA PARADA: ENCÉLADO"
+            "> LO MÁS LLAMATIVO DE TETIS"
           ],
           "photos": [
             {
               "label": "CRÁTER ODISEO, VISTO POR CASSINI"
             }
+          ]
+        },
+        "tethys-leaving": {
+          "title": "Dejando Tetis",
+          "lines": [
+            "> PRÓXIMA PARADA: ENCÉLADO"
           ]
         },
         "enceladus-approach": {
@@ -1993,15 +2241,21 @@
           "lines": [
             "> ENCÉLADO: SOLO UNOS 500 KM DE DIÁMETRO",
             "> CHORROS BROTAN DE FRACTURAS CERCA DEL POLO SUR",
+            "> SUS CHORROS ALIMENTAN EL ANILLO E DE SATURNO",
             "> UN OCÉANO DE AGUA SALADA BAJO LA SUPERFICIE",
             "> ORGÁNICOS EN EL PENACHO: 20 VECES MÁS DENSOS",
-            "> PROBABLES CHORROS DE AGUA CALIENTE EN SU OCÉANO",
-            "> SIGUIENTE: MIMAS"
+            "> PROBABLES CHORROS DE AGUA CALIENTE EN SU OCÉANO"
           ],
           "photos": [
             {
               "label": "CHORROS DE AGUA EN EL POLO SUR"
             }
+          ]
+        },
+        "enceladus-leaving": {
+          "title": "Dejando Encélado",
+          "lines": [
+            "> SIGUIENTE: MIMAS"
           ]
         },
         "mimas-approach": {
@@ -2016,13 +2270,18 @@
           "lines": [
             "> MIMAS: UNOS 394 KM DE DIÁMETRO",
             "> CRÁTER HERSCHEL: 130 KM DE ANCHO",
-            "> HACE QUE MIMAS PAREZCA LA ESTRELLA DE LA MUERTE",
-            "> PRÓXIMA PARADA: SATURNO"
+            "> HACE QUE MIMAS PAREZCA LA ESTRELLA DE LA MUERTE"
           ],
           "photos": [
             {
               "label": "CRÁTER HERSCHEL, VISTO POR CASSINI"
             }
+          ]
+        },
+        "mimas-leaving": {
+          "title": "Dejando Mimas",
+          "lines": [
+            "> PRÓXIMA PARADA: SATURNO"
           ]
         },
         "saturn-return": {

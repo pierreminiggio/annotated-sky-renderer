@@ -133,3 +133,16 @@ test('the metadata document is what metadata.json holds: slug, duration, then ev
   assert.equal(doc.durationSeconds, compile(e).totalSeconds);
   assert.deepEqual({ ...doc, slug: undefined, durationSeconds: undefined }, { ...buildMetadata(e, { callToAction: 'Next stop, Mars: https://youtu.be/x' }), slug: undefined, durationSeconds: undefined });
 });
+
+test('a chapter with inChapterList: false is left out of the chapter list and may be shorter than 10 s', async () => {
+  const { validateEpisode } = await import('../lib/episode.js');
+  const e = episode();
+  e.chapters[1].inChapterList = false;
+  e.chapters[1].duration = 6;
+  assert.deepEqual(validateEpisode(e).errors.filter((m) => /duration/.test(m)), []);
+  assert.deepEqual(buildMetadata(e).chapters.map((c) => c.title), ['Far away', 'Low orbit']);
+
+  const shortListed = episode();
+  shortListed.chapters[1].duration = 6;
+  assert.match(validateEpisode(shortListed).errors.join('\n'), /at least 10 seconds/);
+});

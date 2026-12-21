@@ -99,16 +99,16 @@ function useDetail(body) {
 
 const ringTextures = new WeakMap();
 
-/** The opacity of the rings across their radius as a 1024 x 1 texture (read through the alpha map of the disc and by the planet's shader, for the shadow of the rings). */
+/** The opacity of the rings across their radius as a 2048 x 1 texture (read through the alpha map of the disc and by the planet's shader, for the shadow of the rings). */
 function ringAlphaTexture(rings) {
   if (!ringTextures.has(rings)) {
-    const profile = ringProfile(rings, 1024);
-    const data = new Uint8Array(1024 * 4);
+    const profile = ringProfile(rings, 2048);
+    const data = new Uint8Array(2048 * 4);
     profile.forEach((a, i) => {
       data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = Math.round(a * 255);
       data[i * 4 + 3] = 255;
     });
-    const texture = new THREE.DataTexture(data, 1024, 1, THREE.RGBAFormat);
+    const texture = new THREE.DataTexture(data, 2048, 1, THREE.RGBAFormat);
     texture.colorSpace = THREE.NoColorSpace;
     texture.minFilter = THREE.LinearFilter;
     texture.magFilter = THREE.LinearFilter;
@@ -200,8 +200,8 @@ float ringNoise(float x) { float i = floor(x); float f = fract(x); f = f * f * (
  * the ring's opacity there darkens the ground), and, for a gas giant, a thin haze at the limb that is brightest on the lit side.
  * Returns a function that patches a compiling shader (or null).
  */
-function planetPatch({ rings, sun, atmosphere }) {
-  if (!rings && !atmosphere) {
+function planetPatch({ rings, sun, atmosphere, haze = null }) {
+  if (!rings && !atmosphere && !haze) {
     return null;
   }
 
@@ -234,6 +234,34 @@ function planetPatch({ rings, sun, atmosphere }) {
         );
     }
 
+    if (haze) {
+      // a hazy world (Titan): the surface is tinted and veiled by the haze, which glows at the limb; `hazeState` is updated at every frame
+      shader.uniforms.hazeState = haze.uniform;
+      shader.uniforms.hazeColor = { value: new THREE.Color(haze.color) };
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\nuniform float hazeState;\nuniform vec3 hazeColor;')
+        .replace(
+          '#include <color_fragment>',
+          `#include <color_fragment>
+  {
+    float luma = dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15));
+    diffuseColor.rgb = mix(diffuseColor.rgb, hazeColor * (0.62 + 0.4 * luma), clamp(hazeState, 0.0, 1.0));
+  }`,
+        )
+        .replace(
+          '#include <opaque_fragment>',
+          `{
+    float rim = 1.0 - max(dot(normalize(vNormal), normalize(vViewPosition)), 0.0);
+    float shine = 0.25;
+    #if NUM_DIR_LIGHTS > 0
+    shine = clamp(dot(normalize(vNormal), directionalLights[0].direction) * 1.2 + 0.4, 0.0, 1.0);
+    #endif
+    outgoingLight += hazeColor * pow(rim, 2.4) * 0.55 * shine * max(hazeState, 0.25);
+  }
+  #include <opaque_fragment>`,
+        );
+    }
+
     if (atmosphere) {
       shader.fragmentShader = shader.fragmentShader.replace(
         '#include <opaque_fragment>',
@@ -252,14 +280,16 @@ function planetPatch({ rings, sun, atmosphere }) {
 }
 
 /** A world: the one the camera flies around (at the centre, radius 1) or the one that is ahead (`position`, in the radii of the scene's own body: `unitKm`). */
-function MoonMesh({ textures, quality, bumpScale, body, seconds, sun, position = [0, 0, 0], unitKm = body?.radiusKm ?? 1 }) {
+function MoonMesh({ textures, quality, bumpScale, body, seconds, sun, haze = null, position = [0, 0, 0], unitKm = body?.radiusKm ?? 1 }) {
   const maps = useMoonTextures(textures, quality.anisotropy, { bump: quality.bump });
   const sphere = useMemo(() => bodyGeometry(quality, body), [quality.sphere[0], quality.sphere[1], body?.radiusKm, ...(body?.axesKm ?? [])]);
   const detail = useDetail(body);
   const rings = useMemo(() => ringsOf(body), [body?.id, body?.radiusKm]);
-  const patch = useMemo(() => planetPatch({ rings: rings?.measured ? rings : null, sun: sun ?? DEFAULT_SUN, atmosphere: body?.palette === 'saturn' }), [rings, sun?.[0], sun?.[1], sun?.[2], detail]);
+  const hazeUniform = useMemo(() => ({ value: 1 }), []);
+  hazeUniform.value = haze?.opacity ?? 0;
+  const patch = useMemo(() => planetPatch({ rings: rings?.measured ? rings : null, sun: sun ?? DEFAULT_SUN, atmosphere: body?.palette === 'saturn', haze: body?.haze ? { color: body.haze.color, uniform: hazeUniform } : null }), [rings, sun?.[0], sun?.[1], sun?.[2], detail, body?.haze?.color]);
   const shading = useMemo(
-    () => (patch || detail ? { onBeforeCompile: (shader) => { detail?.onBeforeCompile(shader); patch?.(shader); }, customProgramCacheKey: () => `${detail ? 'cloud-detail-v2' : 'plain'}-${patch ? 'patched-v2' : 'none'}-${rings ? 'rings' : 'norings'}` } : {}),
+    () => (patch || detail ? { onBeforeCompile: (shader) => { detail?.onBeforeCompile(shader); patch?.(shader); }, customProgramCacheKey: () => `${detail ? 'cloud-detail-v2' : 'plain'}-${patch ? 'patched-v3' : 'none'}-${body?.haze ? 'haze' : 'clear'}-${rings ? 'rings' : 'norings'}` } : {}),
     [detail, patch, rings],
   );
 
@@ -287,7 +317,7 @@ function MoonMesh({ textures, quality, bumpScale, body, seconds, sun, position =
  * The body and its Sun. Radius 1; the camera is placed by the parent. `ambient` lights the night side (the infrared imager raises it).
  * A journey passes the lens (`fovDeg`), the depth range, the Sun's direction and `children` (stars, an asteroid).
  */
-export const Moon = ({ textures, quality, cameraPosition, lookAt, near, far = 100, fovDeg = FOV_DEG, sun = DEFAULT_SUN, ambient, viewOffset = null, body = null, seconds = 0, ahead = null, parent = null, children }) => {
+export const Moon = ({ textures, quality, cameraPosition, lookAt, near, far = 100, fovDeg = FOV_DEG, sun = DEFAULT_SUN, ambient, viewOffset = null, body = null, seconds = 0, ahead = null, parent = null, haze = null, children }) => {
   const { width, height } = useVideoConfig();
   const rings = useMemo(() => ringsOf(body), [body?.id, body?.radiusKm]);
   const aheadRings = useMemo(() => ringsOf(ahead?.body), [ahead?.body?.id]);
@@ -300,7 +330,7 @@ export const Moon = ({ textures, quality, cameraPosition, lookAt, near, far = 10
       <ambientLight intensity={ambient} />
       <directionalLight position={sun} intensity={3.2} />
       {children}
-      <MoonMesh textures={textures} quality={quality} bumpScale={0.012} body={body} seconds={seconds} sun={sun} />
+      <MoonMesh textures={textures} quality={quality} bumpScale={0.012} body={body} seconds={seconds} sun={sun} haze={haze} />
       {rings && <RingsMesh rings={rings} sun={sun} />}
       {ahead && <MoonMesh key={ahead.body.id} textures={ahead.textures} quality={quality} bumpScale={0.012} body={ahead.body} seconds={seconds} sun={sun} position={ahead.position} unitKm={body.radiusKm} />}
       {ahead && aheadRings && <RingsMesh rings={aheadRings} sun={sun} position={ahead.position} radii={ahead.body.radiusKm / body.radiusKm} />}
