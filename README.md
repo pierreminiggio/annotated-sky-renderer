@@ -47,3 +47,5 @@ Create `episodes/<slug>/episode.json` (copy the Moon one). `npm test` fails if i
 Typed log lines with sources, a camera path per chapter, **targets** (corner brackets on a spot of the surface, several at once),
 a **time lens** (a square window in the middle of the HUD showing a past state: `lava`, `archive`, `molten`) and an
 **infrared imager** (lights up and tints the night side).
+
+- `episodes/saturn`: Saturn and its moons (about 5:00, English and Spanish): Saturn with measured rings (opacities from NASA optical depths, ring and planet shadows), then Iapetus, Hyperion, Titan, Tethys, Enceladus and Mimas visited inward, each approached from outside its orbit with Saturn behind it at its true size (`bodies.<id>.parent`), and a farewell at Saturn (`test/saturn-journey.test.js`, `test/parent-backdrop.test.js`).

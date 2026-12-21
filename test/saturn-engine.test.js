@@ -81,3 +81,9 @@ test('the shape of convert.longitude is validated', () => {
   assert.match(check({ positive: 'west' }), /convert\.longitude\.leftEdgeDeg/);
   assert.match(check({ positive: 'west', leftEdgeDeg: 400 }), /convert\.longitude\.leftEdgeDeg/);
 });
+
+test('Saturn gets a softer cloud detail than Jupiter: its real clouds are low in contrast, and strong swirls read as marble', () => {
+  const saturn = detailOf({ palette: 'saturn' });
+  const jupiter = detailOf({ palette: 'jupiter' });
+  assert.ok(saturn.amount < jupiter.amount / 1.8 && saturn.fineAmount < jupiter.fineAmount / 1.8);
+});

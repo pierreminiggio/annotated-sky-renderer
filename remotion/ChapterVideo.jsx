@@ -45,6 +45,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality, languag
   const fromTextures = route.from.body ? texturesOf(textures, route.from.body) : null;
   const sun = scene.sun; // the Sun turns with the ship when it faces its destination (lib/transit.js)
   const ahead = scene.ahead ? { body: scene.ahead.body, position: scene.ahead.position, textures: texturesOf(textures, scene.ahead.body.id) } : null;
+  const parent = scene.parent ? { body: scene.parent.body, position: scene.parent.position, textures: texturesOf(textures, scene.parent.body.id) } : null;
   const moonPoints = scene.moons.filter((m) => m.screen.visible && m.screen.x > -40 && m.screen.x < width + 40 && m.screen.y > -40 && m.screen.y < height + 40).map((m) => ({ id: m.id, kind: 'moon', ...m.screen }));
   const worldDots = scene.dots.map((d) => ({ id: `world-${d.id}`, kind: 'world', x: d.x, y: d.y, opacity: d.opacity, label: d.name.toUpperCase() }));
   const planets = scene.sky.filter((object) => object.screen.visible && object.screen.x > -40 && object.screen.x < width + 40 && object.screen.y > -40 && object.screen.y < height + 40).map((object) => ({ id: object.id, kind: 'planet', ...object.screen }));
@@ -52,7 +53,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality, languag
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
       <AbsoluteFill style={{ filter: infraredFilter(ir) }}>
-        <Moon textures={bodyTextures} body={body} seconds={compiled.startSec + local} quality={quality} cameraPosition={scene.basis.eye} lookAt={scene.lookAt} near={scene.near} far={scene.far} fovDeg={scene.fovDeg} sun={sun} ambient={ambientFor(ir)} viewOffset={scene.viewOffset} ahead={ahead}>
+        <Moon textures={bodyTextures} body={body} seconds={compiled.startSec + local} quality={quality} cameraPosition={scene.basis.eye} lookAt={scene.lookAt} near={scene.near} far={scene.far} fovDeg={scene.fovDeg} sun={sun} ambient={ambientFor(ir)} viewOffset={scene.viewOffset} ahead={ahead} parent={parent}>
           {episode.sky?.stars > 0 && <Stars seed={episode.slug} count={episode.sky.stars} cameraPosition={scene.basis.eye} near={scene.near} far={scene.far} />}
           {scene.flybys.map((f) => (
             <Asteroid key={f.id} id={f.id} sizeKm={f.flyby.sizeKm} position={f.position} kmToScene={1 / radius} seconds={compiled.startSec + local} shape={textures.files?.[f.flyby.model] ?? null} />

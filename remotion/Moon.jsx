@@ -97,13 +97,47 @@ function useDetail(body) {
   }, [key]);
 }
 
+const ringTextures = new WeakMap();
+
+/** The opacity of the rings across their radius as a 1024 x 1 texture (read through the alpha map of the disc and by the planet's shader, for the shadow of the rings). */
+function ringAlphaTexture(rings) {
+  if (!ringTextures.has(rings)) {
+    const profile = ringProfile(rings, 1024);
+    const data = new Uint8Array(1024 * 4);
+    profile.forEach((a, i) => {
+      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = Math.round(a * 255);
+      data[i * 4 + 3] = 255;
+    });
+    const texture = new THREE.DataTexture(data, 1024, 1, THREE.RGBAFormat);
+    texture.colorSpace = THREE.NoColorSpace;
+    texture.minFilter = THREE.LinearFilter;
+    texture.magFilter = THREE.LinearFilter;
+    texture.needsUpdate = true;
+    ringTextures.set(rings, texture);
+  }
+
+  return ringTextures.get(rings);
+}
+
+/** A direction of the scene turned by -MESH_ROTATION_Y about y: the same direction in the planet's own (rotated) frame. */
+function intoMeshFrame([x, y, z]) {
+  const c = Math.cos(-MESH_ROTATION_Y);
+  const s = Math.sin(-MESH_ROTATION_Y);
+
+  return [x * c + z * s, y, -x * s + z * c];
+}
+
 /**
  * The rings: one flat disc in the equatorial plane, its opacity across the radius from `ringProfile` (a texture read through the alpha map).
- * The planet casts its shadow on it (a cylinder along the Sun's direction), so the rings go dark on the night side like the real ones.
+ * - The planet casts its shadow on it (a cylinder along the Sun's direction), so the rings go dark on the night side like the real ones.
+ * - Fine radial structure: a seeded ringlet noise (procedural, not data) varies the opacity and the colour along the radius, strongest in the B ring.
+ * - The lit and the unlit face: seen from the side the Sun does not light, the rings are only seen by the light they let through, so the dense B ring
+ *   goes dark and the translucent C ring and Cassini Division stay bright (Voyager 1 and Cassini pictures of the dark side: NASA/JPL).
+ * `position` and `radii` place the system in a scene whose unit is another body's radius (the planet seen from one of its moons).
  */
-function RingsMesh({ rings, sun }) {
-  const { geometry, alphaMap, material } = useMemo(() => {
-    const geometry = new THREE.RingGeometry(rings.innerRadii, rings.outerRadii, 192, 1);
+function RingsMesh({ rings, sun, position = [0, 0, 0], radii = 1 }) {
+  const { geometry, material } = useMemo(() => {
+    const geometry = new THREE.RingGeometry(rings.innerRadii, rings.outerRadii, 256, 1);
     const uv = geometry.attributes.uv;
     const position = geometry.attributes.position;
 
@@ -113,38 +147,121 @@ function RingsMesh({ rings, sun }) {
 
     geometry.rotateX(-Math.PI / 2); // the plane of the equator (the pole is +y)
 
-    const profile = ringProfile(rings, 1024);
-    const data = new Uint8Array(1024 * 4);
-    profile.forEach((a, i) => {
-      data[i * 4] = data[i * 4 + 1] = data[i * 4 + 2] = Math.round(a * 255);
-      data[i * 4 + 3] = 255;
-    });
-    const alphaMap = new THREE.DataTexture(data, 1024, 1, THREE.RGBAFormat);
-    alphaMap.colorSpace = THREE.NoColorSpace;
-    alphaMap.needsUpdate = true;
-
+    const alphaMap = ringAlphaTexture(rings);
     const sunDir = new THREE.Vector3(...sun).normalize();
     const material = new THREE.MeshBasicMaterial({ color: rings.color ?? '#f2b98a', alphaMap, transparent: true, depthWrite: false, side: THREE.DoubleSide });
     material.onBeforeCompile = (shader) => {
       shader.uniforms.sunDir = { value: sunDir };
-      shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRingPos;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRingPos = position;');
+      shader.uniforms.ringSpan = { value: new THREE.Vector2(rings.innerRadii, rings.outerRadii) };
+      shader.uniforms.ringReal = { value: rings.measured ? 1 : 0 };
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vRingPos;\nvarying vec3 vCamLocal;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvRingPos = position;\nvCamLocal = (inverse(modelMatrix) * vec4(cameraPosition, 1.0)).xyz;');
       shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\nvarying vec3 vRingPos;\nuniform vec3 sunDir;')
-        .replace('#include <alphamap_fragment>', '#include <alphamap_fragment>\n  float along = dot(vRingPos, sunDir);\n  float shade = along < 0.0 ? smoothstep(0.97, 1.06, length(vRingPos - along * sunDir)) : 1.0;\n  diffuseColor.a *= mix(0.03, 1.0, shade);');
+        .replace(
+          '#include <common>',
+          `#include <common>
+varying vec3 vRingPos;
+varying vec3 vCamLocal;
+uniform vec3 sunDir;
+uniform vec2 ringSpan;
+uniform float ringReal;
+float ringHash(float n) { return fract(sin(n * 127.1) * 43758.5453); }
+float ringNoise(float x) { float i = floor(x); float f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(ringHash(i), ringHash(i + 1.0), f); }`,
+        )
+        .replace(
+          '#include <alphamap_fragment>',
+          `#include <alphamap_fragment>
+  float radius = length(vRingPos.xz);
+  float span = ringSpan.y - ringSpan.x;
+  float u = (radius - ringSpan.x) / span;
+  float ringlets = 0.5 * ringNoise(u * 90.0) + 0.3 * ringNoise(u * 380.0 + 7.0) + 0.2 * ringNoise(u * 1500.0 + 31.0);
+  float body = diffuseColor.a;
+  diffuseColor.a *= mix(1.0, 0.45 + 1.1 * ringlets, smoothstep(0.02, 0.5, body) * 0.7 * ringReal);
+  diffuseColor.rgb *= mix(1.0, 0.9 + 0.2 * ringNoise(u * 55.0 + 3.0), ringReal);
+  bool sameSide = (vCamLocal.y * sunDir.y) > 0.0;
+  float seenLight = sameSide ? 1.0 : 0.05 + 0.6 * pow(1.0 - clamp(body, 0.0, 1.0), 2.0);
+  diffuseColor.rgb *= mix(1.0, seenLight, ringReal);
+  float along = dot(vRingPos, sunDir);
+  float shade = along < 0.0 ? smoothstep(0.97, 1.06, length(vRingPos - along * sunDir)) : 1.0;
+  diffuseColor.a *= mix(0.03, 1.0, shade);`,
+        );
     };
-    material.customProgramCacheKey = () => 'planet-rings';
+    material.customProgramCacheKey = () => 'planet-rings-v3';
 
-    return { geometry, alphaMap, material };
+    return { geometry, material };
   }, [rings, rings.color, sun[0], sun[1], sun[2]]);
 
-  return <mesh geometry={geometry} material={material} renderOrder={2} />;
+  return <mesh geometry={geometry} material={material} position={position} scale={radii} renderOrder={2} />;
+}
+
+/**
+ * What a planet with rings adds to its own shader: the shadow of the rings on the cloud tops (the ray to the Sun is followed to the ring plane and
+ * the ring's opacity there darkens the ground), and, for a gas giant, a thin haze at the limb that is brightest on the lit side.
+ * Returns a function that patches a compiling shader (or null).
+ */
+function planetPatch({ rings, sun, atmosphere }) {
+  if (!rings && !atmosphere) {
+    return null;
+  }
+
+  const sunObj = new THREE.Vector3(...intoMeshFrame(sun)).normalize();
+
+  return (shader) => {
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vObjPos;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvObjPos = position;');
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vObjPos;');
+
+    if (rings) {
+      shader.uniforms.ringAlpha = { value: ringAlphaTexture(rings) };
+      shader.uniforms.ringSpan = { value: new THREE.Vector2(rings.innerRadii, rings.outerRadii) };
+      shader.uniforms.ringSun = { value: sunObj };
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\nuniform sampler2D ringAlpha;\nuniform vec2 ringSpan;\nuniform vec3 ringSun;')
+        .replace(
+          '#include <color_fragment>',
+          `#include <color_fragment>
+  {
+    float toPlane = abs(ringSun.y) > 0.0001 ? -vObjPos.y / ringSun.y : -1.0;
+    if (toPlane > 0.0) {
+      vec3 hit = vObjPos + ringSun * toPlane;
+      float u = (length(hit.xz) - ringSpan.x) / (ringSpan.y - ringSpan.x);
+      if (u > 0.0 && u < 1.0) {
+        float opacity = texture2D(ringAlpha, vec2(u, 0.5)).r;
+        diffuseColor.rgb *= 1.0 - 0.92 * opacity;
+      }
+    }
+  }`,
+        );
+    }
+
+    if (atmosphere) {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <opaque_fragment>',
+        `{
+    float edge = 1.0 - max(dot(normalize(vNormal), normalize(vViewPosition)), 0.0);
+    float lit = 0.0;
+    #if NUM_DIR_LIGHTS > 0
+    lit = clamp(dot(normalize(vNormal), directionalLights[0].direction) * 1.4 + 0.35, 0.0, 1.0);
+    #endif
+    outgoingLight += vec3(0.95, 0.82, 0.55) * pow(edge, 3.2) * 0.22 * lit;
+  }
+  #include <opaque_fragment>`,
+      );
+    }
+  };
 }
 
 /** A world: the one the camera flies around (at the centre, radius 1) or the one that is ahead (`position`, in the radii of the scene's own body: `unitKm`). */
-function MoonMesh({ textures, quality, bumpScale, body, seconds, position = [0, 0, 0], unitKm = body?.radiusKm ?? 1 }) {
+function MoonMesh({ textures, quality, bumpScale, body, seconds, sun, position = [0, 0, 0], unitKm = body?.radiusKm ?? 1 }) {
   const maps = useMoonTextures(textures, quality.anisotropy, { bump: quality.bump });
   const sphere = useMemo(() => bodyGeometry(quality, body), [quality.sphere[0], quality.sphere[1], body?.radiusKm, ...(body?.axesKm ?? [])]);
   const detail = useDetail(body);
+  const rings = useMemo(() => ringsOf(body), [body?.id, body?.radiusKm]);
+  const patch = useMemo(() => planetPatch({ rings: rings?.measured ? rings : null, sun: sun ?? DEFAULT_SUN, atmosphere: body?.palette === 'saturn' }), [rings, sun?.[0], sun?.[1], sun?.[2], detail]);
+  const shading = useMemo(
+    () => (patch || detail ? { onBeforeCompile: (shader) => { detail?.onBeforeCompile(shader); patch?.(shader); }, customProgramCacheKey: () => `${detail ? 'cloud-detail-v2' : 'plain'}-${patch ? 'patched-v2' : 'none'}-${rings ? 'rings' : 'norings'}` } : {}),
+    [detail, patch, rings],
+  );
 
   if (!maps) {
     return null;
@@ -158,9 +275,9 @@ function MoonMesh({ textures, quality, bumpScale, body, seconds, position = [0, 
   return (
     <mesh geometry={sphere} position={position} scale={(body?.radiusKm ?? unitKm) / unitKm} rotation={[0, MESH_ROTATION_Y, 0]}>
       {quality.bump && maps.bump ? (
-        <meshStandardMaterial map={maps.color} bumpMap={maps.bump} bumpScale={bumpScale} roughness={1} metalness={0} {...detail} />
+        <meshStandardMaterial map={maps.color} bumpMap={maps.bump} bumpScale={bumpScale} roughness={1} metalness={0} {...shading} />
       ) : (
-        <meshStandardMaterial map={maps.color} roughness={1} metalness={0} {...detail} />
+        <meshStandardMaterial map={maps.color} roughness={1} metalness={0} {...shading} />
       )}
     </mesh>
   );
@@ -170,9 +287,11 @@ function MoonMesh({ textures, quality, bumpScale, body, seconds, position = [0, 
  * The body and its Sun. Radius 1; the camera is placed by the parent. `ambient` lights the night side (the infrared imager raises it).
  * A journey passes the lens (`fovDeg`), the depth range, the Sun's direction and `children` (stars, an asteroid).
  */
-export const Moon = ({ textures, quality, cameraPosition, lookAt, near, far = 100, fovDeg = FOV_DEG, sun = DEFAULT_SUN, ambient, viewOffset = null, body = null, seconds = 0, ahead = null, children }) => {
+export const Moon = ({ textures, quality, cameraPosition, lookAt, near, far = 100, fovDeg = FOV_DEG, sun = DEFAULT_SUN, ambient, viewOffset = null, body = null, seconds = 0, ahead = null, parent = null, children }) => {
   const { width, height } = useVideoConfig();
   const rings = useMemo(() => ringsOf(body), [body?.id, body?.radiusKm]);
+  const aheadRings = useMemo(() => ringsOf(ahead?.body), [ahead?.body?.id]);
+  const parentRings = useMemo(() => ringsOf(parent?.body), [parent?.body?.id]);
 
   return (
     <ThreeCanvas width={width} height={height} camera={{ position: cameraPosition, fov: fovDeg, near, far }} gl={{ antialias: quality.antialias }}>
@@ -181,9 +300,12 @@ export const Moon = ({ textures, quality, cameraPosition, lookAt, near, far = 10
       <ambientLight intensity={ambient} />
       <directionalLight position={sun} intensity={3.2} />
       {children}
-      <MoonMesh textures={textures} quality={quality} bumpScale={0.012} body={body} seconds={seconds} />
+      <MoonMesh textures={textures} quality={quality} bumpScale={0.012} body={body} seconds={seconds} sun={sun} />
       {rings && <RingsMesh rings={rings} sun={sun} />}
-      {ahead && <MoonMesh key={ahead.body.id} textures={ahead.textures} quality={quality} bumpScale={0.012} body={ahead.body} seconds={seconds} position={ahead.position} unitKm={body.radiusKm} />}
+      {ahead && <MoonMesh key={ahead.body.id} textures={ahead.textures} quality={quality} bumpScale={0.012} body={ahead.body} seconds={seconds} sun={sun} position={ahead.position} unitKm={body.radiusKm} />}
+      {ahead && aheadRings && <RingsMesh rings={aheadRings} sun={sun} position={ahead.position} radii={ahead.body.radiusKm / body.radiusKm} />}
+      {parent && <MoonMesh key={`parent-${parent.body.id}`} textures={parent.textures} quality={quality} bumpScale={0.012} body={parent.body} seconds={seconds} sun={sun} position={parent.position} unitKm={body.radiusKm} />}
+      {parent && parentRings && <RingsMesh rings={parentRings} sun={sun} position={parent.position} radii={parent.body.radiusKm / body.radiusKm} />}
     </ThreeCanvas>
   );
 };

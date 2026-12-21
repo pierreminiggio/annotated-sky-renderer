@@ -35,22 +35,25 @@ test('it starts with Saturn in view, flattened, and the ship above its 1-bar lev
   assert.equal(saturn.body.radiusKm, 58232, 'volumetric mean radius');
 });
 
-test('it visits Saturn, then Mimas, Enceladus, Tethys, Titan, Hyperion and Iapetus, each its own body, reached by flying outward', () => {
-  assert.deepEqual(bodiesOf(saturn).map((b) => b.name), ['Saturn', 'Mimas', 'Enceladus', 'Tethys', 'Titan', 'Hyperion', 'Iapetus']);
-  assert.deepEqual(saturn.chapters.filter((c) => c.ahead).map((c) => c.ahead.body), Object.keys(ORBIT_KM));
+test('it leaves Saturn for Iapetus, then comes back in through Hyperion, Titan, Tethys, Enceladus and Mimas to Saturn: each stop is seen from outside its orbit, Saturn behind it', () => {
+  assert.deepEqual(bodiesOf(saturn).map((b) => b.name), ['Saturn', 'Iapetus', 'Hyperion', 'Titan', 'Tethys', 'Enceladus', 'Mimas', 'Saturn']);
+  assert.deepEqual(saturn.chapters.filter((c) => c.ahead).map((c) => c.ahead.body), ['iapetus', 'hyperion', 'titan', 'tethys', 'enceladus', 'mimas', 'saturn']);
   assert.ok(saturn.chapters.every((c) => c.jump === undefined), 'no teleporting');
 });
 
 test('the moons keep their true radii and every leg is the difference of two orbit radii', () => {
-  let previous = 0;
+  let previous = 0; // Saturn itself
 
-  for (const [id, orbit] of Object.entries(ORBIT_KM)) {
+  for (const id of ['iapetus', 'hyperion', 'titan', 'tethys', 'enceladus', 'mimas']) {
+    const orbit = ORBIT_KM[id];
     assert.equal(saturn.bodies[id].radiusKm, RADIUS_KM[id], id);
-    assert.equal(saturn.bodies[id].route.distanceKm, orbit - previous, `${id}: the leg is the difference of two orbit radii`);
+    assert.equal(saturn.bodies[id].route.distanceKm, Math.abs(orbit - previous), `${id}: the leg is the difference of two orbit radii`);
+    assert.deepEqual(saturn.bodies[id].parent, { body: 'saturn', distanceKm: orbit }, `${id}: Saturn is drawn behind it at its orbit radius`);
     previous = orbit;
   }
 
-  assert.equal(saturn.bodies.mimas.route.from.kind, 'saturn');
+  assert.equal(saturn.bodies.saturn.route.distanceKm, ORBIT_KM.mimas, 'the last leg: Mimas to Saturn');
+  assert.equal(saturn.bodies.iapetus.route.from.kind, 'saturn');
   assert.equal(routeFor(saturn).from.kind, 'saturn');
 });
 
@@ -68,7 +71,8 @@ test('every handover is seamless: same view direction, same size, same distance 
 
     const dest = saturn.bodies[chapter.ahead.body];
     const seen = (last.ahead.screen.radiusPx * 2) / 1080;
-    assert.ok(Math.abs(seen - discFraction(first.eyeState.altitudeKm, dest.radiusKm, first.fovDeg)) < 0.02, `${chapter.id}: the size agrees`);
+    const real = discFraction(first.eyeState.altitudeKm, dest.radiusKm, first.fovDeg);
+    assert.ok(Math.abs(seen - real) < Math.max(0.02, 0.1 * real), `${chapter.id}: the size agrees (the marker's radius is r/d: a big near disc is a few percent smaller than its true tan(asin(r/d)))`);
     assert.ok(Math.abs(last.ahead.screen.x - 960) < 1 && Math.abs(last.ahead.screen.y - 540) < 1, `${chapter.id}: the world ahead is in the middle at the end`);
   }
 });
@@ -92,6 +96,13 @@ test('the rings are NASA\'s: bands from the ring fact sheet, drawn at their real
     rings.bands.map((b) => [b.id, b.innerKm, b.outerKm]),
     [['c', 74658, 91975], ['b', 91975, 117507], ['cassini-division', 117507, 122340], ['a', 122340, 136780]],
   );
+  // opacity = 1 - exp(-tau) at the middle of the optical depths of the same page (C 0.05-0.35, B 0.4-2.5, Cassini Division 0-0.1, A 0.4-1.0)
+  const tauMid = { c: 0.2, b: 1.45, 'cassini-division': 0.05, a: 0.7 };
+
+  for (const band of rings.bands) {
+    assert.ok(Math.abs(band.opacity - (1 - Math.exp(-tauMid[band.id]))) < 0.03, `${band.id}: ${band.opacity}`);
+  }
+
   const division = rings.bands.find((b) => b.id === 'cassini-division');
   assert.ok(division.opacity < 0.2 && rings.bands.find((b) => b.id === 'b').opacity > 0.7, 'the division is a near-empty gap between the dense B ring and the A ring');
   assert.equal(ringsOf(saturn.body).bands.length, 4);
@@ -99,10 +110,10 @@ test('the rings are NASA\'s: bands from the ring fact sheet, drawn at their real
 });
 
 test('Saturn leaves its rings behind: the leaving chapter starts above the ring plane and ends in it', () => {
-  const rings = saturn.chapters[index('rings')];
+  const rings = saturn.chapters[index('saturn')];
   assert.equal(rings.camera.to.latDeg, 0);
   assert.ok(rings.camera.from.latDeg > 15, 'it starts above the ring plane so the rings show as an ellipse');
-  const sizes = [0, 0.25, 0.5, 0.75, 1].map((k) => discFraction(sceneAt(saturn, index('rings'), rings.duration * k).eyeState.altitudeKm, saturn.body.radiusKm, 50));
+  const sizes = [0, 0.25, 0.5, 0.75, 1].map((k) => discFraction(sceneAt(saturn, index('saturn'), rings.duration * k).eyeState.altitudeKm, saturn.body.radiusKm, 50));
 
   for (let k = 1; k < sizes.length; k++) {
     assert.ok(sizes[k] < sizes[k - 1], `${sizes}`);
@@ -131,7 +142,7 @@ test('every fact has a NASA, JPL or USGS source, and the numbers are the ones th
 test('what the log mentions is illustrated by a photo window; each stop has its own', () => {
   const photos = saturn.chapters.flatMap((c) => (c.photos ?? []).map((p) => ({ chapter: c.id, asset: p.asset })));
 
-  for (const [chapter, asset] of [['rings', 'rings-mosaic'], ['rings', 'ring-spokes'], ['rings', 'shepherd-moons'], ['mimas', 'mimas-herschel'], ['enceladus', 'enceladus-plumes'], ['tethys', 'tethys-odysseus'], ['titan-leaving', 'titan-lakes'], ['titan-surface', 'titan-haze'], ['hyperion', 'hyperion-sponge'], ['iapetus', 'iapetus-ridge'], ['farewell', 'rhea'], ['farewell', 'dione'], ['farewell', 'phoebe']]) {
+  for (const [chapter, asset] of [['saturn', 'rings-mosaic'], ['saturn', 'ring-spokes'], ['saturn', 'shepherd-moons'], ['mimas', 'mimas-herschel'], ['enceladus', 'enceladus-plumes'], ['tethys', 'tethys-odysseus'], ['titan-leaving', 'titan-lakes'], ['titan-surface', 'titan-haze'], ['hyperion', 'hyperion-sponge'], ['iapetus', 'iapetus-ridge'], ['saturn-return', 'rhea'], ['saturn-return', 'dione'], ['saturn-return', 'phoebe']]) {
     assert.ok(photos.some((p) => p.chapter === chapter && p.asset === asset), `${chapter} shows ${asset}`);
   }
 
@@ -188,13 +199,13 @@ test('it ends like the other episodes: end of transmission, then the name, the l
 test('every thumbnail shows a world drawn at its true size: Saturn with its rings, and Titan', () => {
   assert.ok(saturn.thumbnails.length >= 2);
   assert.ok(saturn.thumbnails.some((t) => t.body === 'titan'));
-  assert.ok(saturn.thumbnails.some((t) => (t.text?.lines ?? []).join(' ').includes('RINGS')), 'the hook is paid off by the rings chapter');
+  assert.ok(saturn.thumbnails.some((t) => (t.text?.lines ?? []).join(' ').includes('RINGS')), 'the hook is paid off by the first chapter, the rings');
 });
 
 test('Spanish: the same episode, with the same numbers, in its own words', () => {
   const es = saturn.translations.es;
   assert.ok(es.title.length > 0);
-  assert.equal(es.bodies.mimas.route.from.name, 'SATURNO');
+  assert.equal(es.bodies.iapetus.route.from.name, 'SATURNO');
   assert.deepEqual(Object.keys(es.chapters), saturn.chapters.map((c) => c.id));
 });
 
@@ -217,4 +228,27 @@ test('the YouTube description fits in both languages (18 photo credits and sourc
     const { description } = buildMetadata(language === 'en' ? e : localize(e, language), { language });
     assert.ok(Buffer.byteLength(description) <= 5000, `${language}: ${Buffer.byteLength(description)} bytes`);
   }
+});
+
+test('Saturn is where it really is: straight behind each moon seen from outside its orbit, behind the camera when the ship is between the moon and Saturn', () => {
+  for (const id of ['hyperion', 'titan', 'tethys', 'enceladus', 'mimas']) {
+    const approach = index(`${id}-approach`);
+    const scene = sceneAt(saturn, approach, 0.01); // the ship arrives from outside the orbit (longitude 180)
+    assert.ok(scene.parent.screen.visible, `${id}: Saturn is in the sky behind it`);
+    assert.ok(Math.hypot(scene.parent.screen.x - 960, scene.parent.screen.y - 540) < 15, `${id}: straight behind (it is on the line through the moon)`);
+    assert.ok(scene.parent.screen.radiusPx > 20, `${id}: Saturn is big in the sky (size is checked against the true distance in parent-backdrop.test.js)`);
+  }
+
+  const iapetus = sceneAt(saturn, index('iapetus-approach'), 0.01); // reached from the Saturn side: Saturn is behind the ship
+  assert.equal(iapetus.parent.screen.visible, false);
+});
+
+test('the rings are lit from one side of the ring plane for the whole system, and the ship sees the lit face when it shows them off', () => {
+  const sunY = (b) => b.sun[1] / Math.hypot(...b.sun);
+  for (const b of [saturn.body, ...Object.values(saturn.bodies)]) {
+    assert.ok(Math.abs(sunY(b) - Math.sin((12 * Math.PI) / 180)) < 0.01, `${b.name}: the Sun is 12 degrees above the ring plane`);
+  }
+
+  assert.ok(saturn.chapters[0].camera.from.latDeg > 0, 'the opening view is from the lit (north) side');
+  assert.ok(saturn.chapters.at(-1).camera.to.latDeg > 0);
 });
