@@ -297,9 +297,9 @@ function MoonMesh({ textures, quality, bumpScale, body, seconds, sun, haze = nul
     return null;
   }
 
-  if (textures.model || body?.stylised) {
+  if (textures.model || body?.stylised || body?.model) {
     // a body with a real shape model (Psyche, from lightcurves and radar): the model turns slowly, there is no map to wrap
-    return <Asteroid id={body.name} sizeKm={body.sizeKm} position={position} kmToScene={1 / unitKm} seconds={seconds} spin={body.spinRadPerSecond ?? 0.05} brightness={body.brightness ?? 1.1} shape={textures.model ?? null} fitKm={Math.max(...body.sizeKm)} />;
+    return <Asteroid id={body.name} sizeKm={body.sizeKm} position={position} kmToScene={1 / unitKm} seconds={seconds} spin={body.spinRadPerSecond ?? 0.05} brightness={body.brightness ?? 1.1} shape={textures.model ?? null} fitKm={Math.max(...body.sizeKm)} relief={body.relief === true} />;
   }
 
   return (

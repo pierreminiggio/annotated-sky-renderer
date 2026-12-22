@@ -53,3 +53,48 @@ test('a one-line description of a shape file for the download log: counts and si
   const { describeShape } = await import('../lib/shape.js');
   assert.equal(describeShape(table({ ids: false })), '4 vertices, 4 plates, 10.0 x 4.0 x 2.0 km');
 });
+
+// A UV sphere, with an optional dent: the stand-in for a cratered body.
+const sphereWithDent = (dentDepth) => {
+  const rings = 24;
+  const slices = 48;
+  const positions = [];
+  const indices = [];
+
+  for (let i = 0; i <= rings; i++) {
+    for (let j = 0; j < slices; j++) {
+      const theta = (i / rings) * Math.PI;
+      const phi = (j / slices) * 2 * Math.PI;
+      const dir = [Math.sin(theta) * Math.cos(phi), Math.cos(theta), Math.sin(theta) * Math.sin(phi)];
+      const inDent = i === 12 && j === 0;
+      const r = inDent ? 1 - dentDepth : 1;
+      positions.push(dir[0] * r, dir[1] * r, dir[2] * r);
+    }
+  }
+
+  for (let i = 0; i < rings; i++) {
+    for (let j = 0; j < slices; j++) {
+      const a = i * slices + j;
+      const b = i * slices + ((j + 1) % slices);
+      const c = (i + 1) * slices + j;
+      const d = (i + 1) * slices + ((j + 1) % slices);
+      indices.push(a, c, b, b, c, d);
+    }
+  }
+
+  return { positions: new Float32Array(positions), indices: new Uint32Array(indices), dentVertex: 12 * slices };
+};
+
+test('relief: a smooth sphere has none, a pit is negative and the rim around it is not', async () => {
+  const { reliefOf } = await import('../lib/shape.js');
+  const flat = sphereWithDent(0);
+  const flatRelief = reliefOf(flat.positions, flat.indices);
+  assert.equal(flatRelief.length, flat.positions.length / 3);
+  assert.ok(Math.max(...flatRelief.map(Math.abs)) < 1e-3);
+
+  const pit = sphereWithDent(0.08);
+  const relief = reliefOf(pit.positions, pit.indices);
+  assert.ok(relief[pit.dentVertex] < -0.3, `the pit reads as a pit: ${relief[pit.dentVertex]}`);
+  assert.ok(Math.min(...relief) === relief[pit.dentVertex], 'the pit is the lowest point');
+  assert.ok(relief.every((x) => x >= -1 && x <= 1), 'relief stays within -1 and 1');
+});

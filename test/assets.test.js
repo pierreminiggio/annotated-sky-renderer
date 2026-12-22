@@ -170,3 +170,40 @@ test('a cached file is reused when it was downloaded from the same address, or w
     await s.close();
   }
 });
+
+test('when the first address fails, the next one in fallbackUrls is tried', async () => {
+  const s = await server((req, res) => {
+    if (req.url.includes('wrong')) {
+      res.statusCode = 404;
+      res.end('no');
+    } else {
+      res.end('shape data');
+    }
+  });
+  const dest = path.join(tmp(), 'shape.tab');
+  const log = [];
+
+  try {
+    const result = await fetchAsset({ url: s.url + '/wrong', fallbackUrls: [s.url + '/also-wrong', s.url + '/right'] }, dest, { retries: 1, log: (l) => log.push(l) });
+
+    assert.equal(fs.readFileSync(dest, 'utf8'), 'shape data');
+    assert.equal(result.sha256, sha('shape data'));
+    assert.equal(fs.readFileSync(dest + '.url', 'utf8'), s.url + '/wrong', 'the cache is keyed on the address the episode lists first');
+    assert.ok(log.some((l) => l.includes('/right')));
+  } finally {
+    await s.close();
+  }
+});
+
+test('with every address failing, the error names them all', async () => {
+  const s = await server((req, res) => {
+    res.statusCode = 404;
+    res.end('no');
+  });
+
+  try {
+    await assert.rejects(fetchAsset({ url: s.url + '/a', fallbackUrls: [s.url + '/b'] }, path.join(tmp(), 'x'), { retries: 1 }), (error) => error.message.includes('/a') && error.message.includes('/b'));
+  } finally {
+    await s.close();
+  }
+});

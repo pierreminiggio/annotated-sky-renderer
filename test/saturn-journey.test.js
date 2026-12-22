@@ -130,7 +130,7 @@ test('the ship stays with a world until everything about it is said: only a leav
       assert.ok(chapter.id.endsWith('-leaving'), chapter.id);
       assert.ok(chapter.lines.every((l) => l.kind === 'status' && /NEXT/.test(l.text)), `${chapter.id}: a leaving chapter holds only its NEXT STOP line`);
       assert.equal((chapter.photos ?? []).length + (chapter.targets ?? []).length + (chapter.zooms ?? []).length, 0, `${chapter.id}: nothing is shown while leaving`);
-    } else {
+    } else if (chapter.id !== 'saturn-farewell') {
       assert.ok(chapter.camera.to.altitudeKm <= chapter.camera.from.altitudeKm, `${chapter.id}: it does not climb away while it is being talked about`);
     }
   }
@@ -197,11 +197,34 @@ test('the targets sit on named features at the coordinates of the IAU gazetteer 
   assert.ok(saturn.chapters.filter((c) => (c.targets ?? []).length > 0).length >= 5, 'brackets on five stops at least');
 });
 
-test('Hyperion is a stylised rock with NASA\'s three sizes, and the description says so', () => {
-  assert.equal(saturn.bodies.hyperion.stylised, true);
-  assert.deepEqual(saturn.bodies.hyperion.sizeKm, [410, 260, 220]);
+test('Hyperion is drawn from the Cassini shape model (PDS), scaled to NASA\'s longest side, with its relief shaded, and the description says what is a stand-in', () => {
+  const hyperion = saturn.bodies.hyperion;
+  assert.notEqual(hyperion.stylised, true, 'no more invented rock');
+  assert.equal(hyperion.model, 'hyperion-shape');
+  assert.equal(hyperion.relief, true);
+  assert.deepEqual(hyperion.sizeKm, [410, 260, 220]);
+  const asset = saturn.assets['hyperion-shape'];
+  assert.match(asset.url, /^https:\/\/.*hyperion.*\.tab$/i);
+  assert.ok(asset.fallbackUrls.length >= 1 && asset.fallbackUrls.every((u) => /^https:\/\/.*hyperion.*\.tab$/i.test(u)));
+  assert.match(asset.credit, /Gaskell/);
   assert.match(saturn.description.note, /Hyperion/);
-  assert.match(saturn.description.note, /not data|stand-in|stylised/i);
+  assert.match(saturn.description.note, /no map|plain|not photograph|shape model/i);
+});
+
+test('the farewell: the ship climbs away from Saturn while it signs off, so Saturn is a little smaller at the last frame', () => {
+  const last = saturn.chapters.at(-1);
+  assert.equal(last.id, 'saturn-farewell');
+  assert.equal(last.inChapterList, false, 'it is part of the last listed chapter');
+  assert.ok(last.camera.to.altitudeKm > last.camera.from.altitudeKm * 1.3, 'a visible climb');
+  assert.ok(last.camera.to.altitudeKm < 150000, 'still a close Saturn at the end');
+  assert.ok(last.lines.some((l) => l.text === '> END OF TRANSMISSION') && last.lines.some((l) => l.text === '> ANNOTATED SKY'));
+  assert.ok(last.lines.every((l) => l.kind === 'status' || l.kind === 'title'), 'the commentary was done before');
+  const before = saturn.chapters.at(-2);
+  assert.equal(before.id, 'saturn-return');
+  assert.ok(before.lines.some((l) => /PHOEBE/.test(l.text)), 'the last commentary comes before the climb');
+  const start = discFraction(sceneAt(saturn, saturn.chapters.length - 1, 0).eyeState.altitudeKm, saturn.body.radiusKm, 50);
+  const end = discFraction(sceneAt(saturn, saturn.chapters.length - 1, last.duration - 0.05).eyeState.altitudeKm, saturn.body.radiusKm, 50);
+  assert.ok(end < start * 0.8, `Saturn shrinks on screen: ${start} -> ${end}`);
 });
 
 test('the maps are put on the sphere the right way round: the USGS Cassini maps are west positive and are flipped', () => {

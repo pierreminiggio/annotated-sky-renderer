@@ -7,8 +7,8 @@ import { useShapeGeometry } from './shapes.js';
  * The asteroid: a lumpy elongated body built from the seeded shape of lib/asteroid.js (a stylised model, to the published size).
  * `position` is in body radii (the scene's unit), the mesh is in kilometres scaled by `kmToScene`. It tumbles slowly end over end.
  */
-export const Asteroid = ({ id, sizeKm, position, kmToScene, seconds, spin = 0.45, brightness = 1, shape = null, fitKm = null }) => {
-  const real = useShapeGeometry(shape, fitKm); // the real shape model (spacecraft data) when the episode has one, else the stylised stand-in
+export const Asteroid = ({ id, sizeKm, position, kmToScene, seconds, spin = 0.45, brightness = 1, shape = null, fitKm = null, relief = false }) => {
+  const real = useShapeGeometry(shape, fitKm, relief); // the real shape model (spacecraft data) when the episode has one, else the stylised stand-in
   const procedural = useMemo(() => {
     if (shape) {
       return null;
@@ -44,7 +44,7 @@ export const Asteroid = ({ id, sizeKm, position, kmToScene, seconds, spin = 0.45
 
   return (
     <mesh geometry={geometry} position={position} scale={kmToScene} quaternion={quaternion}>
-      <meshStandardMaterial {...(real ? { color: new THREE.Color(0.2 * brightness, 0.175 * brightness, 0.15 * brightness) } : { vertexColors: true })} roughness={1} metalness={0} />
+      <meshStandardMaterial {...(real ? { vertexColors: relief, color: relief ? new THREE.Color(0.15 * brightness, 0.135 * brightness, 0.12 * brightness) : new THREE.Color(0.2 * brightness, 0.175 * brightness, 0.15 * brightness) } : { vertexColors: true })} roughness={1} metalness={0} />
     </mesh>
   );
 };

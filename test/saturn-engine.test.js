@@ -87,3 +87,19 @@ test('Saturn gets a softer cloud detail than Jupiter: its real clouds are low in
   const jupiter = detailOf({ palette: 'jupiter' });
   assert.ok(saturn.amount < jupiter.amount / 1.8 && saturn.fineAmount < jupiter.fineAmount / 1.8);
 });
+
+test('an asset may list fallback addresses (https only), and a body with a shape model may ask for its relief to be shaded', () => {
+  const e = episode();
+  const name = Object.keys(e.assets)[0];
+  e.assets[name].fallbackUrls = ['https://example.org/a.tab'];
+  assert.deepEqual(validateEpisode(e).errors, []);
+
+  e.assets[name].fallbackUrls = ['http://example.org/a.tab'];
+  assert.match(validateEpisode(e).errors.join('\n'), /fallbackUrls/);
+  e.assets[name].fallbackUrls = 'https://example.org/a.tab';
+  assert.match(validateEpisode(e).errors.join('\n'), /fallbackUrls/);
+  delete e.assets[name].fallbackUrls;
+
+  e.body.relief = 'yes';
+  assert.match(validateEpisode(e).errors.join('\n'), /relief/);
+});
