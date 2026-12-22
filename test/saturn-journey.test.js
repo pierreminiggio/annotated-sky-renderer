@@ -305,3 +305,38 @@ test('the rings are lit from one side of the ring plane for the whole system, an
   assert.ok(saturn.chapters[0].camera.from.latDeg > 0, 'the opening view is from the lit (north) side');
   assert.ok(saturn.chapters.at(-1).camera.to.latDeg > 0);
 });
+
+const chapterById = (id) => saturn.chapters.find((c) => c.id === id);
+const sensorOn = (chapter, mode, t) => (chapter.sensors ?? []).some((s) => s.mode === mode && t >= s.from && (s.to === undefined || t <= s.to));
+
+test('Titan: the 938 nm imager is on, with its badge, from before the line that names it until Titan is left behind', () => {
+  const titan = chapterById('titan');
+  const line = titan.lines.find((l) => /938 NM IMAGER/.test(l.text));
+  assert.ok(line, 'the line');
+  assert.ok(sensorOn(titan, 'nearinfrared', line.at - 0.5), 'the imager is switched on before the line is typed');
+  assert.ok(titan.sensors.every((s) => s.mode === 'nearinfrared' && (s.to === undefined || s.to >= titan.duration)), 'it stays on to the end of the chapter');
+  assert.ok(chapterById('titan').haze.at >= titan.sensors[0].from, 'the haze lifts when the imager is on');
+  assert.ok(sensorOn(chapterById('titan-surface'), 'nearinfrared', 0) && sensorOn(chapterById('titan-surface'), 'nearinfrared', 17));
+  const leaving = chapterById('titan-leaving');
+  assert.ok(sensorOn(leaving, 'nearinfrared', 0) && !sensorOn(leaving, 'nearinfrared', leaving.duration - 0.5), 'it fades out while the ship leaves');
+  assert.ok(chapterById('titan-approach').sensors === undefined, 'and not before: the eye sees the orange ball first');
+});
+
+test('Enceladus: the south pole is seen with the infrared imager, and its jets are drawn from the four fractures that carry brackets', () => {
+  const enceladus = chapterById('enceladus');
+  const first = Math.min(...enceladus.targets.map((t) => t.at));
+  assert.ok(sensorOn(enceladus, 'infrared', first), 'the brackets appear on the infrared picture');
+  assert.ok(sensorOn(enceladus, 'infrared', 0.5 + enceladus.lines.find((l) => /JETS ERUPT/.test(l.text)).at), 'the jet line is typed with the imager on');
+  assert.ok(enceladus.sensors.every((s) => s.to === undefined || s.to >= enceladus.duration), 'it stays on to the end of the chapter');
+  const leaving = chapterById('enceladus-leaving');
+  assert.ok(sensorOn(leaving, 'infrared', 0) && !sensorOn(leaving, 'infrared', leaving.duration - 0.5), 'it fades out while the ship leaves');
+  const jets = saturn.bodies.enceladus.jets;
+  assert.equal(jets.sources.length, 4);
+  assert.ok(jets.heightKm > 0 && jets.heightKm < 200);
+
+  for (const [lon, lat] of jets.sources) {
+    assert.ok(enceladus.targets.some((t) => t.lonDeg === lon && t.latDeg === lat), `a jet at ${lon}, ${lat} sits under a bracket`);
+  }
+
+  assert.match(saturn.description.note, /jets/i, 'the description says the jets are drawn');
+});

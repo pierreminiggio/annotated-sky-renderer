@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { toCartesian } from '../lib/camera.js';
 import { mapDirection } from '../lib/orientation.js';
-import { activeLens, activeTargets, sensorLevel } from '../lib/overlays.js';
+import { activeLens, activeTargets, nearInfraredFilter, sensorLevel } from '../lib/overlays.js';
 import { projectSurfacePoint } from '../lib/projection.js';
 
 const near = (a, b, d = 1e-9) => assert.ok(Math.abs(a - b) < d, `${a} vs ${b}`);
@@ -94,4 +94,15 @@ test('the infrared imager fades in, stays until the end of the chapter, and can 
   assert.equal(sensorLevel(fading, 0), 1);
   assert.ok(sensorLevel(fading, 7.5) < 0.5);
   assert.equal(sensorLevel(fading, 9), 0);
+});
+
+test('each imager has its own level: the 938 nm one does not light the infrared one', () => {
+  const both = { duration: 20, sensors: [{ mode: 'infrared', from: 0, to: 6 }, { mode: 'nearinfrared', from: 10 }] };
+  assert.equal(sensorLevel(both, 2, 'infrared'), 1);
+  assert.equal(sensorLevel(both, 2, 'nearinfrared'), 0);
+  assert.equal(sensorLevel(both, 15, 'infrared'), 0);
+  assert.equal(sensorLevel(both, 15, 'nearinfrared'), 1);
+  assert.equal(sensorLevel(both, 2), 1, 'the infrared imager is the default');
+  assert.equal(nearInfraredFilter(0), 'none');
+  assert.match(nearInfraredFilter(1), /grayscale/);
 });

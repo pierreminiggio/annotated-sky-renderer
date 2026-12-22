@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { cancelRender, continueRender, delayRender, staticFile } from 'remotion';
 import * as THREE from 'three';
+import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { parseVertexFacet, reliefOf, shapeExtent } from '../lib/shape.js';
 
 const cache = new Map();
@@ -31,7 +32,7 @@ const loadShape = (file, fitKm, relief) => {
             positions[i + 2] = (positions[i + 2] - centre[2]) * k;
           }
 
-          const geometry = new THREE.BufferGeometry();
+          let geometry = new THREE.BufferGeometry();
           geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
           geometry.setIndex(new THREE.BufferAttribute(indices, 1));
           geometry.computeVertexNormals();
@@ -47,6 +48,8 @@ const loadShape = (file, fitKm, relief) => {
               colors.set([dark * (1 + 0.15 * warm), dark, dark * (1 - 0.25 * warm)], v * 3);
             });
             geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+            // crisp crater rims: a crease at 28 degrees keeps the edges of a coarse plate model from smearing into a smooth blob
+            geometry = toCreasedNormals(geometry, (28 * Math.PI) / 180);
           }
 
           return geometry;

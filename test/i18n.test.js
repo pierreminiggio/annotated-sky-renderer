@@ -205,3 +205,12 @@ test('the render props carry the language to the picture, and every component th
 
   assert.match(fs.readFileSync('remotion/Root.jsx', 'utf8'), /language: 'en'/);
 });
+
+test('the 938 nm imager badge has its text in every language and fits where the IR badge does', () => {
+  const landscape = hudLayout(1920, 1080, 4);
+
+  for (const language of UI_LANGUAGES) {
+    assert.ok(catalogOf(language)['hud.nirImagerOn'], `${language}: hud.nirImagerOn`);
+    assert.ok(badgeWidth(landscape, language, 'hud.nirImagerOn') <= landscape.badge.w / 2, `${language}: the 938 nm badge in landscape`);
+  }
+});

@@ -103,3 +103,21 @@ test('an asset may list fallback addresses (https only), and a body with a shape
   e.body.relief = 'yes';
   assert.match(validateEpisode(e).errors.join('\n'), /relief/);
 });
+
+test('the 938 nm imager is a sensor mode, and a body may have jets (sources on the surface and a height)', () => {
+  const e = episode();
+  e.chapters[0].sensors = [{ mode: 'nearinfrared', from: 1 }];
+  assert.deepEqual(validateEpisode(e).errors, []);
+  e.chapters[0].sensors = [{ mode: 'ultraviolet', from: 1 }];
+  assert.match(validateEpisode(e).errors.join('\n'), /mode must be one of/);
+  e.chapters[0].sensors = undefined;
+
+  e.body.jets = { sources: [[10, -80], [20, -85]], heightKm: 90 };
+  assert.deepEqual(validateEpisode(e).errors, []);
+  e.body.jets = { sources: [[10, -95]], heightKm: 90 };
+  assert.match(validateEpisode(e).errors.join('\n'), /jets/);
+  e.body.jets = { sources: [], heightKm: 90 };
+  assert.match(validateEpisode(e).errors.join('\n'), /jets/);
+  e.body.jets = { sources: [[10, -80]], heightKm: -1 };
+  assert.match(validateEpisode(e).errors.join('\n'), /jets/);
+});

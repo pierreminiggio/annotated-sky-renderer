@@ -158,7 +158,7 @@ export const PhotoWindow = ({ photo, file, width, height }) => {
 };
 
 /** What the infrared imager adds to the HUD: its badge and faint scanlines. */
-export const InfraredHud = ({ level, width, height, localSeconds, language = DEFAULT_LANGUAGE }) => {
+export const InfraredHud = ({ level, width, height, localSeconds, language = DEFAULT_LANGUAGE, labelKey = 'hud.irImagerOn' }) => {
   const layout = hudLayout(width, height, 4);
   const b = layout.badge;
 
@@ -166,7 +166,7 @@ export const InfraredHud = ({ level, width, height, localSeconds, language = DEF
   <>
     <div style={{ position: 'absolute', inset: 0, opacity: level * 0.18, background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.6) 0px, rgba(0,0,0,0.6) 1px, transparent 1px, transparent 4px)' }} />
     <div style={{ position: 'absolute', left: b.x, width: b.w, top: b.y, textAlign: b.align, lineHeight: b.lineHeight ? `${b.lineHeight}px` : undefined, fontFamily: font, fontSize: layout.font.badge, letterSpacing: 6, color: GREEN, opacity: level, textShadow: '0 0 6px #000' }}>
-      <span style={{ opacity: Math.floor(localSeconds * 2) % 2 === 0 ? 1 : 0.35 }}>●</span> {t(language, 'hud.irImagerOn')}
+      <span style={{ opacity: Math.floor(localSeconds * 2) % 2 === 0 ? 1 : 0.35 }}>●</span> {t(language, labelKey)}
     </div>
   </>
   );

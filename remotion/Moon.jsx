@@ -4,6 +4,7 @@ import { ThreeCanvas } from '@remotion/three';
 import { useVideoConfig } from 'remotion';
 import * as THREE from 'three';
 import { DEFAULT_SUN, axesOf, detailOf, surfaceNormal, surfacePoint } from '../lib/bodies.js';
+import { jetParticles } from '../lib/jets.js';
 import { ringProfile, ringsOf } from '../lib/rings.js';
 import { MESH_ROTATION_Y } from '../lib/orientation.js';
 import { FOV_DEG } from '../lib/projection.js';
@@ -279,6 +280,46 @@ function planetPatch({ rings, sun, atmosphere, haze = null }) {
   };
 }
 
+/** A grain of light: a soft round sprite for the points of a jet. */
+const grainTexture = (() => {
+  let texture = null;
+
+  return () => {
+    if (!texture) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 64;
+      canvas.height = 64;
+      const g = canvas.getContext('2d');
+      const gradient = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      gradient.addColorStop(0, 'rgba(255,255,255,1)');
+      gradient.addColorStop(0.35, 'rgba(255,255,255,0.55)');
+      gradient.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = gradient;
+      g.fillRect(0, 0, 64, 64);
+      texture = new THREE.CanvasTexture(canvas);
+    }
+
+    return texture;
+  };
+})();
+
+/** The jets of a world (Enceladus): ice grains rising from each vent in a fan and fading with height, drawn as soft points, redrawn at every frame. */
+function Jets({ jets, radiusKm, seconds, position, scale }) {
+  const geometry = useMemo(() => new THREE.BufferGeometry(), []);
+  const { positions, alpha } = jetParticles({ sources: jets.sources, count: 160, heightKm: jets.heightKm, radiusKm, seconds, seed: 'jets' });
+  const colors = new Float32Array(alpha.length * 4);
+  alpha.forEach((a, i) => colors.set([0.82, 0.92, 1, a], i * 4));
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 4));
+  geometry.computeBoundingSphere();
+
+  return (
+    <points geometry={geometry} position={position} scale={scale} renderOrder={3} frustumCulled={false}>
+      <pointsMaterial size={0.035} sizeAttenuation vertexColors transparent depthWrite={false} blending={THREE.AdditiveBlending} map={grainTexture()} alphaTest={0.003} />
+    </points>
+  );
+}
+
 /** A world: the one the camera flies around (at the centre, radius 1) or the one that is ahead (`position`, in the radii of the scene's own body: `unitKm`). */
 function MoonMesh({ textures, quality, bumpScale, body, seconds, sun, haze = null, position = [0, 0, 0], unitKm = body?.radiusKm ?? 1 }) {
   const maps = useMoonTextures(textures, quality.anisotropy, { bump: quality.bump });
@@ -302,14 +343,19 @@ function MoonMesh({ textures, quality, bumpScale, body, seconds, sun, haze = nul
     return <Asteroid id={body.name} sizeKm={body.sizeKm} position={position} kmToScene={1 / unitKm} seconds={seconds} spin={body.spinRadPerSecond ?? 0.05} brightness={body.brightness ?? 1.1} shape={textures.model ?? null} fitKm={Math.max(...body.sizeKm)} relief={body.relief === true} />;
   }
 
+  const bodyScale = (body?.radiusKm ?? unitKm) / unitKm;
+
   return (
-    <mesh geometry={sphere} position={position} scale={(body?.radiusKm ?? unitKm) / unitKm} rotation={[0, MESH_ROTATION_Y, 0]}>
+    <>
+    {body?.jets && <Jets jets={body.jets} radiusKm={body.radiusKm} seconds={seconds} position={position} scale={bodyScale} />}
+    <mesh geometry={sphere} position={position} scale={bodyScale} rotation={[0, MESH_ROTATION_Y, 0]}>
       {quality.bump && maps.bump ? (
         <meshStandardMaterial map={maps.color} bumpMap={maps.bump} bumpScale={bumpScale} roughness={1} metalness={0} {...shading} />
       ) : (
         <meshStandardMaterial map={maps.color} roughness={1} metalness={0} {...shading} />
       )}
     </mesh>
+    </>
   );
 }
 

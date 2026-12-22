@@ -10,7 +10,7 @@ import { Stars } from './Sky.jsx';
 import { ZoomScreen } from './ZoomScreen.jsx';
 import { routeFor } from '../lib/gps.js';
 import { hudLayout } from '../lib/layout.js';
-import { activeLens, activePhoto, ambientFor, infraredFilter, sensorLevel } from '../lib/overlays.js';
+import { activeLens, activePhoto, ambientFor, infraredFilter, nearInfraredFilter, sensorLevel } from '../lib/overlays.js';
 import { drawnAhead, sceneAt } from '../lib/scene.js';
 import { activeSolarMap, beltDistanceKm, legOf, shipAu } from '../lib/solarmap.js';
 import { aheadBodyOf, hopRemainingKm } from '../lib/transit.js';
@@ -33,6 +33,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality, languag
   const radius = body.radiusKm;
   const bodyTextures = texturesOf(textures, body.id); // a journey with several stops has a map (or a model) per body
   const ir = sensorLevel(chapter, local);
+  const nir = sensorLevel(chapter, local, 'nearinfrared');
   const lens = activeLens(chapter, local);
   const photo = activePhoto(chapter, local, language);
   const solar = episode.solarMap ? activeSolarMap(chapter, local) : null;
@@ -52,7 +53,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality, languag
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#000' }}>
-      <AbsoluteFill style={{ filter: infraredFilter(ir) }}>
+      <AbsoluteFill style={{ filter: ir > 0 ? infraredFilter(ir) : nearInfraredFilter(nir) }}>
         <Moon textures={bodyTextures} body={body} seconds={compiled.startSec + local} quality={quality} cameraPosition={scene.basis.eye} lookAt={scene.lookAt} near={scene.near} far={scene.far} fovDeg={scene.fovDeg} sun={sun} ambient={ambientFor(ir)} viewOffset={scene.viewOffset} ahead={ahead} parent={parent} haze={scene.haze}>
           {episode.sky?.stars > 0 && <Stars seed={episode.slug} count={episode.sky.stars} cameraPosition={scene.basis.eye} near={scene.near} far={scene.far} />}
           {scene.flybys.map((f) => (
@@ -61,6 +62,7 @@ export const ChapterVideo = ({ episode, chapterIndex, textures, quality, languag
         </Moon>
       </AbsoluteFill>
       {ir > 0 && <InfraredHud level={ir} width={width} height={height} localSeconds={local} language={language} />}
+      {ir === 0 && nir > 0 && <InfraredHud level={nir} width={width} height={height} localSeconds={local} language={language} labelKey="hud.nirImagerOn" />}
       {planets.length + moonPoints.length + worldDots.length > 0 && <SkyPoints points={[...planets, ...moonPoints, ...worldDots]} width={width} height={height} />}
       <Targets targets={targets} width={width} height={height} localSeconds={local} />
       {scene.zooms.map((zoom) => (
