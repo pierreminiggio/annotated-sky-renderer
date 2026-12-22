@@ -420,7 +420,7 @@
         "width": 4096,
         "height": 2048,
         "longitude": {
-          "positive": "west",
+          "positive": "east",
           "leftEdgeDeg": 0
         }
       }
@@ -452,7 +452,7 @@
         "height": 2048,
         "gray": true,
         "longitude": {
-          "positive": "west",
+          "positive": "east",
           "leftEdgeDeg": 0
         }
       }
@@ -468,8 +468,8 @@
         "width": 4096,
         "height": 2048,
         "longitude": {
-          "positive": "west",
-          "leftEdgeDeg": 0
+          "positive": "east",
+          "leftEdgeDeg": -180
         }
       }
     },
@@ -484,7 +484,7 @@
         "width": 4096,
         "height": 2048,
         "longitude": {
-          "positive": "west",
+          "positive": "east",
           "leftEdgeDeg": -180
         }
       }
