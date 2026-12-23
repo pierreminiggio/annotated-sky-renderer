@@ -232,7 +232,7 @@ test('the maps are put on the sphere the right way round: the Cassini maps are d
   assert.deepEqual(saturn.assets['titan-color'].convert.longitude, { positive: 'east', leftEdgeDeg: 0 });
   // the USGS Tethys mosaic is centred on 180 W (Roatsch et al.): its left edge is 0 W (a left edge of -180 put the Odysseus bracket on Ithaca Chasma)
   assert.deepEqual(saturn.assets['tethys-color'].convert.longitude, { positive: 'east', leftEdgeDeg: -180 });
-  assert.deepEqual(saturn.assets['mimas-color'].convert, { width: 4096, height: 2048, gray: true, longitude: { positive: 'east', leftEdgeDeg: 0 } });
+  assert.deepEqual(saturn.assets['mimas-color'].convert, { width: 4096, height: 2048, gray: true, longitude: { positive: 'east', leftEdgeDeg: -180 } });
   assert.deepEqual(saturn.assets['iapetus-color'].convert.longitude, { positive: 'east', leftEdgeDeg: -180 });
   assert.deepEqual(saturn.assets['enceladus-color'].convert.longitude, { positive: 'east', leftEdgeDeg: 0 });
 });

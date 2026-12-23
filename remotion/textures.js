@@ -3,6 +3,7 @@ import { cancelRender, continueRender, delayRender, staticFile } from 'remotion'
 import * as THREE from 'three';
 import { earthFeatures } from '../lib/earth.js';
 import { hashSeed, mulberry32 } from '../lib/prng.js';
+import saturnMap from './saturn-map.jpg'; // a generated reconstruction of Saturn's clouds in the style of Cassini images (not NASA data); supplied by the owner
 
 // Textures are loaded once per browser page and shared by the main Moon and the time lens.
 const cache = new Map();
@@ -78,85 +79,6 @@ function proceduralJupiter(seed) {
   ctx.beginPath();
   ctx.ellipse(canvas.width * 0.3, h * 0.62, 34, 18, 0, 0, Math.PI * 2);
   ctx.fill();
-
-  return canvas;
-}
-
-// Saturn's cloud bands drawn procedurally (pale gold, much calmer than Jupiter's, no spot): the stand-in, since NASA has published no global cloud map.
-function proceduralSaturn(seed) {
-  // Saturn's cloud tops are low in contrast: a creamy equatorial zone, soft tan belts and pale zones at middle latitudes, greyer and bluer towards the
-  // north pole, and a thin darker hexagon round it. The colours are keyed on latitude and stirred with domain-warped noise stretched east-west
-  // (procedural: NASA has published no global cloud map of Saturn, so this is a drawing, not data).
-  const width = 2048;
-  const height = 1024;
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext('2d');
-  const image = ctx.createImageData(width, height);
-  const random = mulberry32(hashSeed(seed));
-  const grid = 256;
-  const lattice = Float32Array.from({ length: grid * grid }, () => random());
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const fade = (t) => t * t * (3 - 2 * t);
-  const noise = (x, y) => {
-    const xi = Math.floor(x);
-    const yi = Math.floor(y);
-    const fx = fade(x - xi);
-    const fy = fade(y - yi);
-    const at = (i, j) => lattice[(((j % grid) + grid) % grid) * grid + (((i % grid) + grid) % grid)];
-
-    return lerp(lerp(at(xi, yi), at(xi + 1, yi), fx), lerp(at(xi, yi + 1), at(xi + 1, yi + 1), fx), fy);
-  };
-  // [latitude, r, g, b]: from the south pole to the north pole
-  const keys = [
-    [-90, 150, 142, 118], [-75, 168, 154, 124], [-62, 190, 172, 134], [-50, 214, 194, 150], [-40, 200, 178, 136], [-32, 224, 203, 160], [-23, 211, 188, 143], [-14, 232, 212, 168],
-    [-6, 238, 221, 180], [0, 241, 226, 186], [7, 236, 218, 176], [14, 214, 191, 146], [22, 229, 208, 163], [31, 205, 181, 136], [40, 222, 201, 157], [50, 198, 178, 138],
-    [60, 178, 166, 140], [72, 150, 152, 138], [82, 128, 138, 134], [90, 120, 132, 130],
-  ];
-  const colorAt = (lat) => {
-    for (let i = 1; i < keys.length; i++) {
-      if (lat <= keys[i][0]) {
-        const t = fade((lat - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0]));
-
-        return [lerp(keys[i - 1][1], keys[i][1], t), lerp(keys[i - 1][2], keys[i][2], t), lerp(keys[i - 1][3], keys[i][3], t)];
-      }
-    }
-
-    return keys[keys.length - 1].slice(1);
-  };
-
-  for (let y = 0; y < height; y++) {
-    const lat = 90 - ((y + 0.5) / height) * 180;
-    const cosLat = Math.max(0.15, Math.cos((lat * Math.PI) / 180));
-
-    for (let x = 0; x < width; x++) {
-      const warp = (noise(x / 180, y / 40 + 11) - 0.5) * 4 + (noise(x / 60, y / 16 + 3) - 0.5) * 1.2; // latitude shift in degrees: wavy belts
-      const [r, g, b] = colorAt(lat + warp);
-      const streak = 0.45 * noise(x / (90 * cosLat), y / 5) + 0.3 * noise(x / (34 * cosLat), y / 2.2 + 5) + 0.25 * noise(x / (12 * cosLat), y / 1.1 + 9); // east-west filaments
-      const k = 1 + (streak - 0.5) * 0.08;
-      // the polar hexagon: a thin darker line where colatitude is about 14 degrees, its corners following cos(6 * longitude)
-      const theta = (x / width) * Math.PI * 2;
-      const hexagon = Math.abs(90 - lat - (14 + 0.9 * Math.cos(6 * theta))) < 0.9 && lat > 0 ? 0.9 : 1;
-      const i = (y * width + x) * 4;
-      image.data[i] = Math.min(255, r * k * hexagon);
-      image.data[i + 1] = Math.min(255, g * k * hexagon);
-      image.data[i + 2] = Math.min(255, b * k * hexagon);
-      image.data[i + 3] = 255;
-    }
-  }
-
-  ctx.putImageData(image, 0, 0);
-
-  // a few oval storms, pale and barely darker than their zone (the big white storms are rare: nothing is drawn that would claim one)
-  for (let i = 0; i < 5; i++) {
-    const lat = -50 + random() * 100;
-    const y = ((90 - lat) / 180) * height;
-    ctx.fillStyle = `rgba(${random() < 0.5 ? '120,96,62' : '255,246,224'},0.06)`;
-    ctx.beginPath();
-    ctx.ellipse(random() * width, y, 14 + random() * 36, 2.5 + random() * 5, 0, 0, Math.PI * 2);
-    ctx.fill();
-  }
 
   return canvas;
 }
@@ -263,8 +185,14 @@ function finish(texture, colorSpace, anisotropy) {
 }
 
 function load(url, seed, gray, colorSpace, anisotropy, palette = 'moon') {
+  if (!url && palette === 'saturn' && !gray) {
+    return new Promise((resolve, reject) => {
+      new THREE.TextureLoader().load(saturnMap, (t) => resolve(finish(t, colorSpace, anisotropy)), undefined, () => reject(new Error('Cannot load the Saturn map')));
+    });
+  }
+
   if (!url) {
-    const canvas = palette === 'jupiter' && !gray ? proceduralJupiter(`${palette}-${seed}`) : palette === 'saturn' && !gray ? proceduralSaturn(`${palette}-${seed}`) : palette === 'mars' && !gray ? proceduralMars(`${palette}-${seed}`) : palette === 'earth' && !gray ? earthCanvas() : procedural(seed, gray);
+    const canvas = palette === 'jupiter' && !gray ? proceduralJupiter(`${palette}-${seed}`) : palette === 'mars' && !gray ? proceduralMars(`${palette}-${seed}`) : palette === 'earth' && !gray ? earthCanvas() : procedural(seed, gray);
 
     return Promise.resolve(finish(new THREE.CanvasTexture(canvas), colorSpace, anisotropy));
   }
@@ -283,8 +211,7 @@ export function standInMapUrl(palette) {
   }
 
   if (!standInUrls.has(palette)) {
-    const canvas = palette === 'saturn' ? proceduralSaturn('saturn-moon-color') : proceduralJupiter('jupiter-moon-color');
-    standInUrls.set(palette, canvas.toDataURL('image/jpeg', 0.9));
+    standInUrls.set(palette, palette === 'saturn' ? saturnMap : proceduralJupiter('jupiter-moon-color').toDataURL('image/jpeg', 0.9));
   }
 
   return standInUrls.get(palette);

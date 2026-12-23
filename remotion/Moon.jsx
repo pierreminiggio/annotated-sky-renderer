@@ -226,10 +226,15 @@ function planetPatch({ rings, sun, atmosphere, haze = null }) {
     if (toPlane > 0.0) {
       vec3 hit = vObjPos + ringSun * toPlane;
       float u = (length(hit.xz) - ringSpan.x) / (ringSpan.y - ringSpan.x);
-      if (u > 0.0 && u < 1.0) {
-        float opacity = texture2D(ringAlpha, vec2(u, 0.5)).r;
-        diffuseColor.rgb *= 1.0 - 0.92 * opacity;
+      // the sky light scattered in Saturn's atmosphere fills the shadow in and blurs its edges, so it is a soft, partial shade, not a black cut
+      float opacity = 0.0;
+      for (int k = -2; k <= 2; k++) {
+        float uk = u + float(k) * 0.012;
+        if (uk > 0.0 && uk < 1.0) {
+          opacity += texture2D(ringAlpha, vec2(uk, 0.5)).r;
+        }
       }
+      diffuseColor.rgb *= 1.0 - 0.6 * opacity / 5.0;
     }
   }`,
         );

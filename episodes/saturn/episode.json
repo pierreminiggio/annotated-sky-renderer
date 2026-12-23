@@ -4,7 +4,7 @@
   "title": "Exploring Saturn and Its Moons",
   "description": {
     "stop": "Saturn",
-    "note": "Saturn is a flattened sphere at the radii of NASA's fact sheet, with a painted stand-in for its clouds: NASA has published no global cloud map, so the pale bands are a drawing, not data. The rings use NASA's radii (C, B, A, Cassini Division and F) and their opacity follows optical depths; fine ringlets are drawn, not measured; D, G and E are too faint to show. Titan, Iapetus and Tethys come from USGS Cassini mosaics (Titan's at 938 nm, through the haze, shown first under a drawn orange haze), Enceladus from a filtered Cassini mosaic, Mimas from a Cassini global map. Hyperion is Cassini's shape model (Gaskell, PDS), shaded plain: no map of it exists. The jets of Enceladus are drawn schematically. True size and distance: the moons are lined up on one side of Saturn at their orbit radii (their real positions are not shown), each keeps one face to Saturn and is lit as if at its own point of its orbit. Rhea, Dione and Phoebe are NASA photographs. Brackets sit at IAU Gazetteer coordinates.",
+    "note": "Saturn is a flattened sphere at the radii of NASA's fact sheet, and a generated cloud map in the style of Cassini images (NASA has published no global cloud map): the bands are a picture, not data. The rings use NASA's radii (C, B, A, Cassini Division and F) and their opacity follows optical depths; fine ringlets are drawn, not measured; D, G and E are too faint to show. Titan, Iapetus and Tethys come from USGS Cassini mosaics (Titan's at 938 nm, through the haze, shown first under a drawn orange haze), Enceladus from a filtered Cassini mosaic, Mimas from a Cassini global map. Hyperion is Cassini's shape model (Gaskell, PDS), shaded plain: no map of it exists. The jets of Enceladus are drawn schematically. True size and distance: the moons are lined up on one side of Saturn at their orbit radii (their real positions are not shown), each keeps one face to Saturn and is lit as if at its own point of its orbit. Rhea, Dione and Phoebe are NASA photographs. Brackets sit at IAU Gazetteer coordinates.",
     "keywordsParagraph": "Exploring Saturn and its moons: the ringed giant, its rings and the Cassini Division, and the moons Iapetus, Hyperion, Titan with its methane seas, Tethys, Enceladus and its water jets and Mimas with its giant crater.",
     "hashtags": [
       "#saturn",
@@ -453,7 +453,7 @@
         "gray": true,
         "longitude": {
           "positive": "east",
-          "leftEdgeDeg": 0
+          "leftEdgeDeg": -180
         }
       }
     },
@@ -1975,7 +1975,7 @@
       "title": "Explorando Saturno y sus lunas",
       "description": {
         "stop": "Saturno",
-        "note": "Saturno es una esfera achatada con los radios de la NASA, con nubes pintadas: la NASA no ha publicado un mapa global de ellas, las bandas pálidas son un dibujo, no datos. Los anillos usan los radios de la NASA (C, B, A, División Cassini y F) y su opacidad sigue sus profundidades ópticas; los anillitos son dibujados; D, G y E son demasiado tenues. Titán, Japeto y Tetis salen de mosaicos de Cassini del USGS (el de Titán, a 938 nm, atraviesa la bruma, dibujada en naranja al principio), Encélado de un mosaico filtrado y Mimas de un mapa global de Cassini. Hiperión: modelo de forma de Cassini (Gaskell, PDS), sombreado liso: no existe mapa. Los chorros de Encélado son un dibujo esquemático. Tamaño y distancia reales: las lunas se alinean a un lado de Saturno (no sus posiciones reales), cada una da siempre la misma cara a Saturno y está iluminada como si estuviera en su propio punto de la órbita. Recuadros: coordenadas de la UAI.",
+        "note": "Saturno es una esfera achatada con los radios de la NASA, y un mapa de nubes generado al estilo de las imágenes de Cassini (la NASA no ha publicado un mapa global): las bandas son una imagen, no datos. Los anillos usan los radios de la NASA (C, B, A, División Cassini y F) y su opacidad sigue sus profundidades ópticas; los anillitos, dibujados; D, G y E, muy tenues. Titán, Japeto y Tetis salen de mosaicos de Cassini del USGS (el de Titán, a 938 nm, atraviesa la bruma, dibujada en naranja al principio), Encélado de un mosaico filtrado y Mimas de un mapa global de Cassini. Hiperión: modelo de forma de Cassini (Gaskell, PDS), sombreado liso: no existe mapa. Los chorros de Encélado, esquemáticos. Tamaño y distancia reales: las lunas se alinean a un lado de Saturno (no sus posiciones reales), cada una da siempre la misma cara a Saturno y está iluminada como si estuviera en su propio punto de la órbita. Recuadros: coordenadas de la UAI.",
         "keywordsParagraph": "Explorando Saturno y sus lunas: sus anillos y la División Cassini, y las lunas Japeto, de dos caras, la esponjosa Hiperión, Titán con sus mares de metano, Tetis, Encélado y sus chorros de agua y Mimas con su cráter gigante.",
         "hashtags": [
           "#saturno",
